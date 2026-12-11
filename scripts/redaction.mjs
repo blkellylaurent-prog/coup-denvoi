@@ -72,6 +72,7 @@ const verifier = (s) => {
     if (!sc.voix || sc.voix.length > 260) pb.push(`scène ${i + 1} : voix absente ou trop longue`);
     if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) pb.push(`scène ${i + 1} : source inconnue « ${sc.source} »`);
     if (sc.type === 'info' && !(sc.titre?.length >= 1)) pb.push(`scène ${i + 1} : titre manquant`);
+    if (sc.type === 'fin' && !sc.titre) sc.titre = 'À demain !';
     if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) pb.push(`scène ${i + 1} : affiche incomplète`);
   });
   if (!s.scenes.some((x) => x.afrique)) pb.push('pas de scène Afrique');
@@ -92,6 +93,9 @@ if (!script) { console.error('Impossible d\'obtenir un script correct.'); if (de
 for (const sc of script.scenes) { // nettoyage : champs vides
   for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
   if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
+  if (sc.type === 'fin' && Array.isArray(sc.titre)) sc.titre = sc.titre.join(' ');
+  if (sc.type === 'info' && typeof sc.titre === 'string') sc.titre = sc.titre.split(String.fromCharCode(10)).map((x) => x.trim()).filter(Boolean);
+  if (sc.type === 'info' && sc.surligne != null && !(sc.surligne >= 0 && sc.surligne < sc.titre.length)) delete sc.surligne;
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 fs.writeFileSync(sortie, JSON.stringify({date, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));

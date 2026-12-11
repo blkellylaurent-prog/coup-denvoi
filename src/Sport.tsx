@@ -131,7 +131,7 @@ const Fin: React.FC<P & {s: Extract<SceneSport, {type: 'fin'}>}> = ({f, s, nom, 
   return (<AbsoluteFill>
     <Pelouse f={f} />
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
-      <div style={{fontFamily: T, fontSize: 200, lineHeight: 0.95, color: K.blanc, transform: `scale(${0.7 + 0.3 * a})`}}>{s.titre.toUpperCase()}</div>
+      <div style={{fontFamily: T, fontSize: 200, lineHeight: 0.95, color: K.blanc, transform: `scale(${0.7 + 0.3 * a})`}}>{(Array.isArray(s.titre) ? (s.titre as string[]).join(' ') : s.titre).toUpperCase()}</div>
       <div style={{marginTop: 50, background: K.lime, color: K.noir, fontFamily: T, fontSize: 80, padding: '10px 50px', opacity: pr(f, 10, 20)}}>{compte}</div>
       <div style={{marginTop: 30, fontFamily: S, fontWeight: 800, fontSize: 54, color: K.lime, letterSpacing: 6, opacity: pr(f, 16, 28)}}>{nom.toUpperCase()} · CHAQUE MATIN</div>
     </AbsoluteFill>
