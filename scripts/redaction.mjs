@@ -99,6 +99,8 @@ if (!script) { console.error('Impossible d\'obtenir un script correct.'); if (de
 for (const sc of script.scenes) { // nettoyage : champs vides
   for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
   if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
+  if (sc.type !== 'affiche') { delete sc.scoreD; delete sc.scoreE; }
+  if (sc.type === 'affiche' && sc.quand !== 'Terminé') { delete sc.scoreD; delete sc.scoreE; }
   if (sc.type === 'fin' && Array.isArray(sc.titre)) sc.titre = sc.titre.join(' ');
   if (sc.type === 'info' && typeof sc.titre === 'string') sc.titre = sc.titre.split(String.fromCharCode(10)).map((x) => x.trim()).filter(Boolean);
   if (sc.type === 'info' && sc.surligne != null && !(sc.surligne >= 0 && sc.surligne < sc.titre.length)) delete sc.surligne;
