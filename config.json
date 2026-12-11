@@ -1,7 +1,32 @@
 {
   "nom": "Coup d'Envoi",
-  "compte": "@coupdenvoi",
+  "compte": "@coupdenvoiafrique",
   "style": "stade-lime",
-  "voix": {"moteur": "gemini", "voix": "Fenrir", "repli": "Alnilam"},
-  "hashtags": "#foot #football #afrique #togo #sport #shorts"
+  "voix": {
+    "active": true,
+    "moteur": "edge",
+    "edge": {
+      "voix": "fr-FR-HenriNeural",
+      "debit": "+6%",
+      "hauteur": "+0Hz"
+    },
+    "pauses": {
+      "pointVirgule": 0.25,
+      "point": 0.4
+    },
+    "prononciation": {
+      "PSG": "Pé Èsse Jé",
+      "OM": "O Aime",
+      "CAN": "Can",
+      "CAF": "Caf",
+      "Real Madrid": "Réal Madrid",
+      "Diomandé": "Diomandé",
+      "Adli": "Adli",
+      "Bournemouth": "Bornemoutt",
+      "Viktoria Plzen": "Viktoria Plzèn",
+      "Paris FC": "Paris Èf Cé"
+    }
+  },
+  "hashtags": "#foot #football #afrique #togo #sport #shorts",
+  "musique": "pulse"
 }

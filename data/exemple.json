@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "statut": "brouillon",
+  "titreYoutube": "Derby PSG – Paris FC, CAN 2027 et une dent perdue en marquant | Ton foot du week-end",
+  "scenes": [
+    {"type": "intro", "surtitre": "Ton foot du week-end", "lignes": ["Coup", "d'envoi"], "voix": "Salut, c'est Coup d'Envoi ! Voici ton foot du week-end, en une minute."},
+    {"type": "affiche", "etiquette": "Le gros match", "competition": "Ligue 1 · 14e journée", "domicile": "PSG", "exterieur": "Paris FC", "codeD": "PSG", "codeE": "PFC", "couleurD": "#1A3A8F", "couleurE": "#2B6CB0", "quand": "Samedi · 17h15", "contexte": "Derby de Paris au Parc des Princes",
+      "voix": "Samedi à dix-sept heures quinze, derby de Paris au Parc des Princes : le PSG reçoit le Paris FC, pour la quatorzième journée de Ligue 1.", "source": "RMC Sport"},
+    {"type": "chiffre", "etiquette": "Le chiffre", "valeur": 10, "texte": "victoires de suite", "detail": "8 points d'avance en tête de Ligue 1",
+      "voix": "Le PSG a gagné ses dix derniers matchs de championnat, et compte huit points d'avance. Une victoire de plus, et ce sera onze de suite.", "source": "Afrik-Foot"},
+    {"type": "info", "etiquette": "Afrique", "badge": "CAN 2027", "titre": ["Trois", "cérémonies", "d'ouverture"], "surligne": 0, "afrique": true, "detail": "Annonce de la CAF, pour une CAN organisée par trois pays",
+      "voix": "Côté Afrique : la CAF annonce trois cérémonies d'ouverture pour la CAN 2027, la première organisée par trois pays.", "source": "Afrik-Foot, RMC Sport"},
+    {"type": "info", "etiquette": "Afrique", "badge": "Real Madrid", "titre": ["Diomandé,", "joueur", "du mois"], "surligne": 0, "afrique": true, "detail": "L'Ivoirien élu meilleur joueur de novembre au Real",
+      "voix": "Et à Madrid, l'Ivoirien Yan Diomandé est élu joueur du mois de novembre au Real.", "source": "Foot Mercato"},
+    {"type": "info", "etiquette": "L'insolite", "badge": "Ligue Europa", "titre": ["Il perd", "une dent", "en marquant"], "surligne": 1, "detail": "Amine Adli, Bournemouth, jeudi face au Viktoria Plzen",
+      "voix": "Pour finir, l'histoire insolite : jeudi en Ligue Europa, Amine Adli a marqué avec Bournemouth, et il a laissé un morceau de dent sur la pelouse !", "source": "Afrik-Foot"},
+    {"type": "fin", "titre": "À demain !", "voix": "Abonne-toi à Coup d'Envoi, on se retrouve demain matin !"}
+  ]
+}

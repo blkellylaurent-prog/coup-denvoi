@@ -1,0 +1,52 @@
+// Génère la vidéo à partir d'un script JSON : node scripts/rendu.mjs data/AAAA-MM-JJ.json [--sans-voix] [--apercu]
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+import {creerMoteur, genererScenes} from './voix.mjs';
+import {genererMusique} from './musique.mjs';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
+const args = process.argv.slice(2);
+const fichier = path.resolve(args.find((a) => a.endsWith('.json')));
+const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+const cle = path.basename(fichier, '.json');
+script.scenes.forEach((s, i) => { if (s.source === undefined && ['affiche', 'chiffre', 'info'].includes(s.type)) console.warn(`⚠ Scène ${i + 1} sans source`); });
+
+let voix = null;
+const nomVoix = config.voix?.edge?.voix;
+if (!args.includes('--sans-voix')) {
+  if (/Multilingual/i.test(nomVoix)) throw new Error('Voix multilingue interdite');
+  const dossierPublic = path.join(racine, 'public');
+  fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
+  const moteur = await creerMoteur(config);
+  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, config);
+  console.log(`🎙  Voix prête (${moteur.nom()} ${nomVoix})`);
+}
+const total = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.2 : 3), 0) + 3 : 30;
+fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
+genererMusique(config.musique ?? 'pulse', total, `${script.date}-sport`, path.join(racine, 'public', 'musique', `${cle}.wav`));
+const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
+
+const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
+const composition = await selectComposition({serveUrl, id: 'Sport', inputProps});
+fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
+if (args.includes('--apercu')) {
+  fs.mkdirSync(path.join(racine, 'out', 'apercu'), {recursive: true});
+  const n = 8;
+  for (let k = 0; k < n; k++) {
+    const frame = Math.min(composition.durationInFrames - 1, Math.round(((k + 0.6) / n) * composition.durationInFrames));
+    await renderStill({composition, serveUrl, output: path.join(racine, 'out', 'apercu', `${cle}-${String(frame).padStart(4, '0')}.png`), frame, inputProps});
+  }
+} else {
+  const sortie = path.join(racine, 'out', `${cle}.mp4`);
+  await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, x264Preset: 'veryfast'});
+  await renderStill({composition, serveUrl, output: sortie.replace('.mp4', '.jpg'), frame: 40, inputProps, imageFormat: 'jpeg', jpegQuality: 90});
+  const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
+  fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
+    titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie),
+    description: `${script.scenes.map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources : ${sources.join(', ')}\n\n${config.hashtags}`,
+  }, null, 2));
+  console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps).toFixed(1)} s)`);
+}
