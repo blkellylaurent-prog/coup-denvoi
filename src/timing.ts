@@ -5,7 +5,7 @@ export type Segment = {texte: string; debut: number; fin: number};
 export type Piste = {src: string; duree: number; segments?: Segment[]};
 export type SceneSport =
   | {type: 'intro'; surtitre: string; lignes: string[]; voix: string}
-  | {type: 'affiche'; etiquette: string; competition: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string; couleurE: string; quand: string; contexte?: string; voix: string; source?: string}
+  | {type: 'affiche'; etiquette: string; competition: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string; couleurE: string; quand: string; scoreD?: number; scoreE?: number; contexte?: string; voix: string; source?: string}
   | {type: 'chiffre'; etiquette: string; valeur: number; texte: string; detail?: string; voix: string; source?: string}
   | {type: 'info'; etiquette: string; badge?: string; titre: string[]; surligne?: number; detail?: string; afrique?: boolean; voix: string; source?: string}
   | {type: 'fin'; titre: string; voix: string};

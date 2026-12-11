@@ -63,12 +63,13 @@ const Intro: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, c
   </AbsoluteFill>);
 };
 
-const Equipe: React.FC<{nom: string; code: string; couleur: string}> = ({nom, code, couleur}) => (
+const sombre = (hex: string) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex ?? ''); if (!m) return '#1A3A8F'; const n = parseInt(m[1], 16); const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.75 ? '#1A1A1A' : '#' + m[1]; };
+const Equipe: React.FC<{nom: string; code: string; couleur: string}> = ({nom, code, couleur: c0}) => { const couleur = sombre(c0); return (
   <div style={{textAlign: 'center', width: 340}}>
     <div style={{width: 200, height: 200, borderRadius: 100, background: couleur, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: T, fontSize: code.length > 3 ? 56 : 76, color: K.blanc, border: '8px solid #fff', boxShadow: '0 12px 30px rgba(0,0,0,.5)'}}>{code}</div>
     <div style={{fontFamily: S, fontWeight: 800, fontSize: 56, color: K.blanc, marginTop: 20, letterSpacing: 2}}>{nom.toUpperCase()}</div>
   </div>
-);
+); };
 const Affiche: React.FC<P & {s: Extract<SceneSport, {type: 'affiche'}>}> = ({f, s, nom, compte, piste}) => {
   const p = rs(f, 0), v = rs(f, 16, 180);
   return (<AbsoluteFill>
@@ -78,7 +79,12 @@ const Affiche: React.FC<P & {s: Extract<SceneSport, {type: 'affiche'}>}> = ({f, 
       <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 8, opacity: pr(f, 0, 8), marginBottom: 40, textAlign: 'center'}}>{s.competition.toUpperCase()}</div>
       <div style={{display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${0.7 + 0.3 * p})`, opacity: p}}>
         <Equipe nom={s.domicile} code={s.codeD} couleur={s.couleurD} />
-        <div style={{fontFamily: T, fontSize: 130, color: K.lime, width: 140, textAlign: 'center', transform: `scale(${0.5 + 0.5 * v})`}}>VS</div>
+        {s.scoreD != null && s.scoreE != null ? (
+          <div style={{display: 'flex', gap: 12}}>
+            {[s.scoreD, s.scoreE].map((n, i) => { const t = rs(f, 14 + i * 10, 200); return (
+              <div key={i} style={{background: K.blanc, color: K.noir, fontFamily: T, fontSize: 190, width: 150, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 14, transform: `translateY(${(1 - t) * -200}px) rotateX(${(1 - t) * 80}deg)`, boxShadow: '0 12px 0 rgba(0,0,0,.4)'}}>{n}</div>); })}
+          </div>
+        ) : <div style={{fontFamily: T, fontSize: 130, color: K.lime, width: 140, textAlign: 'center', transform: `scale(${0.5 + 0.5 * v})`}}>VS</div>}
         <Equipe nom={s.exterieur} code={s.codeE} couleur={s.couleurE} />
       </div>
       <div style={{marginTop: 60, background: K.blanc, color: K.noir, fontFamily: T, fontSize: 86, padding: '12px 50px', transform: `translateY(${(1 - pr(f, 18, 30)) * 120}px)`, opacity: pr(f, 18, 30)}}>{s.quand.toUpperCase()}</div>

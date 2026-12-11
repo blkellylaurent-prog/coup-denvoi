@@ -9,6 +9,8 @@ const cle = process.env.GEMINI_API_KEY;
 if (!cle) { console.error('GEMINI_API_KEY manquante (secret du dépôt).'); process.exit(2); }
 const sortie = path.join(racine, 'data', `${date}.json`);
 if (fs.existsSync(sortie) && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide' && !process.env.REFAIRE) { console.log('Script déjà validé : rien à faire.'); process.exit(0); }
+const matchsFichier = path.join(racine, 'data', `matchs-${date}.json`);
+const matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
 const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${date}.json`), 'utf8'));
 const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
@@ -25,7 +27,7 @@ const SCENE = {
     surtitre: {type: 'string'}, lignes: {type: 'array', items: {type: 'string'}},
     competition: {type: 'string'}, domicile: {type: 'string'}, exterieur: {type: 'string'}, codeD: {type: 'string'}, codeE: {type: 'string'},
     couleurD: {type: 'string'}, couleurE: {type: 'string'}, quand: {type: 'string'}, contexte: {type: 'string'},
-    valeur: {type: 'number'}, texte: {type: 'string'},
+    valeur: {type: 'number'}, texte: {type: 'string'}, scoreD: {type: 'integer'}, scoreE: {type: 'integer'},
   },
   required: ['type', 'voix'],
 };
@@ -35,7 +37,7 @@ const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 second
 
 Structure (dans cet ordre) :
 1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
-2. affiche : UN match (competition, domicile, exterieur, codeD/codeE en 2 à 4 lettres, couleurD/couleurE en hex #RRGGBB proches des couleurs des clubs, quand ex. « Samedi · 17h15 », contexte court, etiquette « Le gros match » ou « Le résultat »). Seulement si les infos (équipes, jour, heure) sont dans les textes fournis ; sinon utilise une scène « info » à la place.
+2. affiche : UN gros match PRIS DANS LA LISTE « MATCHS » ci-dessous (le plus gros : grandes équipes, grande compétition ; recopie EXACTEMENT les noms, codes, couleurs et, pour un résultat terminé, scoreD et scoreE ; source = « ESPN ») : un résultat de la veille (quand = « Terminé », etiquette « Le résultat ») ou une affiche à venir (quand = quandTexte tel quel, etiquette « Le gros match » ; dans la voix dis « heure de Lomé »). Si la liste est vide, prends un match des textes. Champs : (competition, domicile, exterieur, codeD/codeE en 2 à 4 lettres, couleurD/couleurE en hex #RRGGBB proches des couleurs des clubs, quand ex. « Samedi · 17h15 », contexte court, etiquette « Le gros match » ou « Le résultat »). Seulement si les infos (équipes, jour, heure) sont dans les textes fournis ; sinon utilise une scène « info » à la place.
 3. chiffre (facultatif) : un chiffre marquant TIRÉ DES TEXTES (valeur numérique entière, texte court en minuscules ex. « victoires de suite », detail, etiquette « Le chiffre »).
 4. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club), titre : 2 à 3 lignes courtes (max 14 caractères par ligne), surligne = numéro de la ligne à mettre en couleur, detail court.
 5. info insolite ou fun : etiquette « L'insolite », même format, afrique=false.
@@ -49,6 +51,9 @@ Règles STRICTES :
 - titreYoutube : accrocheur, max 90 caractères, termine par « | Ton foot du matin » ou « | Ton foot du week-end ».
 - Pas de contenu sur les décès, drames ou accusations graves.
 Réponds uniquement en JSON.
+
+MATCHS (grands championnats, source ESPN ; heures en heure de Lomé) :
+${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})`).join(String.fromCharCode(10)) : '(aucun)'}
 
 TEXTES (source | titre | résumé) :
 ${candidats.slice(0, 60).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
@@ -64,7 +69,7 @@ const appeler = async (modele) => {
   return JSON.parse(j.candidates[0].content.parts.map((p) => p.text ?? '').join(''));
 };
 
-const SOURCES = new Set(candidats.map((c) => c.source));
+const SOURCES = new Set([...candidats.map((c) => c.source), 'ESPN']);
 const verifier = (s) => {
   const pb = [];
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
