@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-12",
+  "statut": "a_valider",
+  "titreYoutube": "Derby parisien, Diomandé roi du Real et chiffre fou ! | Ton foot du week-end",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut la famille ! C'est le week-end et on fait le tour de l'actu foot du jour !",
+      "surtitre": "Ton foot du week-end",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Ce samedi, Liam Rosenior et le Paris FC affrontent le PSG dans un derby très attendu en Ligue 1.",
+      "source": "BBC Sport Football",
+      "etiquette": "Ligue 1",
+      "badge": "Ligue 1",
+      "titre": [
+        "DERBY DE",
+        "PARIS !"
+      ],
+      "surligne": 1,
+      "detail": "Le PSG reçoit le Paris FC ce samedi.",
+      "afrique": false
+    },
+    {
+      "type": "chiffre",
+      "voix": "Quatre jours seulement après son arrivée, le directeur sportif Mohamed Mekhazni a déjà quitté le MC Alger.",
+      "source": "Afrik-Foot",
+      "etiquette": "Le chiffre",
+      "valeur": 4,
+      "texte": "jours en poste"
+    },
+    {
+      "type": "info",
+      "voix": "L'international ivoirien Yan Diomandé a été récompensé pour ses belles prestations avec le Real Madrid.",
+      "source": "Foot Mercato",
+      "etiquette": "Afrique",
+      "badge": "Real Madrid",
+      "titre": [
+        "DIOMANDÉ",
+        "JOUEUR DU",
+        "MOIS AU REAL"
+      ],
+      "surligne": 1,
+      "detail": "L'Ivoirien a été élu joueur du mois de novembre.",
+      "afrique": true
+    },
+    {
+      "type": "info",
+      "voix": "En Angleterre, la Premier League rappelle qu'il est interdit de frapper dans les ballons posés hors du terrain.",
+      "source": "BBC Sport Football",
+      "etiquette": "L'insolite",
+      "badge": "Premier League",
+      "titre": [
+        "BALLONS",
+        "INTERDITS !"
+      ],
+      "detail": "Un carton jaune sanctionnera les tirs sur les ballons hors terrain.",
+      "afrique": false
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi à Coup d'Envoi pour ne rien rater du foot chaque jour !",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "BBC Sport Football",
+    "Afrik-Foot",
+    "Foot Mercato"
+  ]
+}
