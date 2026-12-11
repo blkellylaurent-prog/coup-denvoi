@@ -29,7 +29,7 @@ export const Banniere: React.FC<{largeur: number; hauteur: number}> = ({largeur,
         </div>
       </AbsoluteFill>
       <div style={{position: 'absolute', left: 0, right: 0, bottom: hauteur / 2 - 235 * u, textAlign: 'center', fontFamily: S, fontWeight: 800, fontSize: 64 * u, letterSpacing: 10 * u, color: K.blanc}}>
-        LE FOOT DE L'AFRIQUE · CHAQUE MATIN
+        TOUT LE FOOT · CHAQUE MATIN
       </div>
     </AbsoluteFill>
   );
