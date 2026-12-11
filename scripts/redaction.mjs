@@ -35,13 +35,15 @@ const SCHEMA = {type: 'object', properties: {titreYoutube: {type: 'string'}, sce
 
 const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
 
-Structure (dans cet ordre) :
+Durée visée : 45 à 55 secondes, 8 scènes. Structure (dans cet ordre) :
 1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
-2. affiche : UN gros match PRIS DANS LA LISTE « MATCHS » ci-dessous (le plus gros : grandes équipes, grande compétition ; recopie EXACTEMENT les noms, codes, couleurs et, pour un résultat terminé, scoreD et scoreE ; source = « ESPN ») : un résultat de la veille (quand = « Terminé », etiquette « Le résultat ») ou une affiche à venir (quand = quandTexte tel quel, etiquette « Le gros match » ; dans la voix dis « heure de Lomé »). Si la liste est vide, prends un match des textes. Champs : (competition, domicile, exterieur, codeD/codeE en 2 à 4 lettres, couleurD/couleurE en hex #RRGGBB proches des couleurs des clubs, quand ex. « Samedi · 17h15 », contexte court, etiquette « Le gros match » ou « Le résultat »). Seulement si les infos (équipes, jour, heure) sont dans les textes fournis ; sinon utilise une scène « info » à la place.
-3. chiffre (facultatif) : un chiffre marquant TIRÉ DES TEXTES (valeur numérique entière, texte court en minuscules ex. « victoires de suite », detail, etiquette « Le chiffre »).
-4. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club), titre : 2 à 3 lignes courtes (max 14 caractères par ligne), surligne = numéro de la ligne à mettre en couleur, detail court.
-5. info insolite ou fun : etiquette « L'insolite », même format, afrique=false.
-6. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.
+2. affiche n°1 = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS (grandes équipes, grande compétition, le plus récent en priorité). Recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source = « ESPN ». La voix donne le score et ce qu'il signifie (qui gagne, où, avec combien de buts). Si aucun résultat dans la liste, prends l'info principale des textes en scène « info ».
+3. affiche n°2 = LE GROS MATCH À VENIR : la plus grosse affiche À VENIR de la liste MATCHS ; quand = quandTexte tel quel (il contient déjà « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; contexte court (la compétition suffit). Dans la voix, dis « heure GMT » (jamais « heure de Lomé »). Le vendredi et le week-end, ce match est la star de la vidéo.
+4. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (ex. total de buts d'une soirée, écart de buts, nombre de sélections, victoires de suite) : valeur entière, texte court en minuscules (ex. « buts en un match »), detail court, etiquette « Le chiffre », source exacte. Pas un chiffre sans intérêt (pas un âge, pas un numéro de journée).
+5. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club), titre : 2 à 3 lignes courtes (max 14 caractères par ligne), surligne = numéro de la ligne à mettre en couleur, detail court. Préfère un joueur africain en Europe, les Éperviers du Togo, la CAN.
+6. info 2 = UNE AUTRE GROSSE INFO FOOT des grands championnats (hors rumeur) : afrique=false, etiquette « À la une », même format.
+7. info insolite ou fun : etiquette « L'insolite », même format.
+8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.
 
 Règles STRICTES :
 - N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
@@ -52,7 +54,7 @@ Règles STRICTES :
 - Pas de contenu sur les décès, drames ou accusations graves.
 Réponds uniquement en JSON.
 
-MATCHS (grands championnats, source ESPN ; heures en heure de Lomé) :
+MATCHS (grands championnats, source ESPN ; heures en GMT) :
 ${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})`).join(String.fromCharCode(10)) : '(aucun)'}
 
 TEXTES (source | titre | résumé) :
@@ -72,6 +74,7 @@ const appeler = async (modele) => {
 const SOURCES = new Set([...candidats.map((c) => c.source), 'ESPN']);
 const verifier = (s) => {
   const pb = [];
+  if (s.scenes.length < 7) pb.push('trop court (moins de 7 scènes)');
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
   s.scenes.forEach((sc, i) => {
     if (!sc.voix || sc.voix.length > 260) pb.push(`scène ${i + 1} : voix absente ou trop longue`);

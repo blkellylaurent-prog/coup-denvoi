@@ -7,7 +7,8 @@ import '@fontsource/barlow/500.css';
 import {calculer, MARGE_VOIX, Piste, SceneSport, Script} from './timing';
 
 export const K = {noir: '#0A0D0B', gazon: '#0E3B22', gazon2: '#12522D', lime: '#C6FF00', rouge: '#FF3D2E', blanc: '#FFFFFF', gris: '#9DB3A5', or: '#FFC400'};
-const T = '"Anton", sans-serif', S = '"Barlow Condensed", sans-serif', B = '"Barlow", sans-serif';
+const T_FONT = '"Anton", sans-serif';
+const T = T_FONT, S = '"Barlow Condensed", sans-serif', B = '"Barlow", sans-serif';
 export type VideoProps = Script & {nom: string; compte: string; voix: (Piste | null)[] | null; musique: string | null};
 
 const rs = (f: number, d = 0, stiff = 140) => spring({frame: f - d, fps: 30, config: {damping: 14, stiffness: stiff, mass: 0.7}});
@@ -166,10 +167,20 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
 const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste | null; duree: number}> = ({s, nom, compte, piste, duree}) => {
   const f = useCurrentFrame();
   const p = {f, nom, compte, piste};
-  const sortie = interpolate(f, [duree - 6, duree], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const balai = interpolate(f, [0, 8], [0, 1], {extrapolateRight: 'clamp'});
-  return (<AbsoluteFill style={{opacity: sortie}}>
+  const T = 11; // durée du balayage (images)
+  // le panneau lime entre par la gauche à la fin de la scène (couvre l'écran), puis sort par la droite au début de la suivante
+  const entree = interpolate(f, [duree - T, duree], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const sortie = interpolate(f, [0, T], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const aSortie = s.type !== 'intro' && f < T;
+  const aEntree = s.type !== 'fin' && f > duree - T;
+  const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125; // en % de la largeur
+  return (<AbsoluteFill>
     {s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? <Chiffre {...p} s={s} /> : s.type === 'info' ? <Info {...p} s={s} /> : <Fin {...p} s={s} />}
-    {s.type !== 'intro' && f < 8 ? <div style={{position: 'absolute', top: 0, bottom: 0, left: `${-30 + balai * 160}%`, width: '40%', background: K.lime, transform: 'skewX(-14deg)'}} /> : null}
+    {aSortie || aEntree ? (<>
+      <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x - 12}%`, width: '125%', background: K.blanc, transform: 'skewX(-14deg)'}} />
+      <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x}%`, width: '125%', background: K.lime, transform: 'skewX(-14deg)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{fontFamily: T_FONT, fontSize: 170, color: K.noir, transform: 'skewX(14deg)', whiteSpace: 'nowrap', opacity: 0.9}}>COUP D'ENVOI</div>
+      </div>
+    </>) : null}
   </AbsoluteFill>);
 };

@@ -21,7 +21,7 @@ const lire = async (code) => {
   } catch { return []; }
 };
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
-const texteQuand = (iso) => { const d = new Date(iso); return `${JOURS[d.getUTCDay()]} · ${String(d.getUTCHours())}h${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const texteQuand = (iso) => { const d = new Date(iso); return `${JOURS[d.getUTCDay()]} · ${String(d.getUTCHours())}h${String(d.getUTCMinutes()).padStart(2, '0')} GMT`; };
 const sortie = [];
 for (const [code, nom, poids] of COMPETITIONS) {
   {
@@ -39,7 +39,7 @@ for (const [code, nom, poids] of COMPETITIONS) {
     }
   }
 }
-sortie.sort((x, y) => y.importance - x.importance || x.quand.localeCompare(y.quand));
+sortie.sort((x, y) => y.importance - x.importance || (x.genre === 'resultat' ? y.quand.localeCompare(x.quand) : x.quand.localeCompare(y.quand)));
 const garde = [...sortie.filter((m) => m.genre === 'resultat').slice(0, 10), ...sortie.filter((m) => m.genre === 'affiche').slice(0, 12)];
 fs.writeFileSync(path.join(racine, 'data', `matchs-${date}.json`), JSON.stringify(garde, null, 2));
 console.log(`${garde.filter((m) => m.genre === 'resultat').length} résultats, ${garde.filter((m) => m.genre === 'affiche').length} affiches → data/matchs-${date}.json`);
