@@ -1,0 +1,96 @@
+name: Vidéo du jour (infos, script et rendu)
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # tous les matins vers 5 h (heure de Lomé = UTC) ; GitHub peut retarder
+    - cron: '47 6 * * *'   # renfort : s'arrête tout de suite si la vidéo existe déjà
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Jour (AAAA-MM-JJ, vide = aujourd''hui)'
+        default: ''
+      refaire:
+        description: 'Réécrire le script même s''il existe (sauf s''il est validé)'
+        type: boolean
+        default: false
+
+run-name: Vidéo Coup d'Envoi ${{ inputs.date || 'du jour' }}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotidien
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jour à fabriquer
+        run: |
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
+          echo "DATE=$D" >> "$GITHUB_ENV"
+      - name: Déjà fait ?
+        id: deja
+        run: |
+          git fetch origin videos --depth=1 2>/dev/null || true
+          if [ "${{ inputs.refaire }}" != "true" ] && git cat-file -e "origin/videos:$DATE.mp4" 2>/dev/null; then echo "fait=oui" >> "$GITHUB_OUTPUT"; echo "Vidéo déjà prête pour $DATE."; else echo "fait=non" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.deja.outputs.fait == 'non'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.deja.outputs.fait == 'non'
+        run: npm ci
+      - uses: actions/setup-python@v5
+        if: steps.deja.outputs.fait == 'non'
+        with:
+          python-version: '3.12'
+      - if: steps.deja.outputs.fait == 'non'
+        run: pip install edge-tts==7.3.1
+      - name: Titres du jour (flux RSS)
+        if: steps.deja.outputs.fait == 'non'
+        run: node scripts/selection.mjs "$DATE"
+      - name: Script (Gemini)
+        if: steps.deja.outputs.fait == 'non'
+        run: node scripts/redaction.mjs "$DATE"
+      - name: Voix + animation
+        if: steps.deja.outputs.fait == 'non'
+        run: node scripts/rendu.mjs "data/$DATE.json"
+      - name: Script gardé dans le dépôt
+        if: steps.deja.outputs.fait == 'non'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/$DATE.json"
+          git commit -q -m "Script du $DATE" || true
+          git pull -q --rebase && git push -q || true
+      - name: Rangement dans la branche videos (14 derniers jours)
+        if: steps.deja.outputs.fait == 'non'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dossier=$(mktemp -d)
+          git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
+          git reset -q
+          for ext in mp4 jpg json; do [ -f "out/$DATE.$ext" ] && cp "out/$DATE.$ext" "$dossier/"; done
+          cd "$dossier"
+          ls *.json | sort -r | tail -n +15 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
+          rm -rf .git && git init -q -b videos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Vidéos (dernière : $DATE)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
+      - name: Vidéo téléchargeable
+        if: steps.deja.outputs.fait == 'non'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ env.DATE }}
+          path: out/
+          retention-days: 7

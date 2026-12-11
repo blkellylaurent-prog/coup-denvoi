@@ -4,3 +4,5 @@ out
 .env
 public/voix
 public/musique
+data/candidats-*.json
+data/*-refuse.json

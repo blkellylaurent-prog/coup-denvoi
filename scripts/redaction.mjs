@@ -1,0 +1,98 @@
+// Écrit le script du jour avec Gemini (offre gratuite) à partir des titres récupérés.
+// Usage : GEMINI_API_KEY=… node scripts/redaction.mjs [AAAA-MM-JJ]   → data/AAAA-MM-JJ.json (statut « a_valider »)
+import fs from 'node:fs';
+import path from 'node:path';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const date = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const cle = process.env.GEMINI_API_KEY;
+if (!cle) { console.error('GEMINI_API_KEY manquante (secret du dépôt).'); process.exit(2); }
+const sortie = path.join(racine, 'data', `${date}.json`);
+if (fs.existsSync(sortie) && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide' && !process.env.REFAIRE) { console.log('Script déjà validé : rien à faire.'); process.exit(0); }
+const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${date}.json`), 'utf8'));
+const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
+const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
+const angle = jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU WEEK-END (le gros match du week-end, avec jour et heure)."
+  : jourSemaine === 6 || jourSemaine === 0 ? "C'est le week-end : parle des matchs du jour ou du lendemain et des résultats de la veille."
+  : "Ouvre sur LE grand résultat ou l'info principale de la veille.";
+
+const SCENE = {
+  type: 'object',
+  properties: {
+    type: {type: 'string', enum: ['intro', 'affiche', 'chiffre', 'info', 'fin']},
+    voix: {type: 'string'}, source: {type: 'string'}, etiquette: {type: 'string'}, badge: {type: 'string'},
+    titre: {type: 'array', items: {type: 'string'}}, surligne: {type: 'integer'}, detail: {type: 'string'}, afrique: {type: 'boolean'},
+    surtitre: {type: 'string'}, lignes: {type: 'array', items: {type: 'string'}},
+    competition: {type: 'string'}, domicile: {type: 'string'}, exterieur: {type: 'string'}, codeD: {type: 'string'}, codeE: {type: 'string'},
+    couleurD: {type: 'string'}, couleurE: {type: 'string'}, quand: {type: 'string'}, contexte: {type: 'string'},
+    valeur: {type: 'number'}, texte: {type: 'string'},
+  },
+  required: ['type', 'voix'],
+};
+const SCHEMA = {type: 'object', properties: {titreYoutube: {type: 'string'}, scenes: {type: 'array', items: SCENE}}, required: ['titreYoutube', 'scenes']};
+
+const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
+
+Structure (dans cet ordre) :
+1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche : UN match (competition, domicile, exterieur, codeD/codeE en 2 à 4 lettres, couleurD/couleurE en hex #RRGGBB proches des couleurs des clubs, quand ex. « Samedi · 17h15 », contexte court, etiquette « Le gros match » ou « Le résultat »). Seulement si les infos (équipes, jour, heure) sont dans les textes fournis ; sinon utilise une scène « info » à la place.
+3. chiffre (facultatif) : un chiffre marquant TIRÉ DES TEXTES (valeur numérique entière, texte court en minuscules ex. « victoires de suite », detail, etiquette « Le chiffre »).
+4. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club), titre : 2 à 3 lignes courtes (max 14 caractères par ligne), surligne = numéro de la ligne à mettre en couleur, detail court.
+5. info insolite ou fun : etiquette « L'insolite », même format, afrique=false.
+6. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.
+
+Règles STRICTES :
+- N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
+- Rumeurs de transfert : toujours au conditionnel (« serait », « selon ») et dis « selon la presse ». Jamais présentées comme certaines. Évite les rumeurs si possible.
+- Chaque scène info/affiche/chiffre a « source » = EXACTEMENT un nom de source de la liste fournie (ex. « RMC Sport »).
+- « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres écrits en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, pas de paris sportifs.
+- titreYoutube : accrocheur, max 90 caractères, termine par « | Ton foot du matin » ou « | Ton foot du week-end ».
+- Pas de contenu sur les décès, drames ou accusations graves.
+Réponds uniquement en JSON.
+
+TEXTES (source | titre | résumé) :
+${candidats.slice(0, 60).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
+
+const MODELES = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest'];
+const appeler = async (modele) => {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+    method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': cle},
+    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.4, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
+  return JSON.parse(j.candidates[0].content.parts.map((p) => p.text ?? '').join(''));
+};
+
+const SOURCES = new Set(candidats.map((c) => c.source));
+const verifier = (s) => {
+  const pb = [];
+  if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
+  s.scenes.forEach((sc, i) => {
+    if (!sc.voix || sc.voix.length > 260) pb.push(`scène ${i + 1} : voix absente ou trop longue`);
+    if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) pb.push(`scène ${i + 1} : source inconnue « ${sc.source} »`);
+    if (sc.type === 'info' && !(sc.titre?.length >= 1)) pb.push(`scène ${i + 1} : titre manquant`);
+    if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) pb.push(`scène ${i + 1} : affiche incomplète`);
+  });
+  if (!s.scenes.some((x) => x.afrique)) pb.push('pas de scène Afrique');
+  return pb;
+};
+
+let script, derniere;
+for (let essai = 0; essai < 6 && !script; essai++) {
+  const modele = MODELES[essai % MODELES.length];
+  try {
+    const s = await appeler(modele);
+    const pb = verifier(s);
+    if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
+    script = s; console.log(`✔ Script écrit par ${modele}`);
+  } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 4000)); }
+}
+if (!script) { console.error('Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
+for (const sc of script.scenes) { // nettoyage : champs vides
+  for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
+  if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
+}
+const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
+fs.writeFileSync(sortie, JSON.stringify({date, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));
+console.log(`→ ${sortie}`);
