@@ -53,11 +53,11 @@ Réponds uniquement en JSON.
 TEXTES (source | titre | résumé) :
 ${candidats.slice(0, 60).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
 
-const MODELES = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest'];
+const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
 const appeler = async (modele) => {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': cle},
-    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.4, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
+    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.4, maxOutputTokens: 4000, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
@@ -80,14 +80,15 @@ const verifier = (s) => {
 };
 
 let script, derniere;
-for (let essai = 0; essai < 6 && !script; essai++) {
+for (let essai = 0; essai < 12 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
   try {
     const s = await appeler(modele);
+    s.scenes = (s.scenes ?? []).filter((x) => !(x.type === 'info' && !(x.titre?.length >= 1)));
     const pb = verifier(s);
     if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
     script = s; console.log(`✔ Script écrit par ${modele}`);
-  } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 4000)); }
+  } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 6000 + essai * 2000)); }
 }
 if (!script) { console.error('Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
 for (const sc of script.scenes) { // nettoyage : champs vides
