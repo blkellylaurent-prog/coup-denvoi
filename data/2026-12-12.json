@@ -1,11 +1,11 @@
 {
   "date": "2026-12-12",
   "statut": "a_valider",
-  "titreYoutube": "Choc City Chelsea et Lloris tire sa révérence | Ton foot du week-end",
+  "titreYoutube": "Le choc Man City - Chelsea et Lloris arrête ! | Ton foot du week-end",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Salut la famille ! C'est le week-end et on fait le point sur les plus grosses affiches du jour.",
+      "voix": "Salut la famille ! C'est le week-end, voici ton concentré d'actu foot du matin.",
       "surtitre": "Ton foot du week-end",
       "lignes": [
         "Coup",
@@ -14,7 +14,23 @@
     },
     {
       "type": "affiche",
-      "voix": "À dix-sept heures trente heure de Lomé, Manchester City reçoit Chelsea pour le grand choc de la Premier League.",
+      "voix": "En Ligue Europa, l'AC Milan s'est largement imposé trois buts à zéro face à Sunderland.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Ligue Europa",
+      "domicile": "AC Milan",
+      "exterieur": "Sunderland",
+      "codeD": "MIL",
+      "codeE": "SUN",
+      "couleurD": "#e4002b",
+      "couleurE": "#EB172B",
+      "quand": "Terminé",
+      "scoreD": 3,
+      "scoreE": 0
+    },
+    {
+      "type": "affiche",
+      "voix": "Rendez-vous ce samedi à dix-sept heures trente heure GMT pour le choc entre Manchester City et Chelsea.",
       "source": "ESPN",
       "etiquette": "Le gros match",
       "competition": "Premier League",
@@ -24,50 +40,63 @@
       "codeE": "CHE",
       "couleurD": "#99c5ea",
       "couleurE": "#144992",
-      "quand": "Samedi · 17h30",
-      "contexte": "Choc au sommet en Angleterre."
+      "quand": "Samedi · 17h30 GMT"
     },
     {
       "type": "chiffre",
-      "voix": "Hugo Lloris prend sa retraite avec cent quarante-cinq sélections au compteur avec l'équipe de France.",
+      "voix": "Cent quarante-cinq sélections en équipe de France. Le gardien Hugo Lloris prend officiellement sa retraite à trente-neuf ans.",
       "source": "RMC Sport",
       "etiquette": "Le chiffre",
       "valeur": 145,
-      "texte": "sélections en bleu",
-      "scoreD": 0,
-      "scoreE": 0
+      "texte": "sélections en bleu"
     },
     {
       "type": "info",
-      "voix": "L'international ivoirien Yan Diomandé a été élu meilleur joueur du mois de novembre au Real Madrid.",
+      "voix": "Superbe performance pour l'international ivoirien Yan Diomandé, élu joueur du mois de novembre au Real Madrid.",
       "source": "Foot Mercato",
       "etiquette": "Afrique",
       "badge": "Real Madrid",
       "titre": [
-        "DIOMANDÉ ÉLU",
-        "JOUEUR DU MOIS"
+        "Yan Diomandé",
+        "joueur du mois",
+        "au Real Madrid"
       ],
       "surligne": 1,
-      "detail": "L'Ivoirien récompensé à Madrid.",
+      "detail": "Élu meilleur joueur en novembre",
       "afrique": true
     },
     {
       "type": "info",
-      "voix": "Le rappeur SDM sera aux commentaires de la Ligue un ce week-end pour le derby parisien.",
+      "voix": "En Ligue Un, l'attaquant de l'Olympique de Marseille Amine Gouiri décroche le trophée de joueur du mois de novembre.",
       "source": "Foot Mercato",
+      "etiquette": "À la une",
+      "badge": "Ligue 1",
+      "titre": [
+        "Amine Gouiri",
+        "joueur du mois",
+        "en Ligue 1"
+      ],
+      "surligne": 1,
+      "detail": "Trophée UNFP de novembre",
+      "afrique": false
+    },
+    {
+      "type": "info",
+      "voix": "Insolite en France, le PSG affronte le Paris FC dans un derby où les deux stades ne sont séparés que de quarante-quatre mètres.",
+      "source": "RMC Sport",
       "etiquette": "L'insolite",
       "badge": "Ligue 1",
       "titre": [
-        "LE RAPPEUR SDM",
-        "AUX MICROS"
+        "Deux stades",
+        "séparés par",
+        "44 mètres !"
       ],
-      "surligne": 1,
-      "detail": "Au micro pour le derby.",
+      "detail": "Derby entre le PSG et Paris FC",
       "afrique": false
     },
     {
       "type": "fin",
-      "voix": "Abonne-toi à Coup d'Envoi pour ne rien rater des prochaines actus !",
+      "voix": "Abonne-toi à Coup d'Envoi pour ne rien rater du football mondial !",
       "titre": "À demain !"
     }
   ],
