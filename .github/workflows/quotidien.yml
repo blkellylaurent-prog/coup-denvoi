@@ -59,7 +59,7 @@ jobs:
         run: node scripts/selection.mjs "$DATE"
       - name: Matchs des grands championnats
         if: steps.deja.outputs.fait == 'non'
-        run: node scripts/matchs.mjs "$DATE" || echo "Matchs indisponibles : on continue sans."
+        run: node scripts/matchs.mjs "$DATE" || echo "Matchs indisponibles, on continue sans."
       - name: Script (Gemini)
         if: steps.deja.outputs.fait == 'non'
         run: node scripts/redaction.mjs "$DATE"
