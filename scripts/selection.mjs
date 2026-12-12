@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const racine = path.resolve(import.meta.dirname, '..');
-const date = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const date = id.slice(0, 10);
 const flux = JSON.parse(fs.readFileSync(path.join(racine, 'data', 'flux.json'), 'utf8'));
 const decoder = (t = '') => t.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -35,6 +36,6 @@ for (const f of flux) {
 const vus = new Set();
 const candidats = tous.filter((c) => { const k = c.titre.toLowerCase().slice(0, 40); if (vus.has(k)) return false; vus.add(k); return true; })
   .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 80);
-fs.writeFileSync(path.join(racine, 'data', `candidats-${date}.json`), JSON.stringify(candidats, null, 2));
-console.log(`${candidats.length} candidats → data/candidats-${date}.json`);
+fs.writeFileSync(path.join(racine, 'data', `candidats-${id}.json`), JSON.stringify(candidats, null, 2));
+console.log(`${candidats.length} candidats → data/candidats-${id}.json`);
 if (candidats.length < 8) { console.error('Trop peu de titres récupérés.'); process.exit(1); }

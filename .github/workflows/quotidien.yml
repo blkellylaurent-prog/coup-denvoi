@@ -2,22 +2,30 @@ name: Vidéo du jour (infos, script et rendu)
 
 on:
   schedule:
-    - cron: '17 5 * * *'   # tous les matins vers 5 h (heure de Lomé = UTC) ; GitHub peut retarder
-    - cron: '47 6 * * *'   # renfort : s'arrête tout de suite si la vidéo existe déjà
+    - cron: '17 5 * * *'    # édition du matin (GMT) ; GitHub peut retarder
+    - cron: '47 6 * * *'    # renfort matin
+    - cron: '17 11 * * *'   # édition de midi
+    - cron: '47 12 * * *'   # renfort midi
+    - cron: '17 20 * * *'   # édition du soir
+    - cron: '47 21 * * *'   # renfort soir
   workflow_dispatch:
     inputs:
       date:
         description: 'Jour (AAAA-MM-JJ, vide = aujourd''hui)'
+        default: ''
+      edition:
+        description: 'Édition : matin, midi ou soir (vide = selon l''heure)'
         default: ''
       refaire:
         description: 'Réécrire le script même s''il existe (sauf s''il est validé)'
         type: boolean
         default: false
 
-run-name: Vidéo Coup d'Envoi ${{ inputs.date || 'du jour' }}
+run-name: Vidéo Coup d'Envoi ${{ inputs.date || 'du jour' }} ${{ inputs.edition }}
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: quotidien
@@ -35,7 +43,12 @@ jobs:
         run: |
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
-          echo "DATE=$D" >> "$GITHUB_ENV"
+          E="${{ inputs.edition }}"
+          if [ -z "$E" ]; then H=$(date -u +%H); if [ "$H" -lt 9 ]; then E=matin; elif [ "$H" -lt 17 ]; then E=midi; else E=soir; fi; fi
+          case "$E" in matin|midi|soir) ;; *) echo "Édition invalide"; exit 1;; esac
+          if [ "$E" = matin ]; then ID="$D"; else ID="$D-$E"; fi
+          echo "DATE=$ID" >> "$GITHUB_ENV"
+          echo "Fabrication : $ID"
       - name: Déjà fait ?
         id: deja
         run: |
@@ -74,7 +87,7 @@ jobs:
           git add "data/$DATE.json"
           git commit -q -m "Script du $DATE" || true
           git pull -q --rebase && git push -q || true
-      - name: Rangement dans la branche videos (14 derniers jours)
+      - name: Rangement dans la branche videos (15 derniers jours)
         if: steps.deja.outputs.fait == 'non'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -84,7 +97,7 @@ jobs:
           git reset -q
           for ext in mp4 jpg json; do [ -f "out/$DATE.$ext" ] && cp "out/$DATE.$ext" "$dossier/"; done
           cd "$dossier"
-          ls *.json | sort -r | tail -n +15 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
+          ls *.json | sort -r | tail -n +46 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
           rm -rf .git && git init -q -b videos
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -97,3 +110,15 @@ jobs:
           name: video-${{ env.DATE }}
           path: out/
           retention-days: 7
+      - name: Publication automatique (si activée)
+        if: steps.deja.outputs.fait == 'non'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AUTO=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/reglages.json','utf8')).publication_auto===true)}catch{console.log('false')}")
+          if [ "$AUTO" = "true" ]; then
+            echo "Publication automatique activée : on publie $DATE."
+            gh workflow run publier.yml -f date="$DATE" -f valide=true
+          else
+            echo "Publication automatique désactivée : la vidéo $DATE attend ta validation."
+          fi

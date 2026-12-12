@@ -23,7 +23,7 @@ if (meta.youtube) { console.log(`Déjà publié : ${meta.youtube}`); enregistrer
 // Jour « image » : YouTube ne publie pas d'image par ce moyen. On note seulement l'heure de sortie prévue,
 // pour que Facebook programme la photo à la bonne heure.
 if (meta.format === 'image') {
-  const h = {choc: 10, midi: 12, soir: 17}[script.edition];
+  const h = {matin: 6, midi: 12, soir: 21}[script.edition];
   const m = new Date();
   const a = h ? new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth(), m.getUTCDate(), h, 0, 0)) : null;
   if (a && script.date === m.toISOString().slice(0, 10) && a - m > 10 * 60 * 1000) meta.enLigneA = a.toISOString();
@@ -43,8 +43,8 @@ if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {
 const auth = new google.auth.OAuth2(YT_CLIENT_ID, YT_CLIENT_SECRET);
 auth.setCredentials({refresh_token: YT_REFRESH_TOKEN});
 const youtube = google.youtube({version: 'v3', auth});
-// Midi et soir : si tu valides en avance, la vidéo est programmée pour sortir à son heure (heure de Lomé = UTC)
-const HEURE = {choc: 10, midi: 12, soir: 17}[script.edition];
+// Midi et soir : si tu valides en avance, la vidéo est programmée pour sortir à son heure (heure GMT)
+const HEURE = {matin: 6, midi: 12, soir: 21}[script.edition];
 const maintenant = new Date();
 const sortieA = HEURE ? new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth(), maintenant.getUTCDate(), HEURE, 0, 0)) : null;
 const programmer = Boolean(sortieA) && script.date === maintenant.toISOString().slice(0, 10) && sortieA - maintenant > 10 * 60 * 1000;

@@ -4,14 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const racine = path.resolve(import.meta.dirname, '..');
-const date = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const date = id.slice(0, 10);
+const edition = id.slice(11) || 'matin'; // matin | midi | soir
 const cle = process.env.GEMINI_API_KEY;
 if (!cle) { console.error('GEMINI_API_KEY manquante (secret du dépôt).'); process.exit(2); }
-const sortie = path.join(racine, 'data', `${date}.json`);
+const sortie = path.join(racine, 'data', `${id}.json`);
 if (fs.existsSync(sortie) && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide' && !process.env.REFAIRE) { console.log('Script déjà validé : rien à faire.'); process.exit(0); }
-const matchsFichier = path.join(racine, 'data', `matchs-${date}.json`);
+const matchsFichier = path.join(racine, 'data', `matchs-${id}.json`);
 const matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
-const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${date}.json`), 'utf8'));
+const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${id}.json`), 'utf8'));
 const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
 const angle = jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU WEEK-END (le gros match du week-end, avec jour et heure)."
@@ -33,9 +35,8 @@ const SCENE = {
 };
 const SCHEMA = {type: 'object', properties: {titreYoutube: {type: 'string'}, scenes: {type: 'array', items: SCENE}}, required: ['titreYoutube', 'scenes']};
 
-const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
-
-Durée visée : 45 à 55 secondes, 8 scènes. Structure (dans cet ordre) :
+const STRUCTURES = {
+  matin: `Durée visée : 45 à 55 secondes, 8 scènes. Structure (dans cet ordre) :
 1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
 2. affiche n°1 = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS (grandes équipes, grande compétition, le plus récent en priorité). Recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source = « ESPN ». La voix donne le score et ce qu'il signifie (qui gagne, où, avec combien de buts). Si aucun résultat dans la liste, prends l'info principale des textes en scène « info ».
 3. affiche n°2 = LE GROS MATCH À VENIR : la plus grosse affiche À VENIR de la liste MATCHS ; quand = quandTexte tel quel (il contient déjà « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; contexte court (la compétition suffit). Dans la voix, dis « heure GMT » (jamais « heure de Lomé »). Le vendredi et le week-end, ce match est la star de la vidéo.
@@ -43,14 +44,37 @@ Durée visée : 45 à 55 secondes, 8 scènes. Structure (dans cet ordre) :
 5. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club), titre : 2 à 3 lignes courtes (max 14 caractères par ligne), surligne = numéro de la ligne à mettre en couleur, detail court. Préfère un joueur africain en Europe, les Éperviers du Togo, la CAN.
 6. info 2 = UNE AUTRE GROSSE INFO FOOT des grands championnats (hors rumeur) : afrique=false, etiquette « À la une », même format.
 7. info insolite ou fun : etiquette « L'insolite », même format.
-8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.
+8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`,
+  midi: `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DE MIDI « Le gros match » : tout tourne autour de l'affiche à venir. Structure (dans cet ordre) :
+1. intro : surtitre « Le gros match », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche n°1 = LA PLUS GROSSE AFFICHE À VENIR de la liste MATCHS (grandes équipes, grande compétition, la plus proche dans le temps en priorité) : recopie EXACTEMENT noms, codes, couleurs ; quand = quandTexte tel quel (contient « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; dans la voix dis « heure GMT » (jamais « heure de Lomé »).
+3. info : l'enjeu de ce match (classement, forme, blessés, historique) UNIQUEMENT s'il figure dans les textes fournis ; sinon une info foot forte sur l'une des deux équipes. etiquette « L'enjeu ».
+4. affiche n°2 = LA DEUXIÈME AFFICHE À VENIR de la liste (autre match) : mêmes règles, etiquette « À suivre ».
+5. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte).
+6. info Afrique ou grosse info foot du moment : etiquette « Afrique » (afrique=true) si les textes parlent d'un joueur africain ou du Togo, sinon « À la une ».
+7. fin : titre « À ce soir ! » ; voix : appel à s'abonner.`,
+  soir: `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DU SOIR « Les résultats » : le bilan de la journée. Structure (dans cet ordre) :
+1. intro : surtitre « Les résultats », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche n°1 = LE PLUS GROS RÉSULTAT TERMINÉ de la liste MATCHS (le plus récent et le plus important) : recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
+3. affiche n°2 = UN AUTRE GROS RÉSULTAT TERMINÉ (autre match, autre compétition si possible) : mêmes règles, etiquette « Le résultat ».
+4. chiffre : un chiffre marquant TIRÉ DES RÉSULTATS OU DES TEXTES (total de buts, écart, série) : valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte.
+5. info : la grosse info foot de la journée (hors rumeur) : etiquette « À la une ».
+6. info Afrique ou insolite : etiquette « Afrique » (afrique=true) si possible, sinon « L'insolite ».
+7. fin : titre « À demain ! » ; voix : appel à s'abonner.`,
+};
+const STRUCTURE = STRUCTURES[edition] ?? STRUCTURES.matin;
+const SUFFIXE = {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine === 0 ? 'Ton foot du week-end' : 'Ton foot du matin', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Ton foot du matin';
+
+const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
+
+${STRUCTURE}
 
 Règles STRICTES :
 - N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
 - Rumeurs de transfert : toujours au conditionnel (« serait », « selon ») et dis « selon la presse ». Jamais présentées comme certaines. Évite les rumeurs si possible.
 - Chaque scène info/affiche/chiffre a « source » = EXACTEMENT un nom de source de la liste fournie (ex. « RMC Sport »).
 - « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres écrits en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, pas de paris sportifs.
-- titreYoutube : accrocheur, max 90 caractères, termine par « | Ton foot du matin » ou « | Ton foot du week-end ».
+- titreYoutube : accrocheur, max 90 caractères, termine par « | ${SUFFIXE} ».
 - Pas de contenu sur les décès, drames ou accusations graves.
 Réponds uniquement en JSON.
 
@@ -83,7 +107,7 @@ const verifier = (s) => {
     if (sc.type === 'fin' && !sc.titre) sc.titre = 'À demain !';
     if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) pb.push(`scène ${i + 1} : affiche incomplète`);
   });
-  if (!s.scenes.some((x) => x.afrique)) pb.push('pas de scène Afrique');
+  if (edition === 'matin' && !s.scenes.some((x) => x.afrique)) pb.push('pas de scène Afrique');
   return pb;
 };
 
@@ -109,5 +133,5 @@ for (const sc of script.scenes) { // nettoyage : champs vides
   if (sc.type === 'info' && sc.surligne != null && !(sc.surligne >= 0 && sc.surligne < sc.titre.length)) delete sc.surligne;
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
-fs.writeFileSync(sortie, JSON.stringify({date, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));
+fs.writeFileSync(sortie, JSON.stringify({date, edition, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));
 console.log(`→ ${sortie}`);

@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const racine = path.resolve(import.meta.dirname, '..');
-const date = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const date = id.slice(0, 10);
 const COMPETITIONS = [
   ['uefa.champions', 'Ligue des champions', 10], ['fra.1', 'Ligue 1', 8], ['eng.1', 'Premier League', 9], ['esp.1', 'Liga', 9],
   ['ita.1', 'Serie A', 7], ['ger.1', 'Bundesliga', 7], ['uefa.europa', 'Ligue Europa', 5], ['uefa.europa.conf', 'Ligue Europa Conférence', 3],
@@ -41,5 +42,5 @@ for (const [code, nom, poids] of COMPETITIONS) {
 }
 sortie.sort((x, y) => y.importance - x.importance || (x.genre === 'resultat' ? y.quand.localeCompare(x.quand) : x.quand.localeCompare(y.quand)));
 const garde = [...sortie.filter((m) => m.genre === 'resultat').slice(0, 10), ...sortie.filter((m) => m.genre === 'affiche').slice(0, 12)];
-fs.writeFileSync(path.join(racine, 'data', `matchs-${date}.json`), JSON.stringify(garde, null, 2));
-console.log(`${garde.filter((m) => m.genre === 'resultat').length} résultats, ${garde.filter((m) => m.genre === 'affiche').length} affiches → data/matchs-${date}.json`);
+fs.writeFileSync(path.join(racine, 'data', `matchs-${id}.json`), JSON.stringify(garde, null, 2));
+console.log(`${garde.filter((m) => m.genre === 'resultat').length} résultats, ${garde.filter((m) => m.genre === 'affiche').length} affiches → data/matchs-${id}.json`);
