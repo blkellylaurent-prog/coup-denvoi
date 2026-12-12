@@ -2,11 +2,11 @@
   "date": "2026-12-12",
   "edition": "midi",
   "statut": "a_valider",
-  "titreYoutube": "Choc Man City - Chelsea et les affiches du samedi | Le gros match",
+  "titreYoutube": "Barça en mission et Liverpool en piste ! | Le gros match",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Salut la famille ! C'est votre grand rendez-vous du samedi avec le choc anglais au programme.",
+      "voix": "Salut la famille ! C'est votre grand frère, on fait le tour des gros chocs de ce samedi !",
       "surtitre": "Le gros match",
       "lignes": [
         "Coup",
@@ -15,32 +15,32 @@
     },
     {
       "type": "affiche",
-      "voix": "À dix-sept heures trente GMT, Manchester City défie Chelsea dans un choc au sommet en Premier League.",
+      "voix": "Le gros match du jour, c'est en Liga : le FC Barcelone se déplace à Málaga, coup d'envoi à dix-sept heures trente heure GMT !",
       "source": "ESPN",
       "etiquette": "Le gros match",
-      "competition": "Premier League",
-      "domicile": "Manchester City",
-      "exterieur": "Chelsea",
-      "codeD": "MNC",
-      "codeE": "CHE",
-      "couleurD": "#99c5ea",
-      "couleurE": "#144992",
+      "competition": "Liga",
+      "domicile": "Málaga",
+      "exterieur": "Barcelona",
+      "codeD": "MCF",
+      "codeE": "BAR",
+      "couleurD": "#b9e8f0",
+      "couleurE": "#990000",
       "quand": "Samedi · 17h30 GMT"
     },
     {
       "type": "info",
-      "voix": "Ambiance agitée à Chelsea avant ce choc, où l'entraîneur a recadré Cole Palmer et Morgan Rogers.",
-      "source": "Foot Mercato",
+      "voix": "Ce duel sera spécial pour Fermín López du Barça, qui retrouve à La Rosaleda son grand ami de jeunesse Rafa Rodríguez !",
+      "source": "AS (Liga)",
       "etiquette": "L'enjeu",
       "titre": [
-        "Tension avant",
-        "le choc"
+        "Retrouvailles",
+        "à La Rosaleda"
       ],
-      "detail": "Palmer et Rogers recadrés"
+      "detail": "Fermín López face à son ami Rafa Rodríguez"
     },
     {
       "type": "affiche",
-      "voix": "Plus tôt à quinze heures GMT, Liverpool reçoit Leeds United pour s'imposer à domicile.",
+      "voix": "À suivre aussi en Angleterre : Liverpool reçoit Leeds United à Anfield, ce samedi à quinze heures heure GMT.",
       "source": "ESPN",
       "etiquette": "À suivre",
       "competition": "Premier League",
@@ -54,21 +54,25 @@
     },
     {
       "type": "chiffre",
-      "voix": "Cent quarante-cinq capes en bleu. C'est le record d'Hugo Lloris, qui prend sa retraite sportive.",
-      "source": "RMC Sport",
+      "voix": "Quinze. C'est le nombre de matchs à domicile sans défaite pour Diego Simeone face à Valence en Liga, avec onze victoires et quatre nuls !",
+      "source": "AS (Liga)",
       "etiquette": "Le chiffre",
-      "valeur": 145,
-      "texte": "sélections en bleu"
+      "valeur": 15,
+      "texte": "matchs sans défaite"
     },
     {
       "type": "fin",
-      "voix": "Abonne-toi pour ne rien manquer de l'actualité foot et rejoins la famille Coup d'Envoi !",
-      "titre": "À ce soir !"
+      "voix": "Abonne-toi pour ne rien rater du foot ce week-end, et donne tes pronostics en commentaires !",
+      "surtitre": "À ce soir !",
+      "lignes": [
+        "À ce",
+        "soir !"
+      ],
+      "titre": "À demain !"
     }
   ],
   "sourcesUtilisees": [
     "ESPN",
-    "Foot Mercato",
-    "RMC Sport"
+    "AS (Liga)"
   ]
 }
