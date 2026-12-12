@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-12",
+  "edition": "midi",
+  "statut": "a_valider",
+  "titreYoutube": "Choc Man City - Chelsea et les affiches du samedi | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut la famille ! C'est votre grand rendez-vous du samedi avec le choc anglais au programme.",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "À dix-sept heures trente GMT, Manchester City défie Chelsea dans un choc au sommet en Premier League.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "competition": "Premier League",
+      "domicile": "Manchester City",
+      "exterieur": "Chelsea",
+      "codeD": "MNC",
+      "codeE": "CHE",
+      "couleurD": "#99c5ea",
+      "couleurE": "#144992",
+      "quand": "Samedi · 17h30 GMT"
+    },
+    {
+      "type": "info",
+      "voix": "Ambiance agitée à Chelsea avant ce choc, où l'entraîneur a recadré Cole Palmer et Morgan Rogers.",
+      "source": "Foot Mercato",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Tension avant",
+        "le choc"
+      ],
+      "detail": "Palmer et Rogers recadrés"
+    },
+    {
+      "type": "affiche",
+      "voix": "Plus tôt à quinze heures GMT, Liverpool reçoit Leeds United pour s'imposer à domicile.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "competition": "Premier League",
+      "domicile": "Liverpool",
+      "exterieur": "Leeds United",
+      "codeD": "LIV",
+      "codeE": "LEE",
+      "couleurD": "#d11317",
+      "couleurE": "#ffffff",
+      "quand": "Samedi · 15h00 GMT"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Cent quarante-cinq capes en bleu. C'est le record d'Hugo Lloris, qui prend sa retraite sportive.",
+      "source": "RMC Sport",
+      "etiquette": "Le chiffre",
+      "valeur": 145,
+      "texte": "sélections en bleu"
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien manquer de l'actualité foot et rejoins la famille Coup d'Envoi !",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato",
+    "RMC Sport"
+  ]
+}
