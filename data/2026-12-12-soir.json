@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-12",
+  "edition": "soir",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça écrase tout et City tremble | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut les supporters, voici le résumé des résultats du week-end.",
+      "surtitre": "Les résultats",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le FC Barcelone n'a fait qu'une bouchée de Málaga à l'extérieur.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Liga",
+      "domicile": "Málaga",
+      "exterieur": "Barcelona",
+      "codeD": "MCF",
+      "codeE": "BAR",
+      "couleurD": "#b9e8f0",
+      "couleurE": "#990000",
+      "quand": "Terminé",
+      "scoreD": 0,
+      "scoreE": 6
+    },
+    {
+      "type": "affiche",
+      "voix": "Gros match nul entre Manchester City et Chelsea en Premier League.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Premier League",
+      "domicile": "Manchester City",
+      "exterieur": "Chelsea",
+      "codeD": "MNC",
+      "codeE": "CHE",
+      "couleurD": "#99c5ea",
+      "couleurE": "#144992",
+      "quand": "Terminé",
+      "scoreD": 3,
+      "scoreE": 3
+    },
+    {
+      "type": "chiffre",
+      "voix": "Onze victoires consécutives pour le Paris Saint-Germain en championnat.",
+      "source": "RMC Sport",
+      "etiquette": "Le chiffre",
+      "valeur": 11,
+      "texte": "victoires d'affilée en championnat"
+    },
+    {
+      "type": "info",
+      "voix": "Hansi Flick se montre très satisfait après la large victoire de son équipe.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "À la une",
+      "titre": [
+        "Flick ravi",
+        "du festival"
+      ],
+      "detail": "Le technicien du Barça a demandé à ses joueurs de montrer leur qualité."
+    },
+    {
+      "type": "fin",
+      "voix": "Abonnez-vous pour ne rien rater de l'actu du foot.",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport",
+    "Mundo Deportivo (Barça)"
+  ]
+}
