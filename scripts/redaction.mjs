@@ -89,12 +89,14 @@ const STRUCTURES = {
 const STRUCTURE = STRUCTURES[edition] ?? STRUCTURES.matin;
 const SUFFIXE = {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine === 0 ? 'Ton foot du week-end' : 'Ton foot du matin', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Ton foot du matin';
 
+// Pronostic ludique seulement de temps en temps : l'édition de midi du vendredi, samedi et dimanche
+const FIN_PRONO = edition === 'midi' && [5, 6, 0].includes(jourSemaine);
 const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
 
 ${STRUCTURE}
 
 Règles STRICTES :
-- Scène fin : un appel à s'abonner puis une QUESTION NEUTRE pour les commentaires (ex. « Quel match tu attends le plus ? », « Ton joueur du week-end ? »). JAMAIS de pronostic, de score à deviner ni de pari.
+- Scène fin : ${FIN_PRONO ? "un appel à s'abonner puis UNE question de pronostic pour les commentaires, ludique et sans pari (ex. « Ton score pour ce match ? », « Qui gagne selon toi ? »). Aucun argent, aucune cote." : "un appel à s'abonner puis une QUESTION NEUTRE pour les commentaires (ex. « Quel match tu attends le plus ? », « Ton joueur du week-end ? »). PAS de pronostic cette fois."}
 - Couvre TOUS les grands championnats, pas seulement la France : Liga (Real Madrid, FC Barcelone, Atlético), Premier League, Serie A, Bundesliga, Ligue des champions. Si la liste MATCHS contient un match du Real Madrid ou du Barça, il passe en priorité. Deux affiches ou résultats d'une même vidéo viennent de championnats DIFFÉRENTS si possible.
 - Plusieurs textes sont en espagnol (Marca, AS, Mundo Deportivo) : traduis-les en français, cite la source telle quelle.
 - Deux scènes d'une même vidéo ne parlent JAMAIS du même sujet.
