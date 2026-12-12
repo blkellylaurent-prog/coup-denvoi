@@ -1,7 +1,7 @@
 # Textes de présentation : Coup d'Envoi
 
 Nom : Coup d'Envoi
-YouTube : @coupdenvoiafrique (chaîne déjà créée). Instagram / Facebook : @coupdenvoi si libre, sinon @coupdenvoi.officiel.
+YouTube : @coupdenvoitv (chaîne déjà créée). Instagram / Facebook : @coupdenvoi si libre, sinon @coupdenvoi.officiel.
 
 ## Bio courte (Instagram, 150 caractères max)
 ⚽ Tout le foot en 1 minute, chaque matin.

@@ -6,7 +6,7 @@ import {calculer, FPS} from './timing';
 import {Logo, Banniere} from './Marque';
 import exemple from '../data/exemple.json';
 
-const defaut = {...(exemple as object), nom: "Coup d'Envoi", compte: '@coupdenvoiafrique', voix: null, musique: null} as unknown as VideoProps;
+const defaut = {...(exemple as object), nom: "Coup d'Envoi", compte: '@coupdenvoitv', voix: null, musique: null} as unknown as VideoProps;
 export const Root: React.FC = () => (<>
   <Composition id="Sport" component={SportVideo} width={1080} height={1920} fps={FPS} durationInFrames={calculer(defaut.scenes).total}
     defaultProps={defaut} calculateMetadata={({props}) => ({durationInFrames: calculer(props.scenes, props.voix).total})} />
