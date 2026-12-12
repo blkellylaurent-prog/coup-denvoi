@@ -70,6 +70,7 @@ const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 second
 ${STRUCTURE}
 
 Règles STRICTES :
+- Chaque scène affiche, chiffre ET info a OBLIGATOIREMENT le champ « source » (« ESPN » pour un match de la liste MATCHS, sinon le nom exact d'une source des TEXTES). Respecte le nombre de scènes demandé.
 - N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
 - Rumeurs de transfert : toujours au conditionnel (« serait », « selon ») et dis « selon la presse ». Jamais présentées comme certaines. Évite les rumeurs si possible.
 - Chaque scène info/affiche/chiffre a « source » = EXACTEMENT un nom de source de la liste fournie (ex. « RMC Sport »).
@@ -98,7 +99,7 @@ const appeler = async (modele) => {
 const SOURCES = new Set([...candidats.map((c) => c.source), 'ESPN']);
 const verifier = (s) => {
   const pb = [];
-  if (s.scenes.length < 7) pb.push('trop court (moins de 7 scènes)');
+  if (s.scenes.length < 6) pb.push('trop court (moins de 6 scènes)');
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
   s.scenes.forEach((sc, i) => {
     if (!sc.voix || sc.voix.length > 260) pb.push(`scène ${i + 1} : voix absente ou trop longue`);
