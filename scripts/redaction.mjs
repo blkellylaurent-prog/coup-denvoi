@@ -12,8 +12,32 @@ if (!cle) { console.error('GEMINI_API_KEY manquante (secret du dépôt).'); proc
 const sortie = path.join(racine, 'data', `${id}.json`);
 if (fs.existsSync(sortie) && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide' && !process.env.REFAIRE) { console.log('Script déjà validé : rien à faire.'); process.exit(0); }
 const matchsFichier = path.join(racine, 'data', `matchs-${id}.json`);
-const matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
+let matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
 const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${id}.json`), 'utf8'));
+// Mémoire : ce qui a déjà été dit dans les vidéos des 3 derniers jours (éditions plus anciennes que celle-ci).
+// Une info passée ne revient que s'il y a du nouveau.
+const ordreEd = (x) => x.slice(0, 10) + ({matin: 0, midi: 1, soir: 2}[x.slice(11)] ?? 0);
+const dejaDit = [];
+const dejaMatchs = new Set();
+for (const f of fs.readdirSync(path.join(racine, 'data'))) {
+  if (!/^\d{4}-\d{2}-\d{2}(-midi|-soir)?\.json$/.test(f)) continue;
+  const autre = f.replace('.json', '');
+  if (ordreEd(autre) >= ordreEd(id)) continue;
+  if (new Date(`${date}T12:00:00Z`) - new Date(`${autre.slice(0, 10)}T12:00:00Z`) > 3 * 86400000) continue;
+  let vieux; try { vieux = JSON.parse(fs.readFileSync(path.join(racine, 'data', f), 'utf8')); } catch { continue; }
+  for (const sc of vieux.scenes ?? []) {
+    if (['info', 'chiffre', 'affiche'].includes(sc.type) && sc.voix) dejaDit.push(sc.voix);
+    if (sc.type === 'affiche') dejaMatchs.add(`${sc.domicile}|${sc.exterieur}|${sc.quand === 'Terminé' ? 'resultat' : 'affiche'}`);
+  }
+}
+matchs = matchs.filter((m) => !dejaMatchs.has(`${m.domicile}|${m.exterieur}|${m.genre}`));
+const mots = (t) => new Set(t.toLowerCase().normalize('NFD').replace(new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g'), '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3));
+const motsVieux = dejaDit.map(mots);
+const repete = (voix) => {
+  if (/nouveau|mise à jour|officiel|désormais|confirm/i.test(voix)) return false;
+  const a = mots(voix);
+  return motsVieux.some((b) => { const m = Math.min(a.size, b.size); return m >= 4 && [...a].filter((w) => b.has(w)).length / m > 0.55; });
+};
 const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
 const angle = jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU WEEK-END (le gros match du week-end, avec jour et heure)."
@@ -70,6 +94,9 @@ const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 second
 ${STRUCTURE}
 
 Règles STRICTES :
+- Couvre TOUS les grands championnats, pas seulement la France : Liga (Real Madrid, FC Barcelone, Atlético), Premier League, Serie A, Bundesliga, Ligue des champions. Si la liste MATCHS contient un match du Real Madrid ou du Barça, il passe en priorité. Deux affiches ou résultats d'une même vidéo viennent de championnats DIFFÉRENTS si possible.
+- Plusieurs textes sont en espagnol (Marca, AS, Mundo Deportivo) : traduis-les en français, cite la source telle quelle.
+- Deux scènes d'une même vidéo ne parlent JAMAIS du même sujet.
 - Chaque scène affiche, chiffre ET info a OBLIGATOIREMENT le champ « source » (« ESPN » pour un match de la liste MATCHS, sinon le nom exact d'une source des TEXTES). Respecte le nombre de scènes demandé.
 - N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
 - Rumeurs de transfert : toujours au conditionnel (« serait », « selon ») et dis « selon la presse ». Jamais présentées comme certaines. Évite les rumeurs si possible.
@@ -81,6 +108,9 @@ Réponds uniquement en JSON.
 
 MATCHS (grands championnats, source ESPN ; heures en GMT) :
 ${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})`).join(String.fromCharCode(10)) : '(aucun)'}
+
+DÉJÀ TRAITÉ dans les vidéos précédentes (NE REPRENDS PAS ces sujets. Seule exception : un fait NOUVEAU présent dans les TEXTES — nouveau score, décision, officialisation, évolution de la situation. Dans ce cas la voix commence par « Du nouveau : » et ne dit QUE ce qui est nouveau) :
+${dejaDit.length ? dejaDit.map((v) => `- ${v}`).join(String.fromCharCode(10)) : '(rien : première vidéo)'}
 
 TEXTES (source | titre | résumé) :
 ${candidats.slice(0, 60).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
@@ -104,9 +134,18 @@ const verifier = (s) => {
   s.scenes.forEach((sc, i) => {
     if (!sc.voix || sc.voix.length > 260) pb.push(`scène ${i + 1} : voix absente ou trop longue`);
     if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) pb.push(`scène ${i + 1} : source inconnue « ${sc.source} »`);
+    if (['info', 'chiffre', 'affiche'].includes(sc.type) && sc.voix && repete(sc.voix)) pb.push(`scène ${i + 1} : sujet déjà traité sans nouveauté`);
     if (sc.type === 'info' && !(sc.titre?.length >= 1)) pb.push(`scène ${i + 1} : titre manquant`);
     if (sc.type === 'fin' && !sc.titre) sc.titre = 'À demain !';
     if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) pb.push(`scène ${i + 1} : affiche incomplète`);
+  });
+  const vus = [];
+  s.scenes.forEach((sc, i) => {
+    if (!['info', 'chiffre'].includes(sc.type) || !sc.voix) return;
+    const a = mots(sc.voix);
+    const j = vus.findIndex((b) => { const m = Math.min(a.size, b.size); return m >= 4 && [...a].filter((w) => b.has(w)).length / m > 0.5; });
+    if (j >= 0) pb.push(`scène ${i + 1} : répète une autre scène de la vidéo`);
+    vus.push(a);
   });
   if (edition === 'matin' && !s.scenes.some((x) => x.afrique)) pb.push('pas de scène Afrique');
   return pb;
