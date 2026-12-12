@@ -94,6 +94,7 @@ const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 second
 ${STRUCTURE}
 
 Règles STRICTES :
+- Scène fin : un appel à s'abonner puis une QUESTION NEUTRE pour les commentaires (ex. « Quel match tu attends le plus ? », « Ton joueur du week-end ? »). JAMAIS de pronostic, de score à deviner ni de pari.
 - Couvre TOUS les grands championnats, pas seulement la France : Liga (Real Madrid, FC Barcelone, Atlético), Premier League, Serie A, Bundesliga, Ligue des champions. Si la liste MATCHS contient un match du Real Madrid ou du Barça, il passe en priorité. Deux affiches ou résultats d'une même vidéo viennent de championnats DIFFÉRENTS si possible.
 - Plusieurs textes sont en espagnol (Marca, AS, Mundo Deportivo) : traduis-les en français, cite la source telle quelle.
 - Deux scènes d'une même vidéo ne parlent JAMAIS du même sujet.
