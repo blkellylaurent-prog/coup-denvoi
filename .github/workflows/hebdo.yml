@@ -1,4 +1,4 @@
-name: Le grand tour de la semaine (vidéo longue paysage)
+name: Vidéos paysage de la semaine (grand tour des résultats / semaine qui arrive)
 
 on:
   workflow_dispatch:
@@ -6,8 +6,13 @@ on:
       date:
         description: 'Dernier jour de la semaine (AAAA-MM-JJ, vide = aujourd''hui)'
         default: ''
+      partie:
+        description: 'resultats = le grand tour (dimanche soir) ; avant = la semaine qui arrive (lundi matin)'
+        type: choice
+        options: [resultats, avant]
+        default: resultats
 
-run-name: Le grand tour ${{ inputs.date || 'de la semaine' }}
+run-name: ${{ inputs.partie == 'avant' && 'La semaine qui arrive' || 'Le grand tour' }} ${{ inputs.date }}
 
 permissions:
   contents: write
@@ -29,6 +34,8 @@ jobs:
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
           echo "DATE=$D" >> "$GITHUB_ENV"
+          if [ "${{ inputs.partie }}" = "avant" ]; then echo "PARTIE=avant" >> "$GITHUB_ENV"; echo "SRC=hebdo-avant-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-avant-$D" >> "$GITHUB_ENV";
+          else echo "PARTIE=resultats" >> "$GITHUB_ENV"; echo "SRC=hebdo-script-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-$D" >> "$GITHUB_ENV"; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -43,15 +50,15 @@ jobs:
       - name: Données de la semaine (ESPN)
         run: node scripts/hebdo-donnees.mjs "$DATE"
       - name: Script (Gemini) avec contrôles
-        run: node scripts/hebdo-redaction.mjs "$DATE"
+        run: node scripts/hebdo-redaction.mjs "$DATE" "$PARTIE"
       - name: Voix + animation (plusieurs minutes)
-        run: node scripts/hebdo-rendu.mjs "data/hebdo-script-$DATE.json"
+        run: node scripts/hebdo-rendu.mjs "data/$SRC.json"
       - name: Script gardé dans le dépôt
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "data/hebdo-script-$DATE.json"
-          git commit -q -m "Script du grand tour $DATE" || true
+          git add "data/$SRC.json"
+          git commit -q -m "Script $SRC" || true
           git pull -q --rebase && git push -q || true
       - name: Rangement dans la branche videos (sans publication)
         continue-on-error: true   # GitHub refuse les fichiers de plus de 100 Mo : la vidéo reste alors téléchargeable en artefact
@@ -61,18 +68,18 @@ jobs:
           dossier=$(mktemp -d)
           git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
           git reset -q
-          taille=$(stat -c %s "out/hebdo-script-$DATE.mp4"); [ "$taille" -lt 95000000 ] || { echo "Vidéo trop lourde pour la branche videos (${taille} octets) : artefact seulement"; exit 0; }
-          for ext in mp4 jpg json; do cp "out/hebdo-script-$DATE.$ext" "$dossier/hebdo-$DATE.$ext"; done
+          taille=$(stat -c %s "out/$SRC.mp4"); [ "$taille" -lt 95000000 ] || { echo "Vidéo trop lourde pour la branche videos (${taille} octets) : artefact seulement"; exit 0; }
+          for ext in mp4 jpg json; do cp "out/$SRC.$ext" "$dossier/$DEST.$ext"; done
           cd "$dossier"
-          ls hebdo-*.json | sort -r | tail -n +9 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
+          for motif in "hebdo-2*.json" "hebdo-avant-*.json"; do ls $motif 2>/dev/null | sort -r | tail -n +5 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done; done
           rm -rf .git && git init -q -b videos
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Grand tour $DATE"
+          git add -A && git commit -q -m "$DEST"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
       - name: Vidéo téléchargeable
         uses: actions/upload-artifact@v4
         with:
-          name: grand-tour-${{ env.DATE }}
-          path: out/hebdo-script-${{ env.DATE }}.*
+          name: ${{ env.DEST }}
+          path: out/${{ env.SRC }}.*
           retention-days: 14

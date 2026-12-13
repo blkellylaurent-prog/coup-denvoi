@@ -20,7 +20,7 @@ type Match = {jour: string; competition: string; domicile: string; exterieur: st
 type Ligne = {rang: number; equipe: string; code: string; couleur: string | null; joues: number; diff: number; points: number};
 type Affiche = {jour: string; date: string; heureGMT: string; competition: string; domicile: string; exterieur: string};
 export type Chapitre = {id: string; type: string; comp?: string; badge?: string; titre: string; puces: string[]; voix: string; source: string; donnees: any};
-export type HebdoProps = {date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[];
+export type HebdoProps = {date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[]; partie?: 'resultats' | 'avant';
   nom: string; compte: string; voix: (Piste | null)[] | null; musique: string | null};
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -123,7 +123,7 @@ const Intro: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
     <div style={{position: 'absolute', top: 0, bottom: 0, left: `${-30 + (f * 1.1) % 160}%`, width: '14%', background: 'linear-gradient(90deg, transparent, rgba(198,255,0,.16), transparent)', transform: 'skewX(-14deg)'}} />
     <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 12, opacity: pr(f, 0, 12)}}>SEMAINE DU {dateFr(p.debut).toUpperCase()} AU {dateFr(p.fin).toUpperCase()}</div>
-    {['LE GRAND', 'TOUR'].map((l, i) => (<div key={i} style={{fontFamily: T, fontSize: 250, lineHeight: 0.95, color: i ? K.lime : K.blanc, transform: `translateX(${(1 - rs(f, 6 + i * 8)) * (i ? 1400 : -1400)}px) scale(${1 + 0.02 * sin(f, 80, i * 20)})`}}>{l}</div>))}
+    {(p.partie === 'avant' ? ['LA SEMAINE', 'QUI ARRIVE'] : ['LE GRAND', 'TOUR']).map((l, i) => (<div key={i} style={{fontFamily: T, fontSize: 250, lineHeight: 0.95, color: i ? K.lime : K.blanc, transform: `translateX(${(1 - rs(f, 6 + i * 8)) * (i ? 1400 : -1400)}px) scale(${1 + 0.02 * sin(f, 80, i * 20)})`}}>{l}</div>))}
     <div style={{display: 'flex', gap: 20, marginTop: 40}}>
       {['LIGA', 'PREMIER LEAGUE', 'LIGUE 1', 'SERIE A', 'BUNDESLIGA'].map((c, i) => (<div key={c} style={{background: K.blanc, color: K.noir, fontFamily: T, fontSize: 44, padding: '6px 26px', opacity: rs(f, 34 + i * 5), transform: `translateY(${(1 - rs(f, 34 + i * 5)) * 60}px)`}}>{c}</div>))}
     </div>
@@ -362,7 +362,7 @@ const Prochaines: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f
 const Fin: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
     {Array.from({length: 40}, (_, i) => (<div key={i} style={{position: 'absolute', left: alea(i) * 1920, top: -40 + ((f * (3 + alea(i + 3) * 5) + alea(i + 7) * 1200) % 1200), width: 14, height: 26, background: [K.lime, K.blanc, K.or][i % 3], transform: `rotate(${f * (4 + i % 5)}deg)`, opacity: 0.8}} />))}
-    <div style={{fontFamily: T, fontSize: 190, color: K.blanc, transform: `scale(${0.7 + 0.3 * rs(f, 4)})`, textAlign: 'center', lineHeight: 1}}>À LA SEMAINE<br /><span style={{color: K.lime}}>PROCHAINE</span></div>
+    <div style={{fontFamily: T, fontSize: 190, color: K.blanc, transform: `scale(${0.7 + 0.3 * rs(f, 4)})`, textAlign: 'center', lineHeight: 1}}>{p.partie === 'avant' ? 'BONNE SEMAINE' : 'DEMAIN MATIN'}<br /><span style={{color: K.lime}}>{p.partie === 'avant' ? 'DE FOOT' : 'LA SUITE'}</span></div>
     <div style={{marginTop: 40, background: K.lime, color: K.noir, fontFamily: T, fontSize: 60, padding: '8px 44px', opacity: pr(f, 22, 36), transform: `scale(${1 + 0.03 * sin(f, 40)})`}}>ABONNE-TOI · {p.compte.toUpperCase()}</div>
   </AbsoluteFill>
 );

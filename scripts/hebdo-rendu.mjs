@@ -27,7 +27,8 @@ if (!args.includes('--sans-voix')) {
 }
 const secondes = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.0 + 0.7 : 5), 0) : 60;
 console.log(`Durée estimée : ${(secondes / 60).toFixed(1)} min`);
-if (voix && secondes < 540 && !args.includes('--court-ok')) { console.error(`Trop court pour la monétisation (${(secondes / 60).toFixed(1)} min < 9 min).`); process.exit(3); }
+// Le grand tour (résultats) vise un peu plus de 8 min : au-dessus, YouTube permet les publicités en milieu de vidéo
+if (voix && script.partie !== 'avant' && secondes < 490) console.warn(`⚠ Moins de 8 min (${(secondes / 60).toFixed(1)} min) : pas de publicité en milieu de vidéo pour cette édition.`);
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
 genererMusique(config.musique ?? 'pulse', secondes + 5, `${script.date}-hebdo`, path.join(racine, 'public', 'musique', `${cle}.wav`));
 const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
@@ -59,7 +60,7 @@ if (args.includes('--apercu')) {
   const sources = [...new Set(script.chapitres.flatMap((c) => (c.source ?? '').split(', ')).filter(Boolean))];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie), format: 'paysage',
-    description: `Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, grandes histoires, chiffres, buteurs, prochaines rencontres des grands clubs et agenda.\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
+    description: `${script.partie === 'avant' ? 'La semaine qui arrive dans le football européen : prochaines rencontres des grands clubs (PSG, Real Madrid, Barça, Bayern, clubs anglais et italiens), grosses affiches des championnats et des coupes, ce qui se joue au classement et l’histoire du moment. Le grand tour des résultats sort chaque dimanche soir.' : 'Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, chiffres et buteurs. La semaine qui arrive sort lundi matin.'}\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps / 60).toFixed(1)} min)`);
 }

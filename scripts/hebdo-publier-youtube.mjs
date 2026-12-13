@@ -5,8 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const racine = path.resolve(import.meta.dirname, '..');
-const date = process.argv[2];
-const fichierMeta = path.join(racine, 'out', `hebdo-${date}.json`);
+// Argument : AAAA-MM-JJ (grand tour) ou une clé complète, ex. hebdo-avant-AAAA-MM-JJ (la semaine qui arrive)
+const arg = process.argv[2];
+const cleFiche = /^\d/.test(arg) ? `hebdo-${arg}` : arg;
+const fichierMeta = path.join(racine, 'out', `${cleFiche}.json`);
 const meta = JSON.parse(fs.readFileSync(fichierMeta, 'utf8'));
 // Fiches fabriquées avant le 13/12 au soir : ancien titre et ancienne description « Liga et Premier League »
 meta.titre = meta.titre.replace('Le grand tour Liga et Premier League', 'Le grand tour du foot européen');
@@ -22,14 +24,14 @@ const res = await youtube.videos.insert({
   part: ['snippet', 'status'],
   requestBody: {
     snippet: {title: meta.titre.slice(0, 100), description: meta.description, categoryId: '17', defaultLanguage: 'fr', defaultAudioLanguage: 'fr',
-      tags: ['football', 'Liga', 'Premier League', 'Ligue 1', 'Serie A', 'Bundesliga', 'Real Madrid', 'Barça', 'PSG', 'résumé de la semaine']},
+      tags: ['football', 'Liga', 'Premier League', 'Ligue 1', 'Serie A', 'Bundesliga', 'Real Madrid', 'Barça', 'PSG', 'Bayern', cleFiche.includes('avant') ? 'programme de la semaine' : 'résumé de la semaine']},
     // voix et visuels générés : déclaration « contenu modifié ou synthétique » (charte de monétisation)
     status: {privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true},
   },
-  media: {body: fs.createReadStream(path.join(racine, 'out', meta.fichier))},
+  media: {body: fs.createReadStream(path.join(racine, 'out', `${cleFiche}.mp4`))},
 });
 meta.youtube = `https://youtu.be/${res.data.id}`;
-const couverture = path.join(racine, 'out', meta.fichier.replace('.mp4', '.jpg'));
+const couverture = path.join(racine, 'out', `${cleFiche}.jpg`);
 if (fs.existsSync(couverture)) {
   try { await youtube.thumbnails.set({videoId: res.data.id, media: {mimeType: 'image/jpeg', body: fs.createReadStream(couverture)}}); meta.miniature = true; console.log('🖼  Miniature envoyée'); }
   catch (e) { console.warn(`⚠ Miniature refusée (${e.message}) : YouTube choisit l'image.`); }

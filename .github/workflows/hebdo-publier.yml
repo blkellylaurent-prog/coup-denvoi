@@ -6,14 +6,19 @@ on:
       date:
         description: 'Date du grand tour (AAAA-MM-JJ)'
         required: true
+      partie:
+        description: 'resultats = le grand tour ; avant = la semaine qui arrive'
+        type: choice
+        options: [resultats, avant]
+        default: resultats
 
-run-name: Publication du grand tour ${{ inputs.date }}
+run-name: Publication ${{ inputs.partie == 'avant' && 'de la semaine qui arrive' || 'du grand tour' }} ${{ inputs.date }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: hebdo-publier-${{ inputs.date }}
+  group: hebdo-publier-${{ inputs.partie }}-${{ inputs.date }}
   cancel-in-progress: false
 
 jobs:
@@ -22,6 +27,7 @@ jobs:
     timeout-minutes: 30
     env:
       DATE: ${{ inputs.date }}
+      CLE: ${{ inputs.partie == 'avant' && format('hebdo-avant-{0}', inputs.date) || format('hebdo-{0}', inputs.date) }}
     steps:
       - uses: actions/checkout@v4
       - name: Récupération de la vidéo déjà fabriquée
@@ -29,7 +35,7 @@ jobs:
           [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
           git fetch origin videos --depth=1
           mkdir -p out
-          git --work-tree=out checkout origin/videos -- "hebdo-$DATE.json" "hebdo-$DATE.mp4" "hebdo-$DATE.jpg"
+          git --work-tree=out checkout origin/videos -- "$CLE.json" "$CLE.mp4" "$CLE.jpg"
           git reset -q
       - uses: actions/setup-node@v4
         with:
@@ -37,7 +43,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Publication YouTube
-        run: node scripts/hebdo-publier-youtube.mjs "$DATE"
+        run: node scripts/hebdo-publier-youtube.mjs "$CLE"
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
