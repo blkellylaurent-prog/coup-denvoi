@@ -105,7 +105,8 @@ const appeler = async (modele, consigne) => {
   if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 120) ?? ''}`);
   return JSON.parse(j.candidates[0].content.parts.map((p) => p.text ?? '').join(''));
 };
-const MOTS_INTERDITS = /\b(pari|paris|parier|cote|cotes|bookmaker|mise|pronostic)\b/i;
+// Sensible à la casse : « Paris » (PSG, Paris FC) reste autorisé ; seuls les mots de paris en minuscules sont refusés
+const MOTS_INTERDITS = /\b(parier|parie|pariez|paris sportifs?|pari|paris en ligne|bookmakers?|cotes?|pronostics?|mises?)\b/;
 const verifier = (ch, rep, ctx, essai) => {
   const pb = [];
   const n = rep.voix.trim().split(/\s+/).length;
