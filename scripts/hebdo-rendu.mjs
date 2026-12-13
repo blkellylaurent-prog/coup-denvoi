@@ -1,0 +1,62 @@
+// Fabrique « Le grand tour » : node scripts/hebdo-rendu.mjs data/hebdo-script-AAAA-MM-JJ.json [--sans-voix] [--apercu]
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+import {creerMoteur, genererScenes} from './voix.mjs';
+import {genererMusique} from './musique.mjs';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
+const args = process.argv.slice(2);
+const fichier = path.resolve(args.find((a) => a.endsWith('.json')));
+const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+const cle = path.basename(fichier, '.json');
+
+let voix = null;
+if (!args.includes('--sans-voix')) {
+  if (/Multilingual/i.test(config.voix?.edge?.voix ?? '')) throw new Error('Voix multilingue interdite');
+  const dossierPublic = path.join(racine, 'public');
+  fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
+  const moteur = await creerMoteur(config);
+  voix = await genererScenes(moteur, script.chapitres, dossierPublic, cle, config);
+  console.log(`🎙  Voix prête (${moteur.nom()})`);
+}
+const secondes = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.0 + 0.7 : 5), 0) : 60;
+console.log(`Durée estimée : ${(secondes / 60).toFixed(1)} min`);
+if (voix && secondes < 540 && !args.includes('--court-ok')) { console.error(`Trop court pour la monétisation (${(secondes / 60).toFixed(1)} min < 9 min).`); process.exit(3); }
+fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
+genererMusique(config.musique ?? 'pulse', secondes + 5, `${script.date}-hebdo`, path.join(racine, 'public', 'musique', `${cle}.wav`));
+const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
+
+const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
+const composition = await selectComposition({serveUrl, id: 'Hebdo', inputProps});
+fs.mkdirSync(path.join(racine, 'out'), {recursive: true});
+if (args.includes('--apercu')) {
+  fs.mkdirSync(path.join(racine, 'out', 'apercu'), {recursive: true});
+  const n = script.chapitres.length;
+  let t = 0;
+  for (let i = 0; i < n; i++) {
+    const d = voix?.[i] ? 8 + Math.ceil(voix[i].duree * 30) + 20 : 150;
+    const frame = Math.min(composition.durationInFrames - 1, t + Math.round(d * 0.7));
+    await renderStill({composition, serveUrl, output: path.join(racine, 'out', 'apercu', `${cle}-${String(i + 1).padStart(2, '0')}-${script.chapitres[i].id}.png`), frame, inputProps});
+    t += d;
+  }
+} else {
+  const sortie = path.join(racine, 'out', `${cle}.mp4`);
+  await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, x264Preset: 'veryfast', concurrency: 4});
+  await renderStill({composition, serveUrl, output: sortie.replace('.mp4', '.jpg'), frame: 45, inputProps, imageFormat: 'jpeg', jpegQuality: 90});
+  // Description : chapitres horodatés, sources, mention synthétique
+  let t = 0; const lignes = [];
+  script.chapitres.forEach((c, i) => {
+    const m = Math.floor(t / 60), s = Math.floor(t % 60);
+    lignes.push(`${m}:${String(s).padStart(2, '0')} ${c.type === 'intro' ? 'Introduction' : c.type === 'fin' ? 'Conclusion' : c.titre}`);
+    t += voix?.[i] ? (8 + Math.ceil(voix[i].duree * 30) + 20) / 30 : 5;
+  });
+  const sources = [...new Set(script.chapitres.map((c) => c.source).filter(Boolean))];
+  fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
+    titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie), format: 'paysage',
+    description: `Le tour de la semaine en Liga et en Premier League : résultats, classements, grandes histoires, chiffres, buteurs et agenda.\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
+  }, null, 2));
+  console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps / 60).toFixed(1)} min)`);
+}
