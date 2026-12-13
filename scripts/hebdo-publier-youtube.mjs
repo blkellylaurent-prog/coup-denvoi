@@ -8,6 +8,9 @@ const racine = path.resolve(import.meta.dirname, '..');
 const date = process.argv[2];
 const fichierMeta = path.join(racine, 'out', `hebdo-${date}.json`);
 const meta = JSON.parse(fs.readFileSync(fichierMeta, 'utf8'));
+// Fiches fabriquées avant le 13/12 au soir : ancien titre et ancienne description « Liga et Premier League »
+meta.titre = meta.titre.replace('Le grand tour Liga et Premier League', 'Le grand tour du foot européen');
+meta.description = meta.description.replace('Le tour de la semaine en Liga et en Premier League : résultats, classements, grandes histoires, chiffres, buteurs et agenda.', 'Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, grandes histoires, chiffres, buteurs, prochaines rencontres des grands clubs et agenda.');
 const enregistrer = () => fs.writeFileSync(fichierMeta, JSON.stringify(meta, null, 2));
 if (meta.youtube) { console.log(`Déjà publié : ${meta.youtube}`); process.exit(0); }
 const {YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN} = process.env;
