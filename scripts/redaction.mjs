@@ -235,6 +235,11 @@ const reparer = (s) => {
       if (/\b(pari|parier|cote|mise|argent|euros?)\b/i.test(`${sc.question} ${(sc.options ?? []).join(' ')} ${sc.voix}`)) { notes.push(`scène ${n} retirée (question liée aux paris)`); return; }
       if (!Array.isArray(sc.options)) delete sc.options;
     }
+    // « Afrique » seulement si le sujet est vraiment africain (pays, sélection, CAN, joueur cité avec son pays africain)
+    const AFRIQUE = /afri|CAN|Togo|Sénégal|Senegal|Maroc|Côte d'Ivoire|Ivoir|Cameroun|Nigeria|Ghana|Algérie|Tunisie|Égypte|Egypte|Mali|Burkina|Bénin|Guinée|Gabon|Congo|RDC|Afrique du Sud|Lions|Éléphants|Éperviers|Super Eagles|Black Stars|Fennecs|Pharaons/i;
+    if (sc.type === 'info' && (sc.afrique || /afrique/i.test(sc.etiquette ?? '')) && !AFRIQUE.test(`${sc.voix} ${(sc.titre ?? []).join(' ')} ${sc.badge ?? ''}`)) {
+      sc.afrique = false; sc.etiquette = 'À la une'; notes.push(`scène ${n} : étiquette Afrique retirée (sujet non africain)`);
+    }
     if (sc.type === 'info') sc.etiquette ||= sc.afrique ? 'Afrique' : 'À la une';
     if (sc.type === 'fin' && !sc.titre) sc.titre = 'À bientôt !';
     if (['affiche', 'chiffre', 'info', 'trio'].includes(sc.type) && !SOURCES.has(sc.source)) {
@@ -246,7 +251,7 @@ const reparer = (s) => {
     if (sc.type === 'info' && !(sc.titre?.length >= 1) && sc.voix) { // titre de secours : les premiers mots de la voix, en lignes courtes
       const mots = sc.voix.replace(/[.!?,;:].*$/, '').split(' ').slice(0, 6); const lignes = []; let l = '';
       for (const w of mots) { if ((l + ' ' + w).trim().length > 14 && l) { lignes.push(l); l = w; } else l = (l + ' ' + w).trim(); }
-      if (l) lignes.push(l); sc.titre = lignes.slice(0, 3);
+      if (l) lignes.push(l); sc.titre = lignes.slice(0, 3); sc.titre[sc.titre.length - 1] = sc.titre.at(-1).replace(/\s+(l'|d'|de|du|des|la|le|les|en|à|au|aux|et|un|une)$/i, '').replace(/\s+\S+'$/, '');
     }
     if (sc.type === 'info' && !(sc.titre?.length >= 1)) { notes.push(`scène ${n} retirée (titre manquant)`); return; }
     if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) { notes.push(`scène ${n} retirée (affiche incomplète)`); return; }
