@@ -84,7 +84,8 @@ const repete = (voix) => { const a = mots(voix); return anciens.some((b) => { co
 // ---------- Gemini ----------
 const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
 const SCHEMA = {type: 'object', properties: {voix: {type: 'string'}, titre: {type: 'string'}, puces: {type: 'array', items: {type: 'string'}}}, required: ['voix', 'titre', 'puces']};
-const REGLES = `Tu es la voix de « Coup d'Envoi », une chaîne de football en français. Tu écris UN chapitre d'une vidéo de 10 minutes.
+const REGLES = `RÈGLE ABSOLUE : jamais de tiret cadratin (« — » ou « – ») dans aucun texte ; utilise une virgule, un point ou deux-points.
+Tu es la voix de « Coup d'Envoi », une chaîne de football en français. Tu écris UN chapitre d'une vidéo de 10 minutes.
 RÈGLES STRICTES :
 - Texte ORAL fait pour être lu à voix haute : phrases courtes (25 mots maximum), ton posé, passionné mais neutre et respectueux. Pas d'émojis, pas de listes, pas de markdown, pas de parenthèses.
 - Utilise UNIQUEMENT les faits des DONNÉES (et des TEXTES pour les chapitres d'histoire). N'invente aucun chiffre, aucun score, aucun joueur, aucune date. Tout nombre que tu écris doit figurer dans les données.
@@ -166,5 +167,7 @@ console.log(`Total : ${mots_total} mots (≈ ${(mots_total / 2.4 / 60).toFixed(1
 const hook = resultat[0].titre;
 const script = {date: fin, edition: 'hebdo', statut: 'a_valider', debut: donnees.debut, fin: donnees.fin,
   titreYoutube: `${hook} | Le grand tour Liga et Premier League (${dateFr(fin)})`.slice(0, 100), chapitres: resultat};
-fs.writeFileSync(sortie, JSON.stringify(script, null, 2));
+// Pas de tiret cadratin : remplacé par une virgule dans tous les textes
+const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
+fs.writeFileSync(sortie, JSON.stringify(sansTiret(script), null, 2));
 console.log(`→ ${sortie}`);

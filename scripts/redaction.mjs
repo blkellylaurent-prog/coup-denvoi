@@ -170,6 +170,7 @@ Règles STRICTES :
 - « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres écrits en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, pas de paris sportifs.
 - titreYoutube : accrocheur, max 90 caractères, termine par « | ${SUFFIXE} ».
 - Pas de contenu sur les décès, drames ou accusations graves.
+- JAMAIS de tiret cadratin (« — » ou « – ») dans aucun texte : utilise une virgule, un point ou deux-points.
 Réponds uniquement en JSON.
 
 MATCHS (grands championnats, source ESPN ; heures en GMT) :
@@ -279,5 +280,7 @@ for (const sc of script.scenes) { // nettoyage : champs vides
   if (sc.type === 'info' && sc.surligne != null && !(sc.surligne >= 0 && sc.surligne < sc.titre.length)) delete sc.surligne;
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
-fs.writeFileSync(sortie, JSON.stringify({date, edition, format, theme: THEME, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));
+// Pas de tiret cadratin : remplacé par une virgule dans tous les textes
+const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
+fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme: THEME, statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
 console.log(`→ ${sortie}`);

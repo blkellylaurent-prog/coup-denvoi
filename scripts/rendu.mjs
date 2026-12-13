@@ -10,7 +10,9 @@ const racine = path.resolve(import.meta.dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
 const args = process.argv.slice(2);
 const fichier = path.resolve(args.find((a) => a.endsWith('.json')));
-const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+// Pas de tiret cadratin : remplacé par une virgule dans tous les textes
+const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
+const script = sansTiret(JSON.parse(fs.readFileSync(fichier, 'utf8')));
 const cle = path.basename(fichier, '.json');
 script.scenes.forEach((s, i) => { if (s.source === undefined && ['affiche', 'chiffre', 'info'].includes(s.type)) console.warn(`⚠ Scène ${i + 1} sans source`); });
 
