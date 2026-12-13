@@ -1,0 +1,3122 @@
+{
+  "date": "2026-12-13",
+  "edition": "hebdo",
+  "statut": "a_valider",
+  "debut": "2026-12-07",
+  "fin": "2026-12-13",
+  "titreYoutube": "Le point sur les leaders européens | Le grand tour Liga et Premier League (13 décembre)",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Le point sur les leaders européens",
+      "puces": [
+        "Barcelona leader de Liga avec 48 points",
+        "Arsenal en tête de Premier League",
+        "32 buts marqués en Liga cette semaine"
+      ],
+      "voix": "Bonjour à tous et bienvenue sur Coup d'Envoi. Cette semaine, du 7 au 13 décembre, nous analysons les dynamiques majeures en Liga et en Premier League. Le championnat espagnol est marqué par une domination totale du Barcelona qui affiche 48 points en 17 rencontres. En Angleterre, Arsenal confirme sa solidité en tête du classement avec 34 points après 15 journées. Avec 32 buts inscrits en Liga contre 23 en Premier League, le spectacle a été au rendez-vous sur les deux pelouses. Nous allons maintenant décrypter ensemble comment ces leaders parviennent à maintenir un tel rythme de performance cette saison. Entrons immédiatement dans le vif du sujet.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 7 décembre au 13 décembre",
+        "leaderLiga": {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "code": "BAR",
+          "couleur": null,
+          "joues": 17,
+          "victoires": 16,
+          "nuls": 0,
+          "defaites": 1,
+          "pour": 68,
+          "contre": 18,
+          "diff": 50,
+          "points": 48
+        },
+        "leaderPL": {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "code": "ARS",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 10,
+          "nuls": 4,
+          "defaites": 1,
+          "pour": 25,
+          "contre": 12,
+          "diff": 13,
+          "points": 34
+        },
+        "butsLiga": 32,
+        "butsPL": 23
+      }
+    },
+    {
+      "id": "liga-resultats",
+      "type": "resultats",
+      "comp": "esp.1",
+      "titre": "Le point sur la Liga",
+      "puces": [
+        "Sevilla et Barcelona marquent 6 buts",
+        "Triplés pour Ratkov et Martínez",
+        "Athletic Club s'impose 5 à 0"
+      ],
+      "voix": "La semaine en Liga a été marquée par des offensives spectaculaires et des duels intenses. Le Sevilla a brillé lundi en dominant Málaga 6 buts à 1, avec un doublé de Rubén Vargas. Dans le même temps, le Barcelona a infligé un 6 à 0 à Málaga, porté par les réalisations de Fermín López, Gabriel Jesus, Raphinha et Karim Adeyemi. L'Athletic Club a également impressionné en s'imposant 5 à 0 sur le terrain du Rayo Vallecano, grâce à une attaque prolifique. Le match entre Levante et Alavés a offert un scénario fou avec un score final de 3 partout. Ce duel a été marqué par les triplés respectifs de Petar Ratkov et Toni Martínez, ce dernier ayant inscrit deux penalties. Ailleurs, Villarreal a pris le dessus sur le Rayo Vallecano 2 à 0. Les rencontres entre Real Betis et Racing Santander, ainsi qu'entre Atlético Madrid et Valencia, se sont soldées par des scores de parité, 1 partout et 2 partout. Enfin, le déplacement du Sevilla à Elche s'est terminé sur un score vierge. Ces résultats illustrent une dynamique offensive forte chez les leaders, tandis que les équipes cherchent à consolider leur position dans ce championnat très compétitif.",
+      "source": "ESPN",
+      "donnees": {
+        "resultats": [
+          {
+            "jour": "lundi",
+            "date": "2026-12-07",
+            "domicile": "Sevilla",
+            "exterieur": "Málaga",
+            "codeD": "SEV",
+            "codeE": "MCF",
+            "couleurD": "#ffffff",
+            "couleurE": "#b9e8f0",
+            "scoreD": 6,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "8'",
+                "joueur": "Rubén Vargas",
+                "equipe": "Sevilla",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "13'",
+                "joueur": "Enrique Salas",
+                "equipe": "Málaga",
+                "penalty": false,
+                "csc": true
+              },
+              {
+                "minute": "30'",
+                "joueur": "Gabriel Suazo",
+                "equipe": "Sevilla",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "50'",
+                "joueur": "Youssouf Fofana",
+                "equipe": "Sevilla",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "68'",
+                "joueur": "Rubén Vargas",
+                "equipe": "Sevilla",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "81'",
+                "joueur": "Peque",
+                "equipe": "Sevilla",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "85'",
+                "joueur": "Isaac Romero",
+                "equipe": "Sevilla",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "mercredi",
+            "date": "2026-12-09",
+            "domicile": "Rayo Vallecano",
+            "exterieur": "Athletic Club",
+            "codeD": "RAY",
+            "codeE": "ATH",
+            "couleurD": "#ffffff",
+            "couleurE": "#C8142F",
+            "scoreD": 0,
+            "scoreE": 5,
+            "buts": [
+              {
+                "minute": "37'",
+                "joueur": "Beñat Gerenabarrena",
+                "equipe": "Athletic Club",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "45'+2'",
+                "joueur": "Oihan Sancet",
+                "equipe": "Athletic Club",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "64'",
+                "joueur": "Iñigo Ruiz de Galarreta",
+                "equipe": "Athletic Club",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "73'",
+                "joueur": "Aymeric Laporte",
+                "equipe": "Athletic Club",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "90'+2'",
+                "joueur": "Álex Berenguer",
+                "equipe": "Athletic Club",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "vendredi",
+            "date": "2026-12-11",
+            "domicile": "Elche",
+            "exterieur": "Sevilla",
+            "codeD": "ELC",
+            "codeE": "SEV",
+            "couleurD": "#288A00",
+            "couleurE": "#ffffff",
+            "scoreD": 0,
+            "scoreE": 0,
+            "buts": [],
+            "rouges": []
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Levante",
+            "exterieur": "Alavés",
+            "codeD": "LEV",
+            "codeE": "ALA",
+            "couleurD": "#C8142F",
+            "couleurE": "#0000ff",
+            "scoreD": 3,
+            "scoreE": 3,
+            "buts": [
+              {
+                "minute": "5'",
+                "joueur": "Petar Ratkov",
+                "equipe": "Levante",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "18'",
+                "joueur": "Petar Ratkov",
+                "equipe": "Levante",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "51'",
+                "joueur": "Petar Ratkov",
+                "equipe": "Levante",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "56'",
+                "joueur": "Toni Martínez",
+                "equipe": "Alavés",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "64'",
+                "joueur": "Toni Martínez",
+                "equipe": "Alavés",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "90'+12'",
+                "joueur": "Toni Martínez",
+                "equipe": "Alavés",
+                "penalty": true,
+                "csc": false
+              }
+            ],
+            "rouges": [
+              {
+                "minute": "90'+3'",
+                "joueur": "Antonio Sivera",
+                "equipe": "Alavés"
+              }
+            ]
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Villarreal",
+            "exterieur": "Rayo Vallecano",
+            "codeD": "VIL",
+            "codeE": "RAY",
+            "couleurD": "#ffff00",
+            "couleurE": "#ffffff",
+            "scoreD": 2,
+            "scoreE": 0,
+            "buts": [
+              {
+                "minute": "18'",
+                "joueur": "Nicolas Pépé",
+                "equipe": "Villarreal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "90'+1'",
+                "joueur": "Pape Gueye",
+                "equipe": "Villarreal",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [
+              {
+                "minute": "81'",
+                "joueur": "Pedro Díaz",
+                "equipe": "Rayo Vallecano"
+              }
+            ]
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Málaga",
+            "exterieur": "Barcelona",
+            "codeD": "MCF",
+            "codeE": "BAR",
+            "couleurD": "#b9e8f0",
+            "couleurE": "#990000",
+            "scoreD": 0,
+            "scoreE": 6,
+            "buts": [
+              {
+                "minute": "15'",
+                "joueur": "Fermín López",
+                "equipe": "Barcelona",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "33'",
+                "joueur": "Fermín López",
+                "equipe": "Barcelona",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "45'+4'",
+                "joueur": "Raphinha",
+                "equipe": "Barcelona",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "76'",
+                "joueur": "Gabriel Jesus",
+                "equipe": "Barcelona",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "80'",
+                "joueur": "Gabriel Jesus",
+                "equipe": "Barcelona",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "85'",
+                "joueur": "Karim Adeyemi",
+                "equipe": "Barcelona",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Real Betis",
+            "exterieur": "Racing Santander",
+            "codeD": "BET",
+            "codeE": "RAC",
+            "couleurD": "#288A00",
+            "couleurE": "#ffffff",
+            "scoreD": 1,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "30'",
+                "joueur": "Yassir Zabiri",
+                "equipe": "Racing Santander",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "66'",
+                "joueur": "Isco",
+                "equipe": "Real Betis",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-13",
+            "domicile": "Atlético Madrid",
+            "exterieur": "Valencia",
+            "codeD": "ATM",
+            "codeE": "VAL",
+            "couleurD": "#ca3624",
+            "couleurE": "#ffffff",
+            "scoreD": 2,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "18'",
+                "joueur": "Copete",
+                "equipe": "Atlético Madrid",
+                "penalty": false,
+                "csc": true
+              },
+              {
+                "minute": "29'",
+                "joueur": "Umar Sadiq",
+                "equipe": "Valencia",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "34'",
+                "joueur": "Alejandro Grimaldo",
+                "equipe": "Atlético Madrid",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "44'",
+                "joueur": "Arnaut Danjuma",
+                "equipe": "Valencia",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [
+              {
+                "minute": "87'",
+                "joueur": "Hugo Duro",
+                "equipe": "Valencia"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "liga-classement",
+      "type": "classement",
+      "comp": "esp.1",
+      "titre": "Analyse du classement de la Liga",
+      "puces": [
+        "Barcelona leader avec 48 points",
+        "11 points d'écart avec le Real Madrid",
+        "Málaga dernier avec 5 points"
+      ],
+      "voix": "Le classement de la Liga révèle un écart significatif en tête. Le Barcelona domine outrageusement avec 48 points en 17 matchs. Leur efficacité offensive est impressionnante avec 68 buts marqués pour seulement 18 encaissés. Derrière, le Real Madrid accuse un retard de 11 points malgré un match en moins. La solidité défensive madrilène avec 14 buts concédés ne suffit pas à combler ce fossé. L'Atlético Madrid complète le podium avec 35 points et confirme sa régularité. Plus bas, le Real Betis s'accroche à la quatrième place avec 31 points. La lutte pour les places européennes reste très serrée entre le cinquième et le huitième. Enfin, la zone rouge inquiète. Málaga ferme la marche avec seulement 5 points et aucune victoire. Elche et Getafe peinent également à trouver du rythme. Ces chiffres illustrent une fracture nette entre les leaders ultra-performants et une fin de tableau en grande difficulté. La dynamique actuelle montre que chaque point devient crucial pour éviter la relégation ou valider une qualification continentale dans ce championnat exigeant.",
+      "source": "ESPN",
+      "donnees": {
+        "haut": [
+          {
+            "rang": 1,
+            "equipe": "Barcelona",
+            "code": "BAR",
+            "couleur": null,
+            "joues": 17,
+            "victoires": 16,
+            "nuls": 0,
+            "defaites": 1,
+            "pour": 68,
+            "contre": 18,
+            "diff": 50,
+            "points": 48
+          },
+          {
+            "rang": 2,
+            "equipe": "Real Madrid",
+            "code": "RMA",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 12,
+            "nuls": 1,
+            "defaites": 3,
+            "pour": 39,
+            "contre": 14,
+            "diff": 25,
+            "points": 37
+          },
+          {
+            "rang": 3,
+            "equipe": "Atlético Madrid",
+            "code": "ATM",
+            "couleur": null,
+            "joues": 17,
+            "victoires": 11,
+            "nuls": 2,
+            "defaites": 4,
+            "pour": 37,
+            "contre": 22,
+            "diff": 15,
+            "points": 35
+          },
+          {
+            "rang": 4,
+            "equipe": "Real Betis",
+            "code": "BET",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 9,
+            "nuls": 4,
+            "defaites": 3,
+            "pour": 28,
+            "contre": 23,
+            "diff": 5,
+            "points": 31
+          },
+          {
+            "rang": 5,
+            "equipe": "Sevilla",
+            "code": "SEV",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 7,
+            "nuls": 5,
+            "defaites": 4,
+            "pour": 28,
+            "contre": 23,
+            "diff": 5,
+            "points": 26
+          },
+          {
+            "rang": 6,
+            "equipe": "Villarreal",
+            "code": "VIL",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 7,
+            "nuls": 3,
+            "defaites": 6,
+            "pour": 26,
+            "contre": 20,
+            "diff": 6,
+            "points": 24
+          },
+          {
+            "rang": 7,
+            "equipe": "Athletic Club",
+            "code": "ATH",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 6,
+            "nuls": 5,
+            "defaites": 4,
+            "pour": 25,
+            "contre": 16,
+            "diff": 9,
+            "points": 23
+          },
+          {
+            "rang": 8,
+            "equipe": "Real Sociedad",
+            "code": "RSO",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 7,
+            "nuls": 1,
+            "defaites": 8,
+            "pour": 26,
+            "contre": 34,
+            "diff": -8,
+            "points": 22
+          }
+        ],
+        "bas": [
+          {
+            "rang": 18,
+            "equipe": "Getafe",
+            "code": "GET",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 3,
+            "nuls": 4,
+            "defaites": 8,
+            "pour": 8,
+            "contre": 24,
+            "diff": -16,
+            "points": 13
+          },
+          {
+            "rang": 19,
+            "equipe": "Elche",
+            "code": "ELC",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 2,
+            "nuls": 6,
+            "defaites": 8,
+            "pour": 17,
+            "contre": 26,
+            "diff": -9,
+            "points": 12
+          },
+          {
+            "rang": 20,
+            "equipe": "Málaga",
+            "code": "MCF",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 0,
+            "nuls": 5,
+            "defaites": 11,
+            "pour": 13,
+            "contre": 40,
+            "diff": -27,
+            "points": 5
+          }
+        ],
+        "ecartLeaderSecond": 11
+      }
+    },
+    {
+      "id": "liga-histoire",
+      "type": "histoire",
+      "comp": "esp.1",
+      "titre": "La Liga sous pression",
+      "puces": [
+        "Barcelone leader avec 48 points",
+        "Real Madrid deuxième avec 37 points",
+        "Atlético troisième avec 35 points"
+      ],
+      "voix": "L'histoire de la Liga est marquée par des cycles intenses. Selon AS, le vestiaire de l'Atlético de Madrid traverse actuellement une période de doute profond, marquée par des performances défensives jugées insuffisantes par le capitaine Oblak. Cette frustration se traduit directement au classement. Avec 35 points en 17 rencontres, l'Atlético de Madrid accuse désormais un retard significatif sur ses concurrents directs. Le FC Barcelone domine outrageusement ce championnat avec 48 points, ayant remporté 16 de ses 17 matchs disputés. Cette efficacité offensive, illustrée par 68 buts inscrits, place les Catalans loin devant. Le Real Madrid suit à la deuxième place avec 37 points en 16 matchs. La dynamique actuelle montre que la rigueur est indispensable pour rester au contact. Alors que Simeone appelle à l'autocritique pour traverser ce moment difficile, l'écart de 13 points avec le leader devient un défi majeur pour les Rojiblancos. La solidité défensive, souvent leur marque de fabrique, semble s'effriter, rendant chaque point crucial pour maintenir leur position sur le podium. La Liga confirme ainsi sa nature exigeante où la moindre baisse de régime se paie immédiatement au tableau d'affichage.",
+      "source": "AS (Liga)",
+      "donnees": {
+        "classement": [
+          {
+            "rang": 1,
+            "equipe": "Barcelona",
+            "code": "BAR",
+            "couleur": null,
+            "joues": 17,
+            "victoires": 16,
+            "nuls": 0,
+            "defaites": 1,
+            "pour": 68,
+            "contre": 18,
+            "diff": 50,
+            "points": 48
+          },
+          {
+            "rang": 2,
+            "equipe": "Real Madrid",
+            "code": "RMA",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 12,
+            "nuls": 1,
+            "defaites": 3,
+            "pour": 39,
+            "contre": 14,
+            "diff": 25,
+            "points": 37
+          },
+          {
+            "rang": 3,
+            "equipe": "Atlético Madrid",
+            "code": "ATM",
+            "couleur": null,
+            "joues": 17,
+            "victoires": 11,
+            "nuls": 2,
+            "defaites": 4,
+            "pour": 37,
+            "contre": 22,
+            "diff": 15,
+            "points": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-resultats",
+      "type": "resultats",
+      "comp": "eng.1",
+      "titre": "Les résultats de Premier League",
+      "puces": [
+        "Manchester City et Chelsea se quittent sur un 3-3",
+        "Arsenal s'impose 4-1 contre AFC Bournemouth",
+        "Newcastle United l'emporte 3-0 à Ipswich Town",
+        "Liverpool et Leeds United se séparent à 0-0"
+      ],
+      "voix": "En Angleterre, la Premier League a offert un spectacle grandiose ce week-end. L'affiche entre Manchester City et Chelsea a tenu toutes ses promesses avec un spectaculaire 3 partout. Levi Colwill a ouvert le score dès la 20e minute pour Chelsea. Erling Haaland et Iliman Ndiaye ont ensuite réagi pour donner l'avantage aux locaux. Morgan Rogers et Cole Palmer ont ensuite relancé les visiteurs. Mais un but contre son camp de Colwill à la 84e minute a scellé ce score de parité. Le festival offensif a également profité à Arsenal, vainqueur 4 buts à 1 face à AFC Bournemouth. Martin Ødegaard a signé un doublé, bien accompagné par Kai Havertz et Bruno Guimarães. De son côté, Newcastle United a plié l'affaire en 9 minutes à Ipswich Town. Matias Fernandez-Pardo a inscrit deux buts avant un contre son camp de Dara O'Shea pour sceller ce 3 à 0. L'efficacité en déplacement a aussi souri à Brentford, vainqueur 2 à 0 à Fulham grâce à Jaidon Anthony et Keane Lewis-Potter. Plus au sud, Brighton & Hove Albion s'est imposé 2 buts à 1 devant Everton grâce à Pascal Gross et Charalambos Kostoulas. Enfin, deux partages de points complètent cette série de rencontres. Sunderland et Nottingham Forest se sont neutralisés 2 à 2 après les réalisations d'Isidor, Ndoye, Delap et Luke O'Nien. De son côté, Liverpool a été tenu en échec 0 à 0 à domicile par la formation de Leeds United.",
+      "source": "ESPN",
+      "donnees": {
+        "resultats": [
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Fulham",
+            "exterieur": "Brentford",
+            "codeD": "FUL",
+            "codeE": "BRE",
+            "couleurD": "#ffffff",
+            "couleurE": "#f42727",
+            "scoreD": 0,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "5'",
+                "joueur": "Jaidon Anthony",
+                "equipe": "Brentford",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "12'",
+                "joueur": "Keane Lewis-Potter",
+                "equipe": "Brentford",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Ipswich Town",
+            "exterieur": "Newcastle United",
+            "codeD": "IPS",
+            "codeE": "NEW",
+            "couleurD": "#0000fa",
+            "couleurE": "#000000",
+            "scoreD": 0,
+            "scoreE": 3,
+            "buts": [
+              {
+                "minute": "1'",
+                "joueur": "Matias Fernandez-Pardo",
+                "equipe": "Newcastle United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "7'",
+                "joueur": "Matias Fernandez-Pardo",
+                "equipe": "Newcastle United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "9'",
+                "joueur": "Dara O'Shea",
+                "equipe": "Newcastle United",
+                "penalty": false,
+                "csc": true
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Liverpool",
+            "exterieur": "Leeds United",
+            "codeD": "LIV",
+            "codeE": "LEE",
+            "couleurD": "#d11317",
+            "couleurE": "#ffffff",
+            "scoreD": 0,
+            "scoreE": 0,
+            "buts": [],
+            "rouges": []
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-12",
+            "domicile": "Manchester City",
+            "exterieur": "Chelsea",
+            "codeD": "MNC",
+            "codeE": "CHE",
+            "couleurD": "#99c5ea",
+            "couleurE": "#144992",
+            "scoreD": 3,
+            "scoreE": 3,
+            "buts": [
+              {
+                "minute": "20'",
+                "joueur": "Levi Colwill",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "52'",
+                "joueur": "Erling Haaland",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "62'",
+                "joueur": "Iliman Ndiaye",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "74'",
+                "joueur": "Morgan Rogers",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "78'",
+                "joueur": "Cole Palmer",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "84'",
+                "joueur": "Levi Colwill",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": true
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-13",
+            "domicile": "Arsenal",
+            "exterieur": "AFC Bournemouth",
+            "codeD": "ARS",
+            "codeE": "BOU",
+            "couleurD": "#e20520",
+            "couleurE": "#f42727",
+            "scoreD": 4,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "9'",
+                "joueur": "Kai Havertz",
+                "equipe": "Arsenal",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "32'",
+                "joueur": "James Hill",
+                "equipe": "AFC Bournemouth",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "52'",
+                "joueur": "Martin Ødegaard",
+                "equipe": "Arsenal",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "56'",
+                "joueur": "Bruno Guimarães",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "75'",
+                "joueur": "Martin Ødegaard",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-13",
+            "domicile": "Brighton & Hove Albion",
+            "exterieur": "Everton",
+            "codeD": "BHA",
+            "codeE": "EVE",
+            "couleurD": "#0606fa",
+            "couleurE": "#0606fa",
+            "scoreD": 2,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "21'",
+                "joueur": "Pascal Gross",
+                "equipe": "Brighton & Hove Albion",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "61'",
+                "joueur": "Charalambos Kostoulas",
+                "equipe": "Brighton & Hove Albion",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "72'",
+                "joueur": "Tyler Dibling",
+                "equipe": "Everton",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-13",
+            "domicile": "Sunderland",
+            "exterieur": "Nottingham Forest",
+            "codeD": "SUN",
+            "codeE": "NFO",
+            "couleurD": "#EB172B",
+            "couleurE": "#c8102e",
+            "scoreD": 2,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "4'",
+                "joueur": "Wilson Isidor",
+                "equipe": "Sunderland",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "45'+2'",
+                "joueur": "Dan Ndoye",
+                "equipe": "Nottingham Forest",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "52'",
+                "joueur": "Liam Delap",
+                "equipe": "Nottingham Forest",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "61'",
+                "joueur": "Luke O'Nien",
+                "equipe": "Sunderland",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-classement",
+      "type": "classement",
+      "comp": "eng.1",
+      "titre": "Le point sur le classement",
+      "puces": [
+        "Arsenal leader avec 34 points",
+        "6 points d avance pour les Gunners",
+        "Brighton affiche une différence de 17",
+        "Crystal Palace en difficulté"
+      ],
+      "voix": "Regardons le classement de la Premier League après 15 journées. Arsenal domine largement les débats avec 34 points. Les Gunners comptent déjà 6 points d avance sur Manchester City. Cette avance s explique par une solidité défensive remarquable avec seulement 12 buts encaissés. Derrière, Brighton & Hove Albion surprend tout le monde. Avec une différence de buts de 17, ils occupent la troisième place devant Liverpool et Brentford. Le milieu de tableau est extrêmement serré. Entre le troisième et le huitième, seulement 5 points séparent ces formations ambitieuses. Chelsea et Newcastle United restent en embuscade. La situation est bien plus préoccupante en bas de classement. Ipswich Town occupe la dix-huitième place avec 12 points. Manchester United traverse une période difficile avec seulement 11 points en 14 matchs. Enfin, Crystal Palace ferme la marche avec 8 points. La défense des Eagles est la plus perméable du championnat avec 35 buts concédés. Chaque point devient crucial pour éviter la relégation dans cette lutte acharnée pour le maintien.",
+      "source": "ESPN",
+      "donnees": {
+        "haut": [
+          {
+            "rang": 1,
+            "equipe": "Arsenal",
+            "code": "ARS",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 10,
+            "nuls": 4,
+            "defaites": 1,
+            "pour": 25,
+            "contre": 12,
+            "diff": 13,
+            "points": 34
+          },
+          {
+            "rang": 2,
+            "equipe": "Manchester City",
+            "code": "MNC",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 8,
+            "nuls": 4,
+            "defaites": 3,
+            "pour": 30,
+            "contre": 20,
+            "diff": 10,
+            "points": 28
+          },
+          {
+            "rang": 3,
+            "equipe": "Brighton & Hove Albion",
+            "code": "BHA",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 8,
+            "nuls": 3,
+            "defaites": 4,
+            "pour": 28,
+            "contre": 11,
+            "diff": 17,
+            "points": 27
+          },
+          {
+            "rang": 4,
+            "equipe": "Liverpool",
+            "code": "LIV",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 7,
+            "nuls": 5,
+            "defaites": 3,
+            "pour": 21,
+            "contre": 15,
+            "diff": 6,
+            "points": 26
+          },
+          {
+            "rang": 5,
+            "equipe": "Brentford",
+            "code": "BRE",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 6,
+            "nuls": 7,
+            "defaites": 2,
+            "pour": 28,
+            "contre": 13,
+            "diff": 15,
+            "points": 25
+          },
+          {
+            "rang": 6,
+            "equipe": "Leeds United",
+            "code": "LEE",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 6,
+            "nuls": 6,
+            "defaites": 3,
+            "pour": 19,
+            "contre": 12,
+            "diff": 7,
+            "points": 24
+          },
+          {
+            "rang": 7,
+            "equipe": "Chelsea",
+            "code": "CHE",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 7,
+            "nuls": 2,
+            "defaites": 6,
+            "pour": 30,
+            "contre": 27,
+            "diff": 3,
+            "points": 23
+          },
+          {
+            "rang": 8,
+            "equipe": "Newcastle United",
+            "code": "NEW",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 6,
+            "nuls": 4,
+            "defaites": 5,
+            "pour": 21,
+            "contre": 20,
+            "diff": 1,
+            "points": 22
+          }
+        ],
+        "bas": [
+          {
+            "rang": 18,
+            "equipe": "Ipswich Town",
+            "code": "IPS",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 3,
+            "nuls": 3,
+            "defaites": 9,
+            "pour": 18,
+            "contre": 31,
+            "diff": -13,
+            "points": 12
+          },
+          {
+            "rang": 19,
+            "equipe": "Manchester United",
+            "code": "MAN",
+            "couleur": null,
+            "joues": 14,
+            "victoires": 2,
+            "nuls": 5,
+            "defaites": 7,
+            "pour": 18,
+            "contre": 30,
+            "diff": -12,
+            "points": 11
+          },
+          {
+            "rang": 20,
+            "equipe": "Crystal Palace",
+            "code": "CRY",
+            "couleur": null,
+            "joues": 14,
+            "victoires": 2,
+            "nuls": 2,
+            "defaites": 10,
+            "pour": 18,
+            "contre": 35,
+            "diff": -17,
+            "points": 8
+          }
+        ],
+        "ecartLeaderSecond": 6
+      }
+    },
+    {
+      "id": "pl-histoire",
+      "type": "histoire",
+      "comp": "eng.1",
+      "titre": "Arsenal leader solide",
+      "puces": [
+        "Arsenal premier avec 34 points",
+        "Manchester City meilleure attaque",
+        "Brighton meilleure défense"
+      ],
+      "voix": "Revenons sur la dynamique actuelle de la Premier League. Selon Foot Mercato, Arsenal a su rebondir de manière spectaculaire après une période délicate. Les Gunners ont retrouvé leur efficacité offensive pour s'imposer largement. Cette victoire est capitale pour maintenir leur position de leader au classement. Avec 34 points en 15 rencontres, Arsenal affiche une solidité impressionnante. Ils comptent 10 succès et seulement une défaite jusqu'ici. Derrière, la concurrence reste intense. Manchester City occupe la deuxième place avec 28 points. Les Citizens ont marqué 30 buts, ce qui en fait la meilleure attaque du championnat. Cependant, ils ont concédé 20 buts, un total plus élevé que leurs rivaux directs. Brighton & Hove Albion crée la surprise en se hissant à la troisième place avec 27 points. Leur défense est la plus hermétique avec seulement 11 buts encaissés en 15 matchs. Cette rigueur défensive explique leur ascension fulgurante. L'écart entre ces trois formations montre une lutte acharnée pour le sommet. Arsenal garde une avance de 6 points sur Manchester City. La saison est encore longue et chaque point compte pour ces prétendants au titre. La régularité sera le facteur décisif pour les semaines à venir.",
+      "source": "AS (Liga), Foot Mercato",
+      "donnees": {
+        "classement": [
+          {
+            "rang": 1,
+            "equipe": "Arsenal",
+            "code": "ARS",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 10,
+            "nuls": 4,
+            "defaites": 1,
+            "pour": 25,
+            "contre": 12,
+            "diff": 13,
+            "points": 34
+          },
+          {
+            "rang": 2,
+            "equipe": "Manchester City",
+            "code": "MNC",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 8,
+            "nuls": 4,
+            "defaites": 3,
+            "pour": 30,
+            "contre": 20,
+            "diff": 10,
+            "points": 28
+          },
+          {
+            "rang": 3,
+            "equipe": "Brighton & Hove Albion",
+            "code": "BHA",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 8,
+            "nuls": 3,
+            "defaites": 4,
+            "pour": 28,
+            "contre": 11,
+            "diff": 17,
+            "points": 27
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiffres",
+      "type": "chiffres",
+      "titre": "Analyse statistique des championnats",
+      "puces": [
+        "32 buts en Liga contre 23 en Premier League",
+        "Barcelona frappe fort avec 68 buts",
+        "Brighton & Hove Albion solide avec 11 buts",
+        "Málaga 0-6 Barcelona, plus gros écart"
+      ],
+      "voix": "Analysons les chiffres de cette semaine européenne. En Liga, les filets ont tremblé 32 fois en 8 matchs. Le spectacle a été total avec une victoire écrasante de Barcelona sur Málaga par 6 buts d écart. Barcelona domine offensivement avec 68 buts inscrits, tandis que Real Madrid reste la référence défensive avec seulement 14 buts concédés. De l autre côté de la Manche, la Premier League affiche une dynamique différente. Sur 7 rencontres, 23 buts ont été marqués. Le plus gros écart est de 3 buts lors du succès de Newcastle United face à Ipswich Town. Manchester City confirme son statut de meilleure attaque avec 30 buts. Brighton & Hove Albion surprend tout le monde avec la meilleure défense du championnat, totalisant 11 buts encaissés. Si la Liga propose un jeu plus ouvert avec une moyenne de buts supérieure, la Premier League se distingue par une solidité défensive remarquable chez Brighton & Hove Albion.",
+      "source": "ESPN",
+      "donnees": {
+        "liga": {
+          "competition": "Liga",
+          "butsSemaine": 32,
+          "matchs": 8,
+          "plusGrosScore": {
+            "match": "Málaga 0-6 Barcelona",
+            "ecart": 6
+          },
+          "meilleureAttaque": {
+            "equipe": "Barcelona",
+            "buts": 68
+          },
+          "meilleureDefense": {
+            "equipe": "Real Madrid",
+            "buts": 14
+          }
+        },
+        "premierLeague": {
+          "competition": "Premier League",
+          "butsSemaine": 23,
+          "matchs": 7,
+          "plusGrosScore": {
+            "match": "Ipswich Town 0-3 Newcastle United",
+            "ecart": 3
+          },
+          "meilleureAttaque": {
+            "equipe": "Manchester City",
+            "buts": 30
+          },
+          "meilleureDefense": {
+            "equipe": "Brighton & Hove Albion",
+            "buts": 11
+          }
+        }
+      }
+    },
+    {
+      "id": "buteurs",
+      "type": "buteurs",
+      "titre": "Les meilleurs buteurs de la semaine",
+      "puces": [
+        "Ratkov et Martinez : 3 buts chacun",
+        "Vargas, Lopez et Jesus : 2 buts",
+        "Fernandez-Pardo : 2 buts en Angleterre"
+      ],
+      "voix": "La semaine a été marquée par une efficacité offensive redoutable. En Liga, Petar Ratkov avec Levante et Toni Martinez sous les couleurs d Alaves ont dominé les débats en inscrivant chacun 3 buts. Cette performance souligne la capacité de ces joueurs à faire basculer les rencontres. Juste derrière, Ruben Vargas pour Sevilla, ainsi que Fermin Lopez et Gabriel Jesus avec le Barcelona, ont chacun trouvé le chemin des filets à 2 reprises. Le niveau technique reste élevé dans ce championnat. De l autre côté de la Manche, en Premier League, Matias Fernandez-Pardo s est distingué avec Newcastle United en marquant 2 buts. Cette efficacité individuelle témoigne de la qualité actuelle des attaquants dans ces deux championnats majeurs.",
+      "source": "ESPN",
+      "donnees": {
+        "buteurs": [
+          {
+            "joueur": "Petar Ratkov",
+            "equipe": "Levante",
+            "competition": "Liga",
+            "buts": 3
+          },
+          {
+            "joueur": "Toni Martínez",
+            "equipe": "Alavés",
+            "competition": "Liga",
+            "buts": 3
+          },
+          {
+            "joueur": "Rubén Vargas",
+            "equipe": "Sevilla",
+            "competition": "Liga",
+            "buts": 2
+          },
+          {
+            "joueur": "Fermín López",
+            "equipe": "Barcelona",
+            "competition": "Liga",
+            "buts": 2
+          },
+          {
+            "joueur": "Gabriel Jesus",
+            "equipe": "Barcelona",
+            "competition": "Liga",
+            "buts": 2
+          },
+          {
+            "joueur": "Matias Fernandez-Pardo",
+            "equipe": "Newcastle United",
+            "competition": "Premier League",
+            "buts": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "liga-agenda",
+      "type": "agenda",
+      "comp": "esp.1",
+      "titre": "Les affiches de la Liga",
+      "puces": [
+        "Barcelona reçoit la Real Sociedad samedi",
+        "Real Madrid en déplacement au Deportivo",
+        "Atlético Madrid face au Celta Vigo"
+      ],
+      "voix": "La Liga nous offre une semaine intense. Le leader Barcelona, impressionnant avec 48 points, reçoit la Real Sociedad samedi à 20h GMT pour confirmer sa domination. Le Real Madrid, deuxième au classement, se déplace chez le Deportivo dimanche à 20h GMT. Ces deux géants cherchent à creuser l'écart en tête. De son côté, l'Atlético Madrid, troisième, se rendra sur la pelouse du Celta Vigo dimanche à 15h15 GMT. Ce choc est crucial pour les hommes de Diego Simeone afin de rester au contact du podium. La lutte pour les places européennes s'annonce passionnante cette semaine en Espagne.",
+      "source": "ESPN",
+      "donnees": {
+        "affiches": [
+          {
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "20h00",
+            "domicile": "Espanyol",
+            "exterieur": "Celta Vigo",
+            "codeD": "ESP",
+            "codeE": "CEL",
+            "couleurD": "#3366CC",
+            "couleurE": "#6cace4"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "13h00",
+            "domicile": "Sevilla",
+            "exterieur": "Racing Santander",
+            "codeD": "SEV",
+            "codeE": "RAC",
+            "couleurD": "#ffffff",
+            "couleurE": "#ffffff"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "15h15",
+            "domicile": "Valencia",
+            "exterieur": "Espanyol",
+            "codeD": "VAL",
+            "codeE": "ESP",
+            "couleurD": "#ffffff",
+            "couleurE": "#3366CC"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "17h30",
+            "domicile": "Osasuna",
+            "exterieur": "Villarreal",
+            "codeD": "OSA",
+            "codeE": "VIL",
+            "couleurD": "#cd0000",
+            "couleurE": "#ffff00"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "20h00",
+            "domicile": "Barcelona",
+            "exterieur": "Real Sociedad",
+            "codeD": "BAR",
+            "codeE": "RSO",
+            "couleurD": "#990000",
+            "couleurE": "#3366CC"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "13h00",
+            "domicile": "Rayo Vallecano",
+            "exterieur": "Málaga",
+            "codeD": "RAY",
+            "codeE": "MCF",
+            "couleurD": "#ffffff",
+            "couleurE": "#b9e8f0"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "15h15",
+            "domicile": "Celta Vigo",
+            "exterieur": "Atlético Madrid",
+            "codeD": "CEL",
+            "codeE": "ATM",
+            "couleurD": "#6cace4",
+            "couleurE": "#ca3624"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "17h30",
+            "domicile": "Alavés",
+            "exterieur": "Elche",
+            "codeD": "ALA",
+            "codeE": "ELC",
+            "couleurD": "#0000ff",
+            "couleurE": "#288A00"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "17h30",
+            "domicile": "Getafe",
+            "exterieur": "Levante",
+            "codeD": "GET",
+            "codeE": "LEV",
+            "couleurD": "#0000ff",
+            "couleurE": "#C8142F"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "20h00",
+            "domicile": "Deportivo",
+            "exterieur": "Real Madrid",
+            "codeD": "DEP",
+            "codeE": "RMA",
+            "couleurD": "#3366CC",
+            "couleurE": "#ffffff"
+          }
+        ],
+        "haut": [
+          {
+            "rang": 1,
+            "equipe": "Barcelona",
+            "code": "BAR",
+            "couleur": null,
+            "joues": 17,
+            "victoires": 16,
+            "nuls": 0,
+            "defaites": 1,
+            "pour": 68,
+            "contre": 18,
+            "diff": 50,
+            "points": 48
+          },
+          {
+            "rang": 2,
+            "equipe": "Real Madrid",
+            "code": "RMA",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 12,
+            "nuls": 1,
+            "defaites": 3,
+            "pour": 39,
+            "contre": 14,
+            "diff": 25,
+            "points": 37
+          },
+          {
+            "rang": 3,
+            "equipe": "Atlético Madrid",
+            "code": "ATM",
+            "couleur": null,
+            "joues": 17,
+            "victoires": 11,
+            "nuls": 2,
+            "defaites": 4,
+            "pour": 37,
+            "contre": 22,
+            "diff": 15,
+            "points": 35
+          },
+          {
+            "rang": 4,
+            "equipe": "Real Betis",
+            "code": "BET",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 9,
+            "nuls": 4,
+            "defaites": 3,
+            "pour": 28,
+            "contre": 23,
+            "diff": 5,
+            "points": 31
+          },
+          {
+            "rang": 5,
+            "equipe": "Sevilla",
+            "code": "SEV",
+            "couleur": null,
+            "joues": 16,
+            "victoires": 7,
+            "nuls": 5,
+            "defaites": 4,
+            "pour": 28,
+            "contre": 23,
+            "diff": 5,
+            "points": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-agenda",
+      "type": "agenda",
+      "comp": "eng.1",
+      "titre": "Chocs au sommet en Premier League",
+      "puces": [
+        "Arsenal reçoit Manchester United dimanche",
+        "Liverpool affronte Tottenham samedi",
+        "Manchester City accueille Hull City",
+        "Le leader Arsenal compte 34 points"
+      ],
+      "voix": "Place maintenant à la Premier League. Le week-end prochain promet des chocs majeurs dans la course au titre. Samedi à 17h30 GMT, Liverpool accueille Tottenham Hotspur. Les Reds cherchent à consolider leur place dans le top 4. Le sommet de cette journée se déroule dimanche à 16h30 GMT. Le leader Arsenal reçoit Manchester United. Avec 34 points, les Gunners visent une nouvelle victoire pour maintenir leur avance sur Manchester City. Les Citizens joueront samedi à 15h00 GMT face à Hull City. Cette affiche est capitale pour Manchester City, actuellement deuxième avec 28 points, afin de rester au contact du sommet du classement.",
+      "source": "ESPN",
+      "donnees": {
+        "affiches": [
+          {
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "20h00",
+            "domicile": "Hull City",
+            "exterieur": "Tottenham Hotspur",
+            "codeD": "HUL",
+            "codeE": "TOT",
+            "couleurD": "#f28800",
+            "couleurE": "#ffffff"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "12h30",
+            "domicile": "Brentford",
+            "exterieur": "Newcastle United",
+            "codeD": "BRE",
+            "codeE": "NEW",
+            "couleurD": "#f42727",
+            "couleurE": "#000000"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "15h00",
+            "domicile": "AFC Bournemouth",
+            "exterieur": "Coventry City",
+            "codeD": "BOU",
+            "codeE": "COV",
+            "couleurD": "#f42727",
+            "couleurE": "#87cced"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "15h00",
+            "domicile": "Leeds United",
+            "exterieur": "Fulham",
+            "codeD": "LEE",
+            "codeE": "FUL",
+            "couleurD": "#ffffff",
+            "couleurE": "#ffffff"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "15h00",
+            "domicile": "Manchester City",
+            "exterieur": "Hull City",
+            "codeD": "MNC",
+            "codeE": "HUL",
+            "couleurD": "#99c5ea",
+            "couleurE": "#f28800"
+          },
+          {
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "17h30",
+            "domicile": "Liverpool",
+            "exterieur": "Tottenham Hotspur",
+            "codeD": "LIV",
+            "codeE": "TOT",
+            "couleurD": "#d11317",
+            "couleurE": "#ffffff"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "14h00",
+            "domicile": "Brighton & Hove Albion",
+            "exterieur": "Ipswich Town",
+            "codeD": "BHA",
+            "codeE": "IPS",
+            "couleurD": "#0606fa",
+            "couleurE": "#0000fa"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "14h00",
+            "domicile": "Nottingham Forest",
+            "exterieur": "Everton",
+            "codeD": "NFO",
+            "codeE": "EVE",
+            "couleurD": "#c8102e",
+            "couleurE": "#0606fa"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "14h00",
+            "domicile": "Sunderland",
+            "exterieur": "Crystal Palace",
+            "codeD": "SUN",
+            "codeE": "CRY",
+            "couleurD": "#EB172B",
+            "couleurE": "#0202fb"
+          },
+          {
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "16h30",
+            "domicile": "Arsenal",
+            "exterieur": "Manchester United",
+            "codeD": "ARS",
+            "codeE": "MAN",
+            "couleurD": "#e20520",
+            "couleurE": "#da020e"
+          }
+        ],
+        "haut": [
+          {
+            "rang": 1,
+            "equipe": "Arsenal",
+            "code": "ARS",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 10,
+            "nuls": 4,
+            "defaites": 1,
+            "pour": 25,
+            "contre": 12,
+            "diff": 13,
+            "points": 34
+          },
+          {
+            "rang": 2,
+            "equipe": "Manchester City",
+            "code": "MNC",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 8,
+            "nuls": 4,
+            "defaites": 3,
+            "pour": 30,
+            "contre": 20,
+            "diff": 10,
+            "points": 28
+          },
+          {
+            "rang": 3,
+            "equipe": "Brighton & Hove Albion",
+            "code": "BHA",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 8,
+            "nuls": 3,
+            "defaites": 4,
+            "pour": 28,
+            "contre": 11,
+            "diff": 17,
+            "points": 27
+          },
+          {
+            "rang": 4,
+            "equipe": "Liverpool",
+            "code": "LIV",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 7,
+            "nuls": 5,
+            "defaites": 3,
+            "pour": 21,
+            "contre": 15,
+            "diff": 6,
+            "points": 26
+          },
+          {
+            "rang": 5,
+            "equipe": "Brentford",
+            "code": "BRE",
+            "couleur": null,
+            "joues": 15,
+            "victoires": 6,
+            "nuls": 7,
+            "defaites": 2,
+            "pour": 28,
+            "contre": 13,
+            "diff": 15,
+            "points": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Le point sur les leaders",
+      "puces": [
+        "Arsenal domine la Premier League",
+        "Barcelona en tête de la Liga"
+      ],
+      "voix": "Cette semaine confirme une hiérarchie claire en Europe. Arsenal domine la Premier League tandis que Barcelona reste le patron incontesté en Liga. Ces deux leaders démontrent une régularité impressionnante qui leur permet de distancer leurs poursuivants directs. La course aux titres devient passionnante et chaque point compte désormais pour ces formations de premier plan. Abonnez-vous à Coup d'Envoi pour ne rien manquer de notre couverture du prochain grand tour. Nous serons là pour décrypter les enjeux majeurs des rencontres à venir. Je vous souhaite à toutes et à tous une excellente semaine de football.",
+      "source": "ESPN",
+      "donnees": {
+        "leaderLiga": "Barcelona",
+        "leaderPL": "Arsenal"
+      }
+    }
+  ],
+  "donneesBrutes": {
+    "liga": {
+      "resultats": [
+        {
+          "jour": "lundi",
+          "date": "2026-12-07",
+          "domicile": "Sevilla",
+          "exterieur": "Málaga",
+          "codeD": "SEV",
+          "codeE": "MCF",
+          "couleurD": "#ffffff",
+          "couleurE": "#b9e8f0",
+          "scoreD": 6,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "8'",
+              "joueur": "Rubén Vargas",
+              "equipe": "Sevilla",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "13'",
+              "joueur": "Enrique Salas",
+              "equipe": "Málaga",
+              "penalty": false,
+              "csc": true
+            },
+            {
+              "minute": "30'",
+              "joueur": "Gabriel Suazo",
+              "equipe": "Sevilla",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "50'",
+              "joueur": "Youssouf Fofana",
+              "equipe": "Sevilla",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "68'",
+              "joueur": "Rubén Vargas",
+              "equipe": "Sevilla",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "81'",
+              "joueur": "Peque",
+              "equipe": "Sevilla",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "85'",
+              "joueur": "Isaac Romero",
+              "equipe": "Sevilla",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Rayo Vallecano",
+          "exterieur": "Athletic Club",
+          "codeD": "RAY",
+          "codeE": "ATH",
+          "couleurD": "#ffffff",
+          "couleurE": "#C8142F",
+          "scoreD": 0,
+          "scoreE": 5,
+          "buts": [
+            {
+              "minute": "37'",
+              "joueur": "Beñat Gerenabarrena",
+              "equipe": "Athletic Club",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+2'",
+              "joueur": "Oihan Sancet",
+              "equipe": "Athletic Club",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "64'",
+              "joueur": "Iñigo Ruiz de Galarreta",
+              "equipe": "Athletic Club",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "73'",
+              "joueur": "Aymeric Laporte",
+              "equipe": "Athletic Club",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+2'",
+              "joueur": "Álex Berenguer",
+              "equipe": "Athletic Club",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "vendredi",
+          "date": "2026-12-11",
+          "domicile": "Elche",
+          "exterieur": "Sevilla",
+          "codeD": "ELC",
+          "codeE": "SEV",
+          "couleurD": "#288A00",
+          "couleurE": "#ffffff",
+          "scoreD": 0,
+          "scoreE": 0,
+          "buts": [],
+          "rouges": []
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Levante",
+          "exterieur": "Alavés",
+          "codeD": "LEV",
+          "codeE": "ALA",
+          "couleurD": "#C8142F",
+          "couleurE": "#0000ff",
+          "scoreD": 3,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "5'",
+              "joueur": "Petar Ratkov",
+              "equipe": "Levante",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "18'",
+              "joueur": "Petar Ratkov",
+              "equipe": "Levante",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "51'",
+              "joueur": "Petar Ratkov",
+              "equipe": "Levante",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "56'",
+              "joueur": "Toni Martínez",
+              "equipe": "Alavés",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "64'",
+              "joueur": "Toni Martínez",
+              "equipe": "Alavés",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "90'+12'",
+              "joueur": "Toni Martínez",
+              "equipe": "Alavés",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "90'+3'",
+              "joueur": "Antonio Sivera",
+              "equipe": "Alavés"
+            }
+          ]
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Villarreal",
+          "exterieur": "Rayo Vallecano",
+          "codeD": "VIL",
+          "codeE": "RAY",
+          "couleurD": "#ffff00",
+          "couleurE": "#ffffff",
+          "scoreD": 2,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "18'",
+              "joueur": "Nicolas Pépé",
+              "equipe": "Villarreal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+1'",
+              "joueur": "Pape Gueye",
+              "equipe": "Villarreal",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "81'",
+              "joueur": "Pedro Díaz",
+              "equipe": "Rayo Vallecano"
+            }
+          ]
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Málaga",
+          "exterieur": "Barcelona",
+          "codeD": "MCF",
+          "codeE": "BAR",
+          "couleurD": "#b9e8f0",
+          "couleurE": "#990000",
+          "scoreD": 0,
+          "scoreE": 6,
+          "buts": [
+            {
+              "minute": "15'",
+              "joueur": "Fermín López",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "33'",
+              "joueur": "Fermín López",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+4'",
+              "joueur": "Raphinha",
+              "equipe": "Barcelona",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "76'",
+              "joueur": "Gabriel Jesus",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "80'",
+              "joueur": "Gabriel Jesus",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "85'",
+              "joueur": "Karim Adeyemi",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Real Betis",
+          "exterieur": "Racing Santander",
+          "codeD": "BET",
+          "codeE": "RAC",
+          "couleurD": "#288A00",
+          "couleurE": "#ffffff",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "30'",
+              "joueur": "Yassir Zabiri",
+              "equipe": "Racing Santander",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "66'",
+              "joueur": "Isco",
+              "equipe": "Real Betis",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Atlético Madrid",
+          "exterieur": "Valencia",
+          "codeD": "ATM",
+          "codeE": "VAL",
+          "couleurD": "#ca3624",
+          "couleurE": "#ffffff",
+          "scoreD": 2,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "18'",
+              "joueur": "Copete",
+              "equipe": "Atlético Madrid",
+              "penalty": false,
+              "csc": true
+            },
+            {
+              "minute": "29'",
+              "joueur": "Umar Sadiq",
+              "equipe": "Valencia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "34'",
+              "joueur": "Alejandro Grimaldo",
+              "equipe": "Atlético Madrid",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "44'",
+              "joueur": "Arnaut Danjuma",
+              "equipe": "Valencia",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "87'",
+              "joueur": "Hugo Duro",
+              "equipe": "Valencia"
+            }
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "code": "BAR",
+          "couleur": null,
+          "joues": 17,
+          "victoires": 16,
+          "nuls": 0,
+          "defaites": 1,
+          "pour": 68,
+          "contre": 18,
+          "diff": 50,
+          "points": 48
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "code": "RMA",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 12,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 39,
+          "contre": 14,
+          "diff": 25,
+          "points": 37
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "code": "ATM",
+          "couleur": null,
+          "joues": 17,
+          "victoires": 11,
+          "nuls": 2,
+          "defaites": 4,
+          "pour": 37,
+          "contre": 22,
+          "diff": 15,
+          "points": 35
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "code": "BET",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 9,
+          "nuls": 4,
+          "defaites": 3,
+          "pour": 28,
+          "contre": 23,
+          "diff": 5,
+          "points": 31
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "code": "SEV",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 7,
+          "nuls": 5,
+          "defaites": 4,
+          "pour": 28,
+          "contre": 23,
+          "diff": 5,
+          "points": 26
+        },
+        {
+          "rang": 6,
+          "equipe": "Villarreal",
+          "code": "VIL",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 7,
+          "nuls": 3,
+          "defaites": 6,
+          "pour": 26,
+          "contre": 20,
+          "diff": 6,
+          "points": 24
+        },
+        {
+          "rang": 7,
+          "equipe": "Athletic Club",
+          "code": "ATH",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 6,
+          "nuls": 5,
+          "defaites": 4,
+          "pour": 25,
+          "contre": 16,
+          "diff": 9,
+          "points": 23
+        },
+        {
+          "rang": 8,
+          "equipe": "Real Sociedad",
+          "code": "RSO",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 7,
+          "nuls": 1,
+          "defaites": 8,
+          "pour": 26,
+          "contre": 34,
+          "diff": -8,
+          "points": 22
+        },
+        {
+          "rang": 9,
+          "equipe": "Alavés",
+          "code": "ALA",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 5,
+          "nuls": 6,
+          "defaites": 5,
+          "pour": 25,
+          "contre": 24,
+          "diff": 1,
+          "points": 21
+        },
+        {
+          "rang": 10,
+          "equipe": "Racing Santander",
+          "code": "RAC",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 6,
+          "nuls": 3,
+          "defaites": 7,
+          "pour": 25,
+          "contre": 36,
+          "diff": -11,
+          "points": 21
+        },
+        {
+          "rang": 11,
+          "equipe": "Osasuna",
+          "code": "OSA",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 5,
+          "nuls": 4,
+          "defaites": 6,
+          "pour": 16,
+          "contre": 24,
+          "diff": -8,
+          "points": 19
+        },
+        {
+          "rang": 12,
+          "equipe": "Deportivo",
+          "code": "DEP",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 4,
+          "nuls": 6,
+          "defaites": 5,
+          "pour": 19,
+          "contre": 23,
+          "diff": -4,
+          "points": 18
+        },
+        {
+          "rang": 13,
+          "equipe": "Rayo Vallecano",
+          "code": "RAY",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 5,
+          "nuls": 3,
+          "defaites": 8,
+          "pour": 18,
+          "contre": 30,
+          "diff": -12,
+          "points": 18
+        },
+        {
+          "rang": 14,
+          "equipe": "Espanyol",
+          "code": "ESP",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 4,
+          "nuls": 5,
+          "defaites": 6,
+          "pour": 16,
+          "contre": 16,
+          "diff": 0,
+          "points": 17
+        },
+        {
+          "rang": 15,
+          "equipe": "Valencia",
+          "code": "VAL",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 4,
+          "nuls": 5,
+          "defaites": 7,
+          "pour": 15,
+          "contre": 23,
+          "diff": -8,
+          "points": 17
+        },
+        {
+          "rang": 16,
+          "equipe": "Celta Vigo",
+          "code": "CEL",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 2,
+          "nuls": 7,
+          "defaites": 6,
+          "pour": 13,
+          "contre": 18,
+          "diff": -5,
+          "points": 13
+        },
+        {
+          "rang": 17,
+          "equipe": "Levante",
+          "code": "LEV",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 2,
+          "nuls": 7,
+          "defaites": 7,
+          "pour": 22,
+          "contre": 30,
+          "diff": -8,
+          "points": 13
+        },
+        {
+          "rang": 18,
+          "equipe": "Getafe",
+          "code": "GET",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 3,
+          "nuls": 4,
+          "defaites": 8,
+          "pour": 8,
+          "contre": 24,
+          "diff": -16,
+          "points": 13
+        },
+        {
+          "rang": 19,
+          "equipe": "Elche",
+          "code": "ELC",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 2,
+          "nuls": 6,
+          "defaites": 8,
+          "pour": 17,
+          "contre": 26,
+          "diff": -9,
+          "points": 12
+        },
+        {
+          "rang": 20,
+          "equipe": "Málaga",
+          "code": "MCF",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 0,
+          "nuls": 5,
+          "defaites": 11,
+          "pour": 13,
+          "contre": 40,
+          "diff": -27,
+          "points": 5
+        }
+      ],
+      "affiches": [
+        {
+          "jour": "lundi",
+          "date": "2026-12-14",
+          "heureGMT": "20h00",
+          "domicile": "Espanyol",
+          "exterieur": "Celta Vigo",
+          "codeD": "ESP",
+          "codeE": "CEL",
+          "couleurD": "#3366CC",
+          "couleurE": "#6cace4"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "13h00",
+          "domicile": "Sevilla",
+          "exterieur": "Racing Santander",
+          "codeD": "SEV",
+          "codeE": "RAC",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffffff"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "15h15",
+          "domicile": "Valencia",
+          "exterieur": "Espanyol",
+          "codeD": "VAL",
+          "codeE": "ESP",
+          "couleurD": "#ffffff",
+          "couleurE": "#3366CC"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h30",
+          "domicile": "Osasuna",
+          "exterieur": "Villarreal",
+          "codeD": "OSA",
+          "codeE": "VIL",
+          "couleurD": "#cd0000",
+          "couleurE": "#ffff00"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "20h00",
+          "domicile": "Barcelona",
+          "exterieur": "Real Sociedad",
+          "codeD": "BAR",
+          "codeE": "RSO",
+          "couleurD": "#990000",
+          "couleurE": "#3366CC"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "13h00",
+          "domicile": "Rayo Vallecano",
+          "exterieur": "Málaga",
+          "codeD": "RAY",
+          "codeE": "MCF",
+          "couleurD": "#ffffff",
+          "couleurE": "#b9e8f0"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "15h15",
+          "domicile": "Celta Vigo",
+          "exterieur": "Atlético Madrid",
+          "codeD": "CEL",
+          "codeE": "ATM",
+          "couleurD": "#6cace4",
+          "couleurE": "#ca3624"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "17h30",
+          "domicile": "Alavés",
+          "exterieur": "Elche",
+          "codeD": "ALA",
+          "codeE": "ELC",
+          "couleurD": "#0000ff",
+          "couleurE": "#288A00"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "17h30",
+          "domicile": "Getafe",
+          "exterieur": "Levante",
+          "codeD": "GET",
+          "codeE": "LEV",
+          "couleurD": "#0000ff",
+          "couleurE": "#C8142F"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "20h00",
+          "domicile": "Deportivo",
+          "exterieur": "Real Madrid",
+          "codeD": "DEP",
+          "codeE": "RMA",
+          "couleurD": "#3366CC",
+          "couleurE": "#ffffff"
+        }
+      ]
+    },
+    "premierLeague": {
+      "resultats": [
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Fulham",
+          "exterieur": "Brentford",
+          "codeD": "FUL",
+          "codeE": "BRE",
+          "couleurD": "#ffffff",
+          "couleurE": "#f42727",
+          "scoreD": 0,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "5'",
+              "joueur": "Jaidon Anthony",
+              "equipe": "Brentford",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "12'",
+              "joueur": "Keane Lewis-Potter",
+              "equipe": "Brentford",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Ipswich Town",
+          "exterieur": "Newcastle United",
+          "codeD": "IPS",
+          "codeE": "NEW",
+          "couleurD": "#0000fa",
+          "couleurE": "#000000",
+          "scoreD": 0,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "1'",
+              "joueur": "Matias Fernandez-Pardo",
+              "equipe": "Newcastle United",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "7'",
+              "joueur": "Matias Fernandez-Pardo",
+              "equipe": "Newcastle United",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "9'",
+              "joueur": "Dara O'Shea",
+              "equipe": "Newcastle United",
+              "penalty": false,
+              "csc": true
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Liverpool",
+          "exterieur": "Leeds United",
+          "codeD": "LIV",
+          "codeE": "LEE",
+          "couleurD": "#d11317",
+          "couleurE": "#ffffff",
+          "scoreD": 0,
+          "scoreE": 0,
+          "buts": [],
+          "rouges": []
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Manchester City",
+          "exterieur": "Chelsea",
+          "codeD": "MNC",
+          "codeE": "CHE",
+          "couleurD": "#99c5ea",
+          "couleurE": "#144992",
+          "scoreD": 3,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "20'",
+              "joueur": "Levi Colwill",
+              "equipe": "Chelsea",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "52'",
+              "joueur": "Erling Haaland",
+              "equipe": "Manchester City",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "62'",
+              "joueur": "Iliman Ndiaye",
+              "equipe": "Manchester City",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "74'",
+              "joueur": "Morgan Rogers",
+              "equipe": "Chelsea",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "78'",
+              "joueur": "Cole Palmer",
+              "equipe": "Chelsea",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "84'",
+              "joueur": "Levi Colwill",
+              "equipe": "Manchester City",
+              "penalty": false,
+              "csc": true
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Arsenal",
+          "exterieur": "AFC Bournemouth",
+          "codeD": "ARS",
+          "codeE": "BOU",
+          "couleurD": "#e20520",
+          "couleurE": "#f42727",
+          "scoreD": 4,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "9'",
+              "joueur": "Kai Havertz",
+              "equipe": "Arsenal",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "32'",
+              "joueur": "James Hill",
+              "equipe": "AFC Bournemouth",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "52'",
+              "joueur": "Martin Ødegaard",
+              "equipe": "Arsenal",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "56'",
+              "joueur": "Bruno Guimarães",
+              "equipe": "Arsenal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "75'",
+              "joueur": "Martin Ødegaard",
+              "equipe": "Arsenal",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Brighton & Hove Albion",
+          "exterieur": "Everton",
+          "codeD": "BHA",
+          "codeE": "EVE",
+          "couleurD": "#0606fa",
+          "couleurE": "#0606fa",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "21'",
+              "joueur": "Pascal Gross",
+              "equipe": "Brighton & Hove Albion",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "61'",
+              "joueur": "Charalambos Kostoulas",
+              "equipe": "Brighton & Hove Albion",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "72'",
+              "joueur": "Tyler Dibling",
+              "equipe": "Everton",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Sunderland",
+          "exterieur": "Nottingham Forest",
+          "codeD": "SUN",
+          "codeE": "NFO",
+          "couleurD": "#EB172B",
+          "couleurE": "#c8102e",
+          "scoreD": 2,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "4'",
+              "joueur": "Wilson Isidor",
+              "equipe": "Sunderland",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+2'",
+              "joueur": "Dan Ndoye",
+              "equipe": "Nottingham Forest",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "52'",
+              "joueur": "Liam Delap",
+              "equipe": "Nottingham Forest",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "61'",
+              "joueur": "Luke O'Nien",
+              "equipe": "Sunderland",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "code": "ARS",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 10,
+          "nuls": 4,
+          "defaites": 1,
+          "pour": 25,
+          "contre": 12,
+          "diff": 13,
+          "points": 34
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "code": "MNC",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 8,
+          "nuls": 4,
+          "defaites": 3,
+          "pour": 30,
+          "contre": 20,
+          "diff": 10,
+          "points": 28
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "code": "BHA",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 8,
+          "nuls": 3,
+          "defaites": 4,
+          "pour": 28,
+          "contre": 11,
+          "diff": 17,
+          "points": 27
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "code": "LIV",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 7,
+          "nuls": 5,
+          "defaites": 3,
+          "pour": 21,
+          "contre": 15,
+          "diff": 6,
+          "points": 26
+        },
+        {
+          "rang": 5,
+          "equipe": "Brentford",
+          "code": "BRE",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 6,
+          "nuls": 7,
+          "defaites": 2,
+          "pour": 28,
+          "contre": 13,
+          "diff": 15,
+          "points": 25
+        },
+        {
+          "rang": 6,
+          "equipe": "Leeds United",
+          "code": "LEE",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 6,
+          "nuls": 6,
+          "defaites": 3,
+          "pour": 19,
+          "contre": 12,
+          "diff": 7,
+          "points": 24
+        },
+        {
+          "rang": 7,
+          "equipe": "Chelsea",
+          "code": "CHE",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 7,
+          "nuls": 2,
+          "defaites": 6,
+          "pour": 30,
+          "contre": 27,
+          "diff": 3,
+          "points": 23
+        },
+        {
+          "rang": 8,
+          "equipe": "Newcastle United",
+          "code": "NEW",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 6,
+          "nuls": 4,
+          "defaites": 5,
+          "pour": 21,
+          "contre": 20,
+          "diff": 1,
+          "points": 22
+        },
+        {
+          "rang": 9,
+          "equipe": "AFC Bournemouth",
+          "code": "BOU",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 6,
+          "nuls": 4,
+          "defaites": 5,
+          "pour": 21,
+          "contre": 21,
+          "diff": 0,
+          "points": 22
+        },
+        {
+          "rang": 10,
+          "equipe": "Hull City",
+          "code": "HUL",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 5,
+          "nuls": 6,
+          "defaites": 3,
+          "pour": 19,
+          "contre": 14,
+          "diff": 5,
+          "points": 21
+        },
+        {
+          "rang": 11,
+          "equipe": "Tottenham Hotspur",
+          "code": "TOT",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 5,
+          "nuls": 5,
+          "defaites": 4,
+          "pour": 16,
+          "contre": 13,
+          "diff": 3,
+          "points": 20
+        },
+        {
+          "rang": 12,
+          "equipe": "Aston Villa",
+          "code": "AVL",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 4,
+          "nuls": 7,
+          "defaites": 3,
+          "pour": 21,
+          "contre": 23,
+          "diff": -2,
+          "points": 19
+        },
+        {
+          "rang": 13,
+          "equipe": "Everton",
+          "code": "EVE",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 4,
+          "nuls": 6,
+          "defaites": 5,
+          "pour": 17,
+          "contre": 21,
+          "diff": -4,
+          "points": 18
+        },
+        {
+          "rang": 14,
+          "equipe": "Nottingham Forest",
+          "code": "NFO",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 3,
+          "nuls": 6,
+          "defaites": 6,
+          "pour": 15,
+          "contre": 20,
+          "diff": -5,
+          "points": 15
+        },
+        {
+          "rang": 15,
+          "equipe": "Coventry City",
+          "code": "COV",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 5,
+          "nuls": 0,
+          "defaites": 9,
+          "pour": 16,
+          "contre": 27,
+          "diff": -11,
+          "points": 15
+        },
+        {
+          "rang": 16,
+          "equipe": "Fulham",
+          "code": "FUL",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 2,
+          "nuls": 7,
+          "defaites": 6,
+          "pour": 15,
+          "contre": 20,
+          "diff": -5,
+          "points": 13
+        },
+        {
+          "rang": 17,
+          "equipe": "Sunderland",
+          "code": "SUN",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 3,
+          "nuls": 4,
+          "defaites": 8,
+          "pour": 12,
+          "contre": 23,
+          "diff": -11,
+          "points": 13
+        },
+        {
+          "rang": 18,
+          "equipe": "Ipswich Town",
+          "code": "IPS",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 3,
+          "nuls": 3,
+          "defaites": 9,
+          "pour": 18,
+          "contre": 31,
+          "diff": -13,
+          "points": 12
+        },
+        {
+          "rang": 19,
+          "equipe": "Manchester United",
+          "code": "MAN",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 2,
+          "nuls": 5,
+          "defaites": 7,
+          "pour": 18,
+          "contre": 30,
+          "diff": -12,
+          "points": 11
+        },
+        {
+          "rang": 20,
+          "equipe": "Crystal Palace",
+          "code": "CRY",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 10,
+          "pour": 18,
+          "contre": 35,
+          "diff": -17,
+          "points": 8
+        }
+      ],
+      "affiches": [
+        {
+          "jour": "lundi",
+          "date": "2026-12-14",
+          "heureGMT": "20h00",
+          "domicile": "Hull City",
+          "exterieur": "Tottenham Hotspur",
+          "codeD": "HUL",
+          "codeE": "TOT",
+          "couleurD": "#f28800",
+          "couleurE": "#ffffff"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "12h30",
+          "domicile": "Brentford",
+          "exterieur": "Newcastle United",
+          "codeD": "BRE",
+          "codeE": "NEW",
+          "couleurD": "#f42727",
+          "couleurE": "#000000"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "15h00",
+          "domicile": "AFC Bournemouth",
+          "exterieur": "Coventry City",
+          "codeD": "BOU",
+          "codeE": "COV",
+          "couleurD": "#f42727",
+          "couleurE": "#87cced"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "15h00",
+          "domicile": "Leeds United",
+          "exterieur": "Fulham",
+          "codeD": "LEE",
+          "codeE": "FUL",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffffff"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "15h00",
+          "domicile": "Manchester City",
+          "exterieur": "Hull City",
+          "codeD": "MNC",
+          "codeE": "HUL",
+          "couleurD": "#99c5ea",
+          "couleurE": "#f28800"
+        },
+        {
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h30",
+          "domicile": "Liverpool",
+          "exterieur": "Tottenham Hotspur",
+          "codeD": "LIV",
+          "codeE": "TOT",
+          "couleurD": "#d11317",
+          "couleurE": "#ffffff"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "14h00",
+          "domicile": "Brighton & Hove Albion",
+          "exterieur": "Ipswich Town",
+          "codeD": "BHA",
+          "codeE": "IPS",
+          "couleurD": "#0606fa",
+          "couleurE": "#0000fa"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "14h00",
+          "domicile": "Nottingham Forest",
+          "exterieur": "Everton",
+          "codeD": "NFO",
+          "codeE": "EVE",
+          "couleurD": "#c8102e",
+          "couleurE": "#0606fa"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "14h00",
+          "domicile": "Sunderland",
+          "exterieur": "Crystal Palace",
+          "codeD": "SUN",
+          "codeE": "CRY",
+          "couleurD": "#EB172B",
+          "couleurE": "#0202fb"
+        },
+        {
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "Arsenal",
+          "exterieur": "Manchester United",
+          "codeD": "ARS",
+          "codeE": "MAN",
+          "couleurD": "#e20520",
+          "couleurE": "#da020e"
+        }
+      ]
+    }
+  }
+}
