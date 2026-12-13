@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13",
+  "edition": "matin",
+  "statut": "a_valider",
+  "titreYoutube": "Le choc Real Madrid - Osasuna et l'Olympico au programme | Ton foot du week-end",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut à tous, c'est dimanche, le jour parfait pour faire le plein de sensations fortes avec le meilleur du foot européen.",
+      "surtitre": "Ton foot du week-end",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "Le FC Barcelone est en feu avec onze points d'avance sur le Real Madrid en tête du championnat espagnol.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "valeur": 11,
+      "texte": "points d'avance pour le Barça"
+    },
+    {
+      "type": "info",
+      "voix": "Le défenseur marocain Nayef Aguerd confirme son envie de s'imposer durablement sous les couleurs de l'Olympique de Marseille.",
+      "source": "RMC Sport",
+      "etiquette": "Afrique",
+      "badge": "Olympique de Marseille",
+      "titre": [
+        "Nayef Aguerd",
+        "veut briller",
+        "à Marseille"
+      ],
+      "surligne": 1,
+      "afrique": true
+    },
+    {
+      "type": "info",
+      "voix": "Pierre-Emile Højbjerg a assuré dans un entretien qu'il ne souhaite pas quitter l'Olympique de Marseille cet hiver.",
+      "source": "RMC Sport",
+      "etiquette": "À la une",
+      "titre": [
+        "Højbjerg",
+        "reste à",
+        "l'OM"
+      ],
+      "afrique": false
+    },
+    {
+      "type": "info",
+      "voix": "Le club des Mamelodi Sundowns rêve de battre le PSG en finale de la Coupe Intercontinentale ce mercredi.",
+      "source": "RMC Sport",
+      "etiquette": "L'insolite",
+      "titre": [
+        "Sundowns",
+        "défie le",
+        "PSG"
+      ],
+      "surligne": 1,
+      "afrique": true
+    },
+    {
+      "type": "fin",
+      "voix": "Abonnez-vous pour ne rien manquer. Quel match allez-vous suivre avec le plus d'attention ce soir ?",
+      "titre": "Bon week-end !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "RMC Sport"
+  ]
+}
