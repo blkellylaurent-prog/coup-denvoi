@@ -137,6 +137,20 @@ const reparer = (s) => {
   const garde = [];
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
+    // Champs obligatoires pour l'animation : valeurs par défaut, sinon la scène est retirée
+    if (sc.type === 'intro') { sc.surtitre ||= 'Ton foot du jour'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
+    if (sc.type === 'affiche') {
+      sc.etiquette ||= 'Le gros match'; sc.competition ||= 'Football';
+      for (const [nom, code, coul] of [['domicile', 'codeD', 'couleurD'], ['exterieur', 'codeE', 'couleurE']]) {
+        if (sc[nom]) { sc[code] ||= sc[nom].replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 3).toUpperCase(); sc[coul] ||= '#2a6f4a'; }
+      }
+    }
+    if (sc.type === 'chiffre') {
+      sc.etiquette ||= 'Le chiffre';
+      if (!(typeof sc.valeur === 'number') || !sc.texte) { notes.push(`scène ${n} retirée (chiffre incomplet)`); return; }
+    }
+    if (sc.type === 'info') sc.etiquette ||= sc.afrique ? 'Afrique' : 'À la une';
+    if (sc.type === 'fin' && !sc.titre) sc.titre = 'À bientôt !';
     if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) {
       const proche = [...SOURCES].find((x) => norm(x) === norm(sc.source) || (norm(sc.source).length >= 2 && (norm(x).startsWith(norm(sc.source)) || norm(sc.source).startsWith(norm(x)))));
       if (proche) sc.source = proche;
