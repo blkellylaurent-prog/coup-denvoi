@@ -54,12 +54,14 @@ jobs:
           git commit -q -m "Script du grand tour $DATE" || true
           git pull -q --rebase && git push -q || true
       - name: Rangement dans la branche videos (sans publication)
+        continue-on-error: true   # GitHub refuse les fichiers de plus de 100 Mo : la vidéo reste alors téléchargeable en artefact
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           dossier=$(mktemp -d)
           git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
           git reset -q
+          taille=$(stat -c %s "out/hebdo-script-$DATE.mp4"); [ "$taille" -lt 95000000 ] || { echo "Vidéo trop lourde pour la branche videos (${taille} octets) : artefact seulement"; exit 0; }
           for ext in mp4 jpg json; do cp "out/hebdo-script-$DATE.$ext" "$dossier/hebdo-$DATE.$ext"; done
           cd "$dossier"
           ls hebdo-*.json | sort -r | tail -n +9 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done

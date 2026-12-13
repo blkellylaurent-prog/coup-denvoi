@@ -46,7 +46,7 @@ if (args.includes('--apercu')) {
   }
 } else {
   const sortie = path.join(racine, 'out', `${cle}.mp4`);
-  await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, x264Preset: 'veryfast', concurrency: 4});
+  await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, x264Preset: 'veryfast', crf: 29, concurrency: 4});
   await renderStill({composition, serveUrl, output: sortie.replace('.mp4', '.jpg'), frame: 45, inputProps, imageFormat: 'jpeg', jpegQuality: 90});
   // Description : chapitres horodatés, sources, mention synthétique
   let t = 0; const lignes = [];
