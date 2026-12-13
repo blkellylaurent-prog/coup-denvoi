@@ -131,6 +131,17 @@ const verifier = (ch, rep, ctx, essai) => {
   if (n < ch.mots * bas) pb.push(`trop court (${n} mots, cible ${ch.mots})`);
   if (n > ch.mots * 1.4) pb.push(`trop long (${n} mots, cible ${ch.mots})`);
   if (MOTS_INTERDITS.test(rep.voix)) pb.push('mot interdit (paris/cotes)');
+  // L'ouverture doit parler du fait le plus récent : le premier match « à la une » (une équipe + son score) dans les 3 premières phrases
+  if (ch.id === 'intro' && aLaUne.length && essai < 10) {
+    const m = aLaUne[0]; const debut = rep.voix.split(/(?<=[.!?])\s+/).slice(0, 3).join(' ');
+    const court = (x) => x.replace(/^(FC|AC|AS|SC|TSG|Real|Stade)\s+/i, '').split(' ')[0];
+    const equipe = [m.domicile, m.exterieur].some((x) => debut.includes(x) || debut.includes(court(x)));
+    const LETTRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
+    const motsDebut = debut.toLowerCase().split(/[^0-9a-zàâçéèêëîïôûùüÿ]+/);
+    const score = [m.scoreD, m.scoreE].some((x) => motsDebut.includes(String(x)) || motsDebut.includes(LETTRES[x]));
+    if (!equipe || !score)
+      pb.push(`l'ouverture ne commence pas par ${m.domicile} ${m.scoreD}-${m.scoreE} ${m.exterieur}`);
+  }
   const nombres = (rep.voix.match(/\d+/g) ?? []).filter((x) => Number(x) > 10);
   const inconnus = nombres.filter((x) => !new RegExp(`(^|[^0-9])${x}([^0-9]|$)`).test(ctx));
   if (inconnus.length) pb.push(`nombres absents des données : ${[...new Set(inconnus)].join(', ')}`);
@@ -180,7 +191,11 @@ for (const ch of CHAPITRES) {
 }
 const mots_total = resultat.reduce((s, c) => s + c.voix.split(/\s+/).length, 0);
 console.log(`Total : ${mots_total} mots (≈ ${(mots_total / 2.4 / 60).toFixed(1)} min de voix)`);
-const hook = resultat[0].titre;
+// Titre YouTube : le fait le plus récent et le plus fort (score), c'est lui qui donne envie de cliquer
+const noms = {'Paris Saint-Germain': 'PSG', 'Internazionale': 'Inter', 'Bayern Munich': 'Bayern', 'Barcelona': 'Barça', 'Marseille': 'OM', 'Manchester City': 'Man City', 'Manchester United': 'Man United'};
+const nc = (x) => noms[x] ?? x;
+const grosseAffiche = [...affichesTop].sort((a, b) => b.importance - a.importance).slice(0, 2);
+const hook = PARTIE === 'avant' && grosseAffiche.length ? grosseAffiche.map((m) => `${nc(m.domicile)} - ${nc(m.exterieur)}`).join(', ') : aLaUne.length ? aLaUne.slice(0, 2).map((m) => `${nc(m.domicile)} ${m.scoreD}-${m.scoreE} ${nc(m.exterieur)}`).join(', ') : resultat[0].titre;
 const script = PARTIE === 'avant'
   ? {date: fin, edition: 'hebdo-avant', partie: 'avant', statut: 'a_valider', debut: fin, fin: decalerJ(fin, 6),
     titreYoutube: `${hook} | La semaine qui arrive (${dateFr(fin)} au ${dateFr(decalerJ(fin, 6))})`.slice(0, 100), chapitres: resultat}
