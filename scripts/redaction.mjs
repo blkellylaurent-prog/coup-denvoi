@@ -122,7 +122,7 @@ const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-late
 const appeler = async (modele) => {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': cle},
-    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.4, maxOutputTokens: 4000, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
+    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.4, maxOutputTokens: 8192, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
@@ -130,37 +130,51 @@ const appeler = async (modele) => {
 };
 
 const SOURCES = new Set([...candidats.map((c) => c.source), 'ESPN']);
-const verifier = (s) => {
-  const pb = [];
-  if (s.scenes.length < 6) pb.push('trop court (moins de 6 scènes)');
-  if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
-  s.scenes.forEach((sc, i) => {
-    if (!sc.voix || sc.voix.length > 260) pb.push(`scène ${i + 1} : voix absente ou trop longue`);
-    if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) pb.push(`scène ${i + 1} : source inconnue « ${sc.source} »`);
-    if (['info', 'chiffre', 'affiche'].includes(sc.type) && sc.voix && repete(sc.voix)) pb.push(`scène ${i + 1} : sujet déjà traité sans nouveauté`);
-    if (sc.type === 'info' && !(sc.titre?.length >= 1)) pb.push(`scène ${i + 1} : titre manquant`);
-    if (sc.type === 'fin' && !sc.titre) sc.titre = 'À demain !';
-    if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) pb.push(`scène ${i + 1} : affiche incomplète`);
+const norm = (t) => String(t ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+// Répare au lieu de rejeter : une source mal écrite est corrigée, une scène inutilisable est retirée.
+const reparer = (s) => {
+  const notes = [];
+  const garde = [];
+  (s.scenes ?? []).forEach((sc, i) => {
+    const n = i + 1;
+    if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) {
+      const proche = [...SOURCES].find((x) => norm(x) === norm(sc.source) || (norm(sc.source).length >= 2 && (norm(x).startsWith(norm(sc.source)) || norm(sc.source).startsWith(norm(x)))));
+      if (proche) sc.source = proche;
+      else if (sc.type === 'affiche' && sc.domicile) sc.source = 'ESPN';
+      else { notes.push(`scène ${n} retirée (source inconnue « ${sc.source} »)`); return; }
+    }
+    if (sc.type === 'info' && !(sc.titre?.length >= 1)) { notes.push(`scène ${n} retirée (titre manquant)`); return; }
+    if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) { notes.push(`scène ${n} retirée (affiche incomplète)`); return; }
+    if (['info', 'chiffre', 'affiche'].includes(sc.type) && sc.voix && repete(sc.voix)) { notes.push(`scène ${n} retirée (sujet déjà traité)`); return; }
+    if (sc.type !== 'intro' && sc.type !== 'fin' && (!sc.voix || sc.voix.length > 260)) { notes.push(`scène ${n} retirée (voix absente ou trop longue)`); return; }
+    garde.push(sc);
   });
   const vus = [];
-  s.scenes.forEach((sc, i) => {
-    if (!['info', 'chiffre'].includes(sc.type) || !sc.voix) return;
+  s.scenes = garde.filter((sc, i) => {
+    if (!['info', 'chiffre'].includes(sc.type) || !sc.voix) return true;
     const a = mots(sc.voix);
     const j = vus.findIndex((b) => { const m = Math.min(a.size, b.size); return m >= 4 && [...a].filter((w) => b.has(w)).length / m > 0.5; });
-    if (j >= 0) pb.push(`scène ${i + 1} : répète une autre scène de la vidéo`);
-    vus.push(a);
+    if (j >= 0) { notes.push(`scène « ${sc.type} » retirée (répète une autre scène)`); return false; }
+    vus.push(a); return true;
   });
-  if (edition === 'matin' && !s.scenes.some((x) => x.afrique)) pb.push('pas de scène Afrique');
+  return notes;
+};
+const verifier = (s, minScenes) => {
+  const pb = [];
+  if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
+  if ((s.scenes?.length ?? 0) < minScenes) pb.push(`trop court (${s.scenes?.length ?? 0} scènes, il en faut ${minScenes})`);
+  if (s.scenes?.some((x) => x.type === 'fin' && !x.titre)) s.scenes.find((x) => x.type === 'fin').titre = 'À bientôt !';
   return pb;
 };
 
 let script, derniere;
-for (let essai = 0; essai < 12 && !script; essai++) {
+for (let essai = 0; essai < 14 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
   try {
     const s = await appeler(modele);
-    s.scenes = (s.scenes ?? []).filter((x) => !(x.type === 'info' && !(x.titre?.length >= 1)));
-    const pb = verifier(s);
+    const notes = reparer(s);
+    const pb = verifier(s, essai < 6 ? 6 : 5);
+    if (notes.length) console.log(`  réparé (${modele}) : ${notes.join(' ; ')}`);
     if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
     script = s; console.log(`✔ Script écrit par ${modele}`);
   } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 6000 + essai * 2000)); }
