@@ -26,7 +26,7 @@ for (const f of fs.readdirSync(path.join(racine, 'data'))) {
   if (new Date(`${date}T12:00:00Z`) - new Date(`${autre.slice(0, 10)}T12:00:00Z`) > 3 * 86400000) continue;
   let vieux; try { vieux = JSON.parse(fs.readFileSync(path.join(racine, 'data', f), 'utf8')); } catch { continue; }
   for (const sc of vieux.scenes ?? []) {
-    if (['info', 'chiffre', 'affiche'].includes(sc.type) && sc.voix) dejaDit.push(sc.voix);
+    if (['info', 'chiffre', 'affiche', 'trio'].includes(sc.type) && sc.voix) dejaDit.push(sc.voix);
     if (sc.type === 'affiche') dejaMatchs.add(`${sc.domicile}|${sc.exterieur}|${sc.quand === 'Terminé' ? 'resultat' : 'affiche'}`);
   }
 }
@@ -47,12 +47,14 @@ const angle = jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU W
 const SCENE = {
   type: 'object',
   properties: {
-    type: {type: 'string', enum: ['intro', 'affiche', 'chiffre', 'info', 'fin']},
+    type: {type: 'string', enum: ['intro', 'affiche', 'chiffre', 'info', 'trio', 'question', 'fin']},
     voix: {type: 'string'}, source: {type: 'string'}, etiquette: {type: 'string'}, badge: {type: 'string'},
     titre: {type: 'array', items: {type: 'string'}}, surligne: {type: 'integer'}, detail: {type: 'string'}, afrique: {type: 'boolean'},
     surtitre: {type: 'string'}, lignes: {type: 'array', items: {type: 'string'}},
     competition: {type: 'string'}, domicile: {type: 'string'}, exterieur: {type: 'string'}, codeD: {type: 'string'}, codeE: {type: 'string'},
     couleurD: {type: 'string'}, couleurE: {type: 'string'}, quand: {type: 'string'}, contexte: {type: 'string'},
+    elements: {type: 'array', items: {type: 'object', properties: {valeur: {type: 'number'}, texte: {type: 'string'}}, required: ['valeur', 'texte']}},
+    question: {type: 'string'}, options: {type: 'array', items: {type: 'string'}},
     valeur: {type: 'number'}, texte: {type: 'string'}, scoreD: {type: 'integer'}, scoreE: {type: 'integer'},
   },
   required: ['type', 'voix'],
@@ -86,7 +88,62 @@ const STRUCTURES = {
 6. info Afrique ou insolite : etiquette « Afrique » (afrique=true) si possible, sinon « L'insolite ».
 7. fin : titre « À demain ! » ; voix : appel à s'abonner.`,
 };
-const STRUCTURE = STRUCTURES[edition] ?? STRUCTURES.matin;
+
+// Rotation des formats : le même format ne revient pas deux jours de suite pour une même édition, et les 3 éditions du jour diffèrent.
+const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
+const numEd = {matin: 0, midi: 1, soir: 2}[edition] ?? 0;
+const FORMATS = {
+  matin: [
+    ['classique', STRUCTURES.matin],
+    ['trio', `Durée visée : 45 à 55 secondes, 7 scènes. FORMAT « 3 CHIFFRES DU JOUR ». Structure (dans cet ordre) :
+1. intro : surtitre « Les 3 chiffres du jour », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS ; recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
+3. trio : etiquette « 3 chiffres », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des MATCHS ou des TEXTES (buts, écart, série, âge…), source exacte ; voix : tu commentes les trois chiffres et expliques POURQUOI ils comptent (en 2 phrases courtes).
+4. info Afrique : afrique=true, etiquette « Afrique », badge, titre 2 à 3 lignes courtes (max 14 caractères par ligne), surligne.
+5. info « À la une » : une grosse info foot des grands championnats (hors rumeur), même format.
+6. question : etiquette « Ton avis », question courte et neutre pour les commentaires (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
+7. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`],
+    ['duo', `Durée visée : 45 à 55 secondes, 8 scènes. FORMAT « HIER / CE SOIR ». Structure (dans cet ordre) :
+1. intro : surtitre « Hier et ce soir », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche n°1 = LE GRAND RÉSULTAT (match TERMINÉ le plus important de la liste MATCHS) : recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Hier » ; source « ESPN ».
+3. info : ce que ce résultat change (classement, série, enjeu) UNIQUEMENT s'il figure dans les textes ; sinon une info forte sur l'une des équipes. etiquette « Ce que ça change ».
+4. affiche n°2 = LE GROS MATCH À VENIR (liste MATCHS) : quand = quandTexte tel quel ; etiquette « À venir » ; source « ESPN ».
+5. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte).
+6. info Afrique : afrique=true, etiquette « Afrique », badge, titre 2 à 3 lignes courtes, surligne.
+7. question : etiquette « À toi de jouer », question courte et neutre sur le match à venir (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
+8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`],
+  ],
+  midi: [
+    ['classique', STRUCTURES.midi],
+    ['enjeu', `Durée visée : 40 à 50 secondes, 7 scènes. FORMAT « L'ENJEU ». ÉDITION DE MIDI « Le gros match » : tout tourne autour de l'affiche à venir. Structure (dans cet ordre) :
+1. intro : surtitre « Le gros match », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche = LA PLUS GROSSE AFFICHE À VENIR de la liste MATCHS : recopie EXACTEMENT noms, codes, couleurs ; quand = quandTexte tel quel (contient « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; dis « heure GMT ».
+3. trio : etiquette « Avant le coup d'envoi », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des MATCHS ou des TEXTES concernant ces équipes ou ce championnat, source exacte ; voix : commente les trois chiffres.
+4. info : l'enjeu (classement, forme, blessés) UNIQUEMENT s'il figure dans les textes ; sinon une info foot forte. etiquette « L'enjeu ».
+5. affiche n°2 = UNE AUTRE AFFICHE À VENIR (autre match, autre championnat si possible) ; etiquette « À suivre ».
+6. question : etiquette « Ton avis », question courte et neutre (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
+7. fin : titre « À ce soir ! » ; voix : appel à s'abonner.`],
+  ],
+  soir: [
+    ['classique', STRUCTURES.soir],
+    ['bilan', `Durée visée : 40 à 50 secondes, 7 scènes. FORMAT « LE BILAN ». ÉDITION DU SOIR « Les résultats ». Structure (dans cet ordre) :
+1. intro : surtitre « Le bilan du jour », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+2. affiche n°1 = LE PLUS GROS RÉSULTAT TERMINÉ de la liste MATCHS : recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
+3. trio : etiquette « Le bilan en chiffres », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des RÉSULTATS ou des TEXTES (total de buts, écart, série), source exacte ; voix : commente les trois chiffres.
+4. affiche n°2 = UN AUTRE GROS RÉSULTAT TERMINÉ (autre compétition si possible) : mêmes règles.
+5. info : la grosse info foot de la journée (hors rumeur) : etiquette « À la une ».
+6. question : etiquette « Ton avis », question courte et neutre sur la journée (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun pari.
+7. fin : titre « À demain ! » ; voix : appel à s'abonner.`],
+  ],
+};
+const liste = FORMATS[edition] ?? FORMATS.matin;
+const [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
+const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
+const OUVERTURES = ["commence par une question qui accroche", "commence par le chiffre le plus fou de la vidéo", "commence par « Alors, … » comme si tu parlais à un ami", "commence par le résultat qui a fait le plus de bruit", "commence par une petite phrase d'ambiance sur la journée foot", "commence directement par le nom du grand club du jour"];
+const CONCLUSIONS = ["termine par une question ouverte aux commentaires", "termine par une petite phrase drôle puis l'appel à s'abonner", "termine en annonçant ce qui arrive demain ou ce soir", "termine par un « à ton avis ? » puis l'appel à s'abonner", "termine par une phrase d'encouragement aux supporters, puis l'appel à s'abonner"];
+const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
+const CONCLUSION = CONCLUSIONS[(numJour * 3 + numEd) % CONCLUSIONS.length];
+console.log(`Format du jour : ${format} · thème : ${THEME}`);
 const SUFFIXE = {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine === 0 ? 'Ton foot du week-end' : 'Ton foot du matin', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Ton foot du matin';
 
 // Pronostic ludique seulement de temps en temps : l'édition de midi du vendredi, samedi et dimanche
@@ -94,6 +151,12 @@ const FIN_PRONO = edition === 'midi' && [5, 6, 0].includes(jourSemaine);
 const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
 
 ${STRUCTURE}
+
+VARIÉTÉ ET VALEUR AJOUTÉE (exigées : la chaîne ne doit pas se répéter d'un jour à l'autre) :
+- Scène intro : la voix ${OUVERTURE}.
+- Scène fin : la voix ${CONCLUSION}.
+- Dans au moins deux scènes, ajoute UNE phrase d'analyse « pourquoi ça compte » (ce que ça change au classement, à une série, à la suite) en t'appuyant UNIQUEMENT sur les MATCHS et les TEXTES fournis.
+- Évite les formules toutes faites répétées d'une vidéo à l'autre.
 
 Règles STRICTES :
 - Scène fin : ${FIN_PRONO ? "un appel à s'abonner puis UNE question de pronostic pour les commentaires, ludique et sans pari (ex. « Ton score pour ce match ? », « Qui gagne selon toi ? »). Aucun argent, aucune cote." : "un appel à s'abonner puis une QUESTION NEUTRE pour les commentaires (ex. « Quel match tu attends le plus ? », « Ton joueur du week-end ? »). PAS de pronostic cette fois."}
@@ -149,9 +212,21 @@ const reparer = (s) => {
       sc.etiquette ||= 'Le chiffre';
       if (!(typeof sc.valeur === 'number') || !sc.texte) { notes.push(`scène ${n} retirée (chiffre incomplet)`); return; }
     }
+    if (sc.type === 'trio') {
+      sc.etiquette ||= '3 chiffres';
+      sc.elements = (sc.elements ?? []).filter((e) => typeof e?.valeur === 'number' && e.texte).map((e) => ({valeur: Math.round(e.valeur), texte: e.texte}));
+      if (sc.elements.length < 2) { notes.push(`scène ${n} retirée (trio incomplet)`); return; }
+      sc.elements = sc.elements.slice(0, 3);
+    }
+    if (sc.type === 'question') {
+      sc.etiquette ||= 'Ton avis';
+      if (!sc.question) { notes.push(`scène ${n} retirée (question vide)`); return; }
+      if (/\b(pari|parier|cote|mise|argent|euros?)\b/i.test(`${sc.question} ${(sc.options ?? []).join(' ')} ${sc.voix}`)) { notes.push(`scène ${n} retirée (question liée aux paris)`); return; }
+      if (!Array.isArray(sc.options)) delete sc.options;
+    }
     if (sc.type === 'info') sc.etiquette ||= sc.afrique ? 'Afrique' : 'À la une';
     if (sc.type === 'fin' && !sc.titre) sc.titre = 'À bientôt !';
-    if (['affiche', 'chiffre', 'info'].includes(sc.type) && !SOURCES.has(sc.source)) {
+    if (['affiche', 'chiffre', 'info', 'trio'].includes(sc.type) && !SOURCES.has(sc.source)) {
       const proche = [...SOURCES].find((x) => norm(x) === norm(sc.source) || (norm(sc.source).length >= 2 && (norm(x).startsWith(norm(sc.source)) || norm(sc.source).startsWith(norm(x)))));
       if (proche) sc.source = proche;
       else if (sc.type === 'affiche' && sc.domicile) sc.source = 'ESPN';
@@ -159,13 +234,13 @@ const reparer = (s) => {
     }
     if (sc.type === 'info' && !(sc.titre?.length >= 1)) { notes.push(`scène ${n} retirée (titre manquant)`); return; }
     if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) { notes.push(`scène ${n} retirée (affiche incomplète)`); return; }
-    if (['info', 'chiffre', 'affiche'].includes(sc.type) && sc.voix && repete(sc.voix)) { notes.push(`scène ${n} retirée (sujet déjà traité)`); return; }
+    if (['info', 'chiffre', 'affiche', 'trio'].includes(sc.type) && sc.voix && repete(sc.voix)) { notes.push(`scène ${n} retirée (sujet déjà traité)`); return; }
     if (sc.type !== 'intro' && sc.type !== 'fin' && (!sc.voix || sc.voix.length > 260)) { notes.push(`scène ${n} retirée (voix absente ou trop longue)`); return; }
     garde.push(sc);
   });
   const vus = [];
   s.scenes = garde.filter((sc, i) => {
-    if (!['info', 'chiffre'].includes(sc.type) || !sc.voix) return true;
+    if (!['info', 'chiffre', 'trio'].includes(sc.type) || !sc.voix) return true;
     const a = mots(sc.voix);
     const j = vus.findIndex((b) => { const m = Math.min(a.size, b.size); return m >= 4 && [...a].filter((w) => b.has(w)).length / m > 0.5; });
     if (j >= 0) { notes.push(`scène « ${sc.type} » retirée (répète une autre scène)`); return false; }
@@ -204,5 +279,5 @@ for (const sc of script.scenes) { // nettoyage : champs vides
   if (sc.type === 'info' && sc.surligne != null && !(sc.surligne >= 0 && sc.surligne < sc.titre.length)) delete sc.surligne;
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
-fs.writeFileSync(sortie, JSON.stringify({date, edition, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));
+fs.writeFileSync(sortie, JSON.stringify({date, edition, format, theme: THEME, statut: 'a_valider', ...script, sourcesUtilisees: sources}, null, 2));
 console.log(`→ ${sortie}`);

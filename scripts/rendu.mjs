@@ -14,6 +14,9 @@ const script = JSON.parse(fs.readFileSync(fichier, 'utf8'));
 const cle = path.basename(fichier, '.json');
 script.scenes.forEach((s, i) => { if (s.source === undefined && ['affiche', 'chiffre', 'info'].includes(s.type)) console.warn(`⚠ Scène ${i + 1} sans source`); });
 
+// Une voix et un rythme différents selon l'édition : la chaîne ne sonne pas pareil matin, midi et soir
+const VOIX_EDITION = {matin: {voix: 'fr-FR-HenriNeural', debit: '+6%', hauteur: '+0Hz'}, midi: {voix: 'fr-FR-YvesNeural', debit: '+4%', hauteur: '+0Hz'}, soir: {voix: 'fr-FR-HenriNeural', debit: '+2%', hauteur: '-3Hz'}};
+if (script.edition && VOIX_EDITION[script.edition] && /^(\d{4}-\d{2}-\d{2})(-midi|-soir)?$/.test(cle)) config.voix = {...(config.voix ?? {}), edge: {...(config.voix?.edge ?? {}), ...VOIX_EDITION[script.edition]}};
 let voix = null;
 const nomVoix = config.voix?.edge?.voix;
 if (!args.includes('--sans-voix')) {
@@ -26,7 +29,7 @@ if (!args.includes('--sans-voix')) {
 }
 const total = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.2 : 3), 0) + 3 : 30;
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
-genererMusique(config.musique ?? 'pulse', total, `${script.date}-sport`, path.join(racine, 'public', 'musique', `${cle}.wav`));
+genererMusique(config.musique ?? 'pulse', total, `${cle}-sport`, path.join(racine, 'public', 'musique', `${cle}.wav`));
 const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});

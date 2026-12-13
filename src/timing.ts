@@ -8,8 +8,10 @@ export type SceneSport =
   | {type: 'affiche'; etiquette: string; competition: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string; couleurE: string; quand: string; scoreD?: number; scoreE?: number; contexte?: string; voix: string; source?: string}
   | {type: 'chiffre'; etiquette: string; valeur: number; texte: string; detail?: string; voix: string; source?: string}
   | {type: 'info'; etiquette: string; badge?: string; titre: string[]; surligne?: number; detail?: string; afrique?: boolean; voix: string; source?: string}
+  | {type: 'trio'; etiquette: string; elements: {valeur: number; texte: string}[]; voix: string; source?: string}
+  | {type: 'question'; etiquette: string; question: string; options?: string[]; voix: string}
   | {type: 'fin'; titre: string; voix: string};
-export type Script = {date: string; titreYoutube: string; statut?: string; scenes: SceneSport[]};
+export type Script = {date: string; titreYoutube: string; statut?: string; theme?: string; format?: string; edition?: string; scenes: SceneSport[]};
 const MIN = 3;
 export const calculer = (scenes: SceneSport[], voix?: (Piste | null)[] | null) => {
   const durees = scenes.map((_, i) => Math.max(MIN * FPS, voix?.[i] ? MARGE_VOIX + Math.ceil(voix[i]!.duree * FPS) + FIN_SCENE : MIN * FPS));
