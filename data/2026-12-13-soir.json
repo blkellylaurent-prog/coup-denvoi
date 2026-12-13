@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-13",
+  "edition": "soir",
+  "format": "classique",
+  "theme": "nuit",
+  "statut": "a_valider",
+  "titreYoutube": "Le Real Madrid cartonne, l'OM s'offre l'Olympico ! | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut à tous. Prêts pour le résumé complet de ce dimanche de folie sur les pelouses européennes ?",
+      "surtitre": "Les résultats",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Real Madrid a écrasé Osasuna cinq à zéro. Ce succès permet aux Madrilènes de rester au contact du Barça en haut du classement.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Real Madrid",
+      "exterieur": "Osasuna",
+      "codeD": "RMA",
+      "codeE": "OSA",
+      "couleurD": "#ffffff",
+      "couleurE": "#cd0000",
+      "scoreD": 5,
+      "scoreE": 0,
+      "competition": "Liga",
+      "quand": "Terminé"
+    },
+    {
+      "type": "affiche",
+      "voix": "Dans le choc de Ligue Un, Marseille s'impose deux à un à Lyon. Grâce à ce doublé de Gouiri, l'OM devient le nouveau dauphin du PSG.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Lyon",
+      "exterieur": "Marseille",
+      "codeD": "LYON",
+      "codeE": "OLM",
+      "couleurD": "#ffffff",
+      "couleurE": "#ffffff",
+      "scoreD": 1,
+      "scoreE": 2,
+      "competition": "Ligue 1",
+      "quand": "Terminé"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Six, c'est le nombre de buts inscrits par Aston Villa face à Coventry. Une victoire écrasante qui montre la forme actuelle des Villans.",
+      "source": "BBC Sport Football",
+      "etiquette": "Le chiffre",
+      "valeur": 6,
+      "texte": "buts marqués par Aston Villa"
+    },
+    {
+      "type": "info",
+      "voix": "Le Bayern Munich s'effondre. Après une défaite trois à un contre Hoffenheim, le club traverse une crise de résultats inquiétante.",
+      "source": "Foot Mercato",
+      "etiquette": "À la une",
+      "titre": [
+        "Le Bayern",
+        "Munich",
+        "s'effondre"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Harry Kane termine l'année en beauté. L'attaquant anglais a été sacré personnalité sportive de l'année par la BBC.",
+      "source": "BBC Sport Football",
+      "etiquette": "Afrique",
+      "afrique": true,
+      "titre": [
+        "Harry Kane",
+        "termine",
+        "l'année en"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonnez-vous pour ne rien manquer. Quel résultat vous a le plus surpris aujourd'hui ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "BBC Sport Football",
+    "Foot Mercato"
+  ]
+}
