@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-13",
+  "edition": "midi",
+  "statut": "a_valider",
+  "titreYoutube": "Real Madrid - Osasuna et l'Olympico au programme ce dimanche | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut l'équipe ! On se retrouve ce dimanche pour le grand choc de la journée en Espagne et toute l'actu du foot !",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Rendez-vous à vingt heures heure GMT en Liga ! Le Real Madrid reçoit Osasuna au stade Santiago Bernabéu !",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "competition": "Liga",
+      "domicile": "Real Madrid",
+      "exterieur": "Osasuna",
+      "codeD": "RMA",
+      "codeE": "OSA",
+      "couleurD": "#ffffff",
+      "couleurE": "#cd0000",
+      "quand": "Dimanche · 20h00 GMT"
+    },
+    {
+      "type": "info",
+      "voix": "Si le Real s'impose, José Mourinho atteindra la barre des cent victoires en Liga en seulement cent trente et un matchs, un record !",
+      "source": "AS (Liga)",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Record pour",
+        "Mourinho ?"
+      ],
+      "surligne": 0,
+      "detail": "En cas de victoire, Mou dépassera la vitesse de Guardiola."
+    },
+    {
+      "type": "affiche",
+      "voix": "En Ligue Un, c'est le choc du soir ! Lyon affronte Marseille à dix-neuf heures quarante-cinq heure GMT.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "competition": "Ligue 1",
+      "domicile": "Lyon",
+      "exterieur": "Marseille",
+      "codeD": "LYON",
+      "codeE": "OLM",
+      "couleurD": "#ffffff",
+      "couleurE": "#ffffff",
+      "quand": "Dimanche · 19h45 GMT"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Treize. C'est le nombre de buts inscrits sur coup de pied arrêté par le Real Madrid en championnat cette saison.",
+      "source": "AS (Liga)",
+      "etiquette": "Le chiffre",
+      "valeur": 13,
+      "texte": "buts sur coup de pied arrêté inscrits par le real madrid"
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi à Coup d'Envoi pour ne rien manquer ! Quel est ton pronostic pour Real Madrid contre Osasuna ?",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "AS (Liga)"
+  ]
+}
