@@ -193,6 +193,7 @@ const appeler = async (modele) => {
   return JSON.parse(j.candidates[0].content.parts.map((p) => p.text ?? '').join(''));
 };
 
+const tousMatchs = matchs;
 const SOURCES = new Set([...candidats.map((c) => c.source), 'ESPN']);
 const norm = (t) => String(t ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // Répare au lieu de rejeter : une source mal écrite est corrigée, une scène inutilisable est retirée.
@@ -204,6 +205,15 @@ const reparer = (s) => {
     // Champs obligatoires pour l'animation : valeurs par défaut, sinon la scène est retirée
     if (sc.type === 'intro') { sc.surtitre ||= 'Ton foot du jour'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
     if (sc.type === 'affiche') {
+      // Les modèles légers oublient des champs : on les retrouve dans la liste ESPN (même équipe) plutôt que de perdre la scène
+      const nomA = norm(sc.domicile || sc.exterieur || '');
+      const m = nomA ? matchs.concat(tousMatchs).find((x) => norm(x.domicile) === nomA || norm(x.exterieur) === nomA || norm(x.domicile) === norm(sc.exterieur) || norm(x.exterieur) === norm(sc.domicile)) : null;
+      if (m) {
+        for (const k of ['domicile', 'exterieur', 'codeD', 'codeE', 'couleurD', 'couleurE', 'competition']) sc[k] ||= m[k];
+        if (!sc.quand) sc.quand = m.genre === 'resultat' ? 'Terminé' : m.quandTexte;
+        if (m.genre === 'resultat' && sc.quand === 'Terminé') { sc.scoreD ??= m.scoreD; sc.scoreE ??= m.scoreE; }
+      }
+      if (!sc.quand && sc.scoreD != null) sc.quand = 'Terminé';
       sc.etiquette ||= 'Le gros match'; sc.competition ||= 'Football';
       for (const [nom, code, coul] of [['domicile', 'codeD', 'couleurD'], ['exterieur', 'codeE', 'couleurE']]) {
         if (sc[nom]) { sc[code] ||= sc[nom].replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 3).toUpperCase(); sc[coul] ||= '#2a6f4a'; }
@@ -232,6 +242,11 @@ const reparer = (s) => {
       if (proche) sc.source = proche;
       else if (sc.type === 'affiche' && sc.domicile) sc.source = 'ESPN';
       else { notes.push(`scène ${n} retirée (source inconnue « ${sc.source} »)`); return; }
+    }
+    if (sc.type === 'info' && !(sc.titre?.length >= 1) && sc.voix) { // titre de secours : les premiers mots de la voix, en lignes courtes
+      const mots = sc.voix.replace(/[.!?,;:].*$/, '').split(' ').slice(0, 6); const lignes = []; let l = '';
+      for (const w of mots) { if ((l + ' ' + w).trim().length > 14 && l) { lignes.push(l); l = w; } else l = (l + ' ' + w).trim(); }
+      if (l) lignes.push(l); sc.titre = lignes.slice(0, 3);
     }
     if (sc.type === 'info' && !(sc.titre?.length >= 1)) { notes.push(`scène ${n} retirée (titre manquant)`); return; }
     if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) { notes.push(`scène ${n} retirée (affiche incomplète)`); return; }
