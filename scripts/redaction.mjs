@@ -236,7 +236,7 @@ const reparer = (s) => {
       if (!Array.isArray(sc.options)) delete sc.options;
     }
     // « Afrique » seulement si le sujet est vraiment africain (pays, sélection, CAN, joueur cité avec son pays africain)
-    const AFRIQUE = /afri|CAN|Togo|Sénégal|Senegal|Maroc|Côte d'Ivoire|Ivoir|Cameroun|Nigeria|Ghana|Algérie|Tunisie|Égypte|Egypte|Mali|Burkina|Bénin|Guinée|Gabon|Congo|RDC|Afrique du Sud|Lions|Éléphants|Éperviers|Super Eagles|Black Stars|Fennecs|Pharaons/i;
+    const AFRIQUE = /afri|CAN\b|Togo|Sénégal|Senegal|Maroc|Côte d'Ivoire|Ivoir|Cameroun|Nigeria|Ghana|Algérie|Tunisie|Égypte|Egypte|Mali\b|Burkina|Bénin|Guinée|Gabon|Congo|RDC|Afrique du Sud|Lions|Éléphants|Éperviers|Super Eagles|Black Stars|Fennecs|Pharaons/i;
     if (sc.type === 'info' && (sc.afrique || /afrique/i.test(sc.etiquette ?? '')) && !AFRIQUE.test(`${sc.voix} ${(sc.titre ?? []).join(' ')} ${sc.badge ?? ''}`)) {
       sc.afrique = false; sc.etiquette = 'À la une'; notes.push(`scène ${n} : étiquette Afrique retirée (sujet non africain)`);
     }
