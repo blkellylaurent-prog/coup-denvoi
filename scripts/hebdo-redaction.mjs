@@ -50,6 +50,9 @@ const CHAPITRES = [
   {id: 'fin', type: 'fin', mots: 80, consigne: "Conclusion : résume en une phrase les deux grands enseignements de la semaine (leaders, surprise), invite à s'abonner à Coup d'Envoi pour le prochain grand tour, souhaite une bonne semaine de foot.", don: () => ({leaderLiga: L.classement[0].equipe, leaderPL: P.classement[0].equipe})},
 ];
 
+// La voix lit environ 3 mots par seconde : 9 à 10 minutes demandent ~1 800 mots (Gemini écrit un peu moins que la cible)
+CHAPITRES.forEach((c) => { c.mots = Math.round(c.mots * 1.22); });
+
 // ---------- Mémoire : ne pas répéter une semaine sur l'autre ----------
 const mots = (t) => new Set(String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 4));
 const anciens = fs.readdirSync(path.join(racine, 'data')).filter((f) => /^hebdo-script-\d{4}-\d{2}-\d{2}\.json$/.test(f) && f !== `hebdo-script-${fin}.json`)
