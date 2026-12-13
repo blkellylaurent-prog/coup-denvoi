@@ -31,7 +31,9 @@ const chiffresDe = (c) => {
   return {competition: c.nom, butsSemaine, matchs: c.resultats.length, plusGrosScore: gros ? {match: `${gros.domicile} ${gros.scoreD}-${gros.scoreE} ${gros.exterieur}`, ecart: Math.abs(gros.scoreD - gros.scoreE)} : null,
     meilleureAttaque: {equipe: attaque.equipe, buts: attaque.pour}, meilleureDefense: {equipe: defense.equipe, buts: defense.contre}};
 };
-const classementResume = (c) => ({haut: c.classement.slice(0, 8), bas: c.classement.slice(-3), ecartLeaderSecond: c.classement[0].points - c.classement[1].points});
+const records = (c) => { const att = [...c.classement].sort((a, b) => b.pour - a.pour)[0], def = [...c.classement].sort((a, b) => a.contre - b.contre)[0];
+  return {meilleureAttaque: {equipe: att.equipe, buts: att.pour}, meilleureDefense: {equipe: def.equipe, buts: def.contre}}; };
+const classementResume = (c) => ({haut: c.classement.slice(0, 8), bas: c.classement.slice(-3), ecartLeaderSecond: c.classement[0].points - c.classement[1].points, records: records(c)});
 const texteCand = (mots) => candidats.filter((x) => !mots || mots.test(`${x.source} ${x.titre} ${x.resume}`)).slice(0, 25).map((x) => `- ${x.source} | ${x.titre} | ${x.resume}`).join('\n');
 
 // ---------- Chapitres ----------
@@ -67,6 +69,7 @@ RÈGLES STRICTES :
 - Texte ORAL fait pour être lu à voix haute : phrases courtes (25 mots maximum), ton posé, passionné mais neutre et respectueux. Pas d'émojis, pas de listes, pas de markdown, pas de parenthèses.
 - Utilise UNIQUEMENT les faits des DONNÉES (et des TEXTES pour les chapitres d'histoire). N'invente aucun chiffre, aucun score, aucun joueur, aucune date. Tout nombre que tu écris doit figurer dans les données.
 - Pas de paris, de cotes, de bookmakers, de pronostic chiffré. Pas de rumeur sur la vie privée, pas d'insulte, pas de politique.
+- Ne dis « meilleure attaque », « meilleure défense » ou « leader » que si les DONNÉES l'indiquent explicitement (champ records, rang 1). Ne compare jamais deux équipes sans les deux chiffres dans les données.
 - Explique le « pourquoi » (écarts, dynamique, séries) à partir des chiffres : c'est une analyse, pas une lecture de tableau.
 - Ne recopie jamais une phrase d'un article : reformule avec tes mots et cite la source (« selon … »).
 - Écris les nombres en chiffres, les heures en « heure GMT ». Les noms de clubs comme dans les données.
@@ -120,7 +123,10 @@ for (const ch of CHAPITRES) {
     } catch (e) { console.warn(`⚠ ${ch.id} : ${e.message}`); await new Promise((r) => setTimeout(r, 5000 + essai * 2000)); }
   }
   if (!rep) { console.error(`Chapitre « ${ch.id} » impossible à écrire correctement.`); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
-  const source = ch.type === 'histoire' ? [...new Set(candidats.filter((x) => rep.voix.toLowerCase().includes(x.source.toLowerCase().replace(/\s*\(.*\)/, ''))).map((x) => x.source))].join(', ') || 'Presse' : 'ESPN';
+  const echapper = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const nomCourt = (src) => src.replace(/\s*\(.*\)/, '').trim();
+  const citees = [...new Set(candidats.map((x) => x.source))].filter((src) => new RegExp(`(?<![\\p{L}\\d])${echapper(nomCourt(src))}(?![\\p{L}\\d])`, 'u').test(rep.voix));
+  const source = ch.type === 'histoire' ? ([...new Set(citees.map(nomCourt))].join(', ') || 'Presse') : 'ESPN';
   resultat.push({id: ch.id, type: ch.type, comp: ch.comp, titre: rep.titre.replace(/[.]$/, ''), puces: (rep.puces ?? []).slice(0, 4), voix: rep.voix.trim(), source, donnees: d});
   console.log(`✔ ${ch.id} : ${rep.voix.trim().split(/\s+/).length} mots`);
 }

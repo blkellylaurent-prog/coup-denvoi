@@ -53,7 +53,7 @@ if (args.includes('--apercu')) {
     lignes.push(`${m}:${String(s).padStart(2, '0')} ${c.type === 'intro' ? 'Introduction' : c.type === 'fin' ? 'Conclusion' : c.titre}`);
     t += voix?.[i] ? (8 + Math.ceil(voix[i].duree * 30) + 20) / 30 : 5;
   });
-  const sources = [...new Set(script.chapitres.map((c) => c.source).filter(Boolean))];
+  const sources = [...new Set(script.chapitres.flatMap((c) => (c.source ?? '').split(', ')).filter(Boolean))];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie), format: 'paysage',
     description: `Le tour de la semaine en Liga et en Premier League : résultats, classements, grandes histoires, chiffres, buteurs et agenda.\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
