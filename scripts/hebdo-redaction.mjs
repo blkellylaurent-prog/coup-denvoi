@@ -21,7 +21,12 @@ const dateFr = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return `${d.ge
 
 // ---------- Données calculées (jamais par l'IA) ----------
 const tousResultats = donnees.competitions.flatMap((c) => c.resultats);
-const grandsMatchs = [...tousResultats].sort((a, b) => b.importance - a.importance).slice(0, 8);
+// Fraîcheur : un gros match d'hier ou d'aujourd'hui passe devant un gros match d'il y a six jours (c'est ce qui accroche)
+const ageJours = (m) => Math.round((new Date(`${donnees.fin}T12:00:00Z`) - new Date(`${m.date}T12:00:00Z`)) / 86400000);
+const score = (m) => m.importance + (ageJours(m) <= 0 ? 8 : ageJours(m) === 1 ? 5 : ageJours(m) === 2 ? 2 : 0) + (Math.abs((m.scoreD ?? 0) - (m.scoreE ?? 0)) >= 3 ? 2 : 0);
+const grandsMatchs = [...tousResultats].sort((a, b) => score(b) - score(a)).slice(0, 8);
+// À la une : les gros résultats les plus récents (aujourd'hui et hier), pour ouvrir l'émission
+const aLaUne = [...tousResultats].filter((m) => ageJours(m) <= 1 && m.importance >= 12).sort((a, b) => score(b) - score(a)).slice(0, 3);
 const affichesTop = donnees.competitions.flatMap((c) => c.affiches).sort((a, b) => b.importance - a.importance).slice(0, 12).sort((a, b) => `${a.date}${a.heureGMT.padStart(5, '0')}`.localeCompare(`${b.date}${b.heureGMT.padStart(5, '0')}`));
 const buteursSemaine = () => {
   const n = new Map();
@@ -54,7 +59,7 @@ const sansButs = (r) => r.map(({jour, domicile, exterieur, scoreD, scoreE, buts,
 // ---------- Chapitres (les championnats sans match cette semaine sont sautés) ----------
 const CH = [];
 const ajout = (c) => CH.push(c);
-ajout({id: 'intro', type: 'intro', mots: 85, consigne: "Ouverture de l'émission : salue, annonce le grand tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga et Ligue des champions quand il y a des matchs), donne envie en citant UNE chose marquante des données (le plus gros match de la semaine, un score…). Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, grandsMatchs: sansButs(grandsMatchs.slice(0, 3)), leaders: leaders.map((l) => ({competition: l.competition, leader: l.top[0]}))})});
+ajout({id: 'intro', type: 'intro', mots: 85, consigne: "Ouverture de l'émission : salue, annonce le grand tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga et Ligue des champions quand il y a des matchs), OUVRE OBLIGATOIREMENT sur le fait le plus récent et le plus fort : le premier match de « aLaUne » (gros résultat d'aujourd'hui ou d'hier d'un grand club, avec le score), raconté avec énergie dès la première phrase après le salut ; puis cite rapidement un ou deux autres faits de « aLaUne » s'il y en a. Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, aLaUne: sansButs(aLaUne.length ? aLaUne : grandsMatchs.slice(0, 1)), grandsMatchs: sansButs(grandsMatchs.slice(0, 3)), leaders: leaders.map((l) => ({competition: l.competition, leader: l.top[0]}))})});
 ajout({id: 'grands-matchs', type: 'resultats', badge: 'LES GRANDS MATCHS', mots: 210, consigne: "Raconte les grands matchs de la semaine, tous championnats confondus (la liste est triée par importance : clubs mythiques, grandes compétitions). Pour chaque match cité, dis le score, la compétition et au moins un buteur des données. Garde l'ordre de la liste : l'écran suit ta voix, match après match.", don: () => ({resultats: sansButs(grandsMatchs)}), liste: () => grandsMatchs});
 for (const [c, mots, nomBadge] of [[L, 140, 'LIGA'], [P, 140, 'PREMIER LEAGUE']]) {
   if (c?.resultats.length) ajout({id: `${c.code}-resultats`, type: 'resultats', comp: c.code, badge: nomBadge, mots, consigne: `Raconte les résultats de la ${c.nom} de la semaine (les matchs déjà racontés dans le chapitre des grands matchs peuvent être cités en une phrase). Regroupe les autres par thème. Garde l'ordre de la liste : l'écran suit ta voix, match après match. Cite des buteurs.`, don: () => ({resultats: sansButs(c.resultats.slice(0, 8))}), liste: () => c.resultats.slice(0, 8)});

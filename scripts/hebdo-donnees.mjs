@@ -25,7 +25,12 @@ for (const [code, nom, poids] of COMPETITIONS) {
   // ESPN refuse les plages de dates : une requête par jour
   const jours = async (de, a) => {
     const evts = [];
-    for (let n = de; n <= a; n++) evts.push(...((await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${compact(decaler(fin, n))}`))?.events ?? []));
+    for (let n = de; n <= a; n++) evts.push(...((await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${compact(decaler(fin, n))}&_=${Date.now()}`))?.events ?? []));
+    // Le tableau « en direct » (sans date) est plus à jour pour les matchs du jour : il remplace la version datée (cache)
+    if (de <= 0 && a >= 0) for (const e of (await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?_=${Date.now()}`))?.events ?? []) {
+      const i = evts.findIndex((x) => x.id === e.id);
+      if (i >= 0) { if (e.status?.type?.completed) evts[i] = e; } else if (e.date.slice(0, 10) === decaler(fin, 0) && de <= 0) evts.push(e);
+    }
     return {events: evts};
   };
   const passe = await jours(-6, 0);
