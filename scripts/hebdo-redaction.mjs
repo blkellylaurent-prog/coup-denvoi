@@ -166,7 +166,7 @@ const mots_total = resultat.reduce((s, c) => s + c.voix.split(/\s+/).length, 0);
 console.log(`Total : ${mots_total} mots (≈ ${(mots_total / 2.4 / 60).toFixed(1)} min de voix)`);
 const hook = resultat[0].titre;
 const script = {date: fin, edition: 'hebdo', statut: 'a_valider', debut: donnees.debut, fin: donnees.fin,
-  titreYoutube: `${hook} | Le grand tour Liga et Premier League (${dateFr(fin)})`.slice(0, 100), chapitres: resultat};
+  titreYoutube: `${hook} | Le grand tour du foot européen (${dateFr(fin)})`.slice(0, 100), chapitres: resultat};
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
 const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
 fs.writeFileSync(sortie, JSON.stringify(sansTiret(script), null, 2));

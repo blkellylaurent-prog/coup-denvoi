@@ -13,6 +13,7 @@ const fichier = path.resolve(args.find((a) => a.endsWith('.json')));
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
 const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
 const script = sansTiret(JSON.parse(fs.readFileSync(fichier, 'utf8')));
+script.titreYoutube = String(script.titreYoutube ?? '').replace('Le grand tour Liga et Premier League', 'Le grand tour du foot européen');
 const cle = path.basename(fichier, '.json');
 
 let voix = null;
@@ -58,7 +59,7 @@ if (args.includes('--apercu')) {
   const sources = [...new Set(script.chapitres.flatMap((c) => (c.source ?? '').split(', ')).filter(Boolean))];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie), format: 'paysage',
-    description: `Le tour de la semaine en Liga et en Premier League : résultats, classements, grandes histoires, chiffres, buteurs et agenda.\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
+    description: `Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, grandes histoires, chiffres, buteurs, prochaines rencontres des grands clubs et agenda.\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps / 60).toFixed(1)} min)`);
 }
