@@ -1,0 +1,36 @@
+// Publie « Le grand tour » (vidéo longue paysage) sur YouTube : node scripts/hebdo-publier-youtube.mjs AAAA-MM-JJ
+// Lit out/hebdo-<date>.json (fiche) et out/hebdo-<date>.mp4. Variables : YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+import {google} from 'googleapis';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const racine = path.resolve(import.meta.dirname, '..');
+const date = process.argv[2];
+const fichierMeta = path.join(racine, 'out', `hebdo-${date}.json`);
+const meta = JSON.parse(fs.readFileSync(fichierMeta, 'utf8'));
+const enregistrer = () => fs.writeFileSync(fichierMeta, JSON.stringify(meta, null, 2));
+if (meta.youtube) { console.log(`Déjà publié : ${meta.youtube}`); process.exit(0); }
+const {YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN} = process.env;
+if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) { console.log('YouTube non connecté : pas de publication.'); process.exit(0); }
+const auth = new google.auth.OAuth2(YT_CLIENT_ID, YT_CLIENT_SECRET);
+auth.setCredentials({refresh_token: YT_REFRESH_TOKEN});
+const youtube = google.youtube({version: 'v3', auth});
+const res = await youtube.videos.insert({
+  part: ['snippet', 'status'],
+  requestBody: {
+    snippet: {title: meta.titre.slice(0, 100), description: meta.description, categoryId: '17', defaultLanguage: 'fr', defaultAudioLanguage: 'fr',
+      tags: ['football', 'Liga', 'Premier League', 'Ligue 1', 'Serie A', 'Bundesliga', 'Real Madrid', 'Barça', 'PSG', 'résumé de la semaine']},
+    // voix et visuels générés : déclaration « contenu modifié ou synthétique » (charte de monétisation)
+    status: {privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true},
+  },
+  media: {body: fs.createReadStream(path.join(racine, 'out', meta.fichier))},
+});
+meta.youtube = `https://youtu.be/${res.data.id}`;
+const couverture = path.join(racine, 'out', meta.fichier.replace('.mp4', '.jpg'));
+if (fs.existsSync(couverture)) {
+  try { await youtube.thumbnails.set({videoId: res.data.id, media: {mimeType: 'image/jpeg', body: fs.createReadStream(couverture)}}); meta.miniature = true; console.log('🖼  Miniature envoyée'); }
+  catch (e) { console.warn(`⚠ Miniature refusée (${e.message}) : YouTube choisit l'image.`); }
+}
+meta.publication = 'publie';
+enregistrer();
+console.log(`✔ Publié : ${meta.youtube}`);

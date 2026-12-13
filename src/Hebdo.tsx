@@ -7,24 +7,27 @@ import '@fontsource/barlow/500.css';
 import {K} from './Sport';
 import {MARGE_VOIX, Piste} from './timing';
 
-// « Le grand tour de la semaine » : vidéo paysage 1920x1080, un visuel différent par chapitre.
+// « Le grand tour de la semaine » : vidéo paysage 1920x1080. Visuels animés, un décor différent par chapitre,
+// et un « focus » qui suit la voix (le match ou l'équipe dont on parle est mis en avant).
 const T = '"Anton", sans-serif', S = '"Barlow Condensed", sans-serif', B = '"Barlow", sans-serif';
 const FIN_CH = 20;
 const rs = (f: number, d = 0, stiff = 120) => spring({frame: f - d, fps: 30, config: {damping: 15, stiffness: stiff, mass: 0.8}});
 const pr = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+const sin = (f: number, periode: number, dec = 0) => Math.sin(((f + dec) / periode) * Math.PI * 2);
+const alea = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
-type Match = {jour: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string | null; couleurE: string | null; scoreD: number; scoreE: number; buts: {minute: string; joueur: string; equipe: string; penalty: boolean; csc: boolean}[]; rouges: {minute: string; joueur: string; equipe: string}[]};
-type Ligne = {rang: number; equipe: string; code: string; couleur: string | null; joues: number; victoires: number; nuls: number; defaites: number; pour: number; contre: number; diff: number; points: number};
-type Affiche = {jour: string; date: string; heureGMT: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string | null; couleurE: string | null};
-type Brut = {resultats: Match[]; classement: Ligne[]; affiches: Affiche[]};
-export type Chapitre = {id: string; type: string; comp?: string; titre: string; puces: string[]; voix: string; source: string; donnees: any};
-export type HebdoProps = {date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[]; donneesBrutes: {liga: Brut; premierLeague: Brut};
+type Match = {jour: string; competition: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string | null; couleurE: string | null; scoreD: number; scoreE: number; buts: {minute: string; joueur: string; equipe: string; penalty: boolean; csc: boolean}[]; rouges: {minute: string; joueur: string; equipe: string}[]};
+type Ligne = {rang: number; equipe: string; code: string; couleur: string | null; joues: number; diff: number; points: number};
+type Affiche = {jour: string; date: string; heureGMT: string; competition: string; domicile: string; exterieur: string};
+export type Chapitre = {id: string; type: string; comp?: string; badge?: string; titre: string; puces: string[]; voix: string; source: string; donnees: any};
+export type HebdoProps = {date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[];
   nom: string; compte: string; voix: (Piste | null)[] | null; musique: string | null};
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const dateFr = (iso: string) => { const d = new Date(`${iso}T12:00:00Z`); return `${d.getUTCDate()} ${MOIS[d.getUTCMonth()]}`; };
-const NOMS_COMP: Record<string, string> = {'esp.1': 'LIGA', 'eng.1': 'PREMIER LEAGUE'};
-const LIBELLES: Record<string, string> = {resultats: 'LES RÉSULTATS', classement: 'LE CLASSEMENT', histoire: 'L’HISTOIRE', agenda: 'LA SEMAINE À VENIR', chiffres: 'LES CHIFFRES', buteurs: 'LES BUTEURS', intro: 'LE GRAND TOUR', fin: 'À LA SEMAINE PROCHAINE'};
+const ABR: Record<string, string> = {'Liga': 'LIGA', 'Premier League': 'PL', 'Ligue 1': 'L1', 'Serie A': 'SERIE A', 'Bundesliga': 'BUNDES', 'Ligue des champions': 'LDC'};
+const BADGES: Record<string, string> = {'esp.1': 'LIGA', 'eng.1': 'PREMIER LEAGUE', 'fra.1': 'LIGUE 1', 'ita.1': 'SERIE A', 'ger.1': 'BUNDESLIGA'};
+const LIBELLES: Record<string, string> = {resultats: 'LES RÉSULTATS', classement: 'LE CLASSEMENT', histoire: '', agenda: '', prochaines: '', chiffres: '', buteurs: '', tops: '', intro: '', fin: ''};
 
 export const dureesHebdo = (chapitres: Chapitre[], voix?: (Piste | null)[] | null) => {
   const durees = chapitres.map((_, i) => (voix?.[i] ? MARGE_VOIX + Math.ceil(voix[i]!.duree * 30) + FIN_CH : 150));
@@ -33,19 +36,61 @@ export const dureesHebdo = (chapitres: Chapitre[], voix?: (Piste | null)[] | nul
   return {durees, debuts, total: t};
 };
 
-// ---------- Éléments communs ----------
+// ---------- Focus : suit ce que dit la voix ----------
+const norm = (t: string) => ` ${t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
+const GENERIQUES = new Set(['real', 'club', 'city', 'united', 'hove', 'albion', 'town', 'athletic', 'sporting', 'racing', 'stade', 'olympique', 'football', 'saint', 'borussia', 'bayer', 'paris', 'madrid', 'munich', 'germain']);
+const ALIAS: Record<string, string[]> = {'paris saint germain': ['psg', 'parisiens', 'paris'], 'barcelona': ['barca', 'barcelone', 'blaugrana'], 'bayern munich': ['bayern', 'bavarois'], 'internazionale': ['inter'],
+  'atletico madrid': ['atletico', 'colchoneros', 'rojiblancos'], 'real madrid': ['real madrid', 'merengues', 'madrilenes'], 'manchester city': ['manchester city', 'citizens'], 'manchester united': ['manchester united', 'red devils'],
+  'tottenham hotspur': ['tottenham', 'spurs'], 'newcastle united': ['newcastle'], 'ac milan': ['milan'], 'borussia dortmund': ['dortmund'], 'bayer leverkusen': ['leverkusen'], 'marseille': ['om', 'olympique de marseille'],
+  'athletic club': ['athletic'], 'real sociedad': ['sociedad'], 'real betis': ['betis'], 'arsenal': ['gunners'], 'liverpool': ['reds']};
+const mentionne = (phrase: string, equipe: string) => {
+  const p = norm(phrase), n = norm(equipe);
+  if (p.includes(n)) return 3;
+  const al = ALIAS[n.trim()] ?? [];
+  if (al.some((a) => p.includes(norm(a)))) return 3;
+  const mots = n.trim().split(' ').filter((w) => w.length >= 5 && !GENERIQUES.has(w));
+  return mots.some((w) => p.includes(` ${w} `)) ? 2 : 0;
+};
+// Dernière équipe/élément cité par la voix jusqu'à l'instant courant : renvoie {indice, depuis (image)}
+const focus = (piste: Piste | null, f: number, scores: (phrase: string) => number[], n: number, parDefaut: number) => {
+  let idx = parDefaut, depuis = 0;
+  const t = (f - MARGE_VOIX) / 30;
+  for (const seg of piste?.segments ?? []) {
+    if (seg.debut > t + 0.05) break;
+    const sc = scores(seg.texte);
+    const max = Math.max(...sc, 0);
+    if (max > 0) { const k = sc.indexOf(max); if (k !== idx) depuis = MARGE_VOIX + Math.round(seg.debut * 30); idx = Math.min(n - 1, k); }
+  }
+  return {idx, depuis};
+};
+
+// ---------- Décor animé ----------
 const Fond: React.FC<{f: number; teinte?: string}> = ({f, teinte = K.gazon}) => (
   <AbsoluteFill style={{background: teinte}}>
-    <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${K.gazon2} 0 220px, ${teinte} 220px 440px)`, opacity: 0.5, transform: `translateX(${(f * 0.6) % 440}px)`}} />
+    <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${K.gazon2} 0 220px, ${teinte} 220px 440px)`, opacity: 0.5, transform: `translateX(${(f * 0.9) % 440}px)`}} />
+    <svg width={1920} height={1080} style={{position: 'absolute', opacity: 0.1}}>
+      <circle cx={960} cy={540} r={300} stroke="#fff" strokeWidth={6} fill="none" strokeDasharray={1900} strokeDashoffset={1900 * (1 - pr(f, 0, 50))} transform={`rotate(${f * 0.15} 960 540)`} />
+      <line x1={960} y1={0} x2={960} y2={1080} stroke="#fff" strokeWidth={6} strokeDasharray={1080} strokeDashoffset={1080 * (1 - pr(f, 6, 40))} />
+      <circle cx={960} cy={540} r={14} fill="#fff" />
+    </svg>
+    <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${(f * 0.35) % 160 - 40}%, rgba(255,255,255,.07) ${(f * 0.35) % 160 - 30}%, transparent ${(f * 0.35) % 160 - 15}%)`}} />
+    {Array.from({length: 26}, (_, i) => {
+      const x = alea(i) * 1920, vit = 0.3 + alea(i + 9) * 0.7, y = 1180 - ((f * vit * 1.2 + alea(i + 4) * 1300) % 1300);
+      return <div key={i} style={{position: 'absolute', left: x, top: y, width: 6 + alea(i + 2) * 10, height: 6 + alea(i + 2) * 10, borderRadius: 20, background: K.lime, opacity: 0.12 + 0.18 * Math.abs(sin(f, 60 + i * 5, i * 9))}} />;
+    })}
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, transparent 35%, rgba(0,0,0,.7) 100%)'}} />
   </AbsoluteFill>
 );
-const Entete: React.FC<{f: number; comp?: string; type: string}> = ({f, comp, type}) => (
-  <div style={{position: 'absolute', top: 50, left: 0, transform: `translateX(${(1 - rs(f, 0)) * -700}px)`, display: 'flex', alignItems: 'center'}}>
-    <div style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 52, padding: '8px 40px 8px 60px', clipPath: 'polygon(0 0, 100% 0, 94% 100%, 0 100%)', letterSpacing: 2}}>{comp ? NOMS_COMP[comp] : 'COUP D’ENVOI'}</div>
-    <div style={{color: K.blanc, fontFamily: S, fontWeight: 800, fontSize: 46, marginLeft: 26, letterSpacing: 4}}>{LIBELLES[type]}</div>
-  </div>
-);
+const Entete: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
+  const etiquette = ch.badge ?? (ch.comp ? BADGES[ch.comp] : '') ?? '';
+  const sous = LIBELLES[ch.type];
+  return (
+    <div style={{position: 'absolute', top: 50, left: 0, transform: `translateX(${(1 - rs(f, 4)) * -800}px)`, display: 'flex', alignItems: 'center'}}>
+      <div style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 52, padding: '8px 44px 8px 60px', clipPath: 'polygon(0 0, 100% 0, 95% 100%, 0 100%)', letterSpacing: 2}}>{etiquette || 'COUP D’ENVOI'}</div>
+      {sous ? <div style={{color: K.blanc, fontFamily: S, fontWeight: 800, fontSize: 46, marginLeft: 26, letterSpacing: 4}}>{sous}</div> : null}
+    </div>
+  );
+};
 const Pied: React.FC<{source: string; compte: string}> = ({source, compte}) => (
   <div style={{position: 'absolute', bottom: 28, left: 60, right: 60, display: 'flex', justifyContent: 'space-between', fontFamily: S, fontWeight: 600, fontSize: 28, color: K.gris, letterSpacing: 2}}>
     <span>SOURCE : {source.toUpperCase()}</span><span style={{color: K.lime}}>{compte}</span>
@@ -64,60 +109,91 @@ const SousTitres: React.FC<{piste: Piste | null; f: number}> = ({piste, f}) => {
 const Pastille: React.FC<{code: string; couleur: string | null; taille?: number}> = ({code, couleur, taille = 84}) => (
   <div style={{width: taille, height: taille, borderRadius: taille / 2, background: couleur ?? '#2a6f4a', border: '4px solid #fff', color: '#fff', fontFamily: S, fontWeight: 800, fontSize: taille * 0.4, display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: 1, textShadow: '0 2px 6px rgba(0,0,0,.6)', flexShrink: 0}}>{code}</div>
 );
+const Ballon: React.FC<{taille?: number; rot?: number}> = ({taille = 80, rot = 0}) => (
+  <svg width={taille} height={taille} viewBox="-50 -50 100 100" style={{transform: `rotate(${rot}deg)`}}>
+    <circle r={46} fill="#fff" stroke="#111" strokeWidth={4} />
+    <polygon points="0,-18 17,-6 10,14 -10,14 -17,-6" fill="#111" />
+    {[0, 72, 144, 216, 288].map((a) => <line key={a} x1={0} y1={-18} x2={0} y2={-44} stroke="#111" strokeWidth={4} transform={`rotate(${a})`} />)}
+  </svg>
+);
+const Compteur: React.FC<{valeur: number; f: number; d?: number; dur?: number}> = ({valeur, f, d = 0, dur = 30}) => <>{Math.round(valeur * pr(f, d, d + dur))}</>;
 
 // ---------- Chapitres ----------
 const Intro: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+    <div style={{position: 'absolute', top: 0, bottom: 0, left: `${-30 + (f * 1.1) % 160}%`, width: '14%', background: 'linear-gradient(90deg, transparent, rgba(198,255,0,.16), transparent)', transform: 'skewX(-14deg)'}} />
     <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 12, opacity: pr(f, 0, 12)}}>SEMAINE DU {dateFr(p.debut).toUpperCase()} AU {dateFr(p.fin).toUpperCase()}</div>
-    {['LE GRAND', 'TOUR'].map((l, i) => (<div key={i} style={{fontFamily: T, fontSize: 250, lineHeight: 0.95, color: i ? K.lime : K.blanc, transform: `translateX(${(1 - rs(f, 6 + i * 8)) * (i ? 1200 : -1200)}px)`}}>{l}</div>))}
-    <div style={{display: 'flex', gap: 30, marginTop: 40, opacity: pr(f, 34, 50)}}>
-      {['LIGA', 'PREMIER LEAGUE'].map((c) => (<div key={c} style={{background: K.blanc, color: K.noir, fontFamily: T, fontSize: 56, padding: '6px 36px'}}>{c}</div>))}
+    {['LE GRAND', 'TOUR'].map((l, i) => (<div key={i} style={{fontFamily: T, fontSize: 250, lineHeight: 0.95, color: i ? K.lime : K.blanc, transform: `translateX(${(1 - rs(f, 6 + i * 8)) * (i ? 1400 : -1400)}px) scale(${1 + 0.02 * sin(f, 80, i * 20)})`}}>{l}</div>))}
+    <div style={{display: 'flex', gap: 20, marginTop: 40}}>
+      {['LIGA', 'PREMIER LEAGUE', 'LIGUE 1', 'SERIE A', 'BUNDESLIGA'].map((c, i) => (<div key={c} style={{background: K.blanc, color: K.noir, fontFamily: T, fontSize: 44, padding: '6px 26px', opacity: rs(f, 34 + i * 5), transform: `translateY(${(1 - rs(f, 34 + i * 5)) * 60}px)`}}>{c}</div>))}
     </div>
+    <div style={{position: 'absolute', bottom: 90, left: `${-10 + pr(f, 0, 170) * 120}%`}}><Ballon taille={110} rot={f * 9} /></div>
   </AbsoluteFill>
 );
 
-const Resultats: React.FC<{f: number; ch: Chapitre; brut: Brut; duree: number}> = ({f, ch, brut, duree}) => {
-  const matchs = brut.resultats.slice(0, 8);
+const minuteNum = (m: string) => { const n = parseInt(m, 10); return Number.isFinite(n) ? Math.min(95, n) : 0; };
+
+const Resultats: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
+  const matchs: Match[] = (ch.donnees.resultats ?? []).slice(0, 8);
   const n = Math.max(1, matchs.length);
-  const t = Math.max(0, f - MARGE_VOIX), utile = Math.max(1, duree - MARGE_VOIX - FIN_CH);
-  const actif = Math.min(n - 1, Math.floor((t / utile) * n));
+  const {idx: actif, depuis} = focus(piste, f, (ph) => matchs.map((m) => mentionne(ph, m.domicile) + mentionne(ph, m.exterieur)), n, 0);
   const m = matchs[actif];
+  const lf = f - Math.max(depuis, 10); // image locale depuis le changement de match
+  const melange = new Set(matchs.map((x) => x.competition)).size > 1;
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 60, top: 170, width: 1000}}>
         {matchs.map((x, i) => {
           const a = rs(f, 8 + i * 5), on = i === actif;
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', height: 78, marginBottom: 8, padding: '0 20px', borderRadius: 14, background: on ? 'rgba(198,255,0,.16)' : 'rgba(0,0,0,.35)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', opacity: a, transform: `translateX(${(1 - a) * -300}px)`}}>
-              <div style={{width: 120, fontFamily: S, fontWeight: 600, fontSize: 28, color: K.gris, textTransform: 'uppercase'}}>{x.jour.slice(0, 3)}.</div>
-              <div style={{flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 14, fontFamily: S, fontWeight: 800, fontSize: 36, color: K.blanc}}>{x.domicile}<Pastille code={x.codeD} couleur={x.couleurD} taille={62} /></div>
-              <div style={{margin: '0 20px', background: K.blanc, color: K.noir, fontFamily: T, fontSize: 46, padding: '0 22px', borderRadius: 8, minWidth: 150, textAlign: 'center'}}>{x.scoreD} - {x.scoreE}</div>
-              <div style={{flex: 1, display: 'flex', alignItems: 'center', gap: 14, fontFamily: S, fontWeight: 800, fontSize: 36, color: K.blanc}}><Pastille code={x.codeE} couleur={x.couleurE} taille={62} />{x.exterieur}</div>
+            <div key={i} style={{display: 'flex', alignItems: 'center', height: 78, marginBottom: 8, padding: '0 20px', borderRadius: 14, background: on ? 'rgba(198,255,0,.18)' : 'rgba(0,0,0,.35)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', boxShadow: on ? `0 0 ${24 + 10 * sin(f, 30)}px rgba(198,255,0,.45)` : 'none', opacity: a, transform: `translateX(${(1 - a) * -300}px) scale(${on ? 1.02 : 1})`}}>
+              <div style={{width: 130, fontFamily: S, fontWeight: 600, fontSize: 26, color: on ? K.lime : K.gris, textTransform: 'uppercase'}}>{melange ? ABR[x.competition] ?? x.competition : `${x.jour.slice(0, 3)}.`}</div>
+              <div style={{flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 14, fontFamily: S, fontWeight: 800, fontSize: 34, color: K.blanc}}>{x.domicile}<Pastille code={x.codeD} couleur={x.couleurD} taille={58} /></div>
+              <div style={{margin: '0 18px', background: K.blanc, color: K.noir, fontFamily: T, fontSize: 44, padding: '0 20px', borderRadius: 8, minWidth: 140, textAlign: 'center'}}><Compteur valeur={x.scoreD} f={f} d={14 + i * 5} /> - <Compteur valeur={x.scoreE} f={f} d={14 + i * 5} /></div>
+              <div style={{flex: 1, display: 'flex', alignItems: 'center', gap: 14, fontFamily: S, fontWeight: 800, fontSize: 34, color: K.blanc}}><Pastille code={x.codeE} couleur={x.couleurE} taille={58} />{x.exterieur}</div>
             </div>
           );
         })}
       </div>
-      <div style={{position: 'absolute', right: 60, top: 170, width: 700, height: 690, background: 'rgba(0,0,0,.5)', borderRadius: 20, padding: 34, opacity: pr(f, 14, 28)}}>
+      <div key={actif} style={{position: 'absolute', right: 60, top: 170, width: 740, height: 690, background: 'rgba(0,0,0,.52)', borderRadius: 20, padding: '28px 30px', opacity: pr(f, 14, 28), overflow: 'hidden'}}>
         {m ? (<>
-          <div style={{fontFamily: T, fontSize: 56, color: K.lime, lineHeight: 1.05}}>{m.domicile} {m.scoreD} - {m.scoreE} {m.exterieur}</div>
-          <div style={{fontFamily: S, fontWeight: 600, fontSize: 30, color: K.gris, margin: '8px 0 26px', letterSpacing: 3}}>LES BUTS</div>
-          {m.buts.length ? m.buts.map((b, i) => (<div key={`${actif}-${i}`} style={{display: 'flex', gap: 18, alignItems: 'baseline', fontFamily: B, fontWeight: 500, fontSize: 36, color: K.blanc, marginBottom: 12, opacity: pr(f - ((actif * utile) / n), 6 + i * 4, 14 + i * 4)}}>
-            <span style={{fontFamily: T, fontSize: 36, color: K.or, width: 110}}>{b.minute}</span><span>{b.joueur}{b.penalty ? ' (pen.)' : ''}{b.csc ? ' (c.s.c.)' : ''}</span></div>))
-            : <div style={{fontFamily: B, fontSize: 36, color: K.gris}}>Aucun but : score nul et vierge.</div>}
-          {m.rouges.map((r, i) => (<div key={i} style={{fontFamily: B, fontSize: 32, color: K.rouge, marginTop: 14}}>🟥 {r.joueur} ({r.minute})</div>))}
+          <div style={{display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${0.85 + 0.15 * rs(lf, 0, 160)})`, transformOrigin: 'left center'}}>
+            <Pastille code={m.codeD} couleur={m.couleurD} taille={74} />
+            <div style={{fontFamily: T, fontSize: 82, color: K.lime}}><Compteur valeur={m.scoreD} f={lf} dur={22} />-<Compteur valeur={m.scoreE} f={lf} dur={22} /></div>
+            <Pastille code={m.codeE} couleur={m.couleurE} taille={74} />
+          </div>
+          <div style={{fontFamily: S, fontWeight: 600, fontSize: 28, color: K.gris, margin: '8px 0 14px', letterSpacing: 2}}>{m.domicile.toUpperCase()} – {m.exterieur.toUpperCase()} · {ABR[m.competition] ?? m.competition}</div>
+          {/* ligne de temps du match : la balle avance, les buts apparaissent à leur minute */}
+          <svg width={680} height={200} viewBox="0 0 680 200">
+            <line x1={10} y1={100} x2={670} y2={100} stroke="rgba(255,255,255,.25)" strokeWidth={6} strokeLinecap="round" />
+            <line x1={10} y1={100} x2={10 + 660 * pr(lf, 0, 40)} y2={100} stroke={K.lime} strokeWidth={6} strokeLinecap="round" />
+            {[0, 45, 90].map((mn) => <g key={mn}><line x1={10 + (mn / 95) * 660} y1={90} x2={10 + (mn / 95) * 660} y2={110} stroke="rgba(255,255,255,.5)" strokeWidth={3} /><text x={10 + (mn / 95) * 660} y={134} textAnchor="middle" fontFamily={S} fontWeight={600} fontSize={24} fill="#9DB3A5">{mn}'</text></g>)}
+            {m.buts.map((b, i) => {
+              const x = 10 + (minuteNum(b.minute) / 95) * 660, dom = b.equipe === m.domicile, a = rs(lf, 18 + i * 7, 160);
+              return (<g key={i} transform={`translate(${x} ${100 - (dom ? 40 : -40) * a})`}><circle r={17 * a} fill={(dom ? m.couleurD : m.couleurE) ?? K.or} stroke="#fff" strokeWidth={4} />
+                <text y={dom ? -26 : 44} textAnchor="middle" fontFamily={S} fontWeight={800} fontSize={22} fill="#fff" opacity={a}>{b.joueur.split(' ').slice(-1)[0]}</text></g>);
+            })}
+            <g transform={`translate(${10 + 660 * pr(lf, 0, 40)} 100)`}><circle r={0.1} /><foreignObject x={-16} y={-16} width={32} height={32}><Ballon taille={32} rot={lf * 14} /></foreignObject></g>
+          </svg>
+          {m.buts.length ? m.buts.map((b, i) => (<div key={i} style={{display: 'flex', gap: 18, alignItems: 'baseline', fontFamily: B, fontWeight: 500, fontSize: 32, color: K.blanc, marginBottom: 8, opacity: pr(lf, 24 + i * 5, 34 + i * 5), transform: `translateX(${(1 - pr(lf, 24 + i * 5, 34 + i * 5)) * 60}px)`}}>
+            <span style={{fontFamily: T, fontSize: 32, color: K.or, width: 100}}>{b.minute}</span><span>{b.joueur}{b.penalty ? ' (pen.)' : ''}{b.csc ? ' (c.s.c.)' : ''}</span></div>))
+            : <div style={{fontFamily: B, fontSize: 32, color: K.gris}}>Aucun but : score nul et vierge.</div>}
+          {m.rouges.map((r, i) => (<div key={i} style={{fontFamily: B, fontSize: 30, color: K.rouge, marginTop: 8}}>🟥 {r.joueur} ({r.minute})</div>))}
         </>) : null}
       </div>
     </AbsoluteFill>
   );
 };
 
-const Classement: React.FC<{f: number; brut: Brut}> = ({f, brut}) => {
-  const haut = brut.classement.slice(0, 8), bas = brut.classement.slice(-3);
-  const max = Math.max(...brut.classement.map((x) => x.points), 1);
+const Classement: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
+  const haut: Ligne[] = ch.donnees.haut ?? [], bas: Ligne[] = ch.donnees.bas ?? [];
+  const toutes = [...haut, ...bas];
+  const max = Math.max(...toutes.map((x) => x.points), 1);
+  const {idx} = focus(piste, f, (ph) => toutes.map((x) => mentionne(ph, x.equipe)), toutes.length, -1);
   const ligne = (x: Ligne, i: number, zone: 'haut' | 'bas') => {
-    const a = rs(f, 6 + i * 4);
+    const a = rs(f, 6 + i * 4), on = toutes[idx]?.equipe === x.equipe;
     return (
-      <div key={x.equipe} style={{display: 'flex', alignItems: 'center', height: 60, marginBottom: 4, padding: '0 20px', borderRadius: 12, background: x.rang === 1 ? 'rgba(198,255,0,.18)' : 'rgba(0,0,0,.4)', opacity: a, transform: `translateX(${(1 - a) * -250}px)`}}>
+      <div key={x.equipe} style={{display: 'flex', alignItems: 'center', height: 60, marginBottom: 4, padding: '0 20px', borderRadius: 12, background: on ? 'rgba(198,255,0,.22)' : x.rang === 1 ? 'rgba(198,255,0,.1)' : 'rgba(0,0,0,.4)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', boxShadow: on ? '0 0 28px rgba(198,255,0,.5)' : 'none', opacity: a, transform: `translateX(${(1 - a) * -250}px) scale(${on ? 1.025 : 1})`}}>
         <div style={{width: 70, fontFamily: T, fontSize: 38, color: x.rang === 1 ? K.lime : zone === 'bas' ? K.rouge : K.blanc}}>{x.rang}</div>
         <Pastille code={x.code} couleur={x.couleur} taille={46} />
         <div style={{width: 400, marginLeft: 18, fontFamily: S, fontWeight: 800, fontSize: 34, color: K.blanc}}>{x.equipe}</div>
@@ -126,7 +202,7 @@ const Classement: React.FC<{f: number; brut: Brut}> = ({f, brut}) => {
         <div style={{flex: 1, height: 26, background: 'rgba(255,255,255,.1)', borderRadius: 13, marginRight: 24}}>
           <div style={{height: '100%', width: `${(x.points / max) * 100 * pr(f, 10 + i * 4, 50 + i * 4)}%`, borderRadius: 13, background: zone === 'bas' ? K.rouge : K.lime}} />
         </div>
-        <div style={{width: 90, fontFamily: T, fontSize: 40, color: K.blanc, textAlign: 'right'}}>{Math.round(x.points * pr(f, 10 + i * 4, 50 + i * 4))}</div>
+        <div style={{width: 90, fontFamily: T, fontSize: 40, color: K.blanc, textAlign: 'right'}}><Compteur valeur={x.points} f={f} d={10 + i * 4} dur={40} /></div>
       </div>
     );
   };
@@ -135,28 +211,51 @@ const Classement: React.FC<{f: number; brut: Brut}> = ({f, brut}) => {
       <div style={{position: 'absolute', left: 120, top: 140, right: 120}}>
         {haut.map((x, i) => ligne(x, i, 'haut'))}
         <div style={{textAlign: 'center', fontFamily: S, fontWeight: 600, fontSize: 24, color: K.gris, letterSpacing: 8, margin: '2px 0'}}>· · · ZONE ROUGE · · ·</div>
-        {bas.map((x, i) => ligne(x, i + 8, 'bas'))}
+        {bas.map((x, i) => ligne(x, i + haut.length, 'bas'))}
       </div>
     </AbsoluteFill>
   );
 };
 
-const Histoire: React.FC<{f: number; ch: Chapitre; brut: Brut}> = ({f, ch, brut}) => {
-  const top = brut.classement.slice(0, 3);
+const Histoire: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
+  const lead: {competition: string; top: {equipe: string; code: string; couleur: string | null; points: number}[]}[] = ch.donnees.classementsLeaders ?? [];
   return (
     <AbsoluteFill>
+      <div style={{position: 'absolute', left: 50, top: 120, fontFamily: T, fontSize: 520, color: 'rgba(198,255,0,.07)', lineHeight: 1, transform: `translateY(${sin(f, 120) * 14}px)`}}>“</div>
       <div style={{position: 'absolute', left: 80, top: 180, width: 900}}>
-        <div style={{fontFamily: T, fontSize: 118, lineHeight: 1.02, color: K.blanc, transform: `translateX(${(1 - rs(f, 4)) * -900}px)`}}>{ch.titre.toUpperCase()}</div>
+        <div style={{fontFamily: T, fontSize: 112, lineHeight: 1.02, color: K.blanc, transform: `translateX(${(1 - rs(f, 4)) * -900}px)`}}>{ch.titre.toUpperCase()}</div>
         <div style={{marginTop: 30, display: 'inline-block', background: K.lime, color: K.noir, fontFamily: S, fontWeight: 800, fontSize: 34, padding: '6px 22px', letterSpacing: 3, opacity: pr(f, 20, 34)}}>D’APRÈS : {ch.source.toUpperCase()}</div>
       </div>
       <div style={{position: 'absolute', right: 80, top: 180, width: 800}}>
         {ch.puces.map((t, i) => { const a = rs(f, 24 + i * 40, 90); return (
-          <div key={i} style={{background: 'rgba(0,0,0,.55)', borderLeft: `10px solid ${K.lime}`, borderRadius: 12, padding: '28px 32px', marginBottom: 26, fontFamily: B, fontWeight: 500, fontSize: 46, color: K.blanc, opacity: a, transform: `translateX(${(1 - a) * 400}px)`}}>{t}</div>); })}
+          <div key={i} style={{background: 'rgba(0,0,0,.55)', borderLeft: `10px solid ${K.lime}`, borderRadius: 12, padding: '26px 32px', marginBottom: 24, fontFamily: B, fontWeight: 500, fontSize: 44, color: K.blanc, opacity: a, transform: `translateX(${(1 - a) * 400}px)`}}>{t}</div>); })}
       </div>
-      <div style={{position: 'absolute', left: 80, right: 80, bottom: 170, display: 'flex', gap: 20, opacity: pr(f, 40, 60)}}>
-        {top.map((x) => (<div key={x.equipe} style={{flex: 1, background: 'rgba(0,0,0,.5)', borderRadius: 14, padding: '12px 20px', display: 'flex', alignItems: 'center', gap: 16}}>
-          <div style={{fontFamily: T, fontSize: 44, color: K.lime}}>{x.rang}</div><Pastille code={x.code} couleur={x.couleur} taille={50} />
-          <div style={{fontFamily: S, fontWeight: 800, fontSize: 32, color: K.blanc, flex: 1}}>{x.equipe}</div><div style={{fontFamily: T, fontSize: 40, color: K.blanc}}>{x.points} pts</div></div>))}
+      <div style={{position: 'absolute', left: 60, right: 60, bottom: 175, display: 'flex', gap: 14, opacity: pr(f, 40, 60)}}>
+        {lead.map((c, i) => (<div key={c.competition} style={{flex: 1, background: 'rgba(0,0,0,.5)', borderRadius: 14, padding: '10px 14px', transform: `translateY(${(1 - rs(f, 40 + i * 5)) * 80}px)`}}>
+          <div style={{fontFamily: S, fontWeight: 800, fontSize: 24, color: K.lime, letterSpacing: 2}}>{c.competition.toUpperCase()}</div>
+          <div style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 4}}><Pastille code={c.top[0].code} couleur={c.top[0].couleur} taille={40} /><div style={{fontFamily: S, fontWeight: 800, fontSize: 28, color: K.blanc, flex: 1}}>{c.top[0].equipe}</div><div style={{fontFamily: T, fontSize: 32, color: K.blanc}}>{c.top[0].points}</div></div>
+        </div>))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Tops: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
+  const lead: {competition: string; top: {rang: number; equipe: string; code: string; couleur: string | null; points: number}[]; ecart: number}[] = ch.donnees.leaders ?? [];
+  const {idx} = focus(piste, f, (ph) => lead.map((c) => (norm(ph).includes(norm(c.competition)) ? 3 : 0) + c.top.reduce((s, t) => s + (mentionne(ph, t.equipe) > 0 ? 2 : 0), 0)), lead.length, -1);
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 50, right: 50, top: 150, display: 'flex', gap: 16}}>
+        {lead.map((c, i) => { const a = rs(f, 8 + i * 8), on = i === idx; return (
+          <div key={c.competition} style={{flex: 1, background: on ? 'rgba(198,255,0,.16)' : 'rgba(0,0,0,.5)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', borderRadius: 18, padding: '14px 12px', height: 690, opacity: a, transform: `perspective(900px) rotateY(${(1 - a) * 80}deg) translateY(${on ? -10 : 0}px)`, boxShadow: on ? '0 0 30px rgba(198,255,0,.4)' : 'none'}}>
+            <div style={{fontFamily: T, fontSize: 40, color: K.lime, textAlign: 'center', lineHeight: 1.05, minHeight: 70}}>{c.competition.toUpperCase()}</div>
+            {c.top.map((t, k) => (<div key={t.equipe} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 12, opacity: pr(f, 20 + i * 8 + k * 6, 32 + i * 8 + k * 6)}}>
+              <Pastille code={t.code} couleur={t.couleur} taille={k === 0 ? 84 : 54} />
+              <div style={{fontFamily: S, fontWeight: 800, fontSize: k === 0 ? 32 : 26, color: K.blanc, marginTop: 6, textAlign: 'center'}}>{t.rang}. {t.equipe}</div>
+              <div style={{fontFamily: T, fontSize: k === 0 ? 50 : 34, color: k === 0 ? K.lime : K.gris}}><Compteur valeur={t.points} f={f} d={24 + i * 8} dur={40} /> pts</div>
+            </div>))}
+            <div style={{textAlign: 'center', marginTop: 10, fontFamily: B, fontWeight: 500, fontSize: 26, color: K.or}}>+{c.ecart} sur le 2ᵉ</div>
+          </div>); })}
       </div>
     </AbsoluteFill>
   );
@@ -165,26 +264,26 @@ const Histoire: React.FC<{f: number; ch: Chapitre; brut: Brut}> = ({f, ch, brut}
 const Carte: React.FC<{f: number; d: number; etiquette: string; valeur: number; unite: string; detail: string}> = ({f, d, etiquette, valeur, unite, detail}) => {
   const a = rs(f, d);
   return (
-    <div style={{flex: 1, background: 'rgba(0,0,0,.55)', borderRadius: 18, padding: '16px 20px', textAlign: 'center', opacity: a, transform: `scale(${0.7 + 0.3 * a})`}}>
-      <div style={{fontFamily: S, fontWeight: 800, fontSize: 30, color: K.lime, letterSpacing: 4}}>{etiquette}</div>
-      <div style={{fontFamily: T, fontSize: 104, lineHeight: 1.05, color: K.blanc}}>{Math.round(valeur * pr(f, d + 6, d + 46))}</div>
-      <div style={{fontFamily: S, fontWeight: 600, fontSize: 30, color: K.gris}}>{unite}</div>
-      <div style={{fontFamily: B, fontWeight: 500, fontSize: 32, color: K.blanc, marginTop: 8}}>{detail}</div>
+    <div style={{flex: 1, background: 'rgba(0,0,0,.55)', borderRadius: 18, padding: '12px 16px', textAlign: 'center', opacity: a, transform: `scale(${0.7 + 0.3 * a})`}}>
+      <div style={{fontFamily: S, fontWeight: 800, fontSize: 26, color: K.lime, letterSpacing: 4}}>{etiquette}</div>
+      <div style={{fontFamily: T, fontSize: 88, lineHeight: 1.05, color: K.blanc}}><Compteur valeur={valeur} f={f} d={d + 6} dur={40} /></div>
+      <div style={{fontFamily: S, fontWeight: 600, fontSize: 26, color: K.gris}}>{unite}</div>
+      <div style={{fontFamily: B, fontWeight: 500, fontSize: 28, color: K.blanc, marginTop: 4}}>{detail}</div>
     </div>
   );
 };
 const Chiffres: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
-  const lignes: [string, any][] = [['LIGA', ch.donnees.liga], ['PREMIER LEAGUE', ch.donnees.premierLeague]];
+  const lignes: [string, any][] = ([['LIGA', ch.donnees.liga], ['PREMIER LEAGUE', ch.donnees.premierLeague], ['LIGUE 1', ch.donnees.ligue1]] as [string, any][]).filter(([, c]) => c);
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 80, right: 80, top: 150}}>
         {lignes.map(([nom, c], r) => (
-          <div key={nom} style={{marginBottom: 26}}>
-            <div style={{fontFamily: T, fontSize: 48, color: K.blanc, marginBottom: 10, opacity: pr(f, r * 40, r * 40 + 12)}}>{nom} · {c.butsSemaine} BUTS EN {c.matchs} MATCHS</div>
-            <div style={{display: 'flex', gap: 24}}>
-              <Carte f={f} d={r * 40 + 4} etiquette="PLUS GROS ÉCART" valeur={c.plusGrosScore?.ecart ?? 0} unite="buts d’écart" detail={c.plusGrosScore?.match ?? '—'} />
-              <Carte f={f} d={r * 40 + 12} etiquette="MEILLEURE ATTAQUE" valeur={c.meilleureAttaque.buts} unite="buts marqués" detail={c.meilleureAttaque.equipe} />
-              <Carte f={f} d={r * 40 + 20} etiquette="MEILLEURE DÉFENSE" valeur={c.meilleureDefense.buts} unite="buts encaissés" detail={c.meilleureDefense.equipe} />
+          <div key={nom} style={{marginBottom: 14}}>
+            <div style={{fontFamily: T, fontSize: 40, color: K.blanc, marginBottom: 6, opacity: pr(f, r * 36, r * 36 + 12)}}>{nom} · {c.butsSemaine} BUTS EN {c.matchs} MATCHS</div>
+            <div style={{display: 'flex', gap: 20}}>
+              <Carte f={f} d={r * 36 + 4} etiquette="PLUS GROS ÉCART" valeur={c.plusGrosScore?.ecart ?? 0} unite="buts d’écart" detail={c.plusGrosScore?.match ?? '—'} />
+              <Carte f={f} d={r * 36 + 12} etiquette="MEILLEURE ATTAQUE" valeur={c.meilleureAttaque.buts} unite="buts marqués" detail={c.meilleureAttaque.equipe} />
+              <Carte f={f} d={r * 36 + 20} etiquette="MEILLEURE DÉFENSE" valeur={c.meilleureDefense.buts} unite="buts encaissés" detail={c.meilleureDefense.equipe} />
             </div>
           </div>))}
       </div>
@@ -192,75 +291,120 @@ const Chiffres: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
   );
 };
 
-const Buteurs: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
+const Buteurs: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
   const l = (ch.donnees.buteurs ?? []) as {joueur: string; equipe: string; competition: string; buts: number}[];
   const max = Math.max(...l.map((x) => x.buts), 1);
+  const {idx} = focus(piste, f, (ph) => l.map((x) => (norm(ph).includes(norm(x.joueur.split(' ').slice(-1)[0])) ? 3 : 0)), l.length, -1);
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 120, right: 120, top: 190}}>
         {l.map((x, i) => (
-          <div key={x.joueur} style={{display: 'flex', alignItems: 'center', height: 112, marginBottom: 14, opacity: rs(f, 6 + i * 9)}}>
+          <div key={x.joueur} style={{display: 'flex', alignItems: 'center', height: 112, marginBottom: 14, borderRadius: 16, padding: '0 16px', background: i === idx ? 'rgba(198,255,0,.16)' : 'transparent', opacity: rs(f, 6 + i * 9), transform: `translateX(${(1 - rs(f, 6 + i * 9)) * -200}px)`}}>
             <div style={{width: 70, fontFamily: T, fontSize: 56, color: K.lime}}>{i + 1}</div>
             <div style={{width: 560}}><div style={{fontFamily: S, fontWeight: 800, fontSize: 48, color: K.blanc}}>{x.joueur}</div><div style={{fontFamily: B, fontWeight: 500, fontSize: 28, color: K.gris}}>{x.equipe} · {x.competition}</div></div>
-            <div style={{flex: 1, height: 44, background: 'rgba(255,255,255,.1)', borderRadius: 22}}><div style={{height: '100%', width: `${(x.buts / max) * 100 * pr(f, 10 + i * 9, 50 + i * 9)}%`, background: K.lime, borderRadius: 22}} /></div>
-            <div style={{width: 160, textAlign: 'right', fontFamily: T, fontSize: 64, color: K.blanc}}>{x.buts} <span style={{fontSize: 30, color: K.gris}}>but{x.buts > 1 ? 's' : ''}</span></div>
+            <div style={{flex: 1, height: 44, background: 'rgba(255,255,255,.1)', borderRadius: 22, position: 'relative'}}>
+              <div style={{height: '100%', width: `${(x.buts / max) * 100 * pr(f, 10 + i * 9, 50 + i * 9)}%`, background: K.lime, borderRadius: 22}} />
+              <div style={{position: 'absolute', top: -18, left: `calc(${(x.buts / max) * 100 * pr(f, 10 + i * 9, 50 + i * 9)}% - 40px)`}}><Ballon taille={80} rot={f * 10} /></div>
+            </div>
+            <div style={{width: 170, textAlign: 'right', fontFamily: T, fontSize: 64, color: K.blanc}}>{x.buts} <span style={{fontSize: 30, color: K.gris}}>but{x.buts > 1 ? 's' : ''}</span></div>
           </div>))}
       </div>
     </AbsoluteFill>
   );
 };
 
-const Agenda: React.FC<{f: number; brut: Brut}> = ({f, brut}) => {
-  const jours = [...new Set(brut.affiches.map((a) => `${a.jour}|${a.date}`))].slice(0, 5);
+const Agenda: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
+  const aff: Affiche[] = ch.donnees.affiches ?? [];
+  const jours = [...new Set(aff.map((a) => `${a.jour}|${a.date}`))].slice(0, 5);
+  const {idx} = focus(piste, f, (ph) => aff.map((x) => mentionne(ph, x.domicile) + mentionne(ph, x.exterieur)), aff.length, -1);
+  const actif = aff[idx];
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 90, right: 90, top: 170, display: 'flex', gap: 24, flexWrap: 'wrap'}}>
+      <div style={{position: 'absolute', left: 70, right: 70, top: 170, display: 'flex', gap: 20, flexWrap: 'wrap'}}>
         {jours.map((j, k) => {
           const [nom, date] = j.split('|'); const a = rs(f, 6 + k * 10);
           return (
-            <div key={j} style={{width: 'calc(33.3% - 16px)', background: 'rgba(0,0,0,.5)', borderRadius: 16, padding: '20px 24px', opacity: a, transform: `translateY(${(1 - a) * 60}px)`}}>
-              <div style={{fontFamily: T, fontSize: 56, color: K.lime, textTransform: 'uppercase'}}>{nom} {Number(date.slice(8))}</div>
-              {brut.affiches.filter((x) => x.date === date).slice(0, 4).map((x, i) => (
-                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 16, fontFamily: S, fontWeight: 800, fontSize: 36, color: K.blanc}}>
-                  <span style={{fontFamily: B, fontWeight: 500, color: K.or, width: 120}}>{x.heureGMT}</span>
+            <div key={j} style={{width: 'calc(33.3% - 14px)', background: 'rgba(0,0,0,.5)', borderRadius: 16, padding: '16px 18px', opacity: a, transform: `translateY(${(1 - a) * 60}px)`}}>
+              <div style={{fontFamily: T, fontSize: 52, color: K.lime, textTransform: 'uppercase'}}>{nom} {Number(date.slice(8))}</div>
+              {aff.filter((x) => x.date === date).slice(0, 4).map((x, i) => (
+                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, padding: '4px 8px', borderRadius: 8, background: x === actif ? 'rgba(198,255,0,.2)' : 'transparent', boxShadow: x === actif ? '0 0 18px rgba(198,255,0,.4)' : 'none', fontFamily: S, fontWeight: 800, fontSize: 31, color: K.blanc}}>
+                  <span style={{fontFamily: B, fontWeight: 500, color: K.or, width: 100}}>{x.heureGMT}</span>
                   <span style={{flex: 1}}>{x.domicile} – {x.exterieur}</span>
+                  <span style={{fontFamily: S, fontSize: 22, color: K.gris}}>{ABR[x.competition] ?? ''}</span>
                 </div>))}
             </div>);
         })}
       </div>
-      <div style={{position: 'absolute', left: 90, bottom: 150, fontFamily: B, fontWeight: 500, fontSize: 28, color: K.gris}}>Heures GMT</div>
+      <div style={{position: 'absolute', left: 70, bottom: 150, fontFamily: B, fontWeight: 500, fontSize: 28, color: K.gris}}>Heures GMT</div>
+    </AbsoluteFill>
+  );
+};
+
+const Prochaines: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
+  const l = (ch.donnees.prochaines ?? []) as {club: string; code: string; couleur: string | null; adversaire: string; aDomicile: boolean; competition: string; jour: string; date: string; heureGMT: string; aujourdhui: boolean}[];
+  const {idx} = focus(piste, f, (ph) => l.map((x) => mentionne(ph, x.club) * 2 + mentionne(ph, x.adversaire)), l.length, -1);
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 70, right: 70, top: 160, display: 'flex', flexWrap: 'wrap', gap: 14}}>
+        {l.slice(0, 10).map((x, i) => { const a = rs(f, 6 + i * 6), on = i === idx; return (
+          <div key={x.club} style={{width: 'calc(50% - 7px)', height: 132, display: 'flex', alignItems: 'center', gap: 16, padding: '0 20px', borderRadius: 16, background: on ? 'rgba(198,255,0,.2)' : 'rgba(0,0,0,.5)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', boxShadow: on ? '0 0 26px rgba(198,255,0,.45)' : 'none', opacity: a, transform: `translateX(${(1 - a) * (i % 2 ? 300 : -300)}px) scale(${on ? 1.02 : 1})`}}>
+            <Pastille code={x.code} couleur={x.couleur} taille={84} />
+            <div style={{flex: 1}}>
+              <div style={{fontFamily: S, fontWeight: 800, fontSize: 36, color: K.blanc}}>{x.club} <span style={{color: K.gris}}>{x.aDomicile ? 'reçoit' : 'se déplace à'}</span> {x.adversaire}</div>
+              <div style={{fontFamily: B, fontWeight: 500, fontSize: 28, color: K.or, marginTop: 4}}>{x.aujourdhui ? 'AUJOURD’HUI' : `${x.jour} ${Number(x.date.slice(8))}`} · {x.heureGMT} GMT · {x.competition}</div>
+            </div>
+          </div>); })}
+      </div>
     </AbsoluteFill>
   );
 };
 
 const Fin: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+    {Array.from({length: 40}, (_, i) => (<div key={i} style={{position: 'absolute', left: alea(i) * 1920, top: -40 + ((f * (3 + alea(i + 3) * 5) + alea(i + 7) * 1200) % 1200), width: 14, height: 26, background: [K.lime, K.blanc, K.or][i % 3], transform: `rotate(${f * (4 + i % 5)}deg)`, opacity: 0.8}} />))}
     <div style={{fontFamily: T, fontSize: 190, color: K.blanc, transform: `scale(${0.7 + 0.3 * rs(f, 4)})`, textAlign: 'center', lineHeight: 1}}>À LA SEMAINE<br /><span style={{color: K.lime}}>PROCHAINE</span></div>
-    <div style={{marginTop: 40, background: K.lime, color: K.noir, fontFamily: T, fontSize: 60, padding: '8px 44px', opacity: pr(f, 22, 36)}}>ABONNE-TOI · {p.compte.toUpperCase()}</div>
+    <div style={{marginTop: 40, background: K.lime, color: K.noir, fontFamily: T, fontSize: 60, padding: '8px 44px', opacity: pr(f, 22, 36), transform: `scale(${1 + 0.03 * sin(f, 40)})`}}>ABONNE-TOI · {p.compte.toUpperCase()}</div>
   </AbsoluteFill>
 );
 
 // ---------- Vidéo ----------
 const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = ({p, ch, i, duree}) => {
   const f = useCurrentFrame();
-  const brut = ch.comp === 'esp.1' ? p.donneesBrutes.liga : p.donneesBrutes.premierLeague;
   const piste = p.voix?.[i] ?? null;
-  const fondu = Math.min(pr(f, 0, 10), interpolate(f, [duree - 10, duree], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
-  const teinte = ch.type === 'histoire' ? '#0a2a3a' : ch.type === 'chiffres' || ch.type === 'buteurs' ? '#1a1f12' : K.gazon;
+  const teinte = ch.type === 'histoire' ? '#0a2a3a' : ch.type === 'chiffres' || ch.type === 'buteurs' ? '#1a1f12' : ch.type === 'tops' ? '#10243a' : K.gazon;
+  // caméra : lent zoom + dérive, pour que l'image ne soit jamais figée
+  const prog = f / Math.max(1, duree);
+  const cam = `scale(${1 + 0.035 * prog}) translate(${(-14 + 28 * prog)}px, ${(6 - 12 * prog)}px)`;
+  // balayage de transition (comme les Shorts) au début et à la fin de chaque chapitre
+  const T_ = 12;
+  const entree = interpolate(f, [duree - T_, duree], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const sortie = interpolate(f, [0, T_], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const aSortie = i > 0 && f < T_, aEntree = ch.type !== 'fin' && f > duree - T_;
+  const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125;
   return (
-    <AbsoluteFill style={{opacity: fondu}}>
+    <AbsoluteFill>
       <Fond f={f} teinte={teinte} />
-      {ch.type === 'intro' ? <Intro f={f} p={p} />
-        : ch.type === 'resultats' ? <Resultats f={f} ch={ch} brut={brut} duree={duree} />
-        : ch.type === 'classement' ? <Classement f={f} brut={brut} />
-        : ch.type === 'histoire' ? <Histoire f={f} ch={ch} brut={brut} />
-        : ch.type === 'chiffres' ? <Chiffres f={f} ch={ch} />
-        : ch.type === 'buteurs' ? <Buteurs f={f} ch={ch} />
-        : ch.type === 'agenda' ? <Agenda f={f} brut={brut} />
-        : <Fin f={f} p={p} />}
-      {ch.type !== 'intro' && ch.type !== 'fin' ? <Entete f={f} comp={ch.comp} type={ch.type} /> : null}
+      <AbsoluteFill style={{transform: cam, transformOrigin: '50% 50%'}}>
+        {ch.type === 'intro' ? <Intro f={f} p={p} />
+          : ch.type === 'resultats' ? <Resultats f={f} ch={ch} piste={piste} />
+          : ch.type === 'classement' ? <Classement f={f} ch={ch} piste={piste} />
+          : ch.type === 'histoire' ? <Histoire f={f} ch={ch} />
+          : ch.type === 'tops' ? <Tops f={f} ch={ch} piste={piste} />
+          : ch.type === 'chiffres' ? <Chiffres f={f} ch={ch} />
+          : ch.type === 'buteurs' ? <Buteurs f={f} ch={ch} piste={piste} />
+          : ch.type === 'prochaines' ? <Prochaines f={f} ch={ch} piste={piste} />
+          : ch.type === 'agenda' ? <Agenda f={f} ch={ch} piste={piste} />
+          : <Fin f={f} p={p} />}
+      </AbsoluteFill>
+      {ch.type !== 'intro' && ch.type !== 'fin' ? <Entete f={f} ch={ch} /> : null}
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Pied source={ch.source} compte={p.compte} /> : null}
       <SousTitres piste={piste} f={f} />
+      {aSortie || aEntree ? (<>
+        <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x - 12}%`, width: '125%', background: K.blanc, transform: 'skewX(-14deg)'}} />
+        <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x}%`, width: '125%', background: K.lime, transform: 'skewX(-14deg)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{fontFamily: T, fontSize: 170, color: K.noir, transform: 'skewX(14deg)', whiteSpace: 'nowrap', opacity: 0.9}}>COUP D'ENVOI</div>
+        </div>
+      </>) : null}
     </AbsoluteFill>
   );
 };

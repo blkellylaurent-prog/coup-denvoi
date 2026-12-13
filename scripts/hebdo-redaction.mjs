@@ -12,13 +12,17 @@ if (!cle) { console.error('GEMINI_API_KEY manquante.'); process.exit(2); }
 const donnees = JSON.parse(fs.readFileSync(path.join(racine, 'data', `hebdo-${fin}.json`), 'utf8'));
 const fCand = path.join(racine, 'data', `candidats-${fin}.json`);
 const candidats = fs.existsSync(fCand) ? JSON.parse(fs.readFileSync(fCand, 'utf8')) : [];
-const L = donnees.competitions.find((c) => c.code === 'esp.1'), P = donnees.competitions.find((c) => c.code === 'eng.1');
+const comp = (code) => donnees.competitions.find((c) => c.code === code);
+const L = comp('esp.1'), P = comp('eng.1'), F = comp('fra.1'), I = comp('ita.1'), G = comp('ger.1'), CL = comp('uefa.champions');
 const sortie = path.join(racine, 'data', `hebdo-script-${fin}.json`);
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const dateFr = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return `${d.getUTCDate() === 1 ? '1er' : d.getUTCDate()} ${MOIS[d.getUTCMonth()]}`; };
 
 // ---------- Données calculées (jamais par l'IA) ----------
+const tousResultats = donnees.competitions.flatMap((c) => c.resultats);
+const grandsMatchs = [...tousResultats].sort((a, b) => b.importance - a.importance).slice(0, 8);
+const affichesTop = donnees.competitions.flatMap((c) => c.affiches).sort((a, b) => b.importance - a.importance).slice(0, 12).sort((a, b) => `${a.date}${a.heureGMT.padStart(5, '0')}`.localeCompare(`${b.date}${b.heureGMT.padStart(5, '0')}`));
 const buteursSemaine = () => {
   const n = new Map();
   for (const c of donnees.competitions) for (const r of c.resultats) for (const b of r.buts) if (!b.csc) { const k = `${b.joueur}|${b.equipe}|${c.nom}`; n.set(k, (n.get(k) ?? 0) + 1); }
@@ -27,33 +31,49 @@ const buteursSemaine = () => {
 const chiffresDe = (c) => {
   const gros = [...c.resultats].sort((a, b) => Math.abs(b.scoreD - b.scoreE) - Math.abs(a.scoreD - a.scoreE))[0];
   const attaque = [...c.classement].sort((a, b) => b.pour - a.pour)[0], defense = [...c.classement].sort((a, b) => a.contre - b.contre)[0];
-  const butsSemaine = c.resultats.reduce((s, r) => s + r.scoreD + r.scoreE, 0);
-  return {competition: c.nom, butsSemaine, matchs: c.resultats.length, plusGrosScore: gros ? {match: `${gros.domicile} ${gros.scoreD}-${gros.scoreE} ${gros.exterieur}`, ecart: Math.abs(gros.scoreD - gros.scoreE)} : null,
+  return {competition: c.nom, butsSemaine: c.resultats.reduce((s, r) => s + r.scoreD + r.scoreE, 0), matchs: c.resultats.length,
+    plusGrosScore: gros ? {match: `${gros.domicile} ${gros.scoreD}-${gros.scoreE} ${gros.exterieur}`, ecart: Math.abs(gros.scoreD - gros.scoreE)} : null,
     meilleureAttaque: {equipe: attaque.equipe, buts: attaque.pour}, meilleureDefense: {equipe: defense.equipe, buts: defense.contre}};
 };
 const records = (c) => { const att = [...c.classement].sort((a, b) => b.pour - a.pour)[0], def = [...c.classement].sort((a, b) => a.contre - b.contre)[0];
   return {meilleureAttaque: {equipe: att.equipe, buts: att.pour}, meilleureDefense: {equipe: def.equipe, buts: def.contre}}; };
 const classementResume = (c) => ({haut: c.classement.slice(0, 8), bas: c.classement.slice(-3), ecartLeaderSecond: c.classement[0].points - c.classement[1].points, records: records(c)});
+const leaders = ['esp.1', 'eng.1', 'fra.1', 'ita.1', 'ger.1'].map(comp).filter(Boolean).map((c) => ({competition: c.nom, top: c.classement.slice(0, 3).map((t) => ({rang: t.rang, equipe: t.equipe, code: t.code, couleur: t.couleur, points: t.points})), ecart: c.classement[0].points - c.classement[1].points}));
+// Prochaine rencontre de chaque grand club (championnat, coupes ou Europe), dans les 14 jours
+const GRANDS_CLUBS = ['Real Madrid', 'Barcelona', 'Paris Saint-Germain', 'Bayern Munich', 'Manchester City', 'Liverpool', 'Arsenal', 'Internazionale', 'Juventus', 'AC Milan'];
+const toutesAffiches = donnees.competitions.flatMap((c) => c.affiches).sort((a, b) => `${a.date}${a.heureGMT.padStart(5, '0')}`.localeCompare(`${b.date}${b.heureGMT.padStart(5, '0')}`));
+const prochaines = GRANDS_CLUBS.map((club) => {
+  const m = toutesAffiches.find((a) => a.domicile === club || a.exterieur === club);
+  if (!m) return null;
+  const dom = m.domicile === club;
+  return {club, code: (dom ? m.codeD : m.codeE), couleur: dom ? m.couleurD : m.couleurE, adversaire: dom ? m.exterieur : m.domicile, aDomicile: dom, competition: m.competition, jour: m.jour, date: m.date, heureGMT: m.heureGMT, aujourdhui: m.date === fin};
+}).filter(Boolean).sort((a, b) => `${a.date}${a.heureGMT.padStart(5, '0')}`.localeCompare(`${b.date}${b.heureGMT.padStart(5, '0')}`));
 const texteCand = (mots) => candidats.filter((x) => !mots || mots.test(`${x.source} ${x.titre} ${x.resume}`)).slice(0, 25).map((x) => `- ${x.source} | ${x.titre} | ${x.resume}`).join('\n');
+const sansButs = (r) => r.map(({jour, domicile, exterieur, scoreD, scoreE, buts, rouges, competition}) => ({jour, competition, domicile, exterieur, scoreD, scoreE, buts, rouges}));
 
-// ---------- Chapitres ----------
-const CHAPITRES = [
-  {id: 'intro', type: 'intro', mots: 85, consigne: "Ouverture de l'émission : salue, annonce le tour de la semaine en Liga puis en Premier League, donne envie en citant UNE chose marquante des données (score, leader…). Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, leaderLiga: L.classement[0], leaderPL: P.classement[0], butsLiga: chiffresDe(L).butsSemaine, butsPL: chiffresDe(P).butsSemaine})},
-  {id: 'liga-resultats', type: 'resultats', comp: 'esp.1', mots: 190, consigne: 'Raconte les résultats de la Liga de la semaine : commence par le plus marquant (écart, buteurs, minutes), puis les autres en les regroupant par thème (festival de buts, nuls, surprises). Cite des buteurs des données.', don: () => ({resultats: L.resultats})},
-  {id: 'liga-classement', type: 'classement', comp: 'esp.1', mots: 150, consigne: 'Analyse le classement de la Liga : le duel du haut (écart en points, buts marqués et encaissés), le groupe qui suit, puis la zone rouge. Explique ce que les chiffres disent des dynamiques.', don: () => classementResume(L)},
-  {id: 'liga-histoire', type: 'histoire', comp: 'esp.1', mots: 170, consigne: "Choisis UNE histoire de la Liga dans les TEXTES (Real Madrid, FC Barcelone ou autre grand sujet), reformule-la avec tes mots (traduis de l'espagnol), cite la source dans la phrase (« selon Marca », « d'après AS »…), puis relie-la aux chiffres du classement. Les puces de l'écran sont 3 faits courts.", don: () => ({classement: classementResume(L).haut.slice(0, 3)}), textes: /marca|as \(liga|mundo|liga|real madrid|barça|barcelona/i},
-  {id: 'pl-resultats', type: 'resultats', comp: 'eng.1', mots: 190, consigne: 'Raconte les résultats de la Premier League de la semaine : le plus marquant d\'abord, puis les autres regroupés par thème. Cite des buteurs des données.', don: () => ({resultats: P.resultats})},
-  {id: 'pl-classement', type: 'classement', comp: 'eng.1', mots: 150, consigne: 'Analyse le classement de la Premier League : la course en tête (écart en points, buts), le milieu de tableau, la zone rouge.', don: () => classementResume(P)},
-  {id: 'pl-histoire', type: 'histoire', comp: 'eng.1', mots: 170, consigne: "Choisis UNE histoire de la Premier League dans les TEXTES (BBC Sport ou autre), reformule-la avec tes mots, cite la source dans la phrase, puis relie-la aux chiffres du classement. Les puces de l'écran sont 3 faits courts.", don: () => ({classement: classementResume(P).haut.slice(0, 3)}), textes: /bbc|premier league|arsenal|manchester|liverpool|chelsea|tottenham|newcastle/i},
-  {id: 'chiffres', type: 'chiffres', mots: 120, consigne: 'Présente les chiffres de la semaine : plus gros écart, meilleure attaque, meilleure défense dans chaque championnat. Compare les deux championnats.', don: () => ({liga: chiffresDe(L), premierLeague: chiffresDe(P)})},
-  {id: 'buteurs', type: 'buteurs', mots: 100, consigne: 'Présente les meilleurs buteurs de la semaine dans les deux championnats (nombre de buts de la semaine uniquement).', don: () => ({buteurs: buteursSemaine()})},
-  {id: 'liga-agenda', type: 'agenda', comp: 'esp.1', mots: 90, consigne: "Présente les affiches de la Liga de la semaine suivante. Heures en GMT (« à 20h GMT »). Mets en avant les 2 ou 3 matchs les plus attendus selon le classement.", don: () => ({affiches: L.affiches, haut: classementResume(L).haut.slice(0, 5)})},
-  {id: 'pl-agenda', type: 'agenda', comp: 'eng.1', mots: 90, consigne: "Présente les affiches de la Premier League de la semaine suivante. Heures en GMT. Mets en avant les 2 ou 3 matchs les plus attendus selon le classement.", don: () => ({affiches: P.affiches, haut: classementResume(P).haut.slice(0, 5)})},
-  {id: 'fin', type: 'fin', mots: 80, consigne: "Conclusion : résume en une phrase les deux grands enseignements de la semaine (leaders, surprise), invite à s'abonner à Coup d'Envoi pour le prochain grand tour, souhaite une bonne semaine de foot.", don: () => ({leaderLiga: L.classement[0].equipe, leaderPL: P.classement[0].equipe})},
-];
+// ---------- Chapitres (les championnats sans match cette semaine sont sautés) ----------
+const CH = [];
+const ajout = (c) => CH.push(c);
+ajout({id: 'intro', type: 'intro', mots: 85, consigne: "Ouverture de l'émission : salue, annonce le grand tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga et Ligue des champions quand il y a des matchs), donne envie en citant UNE chose marquante des données (le plus gros match de la semaine, un score…). Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, grandsMatchs: sansButs(grandsMatchs.slice(0, 3)), leaders: leaders.map((l) => ({competition: l.competition, leader: l.top[0]}))})});
+ajout({id: 'grands-matchs', type: 'resultats', badge: 'LES GRANDS MATCHS', mots: 210, consigne: "Raconte les grands matchs de la semaine, tous championnats confondus (la liste est triée par importance : clubs mythiques, grandes compétitions). Pour chaque match cité, dis le score, la compétition et au moins un buteur des données. Garde l'ordre de la liste : l'écran suit ta voix, match après match.", don: () => ({resultats: sansButs(grandsMatchs)}), liste: () => grandsMatchs});
+for (const [c, mots, nomBadge] of [[L, 140, 'LIGA'], [P, 140, 'PREMIER LEAGUE']]) {
+  if (c?.resultats.length) ajout({id: `${c.code}-resultats`, type: 'resultats', comp: c.code, badge: nomBadge, mots, consigne: `Raconte les résultats de la ${c.nom} de la semaine (les matchs déjà racontés dans le chapitre des grands matchs peuvent être cités en une phrase). Regroupe les autres par thème. Garde l'ordre de la liste : l'écran suit ta voix, match après match. Cite des buteurs.`, don: () => ({resultats: sansButs(c.resultats.slice(0, 8))}), liste: () => c.resultats.slice(0, 8)});
+  if (c?.classement.length) ajout({id: `${c.code}-classement`, type: 'classement', comp: c.code, badge: nomBadge, mots: 115, consigne: `Analyse le classement de la ${c.nom} : la course en tête (écart en points, buts marqués et encaissés), le groupe qui suit, puis la zone rouge. Parle des équipes dans l'ordre du tableau : l'écran suit ta voix.`, don: () => classementResume(c)});
+}
+for (const [c, nomBadge, plus] of [[F, 'LIGUE 1', ' Mets le PSG en avant s\'il apparaît dans les données.'], [I, 'SERIE A', ' Mets en avant Inter, Milan, Juventus ou Naples s\'ils apparaissent dans les données.'], [G, 'BUNDESLIGA', ' Mets en avant le Bayern Munich ou Dortmund s\'ils apparaissent dans les données.']]) {
+  if (c?.resultats.length) ajout({id: `${c.code}-resultats`, type: 'resultats', comp: c.code, badge: nomBadge, mots: 125, consigne: `Raconte les résultats de la ${c.nom} de la semaine et le haut du classement en une ou deux phrases.${plus} Garde l'ordre de la liste : l'écran suit ta voix, match après match. Cite des buteurs.`, don: () => ({resultats: sansButs(c.resultats.slice(0, 8)), leader: classementResume(c).haut.slice(0, 3), records: records(c)}), liste: () => c.resultats.slice(0, 8)});
+}
+ajout({id: 'histoire', type: 'histoire', badge: "L'HISTOIRE DE LA SEMAINE", mots: 160, consigne: "Choisis UNE histoire marquante dans les TEXTES (priorité : Real Madrid, FC Barcelone, PSG, Bayern ou un grand club anglais ou italien), reformule-la avec tes mots (traduis de l'espagnol si besoin), cite la source dans la phrase (« selon Marca », « d'après Foot Mercato »…), puis relie-la aux chiffres. Les puces de l'écran sont 3 faits courts.", don: () => ({classementsLeaders: leaders}), textes: /real madrid|barça|barcelona|psg|paris|bayern|manchester|liverpool|arsenal|inter|juventus|milan|marca|mundo|bbc|foot mercato|rmc/i});
+ajout({id: 'leaders', type: 'tops', badge: 'LES LEADERS', mots: 95, consigne: "Fais le tour des leaders des 5 grands championnats : pour chacun, le leader, ses points, l'écart sur le deuxième. Termine par une phrase de comparaison (quel championnat est le plus serré, lequel est le plus déséquilibré, d'après les écarts fournis).", don: () => ({leaders})});
+ajout({id: 'chiffres', type: 'chiffres', badge: 'LES CHIFFRES', mots: 95, consigne: 'Présente les chiffres de la semaine dans les trois championnats donnés : plus gros écart, meilleure attaque, meilleure défense. Compare les championnats.', don: () => ({liga: chiffresDe(L), premierLeague: chiffresDe(P), ligue1: F && chiffresDe(F)}).valueOf()});
+ajout({id: 'buteurs', type: 'buteurs', badge: 'LES BUTEURS', mots: 90, consigne: 'Présente les meilleurs buteurs de la semaine, tous championnats confondus (nombre de buts de la semaine uniquement). Garde l\'ordre de la liste.', don: () => ({buteurs: buteursSemaine()})});
+if (prochaines.length) ajout({id: 'prochaines', type: 'prochaines', badge: 'PROCHAINES RENCONTRES', mots: 115, consigne: "Pour chaque grand club de la liste (déjà triée par date), annonce sa prochaine rencontre : adversaire, compétition (championnat ou coupe), jour et heure GMT, à domicile ou à l'extérieur. Si « aujourdhui » est vrai, dis que c'est aujourd'hui. Garde l'ordre de la liste : l'écran suit ta voix. Ne dis rien du match au-delà des données.", don: () => ({prochaines})});
+ajout({id: 'agenda', type: 'agenda', badge: 'LA SEMAINE À VENIR', mots: 95, consigne: "Présente les grandes affiches de la semaine à venir, tous championnats confondus (liste fournie, dans l'ordre chronologique). Heures en GMT (« à 20h GMT »). Garde l'ordre de la liste : l'écran suit ta voix.", don: () => ({affiches: affichesTop})});
+ajout({id: 'fin', type: 'fin', mots: 70, consigne: "Conclusion : résume en une phrase les deux grands enseignements de la semaine, invite à s'abonner à Coup d'Envoi pour le prochain grand tour, souhaite une bonne semaine de foot.", don: () => ({leaders: leaders.map((l) => `${l.competition} : ${l.top[0].equipe}`)})});
+const CHAPITRES = CH;
 
 // La voix lit environ 3 mots par seconde : 9 à 10 minutes demandent ~1 800 mots (Gemini écrit un peu moins que la cible)
-CHAPITRES.forEach((c) => { c.mots = Math.round(c.mots * 1.22); });
+CHAPITRES.forEach((c) => { c.mots = Math.round(c.mots * 1.1); });
 
 // ---------- Mémoire : ne pas répéter une semaine sur l'autre ----------
 const mots = (t) => new Set(String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 4));
@@ -105,7 +125,17 @@ const verifier = (ch, rep, ctx, essai) => {
 };
 
 const resultat = [];
+// Mode essai (HEBDO_TEST=1) : voix simple construite depuis les données, sans Gemini (pour contrôler les visuels)
+const voixEssai = (ch, d) => {
+  const lst = d.resultats?.map((m) => `${m.domicile} ${m.scoreD}, ${m.exterieur} ${m.scoreE}.`) ?? d.haut?.concat(d.bas).map((t) => `${t.equipe} avec ${t.points} points.`) ?? d.leaders?.map((l) => `${l.competition ?? ''} ${l.top?.[0]?.equipe ?? ''}.`) ?? d.prochaines?.map((x) => `${x.club} contre ${x.adversaire}.`) ?? d.affiches?.map((x) => `${x.domicile} contre ${x.exterieur}.`) ?? d.buteurs?.map((b) => `${b.joueur}.`) ?? ['Texte de contrôle pour mesurer la mise en page.'];
+  return lst.join(' ');
+};
 for (const ch of CHAPITRES) {
+  if (process.env.HEBDO_TEST) {
+    const d = ch.don();
+    resultat.push({id: ch.id, type: ch.type, comp: ch.comp, badge: ch.badge, titre: `Titre ${ch.id}`, puces: ['Premier fait de contrôle', 'Deuxième fait de contrôle', 'Troisième fait'], voix: voixEssai(ch, d), source: 'ESPN', donnees: ch.liste ? {...d, resultats: ch.liste()} : d});
+    continue;
+  }
   const d = ch.don();
   const donneesTexte = JSON.stringify(d);
   const textes = ch.textes ? texteCand(ch.textes) : '';
@@ -127,14 +157,13 @@ for (const ch of CHAPITRES) {
   const nomCourt = (src) => src.replace(/\s*\(.*\)/, '').trim();
   const citees = [...new Set(candidats.map((x) => x.source))].filter((src) => new RegExp(`(?<![\\p{L}\\d])${echapper(nomCourt(src))}(?![\\p{L}\\d])`, 'u').test(rep.voix));
   const source = ch.type === 'histoire' ? ([...new Set(citees.map(nomCourt))].join(', ') || 'Presse') : 'ESPN';
-  resultat.push({id: ch.id, type: ch.type, comp: ch.comp, titre: rep.titre.replace(/[.]$/, ''), puces: (rep.puces ?? []).slice(0, 4), voix: rep.voix.trim(), source, donnees: d});
+  resultat.push({id: ch.id, type: ch.type, comp: ch.comp, badge: ch.badge, titre: rep.titre.replace(/[.]$/, ''), puces: (rep.puces ?? []).slice(0, 4), voix: rep.voix.trim(), source, donnees: ch.liste ? {...d, resultats: ch.liste()} : d});
   console.log(`✔ ${ch.id} : ${rep.voix.trim().split(/\s+/).length} mots`);
 }
 const mots_total = resultat.reduce((s, c) => s + c.voix.split(/\s+/).length, 0);
 console.log(`Total : ${mots_total} mots (≈ ${(mots_total / 2.4 / 60).toFixed(1)} min de voix)`);
 const hook = resultat[0].titre;
 const script = {date: fin, edition: 'hebdo', statut: 'a_valider', debut: donnees.debut, fin: donnees.fin,
-  titreYoutube: `${hook} | Le grand tour Liga et Premier League (${dateFr(fin)})`.slice(0, 100), chapitres: resultat,
-  donneesBrutes: {liga: {resultats: L.resultats, classement: L.classement, affiches: L.affiches}, premierLeague: {resultats: P.resultats, classement: P.classement, affiches: P.affiches}}};
+  titreYoutube: `${hook} | Le grand tour Liga et Premier League (${dateFr(fin)})`.slice(0, 100), chapitres: resultat};
 fs.writeFileSync(sortie, JSON.stringify(script, null, 2));
 console.log(`→ ${sortie}`);

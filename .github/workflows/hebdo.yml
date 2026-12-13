@@ -53,6 +53,21 @@ jobs:
           git add "data/hebdo-script-$DATE.json"
           git commit -q -m "Script du grand tour $DATE" || true
           git pull -q --rebase && git push -q || true
+      - name: Rangement dans la branche videos (sans publication)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dossier=$(mktemp -d)
+          git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
+          git reset -q
+          for ext in mp4 jpg json; do cp "out/hebdo-script-$DATE.$ext" "$dossier/hebdo-$DATE.$ext"; done
+          cd "$dossier"
+          ls hebdo-*.json | sort -r | tail -n +9 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
+          rm -rf .git && git init -q -b videos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Grand tour $DATE"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
       - name: Vidéo téléchargeable
         uses: actions/upload-artifact@v4
         with:

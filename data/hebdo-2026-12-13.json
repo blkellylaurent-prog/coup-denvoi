@@ -7,6 +7,9 @@
       "nom": "Liga",
       "resultats": [
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "lundi",
           "date": "2026-12-07",
           "domicile": "Sevilla",
@@ -71,6 +74,9 @@
           "rouges": []
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "mercredi",
           "date": "2026-12-09",
           "domicile": "Rayo Vallecano",
@@ -121,6 +127,9 @@
           "rouges": []
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "vendredi",
           "date": "2026-12-11",
           "domicile": "Elche",
@@ -135,6 +144,9 @@
           "rouges": []
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Levante",
@@ -198,6 +210,9 @@
           ]
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Villarreal",
@@ -233,6 +248,9 @@
           ]
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 16,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Málaga",
@@ -290,6 +308,9 @@
           "rouges": []
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Real Betis",
@@ -319,6 +340,9 @@
           "rouges": []
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 13,
           "jour": "dimanche",
           "date": "2026-12-13",
           "domicile": "Atlético Madrid",
@@ -366,6 +390,38 @@
               "equipe": "Valencia"
             }
           ]
+        },
+        {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Deportivo",
+          "exterieur": "Athletic Club",
+          "codeD": "DEP",
+          "codeE": "ATH",
+          "couleurD": "#3366CC",
+          "couleurE": "#C8142F",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "19'",
+              "joueur": "Bil Nsongo",
+              "equipe": "Deportivo",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "85'",
+              "joueur": "Diego Villares",
+              "equipe": "Athletic Club",
+              "penalty": false,
+              "csc": true
+            }
+          ],
+          "rouges": []
         }
       ],
       "classement": [
@@ -441,6 +497,20 @@
         },
         {
           "rang": 6,
+          "equipe": "Athletic Club",
+          "code": "ATH",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 6,
+          "nuls": 6,
+          "defaites": 4,
+          "pour": 26,
+          "contre": 17,
+          "diff": 9,
+          "points": 24
+        },
+        {
+          "rang": 7,
           "equipe": "Villarreal",
           "code": "VIL",
           "couleur": null,
@@ -452,20 +522,6 @@
           "contre": 20,
           "diff": 6,
           "points": 24
-        },
-        {
-          "rang": 7,
-          "equipe": "Athletic Club",
-          "code": "ATH",
-          "couleur": null,
-          "joues": 15,
-          "victoires": 6,
-          "nuls": 5,
-          "defaites": 4,
-          "pour": 25,
-          "contre": 16,
-          "diff": 9,
-          "points": 23
         },
         {
           "rang": 8,
@@ -511,6 +567,20 @@
         },
         {
           "rang": 11,
+          "equipe": "Deportivo",
+          "code": "DEP",
+          "couleur": null,
+          "joues": 16,
+          "victoires": 4,
+          "nuls": 7,
+          "defaites": 5,
+          "pour": 20,
+          "contre": 24,
+          "diff": -4,
+          "points": 19
+        },
+        {
+          "rang": 12,
           "equipe": "Osasuna",
           "code": "OSA",
           "couleur": null,
@@ -522,20 +592,6 @@
           "contre": 24,
           "diff": -8,
           "points": 19
-        },
-        {
-          "rang": 12,
-          "equipe": "Deportivo",
-          "code": "DEP",
-          "couleur": null,
-          "joues": 15,
-          "victoires": 4,
-          "nuls": 6,
-          "defaites": 5,
-          "pour": 19,
-          "contre": 23,
-          "diff": -4,
-          "points": 18
         },
         {
           "rang": 13,
@@ -652,6 +708,37 @@
       ],
       "affiches": [
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "17h30",
+          "domicile": "Real Sociedad",
+          "exterieur": "Getafe",
+          "codeD": "RSO",
+          "codeE": "GET",
+          "couleurD": "#3366CC",
+          "couleurE": "#0000ff"
+        },
+        {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 16,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "20h00",
+          "domicile": "Real Madrid",
+          "exterieur": "Osasuna",
+          "codeD": "RMA",
+          "codeE": "OSA",
+          "couleurD": "#ffffff",
+          "couleurE": "#cd0000"
+        },
+        {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "lundi",
           "date": "2026-12-14",
           "heureGMT": "20h00",
@@ -663,6 +750,9 @@
           "couleurE": "#6cace4"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "13h00",
@@ -674,6 +764,9 @@
           "couleurE": "#ffffff"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "15h15",
@@ -685,6 +778,9 @@
           "couleurE": "#3366CC"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "17h30",
@@ -696,6 +792,9 @@
           "couleurE": "#ffff00"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 16,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "20h00",
@@ -707,6 +806,9 @@
           "couleurE": "#3366CC"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "13h00",
@@ -718,6 +820,9 @@
           "couleurE": "#b9e8f0"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 13,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "15h15",
@@ -729,6 +834,9 @@
           "couleurE": "#ca3624"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "17h30",
@@ -740,6 +848,9 @@
           "couleurE": "#288A00"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "17h30",
@@ -751,6 +862,9 @@
           "couleurE": "#C8142F"
         },
         {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 16,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "20h00",
@@ -760,6 +874,20 @@
           "codeE": "RMA",
           "couleurD": "#3366CC",
           "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Liga",
+          "code": "esp.1",
+          "importance": 9,
+          "jour": "lundi",
+          "date": "2026-12-21",
+          "heureGMT": "20h00",
+          "domicile": "Athletic Club",
+          "exterieur": "Real Betis",
+          "codeD": "ATH",
+          "codeE": "BET",
+          "couleurD": "#C8142F",
+          "couleurE": "#288A00"
         }
       ]
     },
@@ -768,6 +896,9 @@
       "nom": "Premier League",
       "resultats": [
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Fulham",
@@ -797,6 +928,9 @@
           "rouges": []
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Ipswich Town",
@@ -833,6 +967,9 @@
           "rouges": []
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 16,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Liverpool",
@@ -847,6 +984,9 @@
           "rouges": []
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 20,
           "jour": "samedi",
           "date": "2026-12-12",
           "domicile": "Manchester City",
@@ -904,6 +1044,9 @@
           "rouges": []
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 16,
           "jour": "dimanche",
           "date": "2026-12-13",
           "domicile": "Arsenal",
@@ -954,6 +1097,9 @@
           "rouges": []
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-13",
           "domicile": "Brighton & Hove Albion",
@@ -990,6 +1136,9 @@
           "rouges": []
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-13",
           "domicile": "Sunderland",
@@ -1317,6 +1466,37 @@
       ],
       "affiches": [
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "16h30",
+          "domicile": "Coventry City",
+          "exterieur": "Aston Villa",
+          "codeD": "COV",
+          "codeE": "AVL",
+          "couleurD": "#87cced",
+          "couleurE": "#660e36"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "19h00",
+          "domicile": "Crystal Palace",
+          "exterieur": "Manchester United",
+          "codeD": "CRY",
+          "codeE": "MAN",
+          "couleurD": "#0202fb",
+          "couleurE": "#da020e"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
           "jour": "lundi",
           "date": "2026-12-14",
           "heureGMT": "20h00",
@@ -1328,6 +1508,9 @@
           "couleurE": "#ffffff"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "12h30",
@@ -1339,6 +1522,9 @@
           "couleurE": "#000000"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "15h00",
@@ -1350,6 +1536,9 @@
           "couleurE": "#87cced"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "15h00",
@@ -1361,6 +1550,9 @@
           "couleurE": "#ffffff"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 16,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "15h00",
@@ -1372,6 +1564,9 @@
           "couleurE": "#f28800"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 20,
           "jour": "samedi",
           "date": "2026-12-19",
           "heureGMT": "17h30",
@@ -1383,6 +1578,9 @@
           "couleurE": "#ffffff"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "14h00",
@@ -1394,6 +1592,9 @@
           "couleurE": "#0000fa"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "14h00",
@@ -1405,6 +1606,9 @@
           "couleurE": "#0606fa"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "14h00",
@@ -1416,6 +1620,9 @@
           "couleurE": "#0202fb"
         },
         {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 20,
           "jour": "dimanche",
           "date": "2026-12-20",
           "heureGMT": "16h30",
@@ -1425,8 +1632,5766 @@
           "codeE": "MAN",
           "couleurD": "#e20520",
           "couleurE": "#da020e"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
+          "jour": "lundi",
+          "date": "2026-12-21",
+          "heureGMT": "20h00",
+          "domicile": "Chelsea",
+          "exterieur": "Aston Villa",
+          "codeD": "CHE",
+          "codeE": "AVL",
+          "couleurD": "#144992",
+          "couleurE": "#660e36"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "12h30",
+          "domicile": "Aston Villa",
+          "exterieur": "Leeds United",
+          "codeD": "AVL",
+          "codeE": "LEE",
+          "couleurD": "#660e36",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "15h00",
+          "domicile": "Everton",
+          "exterieur": "Sunderland",
+          "codeD": "EVE",
+          "codeE": "SUN",
+          "couleurD": "#0606fa",
+          "couleurE": "#EB172B"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "15h00",
+          "domicile": "Fulham",
+          "exterieur": "Brighton & Hove Albion",
+          "codeD": "FUL",
+          "codeE": "BHA",
+          "couleurD": "#ffffff",
+          "couleurE": "#0606fa"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 9,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "15h00",
+          "domicile": "Ipswich Town",
+          "exterieur": "Brentford",
+          "codeD": "IPS",
+          "codeE": "BRE",
+          "couleurD": "#0000fa",
+          "couleurE": "#f42727"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "15h00",
+          "domicile": "Tottenham Hotspur",
+          "exterieur": "AFC Bournemouth",
+          "codeD": "TOT",
+          "codeE": "BOU",
+          "couleurD": "#ffffff",
+          "couleurE": "#f42727"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 16,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "17h30",
+          "domicile": "Hull City",
+          "exterieur": "Liverpool",
+          "codeD": "HUL",
+          "codeE": "LIV",
+          "couleurD": "#f28800",
+          "couleurE": "#d11317"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 20,
+          "jour": "samedi",
+          "date": "2026-12-26",
+          "heureGMT": "20h00",
+          "domicile": "Newcastle United",
+          "exterieur": "Manchester City",
+          "codeD": "NEW",
+          "codeE": "MNC",
+          "couleurD": "#000000",
+          "couleurE": "#99c5ea"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
+          "jour": "dimanche",
+          "date": "2026-12-27",
+          "heureGMT": "14h00",
+          "domicile": "Coventry City",
+          "exterieur": "Chelsea",
+          "codeD": "COV",
+          "codeE": "CHE",
+          "couleurD": "#87cced",
+          "couleurE": "#144992"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 13,
+          "jour": "dimanche",
+          "date": "2026-12-27",
+          "heureGMT": "16h30",
+          "domicile": "Manchester United",
+          "exterieur": "Nottingham Forest",
+          "codeD": "MAN",
+          "codeE": "NFO",
+          "couleurD": "#da020e",
+          "couleurE": "#c8102e"
+        },
+        {
+          "competition": "Premier League",
+          "code": "eng.1",
+          "importance": 16,
+          "jour": "dimanche",
+          "date": "2026-12-27",
+          "heureGMT": "19h00",
+          "domicile": "Crystal Palace",
+          "exterieur": "Arsenal",
+          "codeD": "CRY",
+          "codeE": "ARS",
+          "couleurD": "#0202fb",
+          "couleurE": "#e20520"
         }
       ]
+    },
+    {
+      "code": "fra.1",
+      "nom": "Ligue 1",
+      "resultats": [
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 8,
+          "jour": "vendredi",
+          "date": "2026-12-11",
+          "domicile": "AJ Auxerre",
+          "exterieur": "Toulouse",
+          "codeD": "AUX",
+          "codeE": "TOU",
+          "couleurD": "#ffffff",
+          "couleurE": "#560080",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "49'",
+              "joueur": "Ismail Diallo",
+              "equipe": "Toulouse",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "79'",
+              "joueur": "Christ Tapé",
+              "equipe": "AJ Auxerre",
+              "penalty": false,
+              "csc": true
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 15,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Paris Saint-Germain",
+          "exterieur": "Paris FC",
+          "codeD": "PSG",
+          "codeE": "PAR",
+          "couleurD": "#011F68",
+          "couleurE": "#000000",
+          "scoreD": 2,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "10'",
+              "joueur": "Vitinha",
+              "equipe": "Paris Saint-Germain",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "42'",
+              "joueur": "Quentin Ndjantou",
+              "equipe": "Paris Saint-Germain",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 8,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Angers",
+          "exterieur": "Strasbourg",
+          "codeD": "ANG",
+          "codeE": "STR",
+          "couleurD": "#1a1a1a",
+          "couleurE": "#0000bf",
+          "scoreD": 1,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "45'+1'",
+              "joueur": "Amine El Ouazzani",
+              "equipe": "Angers",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 8,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Brest",
+          "exterieur": "Troyes",
+          "codeD": "BRE",
+          "codeE": "TRY",
+          "couleurD": "#ef2f24",
+          "couleurE": "#0000bf",
+          "scoreD": 0,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "90'+10'",
+              "joueur": "Kandet Diawara",
+              "equipe": "Troyes",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 8,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Le Havre AC",
+          "exterieur": "Le Mans",
+          "codeD": "HAC",
+          "codeE": "MNS",
+          "couleurD": "#011F68",
+          "couleurE": "#d62b11",
+          "scoreD": 2,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "18'",
+              "joueur": "Josh Maja",
+              "equipe": "Le Havre AC",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "70'",
+              "joueur": "Ismail Bouneb",
+              "equipe": "Le Havre AC",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 16,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Nice",
+          "exterieur": "Lens",
+          "codeD": "NICE",
+          "codeE": "RCL",
+          "couleurD": "#ef2f24",
+          "couleurE": "#E91514",
+          "scoreD": 1,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "13'",
+              "joueur": "Florian Sotoca",
+              "equipe": "Lens",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "53'",
+              "joueur": "Samson Baidoo",
+              "equipe": "Lens",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "64'",
+              "joueur": "Jonathan Clauss",
+              "equipe": "Nice",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 12,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Lorient",
+          "exterieur": "Lille",
+          "codeD": "LOR",
+          "codeE": "LILL",
+          "couleurD": "#f46100",
+          "couleurE": "#c2051b",
+          "scoreD": 2,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "84'",
+              "joueur": "Noah Mbamba",
+              "equipe": "Lorient",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'",
+              "joueur": "Gabin Bernardeau",
+              "equipe": "Lorient",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "18'",
+              "joueur": "Ngal'ayel Mukau",
+              "equipe": "Lille"
+            }
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Paris Saint-Germain",
+          "code": "PSG",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 11,
+          "nuls": 2,
+          "defaites": 1,
+          "pour": 31,
+          "contre": 12,
+          "diff": 19,
+          "points": 35
+        },
+        {
+          "rang": 2,
+          "equipe": "Marseille",
+          "code": "OLM",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 8,
+          "nuls": 0,
+          "defaites": 5,
+          "pour": 27,
+          "contre": 17,
+          "diff": 10,
+          "points": 24
+        },
+        {
+          "rang": 3,
+          "equipe": "Paris FC",
+          "code": "PAR",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 7,
+          "nuls": 3,
+          "defaites": 4,
+          "pour": 21,
+          "contre": 13,
+          "diff": 8,
+          "points": 24
+        },
+        {
+          "rang": 4,
+          "equipe": "Lyon",
+          "code": "LYON",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 7,
+          "nuls": 2,
+          "defaites": 4,
+          "pour": 19,
+          "contre": 13,
+          "diff": 6,
+          "points": 23
+        },
+        {
+          "rang": 5,
+          "equipe": "AS Monaco",
+          "code": "MON",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 6,
+          "nuls": 5,
+          "defaites": 2,
+          "pour": 19,
+          "contre": 14,
+          "diff": 5,
+          "points": 23
+        },
+        {
+          "rang": 6,
+          "equipe": "Lille",
+          "code": "LILL",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 6,
+          "nuls": 4,
+          "defaites": 4,
+          "pour": 16,
+          "contre": 13,
+          "diff": 3,
+          "points": 22
+        },
+        {
+          "rang": 7,
+          "equipe": "Lorient",
+          "code": "LOR",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 6,
+          "nuls": 4,
+          "defaites": 4,
+          "pour": 14,
+          "contre": 11,
+          "diff": 3,
+          "points": 22
+        },
+        {
+          "rang": 8,
+          "equipe": "Brest",
+          "code": "BRE",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 6,
+          "nuls": 3,
+          "defaites": 5,
+          "pour": 23,
+          "contre": 17,
+          "diff": 6,
+          "points": 21
+        },
+        {
+          "rang": 9,
+          "equipe": "Lens",
+          "code": "RCL",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 6,
+          "nuls": 2,
+          "defaites": 6,
+          "pour": 25,
+          "contre": 20,
+          "diff": 5,
+          "points": 20
+        },
+        {
+          "rang": 10,
+          "equipe": "Nice",
+          "code": "NICE",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 6,
+          "nuls": 2,
+          "defaites": 6,
+          "pour": 22,
+          "contre": 19,
+          "diff": 3,
+          "points": 20
+        },
+        {
+          "rang": 11,
+          "equipe": "Stade Rennais",
+          "code": "REN",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 6,
+          "nuls": 2,
+          "defaites": 5,
+          "pour": 28,
+          "contre": 28,
+          "diff": 0,
+          "points": 20
+        },
+        {
+          "rang": 12,
+          "equipe": "Toulouse",
+          "code": "TOU",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 4,
+          "nuls": 6,
+          "defaites": 4,
+          "pour": 20,
+          "contre": 20,
+          "diff": 0,
+          "points": 18
+        },
+        {
+          "rang": 13,
+          "equipe": "Le Mans",
+          "code": "MNS",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 3,
+          "nuls": 6,
+          "defaites": 5,
+          "pour": 17,
+          "contre": 24,
+          "diff": -7,
+          "points": 15
+        },
+        {
+          "rang": 14,
+          "equipe": "Troyes",
+          "code": "TRY",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 4,
+          "nuls": 2,
+          "defaites": 8,
+          "pour": 13,
+          "contre": 24,
+          "diff": -11,
+          "points": 14
+        },
+        {
+          "rang": 15,
+          "equipe": "Strasbourg",
+          "code": "STR",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 9,
+          "pour": 21,
+          "contre": 27,
+          "diff": -6,
+          "points": 13
+        },
+        {
+          "rang": 16,
+          "equipe": "AJ Auxerre",
+          "code": "AUX",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 3,
+          "nuls": 4,
+          "defaites": 7,
+          "pour": 16,
+          "contre": 29,
+          "diff": -13,
+          "points": 13
+        },
+        {
+          "rang": 17,
+          "equipe": "Angers",
+          "code": "ANG",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 3,
+          "nuls": 2,
+          "defaites": 9,
+          "pour": 13,
+          "contre": 30,
+          "diff": -17,
+          "points": 11
+        },
+        {
+          "rang": 18,
+          "equipe": "Le Havre AC",
+          "code": "HAC",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 10,
+          "pour": 14,
+          "contre": 28,
+          "diff": -14,
+          "points": 8
+        }
+      ],
+      "affiches": [
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 8,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "16h15",
+          "domicile": "Stade Rennais",
+          "exterieur": "AS Monaco",
+          "codeD": "REN",
+          "codeE": "MON",
+          "couleurD": "#ef2f24",
+          "couleurE": "#E91514"
+        },
+        {
+          "competition": "Ligue 1",
+          "code": "fra.1",
+          "importance": 16,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "19h45",
+          "domicile": "Lyon",
+          "exterieur": "Marseille",
+          "codeD": "LYON",
+          "codeE": "OLM",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffffff"
+        }
+      ]
+    },
+    {
+      "code": "ita.1",
+      "nom": "Serie A",
+      "resultats": [
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "lundi",
+          "date": "2026-12-07",
+          "domicile": "Venezia",
+          "exterieur": "Sassuolo",
+          "codeD": "VEN",
+          "codeE": "SAS",
+          "couleurD": "#000000",
+          "couleurE": "#0fa653",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "11'",
+              "joueur": "Kieron Bowie",
+              "equipe": "Sassuolo",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "48'",
+              "joueur": "Andrea Adorante",
+              "equipe": "Venezia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "73'",
+              "joueur": "Andrea Adorante",
+              "equipe": "Venezia",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "18'",
+              "joueur": "Kieron Bowie",
+              "equipe": "Sassuolo"
+            }
+          ]
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "lundi",
+          "date": "2026-12-07",
+          "domicile": "Fiorentina",
+          "exterieur": "Cagliari",
+          "codeD": "FIO",
+          "codeE": "CAG",
+          "couleurD": "#4c1d84",
+          "couleurE": "#282846",
+          "scoreD": 3,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "14'",
+              "joueur": "Michel Adopo",
+              "equipe": "Cagliari",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "39'",
+              "joueur": "Mateo Pellegrino",
+              "equipe": "Fiorentina",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "44'",
+              "joueur": "Mateo Pellegrino",
+              "equipe": "Fiorentina",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+2'",
+              "joueur": "Christ Inao Oulaï",
+              "equipe": "Fiorentina",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "87'",
+              "joueur": "Paul Mendy",
+              "equipe": "Cagliari"
+            }
+          ]
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "vendredi",
+          "date": "2026-12-11",
+          "domicile": "Udinese",
+          "exterieur": "Frosinone",
+          "codeD": "UDI",
+          "codeE": "FRO",
+          "couleurD": "#19161D",
+          "couleurE": "#FACF08",
+          "scoreD": 2,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "3'",
+              "joueur": "Farès Ghedjemis",
+              "equipe": "Frosinone",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "10'",
+              "joueur": "Romano Schmid",
+              "equipe": "Frosinone",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "32'",
+              "joueur": "James Abankwah",
+              "equipe": "Udinese",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "75'",
+              "joueur": "Nicolò Zaniolo",
+              "equipe": "Udinese",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+3'",
+              "joueur": "Ilario Monterisi",
+              "equipe": "Frosinone",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Cagliari",
+          "exterieur": "Venezia",
+          "codeD": "CAG",
+          "codeE": "VEN",
+          "couleurD": "#282846",
+          "couleurE": "#000000",
+          "scoreD": 0,
+          "scoreE": 0,
+          "buts": [],
+          "rouges": []
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Lecce",
+          "exterieur": "Sassuolo",
+          "codeD": "LEC",
+          "codeE": "SAS",
+          "couleurD": "#FCED0B",
+          "couleurE": "#0fa653",
+          "scoreD": 0,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "34'",
+              "joueur": "Kristian Thorstvedt",
+              "equipe": "Sassuolo",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Como",
+          "exterieur": "Bologna",
+          "codeD": "COMO",
+          "codeE": "BOL",
+          "couleurD": "#4169E1",
+          "couleurE": "#04043d",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "31'",
+              "joueur": "Lewis Ferguson",
+              "equipe": "Bologna",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "70'",
+              "joueur": "Jacobo Ramón",
+              "equipe": "Como",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "76'",
+              "joueur": "Álex Valle",
+              "equipe": "Como",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Lazio",
+          "exterieur": "AS Roma",
+          "codeD": "LAZ",
+          "codeE": "ROMA",
+          "couleurD": "#74bde7",
+          "couleurE": "#990a2c",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "4'",
+              "joueur": "Tijjani Noslin",
+              "equipe": "Lazio",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "31'",
+              "joueur": "Donyell Malen",
+              "equipe": "AS Roma",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "73'",
+              "joueur": "Mattia Zaccagni",
+              "equipe": "Lazio",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "45'+4'",
+              "joueur": "?",
+              "equipe": "AS Roma"
+            }
+          ]
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 14,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Internazionale",
+          "exterieur": "Torino",
+          "codeD": "INT",
+          "codeE": "TOR",
+          "couleurD": "#00239c",
+          "couleurE": "#9f0000",
+          "scoreD": 3,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "8'",
+              "joueur": "Ché Adams",
+              "equipe": "Torino",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "14'",
+              "joueur": "Nicolò Barella",
+              "equipe": "Internazionale",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "29'",
+              "joueur": "Rolando Mandragora",
+              "equipe": "Torino",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "50'",
+              "joueur": "Lautaro Martínez",
+              "equipe": "Internazionale",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "60'",
+              "joueur": "Giovanni Simeone",
+              "equipe": "Torino",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "89'",
+              "joueur": "Lautaro Martínez",
+              "equipe": "Internazionale",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "84'",
+              "joueur": "Pietro Comuzzo",
+              "equipe": "Torino"
+            }
+          ]
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Lazio",
+          "code": "LAZ",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 12,
+          "nuls": 3,
+          "defaites": 0,
+          "pour": 34,
+          "contre": 13,
+          "diff": 21,
+          "points": 39
+        },
+        {
+          "rang": 2,
+          "equipe": "Internazionale",
+          "code": "INT",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 10,
+          "nuls": 4,
+          "defaites": 1,
+          "pour": 43,
+          "contre": 24,
+          "diff": 19,
+          "points": 34
+        },
+        {
+          "rang": 3,
+          "equipe": "AC Milan",
+          "code": "MIL",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 10,
+          "nuls": 3,
+          "defaites": 1,
+          "pour": 30,
+          "contre": 14,
+          "diff": 16,
+          "points": 33
+        },
+        {
+          "rang": 4,
+          "equipe": "AS Roma",
+          "code": "ROMA",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 10,
+          "nuls": 3,
+          "defaites": 2,
+          "pour": 41,
+          "contre": 14,
+          "diff": 27,
+          "points": 33
+        },
+        {
+          "rang": 5,
+          "equipe": "Como",
+          "code": "COMO",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 10,
+          "nuls": 2,
+          "defaites": 3,
+          "pour": 25,
+          "contre": 13,
+          "diff": 12,
+          "points": 32
+        },
+        {
+          "rang": 6,
+          "equipe": "Frosinone",
+          "code": "FRO",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 8,
+          "nuls": 3,
+          "defaites": 4,
+          "pour": 35,
+          "contre": 26,
+          "diff": 9,
+          "points": 27
+        },
+        {
+          "rang": 7,
+          "equipe": "Juventus",
+          "code": "JUV",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 7,
+          "nuls": 3,
+          "defaites": 4,
+          "pour": 23,
+          "contre": 15,
+          "diff": 8,
+          "points": 24
+        },
+        {
+          "rang": 8,
+          "equipe": "Bologna",
+          "code": "BOL",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 6,
+          "nuls": 4,
+          "defaites": 5,
+          "pour": 19,
+          "contre": 17,
+          "diff": 2,
+          "points": 22
+        },
+        {
+          "rang": 9,
+          "equipe": "Napoli",
+          "code": "NAP",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 5,
+          "nuls": 4,
+          "defaites": 5,
+          "pour": 19,
+          "contre": 15,
+          "diff": 4,
+          "points": 19
+        },
+        {
+          "rang": 10,
+          "equipe": "Atalanta",
+          "code": "ATA",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 5,
+          "nuls": 4,
+          "defaites": 5,
+          "pour": 25,
+          "contre": 27,
+          "diff": -2,
+          "points": 19
+        },
+        {
+          "rang": 11,
+          "equipe": "Genoa",
+          "code": "GEN",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 5,
+          "nuls": 2,
+          "defaites": 7,
+          "pour": 15,
+          "contre": 22,
+          "diff": -7,
+          "points": 17
+        },
+        {
+          "rang": 12,
+          "equipe": "Cagliari",
+          "code": "CAG",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 5,
+          "nuls": 2,
+          "defaites": 8,
+          "pour": 11,
+          "contre": 21,
+          "diff": -10,
+          "points": 17
+        },
+        {
+          "rang": 13,
+          "equipe": "Torino",
+          "code": "TOR",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 4,
+          "nuls": 4,
+          "defaites": 7,
+          "pour": 21,
+          "contre": 25,
+          "diff": -4,
+          "points": 16
+        },
+        {
+          "rang": 14,
+          "equipe": "Monza",
+          "code": "MON",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 9,
+          "pour": 22,
+          "contre": 29,
+          "diff": -7,
+          "points": 13
+        },
+        {
+          "rang": 15,
+          "equipe": "Lecce",
+          "code": "LEC",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 10,
+          "pour": 14,
+          "contre": 28,
+          "diff": -14,
+          "points": 13
+        },
+        {
+          "rang": 16,
+          "equipe": "Fiorentina",
+          "code": "FIO",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 3,
+          "nuls": 3,
+          "defaites": 8,
+          "pour": 20,
+          "contre": 30,
+          "diff": -10,
+          "points": 12
+        },
+        {
+          "rang": 17,
+          "equipe": "Sassuolo",
+          "code": "SAS",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 3,
+          "nuls": 3,
+          "defaites": 9,
+          "pour": 18,
+          "contre": 33,
+          "diff": -15,
+          "points": 12
+        },
+        {
+          "rang": 18,
+          "equipe": "Venezia",
+          "code": "VEN",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 3,
+          "nuls": 2,
+          "defaites": 10,
+          "pour": 10,
+          "contre": 26,
+          "diff": -16,
+          "points": 11
+        },
+        {
+          "rang": 19,
+          "equipe": "Udinese",
+          "code": "UDI",
+          "couleur": null,
+          "joues": 15,
+          "victoires": 2,
+          "nuls": 3,
+          "defaites": 10,
+          "pour": 16,
+          "contre": 33,
+          "diff": -17,
+          "points": 9
+        },
+        {
+          "rang": 20,
+          "equipe": "Parma",
+          "code": "PAR",
+          "couleur": null,
+          "joues": 14,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 10,
+          "pour": 10,
+          "contre": 26,
+          "diff": -16,
+          "points": 8
+        }
+      ],
+      "affiches": [
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "17h00",
+          "domicile": "Parma",
+          "exterieur": "Fiorentina",
+          "codeD": "PAR",
+          "codeE": "FIO",
+          "couleurD": "#19161D",
+          "couleurE": "#4c1d84"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 18,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "19h45",
+          "domicile": "Napoli",
+          "exterieur": "AC Milan",
+          "codeD": "NAP",
+          "codeE": "MIL",
+          "couleurD": "#0677d2",
+          "couleurE": "#e4002b"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "lundi",
+          "date": "2026-12-14",
+          "heureGMT": "17h30",
+          "domicile": "Atalanta",
+          "exterieur": "Genoa",
+          "codeD": "ATA",
+          "codeE": "GEN",
+          "couleurD": "#1157bf",
+          "couleurE": "#08305d"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 14,
+          "jour": "lundi",
+          "date": "2026-12-14",
+          "heureGMT": "19h45",
+          "domicile": "Juventus",
+          "exterieur": "Monza",
+          "codeD": "JUV",
+          "codeE": "MON",
+          "couleurD": "#000000",
+          "couleurE": "#C8142F"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "17h30",
+          "domicile": "Frosinone",
+          "exterieur": "Lazio",
+          "codeD": "FRO",
+          "codeE": "LAZ",
+          "couleurD": "#FACF08",
+          "couleurE": "#74bde7"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 14,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h45",
+          "domicile": "Lecce",
+          "exterieur": "Internazionale",
+          "codeD": "LEC",
+          "codeE": "INT",
+          "couleurD": "#FCED0B",
+          "couleurE": "#00239c"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h00",
+          "domicile": "Sassuolo",
+          "exterieur": "Parma",
+          "codeD": "SAS",
+          "codeE": "PAR",
+          "couleurD": "#0fa653",
+          "couleurE": "#19161D"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 14,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h00",
+          "domicile": "AC Milan",
+          "exterieur": "Como",
+          "codeD": "MIL",
+          "codeE": "COMO",
+          "couleurD": "#e4002b",
+          "couleurE": "#4169E1"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 14,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "19h45",
+          "domicile": "AS Roma",
+          "exterieur": "Juventus",
+          "codeD": "ROMA",
+          "codeE": "JUV",
+          "couleurD": "#990a2c",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "11h30",
+          "domicile": "Fiorentina",
+          "exterieur": "Bologna",
+          "codeD": "FIO",
+          "codeE": "BOL",
+          "couleurD": "#4c1d84",
+          "couleurE": "#04043d"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "14h00",
+          "domicile": "Torino",
+          "exterieur": "Cagliari",
+          "codeD": "TOR",
+          "codeE": "CAG",
+          "couleurD": "#9f0000",
+          "couleurE": "#282846"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "14h00",
+          "domicile": "Venezia",
+          "exterieur": "Monza",
+          "codeD": "VEN",
+          "codeE": "MON",
+          "couleurD": "#000000",
+          "couleurE": "#C8142F"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "17h00",
+          "domicile": "Genoa",
+          "exterieur": "Udinese",
+          "codeD": "GEN",
+          "codeE": "UDI",
+          "couleurD": "#08305d",
+          "couleurE": "#19161D"
+        },
+        {
+          "competition": "Serie A",
+          "code": "ita.1",
+          "importance": 11,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "19h45",
+          "domicile": "Atalanta",
+          "exterieur": "Napoli",
+          "codeD": "ATA",
+          "codeE": "NAP",
+          "couleurD": "#1157bf",
+          "couleurE": "#0677d2"
+        }
+      ]
+    },
+    {
+      "code": "ger.1",
+      "nom": "Bundesliga",
+      "resultats": [
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "vendredi",
+          "date": "2026-12-11",
+          "domicile": "Hamburg SV",
+          "exterieur": "Schalke 04",
+          "codeD": "HSV",
+          "codeE": "S04",
+          "couleurD": "#1a26af",
+          "couleurE": "#0000dd",
+          "scoreD": 1,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "10'",
+              "joueur": "Kenan Karaman",
+              "equipe": "Schalke 04",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "11'",
+              "joueur": "Moussa Sylla",
+              "equipe": "Schalke 04",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+4'",
+              "joueur": "Hwang Hee-Chan",
+              "equipe": "Schalke 04",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "83'",
+              "joueur": "Sebastiaan Bornauw",
+              "equipe": "Hamburg SV",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 11,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Borussia Dortmund",
+          "exterieur": "FC Augsburg",
+          "codeD": "DOR",
+          "codeE": "FCA",
+          "couleurD": "#ffee00",
+          "couleurE": "#ffffff",
+          "scoreD": 4,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "17'",
+              "joueur": "Juma Bah",
+              "equipe": "Borussia Dortmund",
+              "penalty": false,
+              "csc": true
+            },
+            {
+              "minute": "27'",
+              "joueur": "Fábio Silva",
+              "equipe": "Borussia Dortmund",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "36'",
+              "joueur": "Felix Nmecha",
+              "equipe": "Borussia Dortmund",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "41'",
+              "joueur": "Serhou Guirassy",
+              "equipe": "Borussia Dortmund",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "46'",
+              "joueur": "Anton Kade",
+              "equipe": "FC Augsburg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "69'",
+              "joueur": "Fabian Rieder",
+              "equipe": "FC Augsburg",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "FC Cologne",
+          "exterieur": "RB Leipzig",
+          "codeD": "KOE",
+          "codeE": "RBL",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffffff",
+          "scoreD": 4,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "5'",
+              "joueur": "Mikey Moore",
+              "equipe": "FC Cologne",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "32'",
+              "joueur": "Mikey Moore",
+              "equipe": "FC Cologne",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "36'",
+              "joueur": "Said El Mala",
+              "equipe": "FC Cologne",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "45'",
+              "joueur": "Christoph Baumgartner",
+              "equipe": "RB Leipzig",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "72'",
+              "joueur": "Ragnar Ache",
+              "equipe": "FC Cologne",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "SC Paderborn 07",
+          "exterieur": "SV Elversberg",
+          "codeD": "SCP",
+          "codeE": "ELV",
+          "couleurD": "#0000dd",
+          "couleurE": "#000000",
+          "scoreD": 1,
+          "scoreE": 4,
+          "buts": [
+            {
+              "minute": "43'",
+              "joueur": "Lukas Petkov",
+              "equipe": "SV Elversberg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+1'",
+              "joueur": "Francis-Ikechukwu Onyeka",
+              "equipe": "SV Elversberg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "49'",
+              "joueur": "Noel Futkeu",
+              "equipe": "SV Elversberg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "51'",
+              "joueur": "Francis-Ikechukwu Onyeka",
+              "equipe": "SV Elversberg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "81'",
+              "joueur": "Deniz Zeitler",
+              "equipe": "SC Paderborn 07",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "VfB Stuttgart",
+          "exterieur": "1. FC Union Berlin",
+          "codeD": "VFB",
+          "codeE": "FCU",
+          "couleurD": "#ffffff",
+          "couleurE": "#DA0308",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "37'",
+              "joueur": "Chris Führich",
+              "equipe": "VfB Stuttgart",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "65'",
+              "joueur": "Bilal El Khannouss",
+              "equipe": "VfB Stuttgart",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "75'",
+              "joueur": "Tom Rothe",
+              "equipe": "1. FC Union Berlin",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "36'",
+              "joueur": "Derrick Köhn",
+              "equipe": "1. FC Union Berlin"
+            }
+          ]
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-12",
+          "domicile": "Borussia Mönchengladbach",
+          "exterieur": "Eintracht Frankfurt",
+          "codeD": "BMG",
+          "codeE": "SGE",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffffff",
+          "scoreD": 2,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "6'",
+              "joueur": "Florian Neuhaus",
+              "equipe": "Borussia Mönchengladbach",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "36'",
+              "joueur": "Younes Ebnoutalib",
+              "equipe": "Eintracht Frankfurt",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "67'",
+              "joueur": "Wael Mohya",
+              "equipe": "Borussia Mönchengladbach",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "79'",
+              "joueur": "Jeremiaha Maluze",
+              "equipe": "Eintracht Frankfurt",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "domicile": "Mainz",
+          "exterieur": "SC Freiburg",
+          "codeD": "M05",
+          "codeE": "SCF",
+          "couleurD": "#DA0308",
+          "couleurE": "#DA0308",
+          "scoreD": 1,
+          "scoreE": 4,
+          "buts": [
+            {
+              "minute": "1'",
+              "joueur": "Ransford-Yeboah Königsdörffer",
+              "equipe": "Mainz",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "8'",
+              "joueur": "Igor Matanovic",
+              "equipe": "SC Freiburg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "35'",
+              "joueur": "Igor Matanovic",
+              "equipe": "SC Freiburg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "79'",
+              "joueur": "Niklas Beste",
+              "equipe": "SC Freiburg",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "86'",
+              "joueur": "Yuito Suzuki",
+              "equipe": "SC Freiburg",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Borussia Dortmund",
+          "code": "DOR",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 9,
+          "nuls": 3,
+          "defaites": 1,
+          "pour": 23,
+          "contre": 11,
+          "diff": 12,
+          "points": 30
+        },
+        {
+          "rang": 2,
+          "equipe": "SC Freiburg",
+          "code": "SCF",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 8,
+          "nuls": 3,
+          "defaites": 2,
+          "pour": 28,
+          "contre": 14,
+          "diff": 14,
+          "points": 27
+        },
+        {
+          "rang": 3,
+          "equipe": "Bayern Munich",
+          "code": "MUN",
+          "couleur": null,
+          "joues": 12,
+          "victoires": 7,
+          "nuls": 5,
+          "defaites": 0,
+          "pour": 31,
+          "contre": 10,
+          "diff": 21,
+          "points": 26
+        },
+        {
+          "rang": 4,
+          "equipe": "Bayer Leverkusen",
+          "code": "B04",
+          "couleur": null,
+          "joues": 12,
+          "victoires": 8,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 29,
+          "contre": 19,
+          "diff": 10,
+          "points": 25
+        },
+        {
+          "rang": 5,
+          "equipe": "RB Leipzig",
+          "code": "RBL",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 7,
+          "nuls": 1,
+          "defaites": 5,
+          "pour": 36,
+          "contre": 23,
+          "diff": 13,
+          "points": 22
+        },
+        {
+          "rang": 6,
+          "equipe": "Eintracht Frankfurt",
+          "code": "SGE",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 5,
+          "nuls": 5,
+          "defaites": 3,
+          "pour": 22,
+          "contre": 25,
+          "diff": -3,
+          "points": 20
+        },
+        {
+          "rang": 7,
+          "equipe": "Werder Bremen",
+          "code": "SVW",
+          "couleur": null,
+          "joues": 12,
+          "victoires": 5,
+          "nuls": 4,
+          "defaites": 3,
+          "pour": 25,
+          "contre": 20,
+          "diff": 5,
+          "points": 19
+        },
+        {
+          "rang": 8,
+          "equipe": "SV Elversberg",
+          "code": "ELV",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 6,
+          "nuls": 1,
+          "defaites": 6,
+          "pour": 26,
+          "contre": 27,
+          "diff": -1,
+          "points": 19
+        },
+        {
+          "rang": 9,
+          "equipe": "FC Augsburg",
+          "code": "FCA",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 5,
+          "nuls": 3,
+          "defaites": 5,
+          "pour": 31,
+          "contre": 25,
+          "diff": 6,
+          "points": 18
+        },
+        {
+          "rang": 10,
+          "equipe": "VfB Stuttgart",
+          "code": "VFB",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 5,
+          "nuls": 2,
+          "defaites": 6,
+          "pour": 21,
+          "contre": 23,
+          "diff": -2,
+          "points": 17
+        },
+        {
+          "rang": 11,
+          "equipe": "FC Cologne",
+          "code": "KOE",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 4,
+          "nuls": 4,
+          "defaites": 5,
+          "pour": 20,
+          "contre": 18,
+          "diff": 2,
+          "points": 16
+        },
+        {
+          "rang": 12,
+          "equipe": "Mainz",
+          "code": "M05",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 5,
+          "nuls": 1,
+          "defaites": 7,
+          "pour": 25,
+          "contre": 28,
+          "diff": -3,
+          "points": 16
+        },
+        {
+          "rang": 13,
+          "equipe": "Hamburg SV",
+          "code": "HSV",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 5,
+          "nuls": 1,
+          "defaites": 7,
+          "pour": 13,
+          "contre": 28,
+          "diff": -15,
+          "points": 16
+        },
+        {
+          "rang": 14,
+          "equipe": "SC Paderborn 07",
+          "code": "SCP",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 3,
+          "nuls": 4,
+          "defaites": 6,
+          "pour": 17,
+          "contre": 21,
+          "diff": -4,
+          "points": 13
+        },
+        {
+          "rang": 15,
+          "equipe": "TSG Hoffenheim",
+          "code": "TSG",
+          "couleur": null,
+          "joues": 12,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 7,
+          "pour": 17,
+          "contre": 23,
+          "diff": -6,
+          "points": 13
+        },
+        {
+          "rang": 16,
+          "equipe": "Schalke 04",
+          "code": "S04",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 2,
+          "nuls": 4,
+          "defaites": 7,
+          "pour": 9,
+          "contre": 21,
+          "diff": -12,
+          "points": 10
+        },
+        {
+          "rang": 17,
+          "equipe": "1. FC Union Berlin",
+          "code": "FCU",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 1,
+          "nuls": 4,
+          "defaites": 8,
+          "pour": 11,
+          "contre": 32,
+          "diff": -21,
+          "points": 7
+        },
+        {
+          "rang": 18,
+          "equipe": "Borussia Mönchengladbach",
+          "code": "BMG",
+          "couleur": null,
+          "joues": 13,
+          "victoires": 1,
+          "nuls": 3,
+          "defaites": 9,
+          "pour": 18,
+          "contre": 34,
+          "diff": -16,
+          "points": 6
+        }
+      ],
+      "affiches": [
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 14,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "16h30",
+          "domicile": "TSG Hoffenheim",
+          "exterieur": "Bayern Munich",
+          "codeD": "TSG",
+          "codeE": "MUN",
+          "couleurD": "#003399",
+          "couleurE": "#dc052d"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 11,
+          "jour": "dimanche",
+          "date": "2026-12-13",
+          "heureGMT": "18h30",
+          "domicile": "Werder Bremen",
+          "exterieur": "Bayer Leverkusen",
+          "codeD": "SVW",
+          "codeE": "B04",
+          "couleurD": "#03915c",
+          "couleurE": "#DA0308"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 14,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h30",
+          "domicile": "Bayern Munich",
+          "exterieur": "Werder Bremen",
+          "codeD": "MUN",
+          "codeE": "SVW",
+          "couleurD": "#dc052d",
+          "couleurE": "#03915c"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 11,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "Bayer Leverkusen",
+          "exterieur": "Eintracht Frankfurt",
+          "codeD": "B04",
+          "codeE": "SGE",
+          "couleurD": "#DA0308",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "FC Augsburg",
+          "exterieur": "SC Paderborn 07",
+          "codeD": "FCA",
+          "codeE": "SCP",
+          "couleurD": "#ffffff",
+          "couleurE": "#0000dd"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "Mainz",
+          "exterieur": "FC Cologne",
+          "codeD": "M05",
+          "codeE": "KOE",
+          "couleurD": "#DA0308",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "SV Elversberg",
+          "exterieur": "Hamburg SV",
+          "codeD": "ELV",
+          "codeE": "HSV",
+          "couleurD": "#000000",
+          "couleurE": "#1a26af"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 11,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h30",
+          "domicile": "RB Leipzig",
+          "exterieur": "Borussia Dortmund",
+          "codeD": "RBL",
+          "codeE": "DOR",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffee00"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "14h30",
+          "domicile": "SC Freiburg",
+          "exterieur": "VfB Stuttgart",
+          "codeD": "SCF",
+          "codeE": "VFB",
+          "couleurD": "#DA0308",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "1. FC Union Berlin",
+          "exterieur": "TSG Hoffenheim",
+          "codeD": "FCU",
+          "codeE": "TSG",
+          "couleurD": "#DA0308",
+          "couleurE": "#003399"
+        },
+        {
+          "competition": "Bundesliga",
+          "code": "ger.1",
+          "importance": 7,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "18h30",
+          "domicile": "Schalke 04",
+          "exterieur": "Borussia Mönchengladbach",
+          "codeD": "S04",
+          "codeE": "BMG",
+          "couleurD": "#0000dd",
+          "couleurE": "#ffffff"
+        }
+      ]
+    },
+    {
+      "code": "uefa.champions",
+      "nom": "Ligue des champions",
+      "resultats": [
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Viking FK",
+          "exterieur": "Feyenoord Rotterdam",
+          "codeD": "VFK",
+          "codeE": "FEY",
+          "couleurD": "#000080",
+          "couleurE": "#ef2f24",
+          "scoreD": 3,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "13'",
+              "joueur": "Kristoffer Askildsen",
+              "equipe": "Viking FK",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "19'",
+              "joueur": "Peter Christiansen",
+              "equipe": "Viking FK",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "25'",
+              "joueur": "Givairo Read",
+              "equipe": "Feyenoord Rotterdam",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "77'",
+              "joueur": "Gianni Stensness",
+              "equipe": "Viking FK",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "87'",
+              "joueur": "Luciano Valente",
+              "equipe": "Feyenoord Rotterdam",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Villarreal",
+          "exterieur": "Sabah FK",
+          "codeD": "VIL",
+          "codeE": "SAB",
+          "couleurD": "#ffff00",
+          "couleurE": "#000000",
+          "scoreD": 4,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "10'",
+              "joueur": "Ayoze Pérez",
+              "equipe": "Villarreal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "12'",
+              "joueur": "Ayoze Pérez",
+              "equipe": "Villarreal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "27'",
+              "joueur": "Veljko Simic",
+              "equipe": "Sabah FK",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "65'",
+              "joueur": "Steve Solvet",
+              "equipe": "Sabah FK",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "71'",
+              "joueur": "Pape Gueye",
+              "equipe": "Villarreal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+5'",
+              "joueur": "Georges Mikautadze",
+              "equipe": "Villarreal",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "87'",
+              "joueur": "Carlos Romero",
+              "equipe": "Villarreal"
+            },
+            {
+              "minute": "90'+5'",
+              "joueur": "Júnior Almeida",
+              "equipe": "Sabah FK"
+            }
+          ]
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "AEK Athens",
+          "exterieur": "Galatasaray",
+          "codeD": "AEK",
+          "codeE": "GAL",
+          "couleurD": "#ffff00",
+          "couleurE": "#aa0031",
+          "scoreD": 3,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "25'",
+              "joueur": "Luka Jovic",
+              "equipe": "AEK Athens",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "41'",
+              "joueur": "Lucas Torreira",
+              "equipe": "Galatasaray",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "49'",
+              "joueur": "Baris Alper Yilmaz",
+              "equipe": "Galatasaray",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "66'",
+              "joueur": "Zini",
+              "equipe": "AEK Athens",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "69'",
+              "joueur": "Baris Alper Yilmaz",
+              "equipe": "Galatasaray",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+2'",
+              "joueur": "Zini",
+              "equipe": "AEK Athens",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "90'+8'",
+              "joueur": "Lazaros Rota",
+              "equipe": "AEK Athens"
+            },
+            {
+              "minute": "90'+8'",
+              "joueur": "Baris Alper Yilmaz",
+              "equipe": "Galatasaray"
+            }
+          ]
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "AS Roma",
+          "exterieur": "Sporting CP",
+          "codeD": "ROMA",
+          "codeE": "SCP",
+          "couleurD": "#990a2c",
+          "couleurE": "#008127",
+          "scoreD": 0,
+          "scoreE": 0,
+          "buts": [],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 17,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Aston Villa",
+          "exterieur": "Paris Saint-Germain",
+          "codeD": "AVL",
+          "codeE": "PSG",
+          "couleurD": "#660e36",
+          "couleurE": "#011F68",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "35'",
+              "joueur": "Leon Goretzka",
+              "equipe": "Aston Villa",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "88'",
+              "joueur": "Willian Pacho",
+              "equipe": "Paris Saint-Germain",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 24,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Barcelona",
+          "exterieur": "Manchester City",
+          "codeD": "BAR",
+          "codeE": "MNC",
+          "couleurD": "#990000",
+          "couleurE": "#99c5ea",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "34'",
+              "joueur": "Fermín López",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "73'",
+              "joueur": "Erling Haaland",
+              "equipe": "Manchester City",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "78'",
+              "joueur": "Raphinha",
+              "equipe": "Barcelona",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 17,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Bayern Munich",
+          "exterieur": "Slavia Prague",
+          "codeD": "MUN",
+          "codeE": "SLP",
+          "couleurD": "#dc052d",
+          "couleurE": "#dc1f26",
+          "scoreD": 3,
+          "scoreE": 5,
+          "buts": [
+            {
+              "minute": "5'",
+              "joueur": "Hiroki Ito",
+              "equipe": "Bayern Munich",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "19'",
+              "joueur": "David Jurásek",
+              "equipe": "Slavia Prague",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "40'",
+              "joueur": "Oskar Kubiak",
+              "equipe": "Slavia Prague",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+1'",
+              "joueur": "David Jurásek",
+              "equipe": "Slavia Prague",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "49'",
+              "joueur": "Lennart Karl",
+              "equipe": "Bayern Munich",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "64'",
+              "joueur": "Oskar Kubiak",
+              "equipe": "Slavia Prague",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "76'",
+              "joueur": "Michael Olise",
+              "equipe": "Bayern Munich",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "78'",
+              "joueur": "Mubarak Suleiman",
+              "equipe": "Slavia Prague",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 14,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Manchester United",
+          "exterieur": "RB Leipzig",
+          "codeD": "MAN",
+          "codeE": "RBL",
+          "couleurD": "#da020e",
+          "couleurE": "#ffffff",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "33'",
+              "joueur": "Mason Mount",
+              "equipe": "Manchester United",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "63'",
+              "joueur": "Ridle Baku",
+              "equipe": "RB Leipzig",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 14,
+          "jour": "mardi",
+          "date": "2026-12-08",
+          "domicile": "Napoli",
+          "exterieur": "Club Brugge",
+          "codeD": "NAP",
+          "codeE": "BRU",
+          "couleurD": "#0677d2",
+          "couleurE": "#0081ff",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "10'",
+              "joueur": "Rasmus Højlund",
+              "equipe": "Napoli",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "36'",
+              "joueur": "Nicolo Tresoldi",
+              "equipe": "Club Brugge",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "81'",
+              "joueur": "Kevin De Bruyne",
+              "equipe": "Napoli",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Real Betis",
+          "exterieur": "Como",
+          "codeD": "BET",
+          "codeE": "COMO",
+          "couleurD": "#288A00",
+          "couleurE": "#4169E1",
+          "scoreD": 0,
+          "scoreE": 0,
+          "buts": [],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Slovan Bratislava",
+          "exterieur": "Shakhtar Donetsk",
+          "codeD": "SLB",
+          "codeE": "SHK",
+          "couleurD": "#81c0ff",
+          "couleurE": "#ff5900",
+          "scoreD": 0,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "4'",
+              "joueur": "Alisson Santana",
+              "equipe": "Shakhtar Donetsk",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "55'",
+              "joueur": "Marlon Gomes",
+              "equipe": "Shakhtar Donetsk",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "59'",
+              "joueur": "Luca Meirelles",
+              "equipe": "Shakhtar Donetsk",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 24,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Arsenal",
+          "exterieur": "Real Madrid",
+          "codeD": "ARS",
+          "codeE": "RMA",
+          "couleurD": "#e20520",
+          "couleurE": "#ffffff",
+          "scoreD": 2,
+          "scoreE": 4,
+          "buts": [
+            {
+              "minute": "2'",
+              "joueur": "Kylian Mbappé",
+              "equipe": "Real Madrid",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "4'",
+              "joueur": "Yan Diomande",
+              "equipe": "Real Madrid",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "13'",
+              "joueur": "Martin Ødegaard",
+              "equipe": "Arsenal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "19'",
+              "joueur": "Kylian Mbappé",
+              "equipe": "Real Madrid",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "38'",
+              "joueur": "Viktor Gyökeres",
+              "equipe": "Arsenal",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+3'",
+              "joueur": "Jude Bellingham",
+              "equipe": "Real Madrid",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 21,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Borussia Dortmund",
+          "exterieur": "Internazionale",
+          "codeD": "DOR",
+          "codeE": "INT",
+          "couleurD": "#ffee00",
+          "couleurE": "#00239c",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "44'",
+              "joueur": "Federico Dimarco",
+              "equipe": "Internazionale",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "63'",
+              "joueur": "Serhou Guirassy",
+              "equipe": "Borussia Dortmund",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "90'+5'",
+              "joueur": "Maximilian Beier",
+              "equipe": "Borussia Dortmund",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 10,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "LASK Linz",
+          "exterieur": "Fenerbahce",
+          "codeD": "LAS",
+          "codeE": "FEN",
+          "couleurD": "#ffffff",
+          "couleurE": "#ffff00",
+          "scoreD": 2,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "26'",
+              "joueur": "Matteo Guendouzi",
+              "equipe": "Fenerbahce",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "58'",
+              "joueur": "Samuel Adeniran",
+              "equipe": "LASK Linz",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "76'",
+              "joueur": "Mason Greenwood",
+              "equipe": "Fenerbahce",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "83'",
+              "joueur": "Christoph Lang",
+              "equipe": "LASK Linz",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 14,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Lens",
+          "exterieur": "Bodo/Glimt",
+          "codeD": "RCL",
+          "codeE": "BODO",
+          "couleurD": "#E91514",
+          "couleurE": "#FCEE33",
+          "scoreD": 4,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "20'",
+              "joueur": "Florian Thauvin",
+              "equipe": "Lens",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "34'",
+              "joueur": "Franjo Ivanovic",
+              "equipe": "Lens",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "61'",
+              "joueur": "Andrija Bulatovic",
+              "equipe": "Lens",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "68'",
+              "joueur": "Florian Thauvin",
+              "equipe": "Lens",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 17,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "Liverpool",
+          "exterieur": "FC Porto",
+          "codeD": "LIV",
+          "codeE": "FCP",
+          "couleurD": "#d11317",
+          "couleurE": "#0000dd",
+          "scoreD": 1,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "60'",
+              "joueur": "Florian Wirtz",
+              "equipe": "Liverpool",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "80'",
+              "joueur": "Pepê",
+              "equipe": "FC Porto",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "89'",
+              "joueur": "Borja Sainz",
+              "equipe": "FC Porto",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 14,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "PSV Eindhoven",
+          "exterieur": "Atlético Madrid",
+          "codeD": "PSV",
+          "codeE": "ATM",
+          "couleurD": "#ef2f24",
+          "couleurE": "#ca3624",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "20'",
+              "joueur": "Alejandro Grimaldo",
+              "equipe": "Atlético Madrid",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "85'",
+              "joueur": "Ricardo Pepi",
+              "equipe": "PSV Eindhoven",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue des champions",
+          "code": "uefa.champions",
+          "importance": 14,
+          "jour": "mercredi",
+          "date": "2026-12-09",
+          "domicile": "VfB Stuttgart",
+          "exterieur": "Lille",
+          "codeD": "VFB",
+          "codeE": "LILL",
+          "couleurD": "#ffffff",
+          "couleurE": "#c2051b",
+          "scoreD": 0,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "3'",
+              "joueur": "Ayase Ueda",
+              "equipe": "Lille",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Real Madrid",
+          "code": "RMA",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 6,
+          "nuls": 0,
+          "defaites": 0,
+          "pour": 22,
+          "contre": 10,
+          "diff": 12,
+          "points": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Barcelona",
+          "code": "BAR",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 5,
+          "nuls": 0,
+          "defaites": 1,
+          "pour": 20,
+          "contre": 8,
+          "diff": 12,
+          "points": 15
+        },
+        {
+          "rang": 3,
+          "equipe": "Paris Saint-Germain",
+          "code": "PSG",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 2,
+          "defaites": 0,
+          "pour": 23,
+          "contre": 8,
+          "diff": 15,
+          "points": 14
+        },
+        {
+          "rang": 4,
+          "equipe": "Como",
+          "code": "COMO",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 1,
+          "pour": 20,
+          "contre": 6,
+          "diff": 14,
+          "points": 13
+        },
+        {
+          "rang": 5,
+          "equipe": "Real Betis",
+          "code": "BET",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 1,
+          "pour": 10,
+          "contre": 6,
+          "diff": 4,
+          "points": 13
+        },
+        {
+          "rang": 6,
+          "equipe": "Borussia Dortmund",
+          "code": "DOR",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 1,
+          "pour": 10,
+          "contre": 7,
+          "diff": 3,
+          "points": 13
+        },
+        {
+          "rang": 7,
+          "equipe": "Liverpool",
+          "code": "LIV",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 0,
+          "defaites": 2,
+          "pour": 18,
+          "contre": 12,
+          "diff": 6,
+          "points": 12
+        },
+        {
+          "rang": 8,
+          "equipe": "Sporting CP",
+          "code": "SCP",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 2,
+          "defaites": 1,
+          "pour": 10,
+          "contre": 6,
+          "diff": 4,
+          "points": 11
+        },
+        {
+          "rang": 9,
+          "equipe": "Arsenal",
+          "code": "ARS",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 2,
+          "defaites": 1,
+          "pour": 11,
+          "contre": 8,
+          "diff": 3,
+          "points": 11
+        },
+        {
+          "rang": 10,
+          "equipe": "Aston Villa",
+          "code": "AVL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 1,
+          "defaites": 2,
+          "pour": 13,
+          "contre": 8,
+          "diff": 5,
+          "points": 10
+        },
+        {
+          "rang": 11,
+          "equipe": "Manchester City",
+          "code": "MNC",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 1,
+          "defaites": 2,
+          "pour": 15,
+          "contre": 11,
+          "diff": 4,
+          "points": 10
+        },
+        {
+          "rang": 12,
+          "equipe": "Galatasaray",
+          "code": "GAL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 1,
+          "defaites": 2,
+          "pour": 12,
+          "contre": 12,
+          "diff": 0,
+          "points": 10
+        },
+        {
+          "rang": 13,
+          "equipe": "Internazionale",
+          "code": "INT",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 11,
+          "contre": 8,
+          "diff": 3,
+          "points": 9
+        },
+        {
+          "rang": 14,
+          "equipe": "FC Porto",
+          "code": "FCP",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 9,
+          "contre": 8,
+          "diff": 1,
+          "points": 9
+        },
+        {
+          "rang": 15,
+          "equipe": "Club Brugge",
+          "code": "BRU",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 12,
+          "contre": 12,
+          "diff": 0,
+          "points": 9
+        },
+        {
+          "rang": 16,
+          "equipe": "Villarreal",
+          "code": "VIL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 13,
+          "contre": 16,
+          "diff": -3,
+          "points": 9
+        },
+        {
+          "rang": 17,
+          "equipe": "Fenerbahce",
+          "code": "FEN",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 3,
+          "defaites": 1,
+          "pour": 9,
+          "contre": 13,
+          "diff": -4,
+          "points": 9
+        },
+        {
+          "rang": 18,
+          "equipe": "Bayern Munich",
+          "code": "MUN",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 2,
+          "pour": 16,
+          "contre": 12,
+          "diff": 4,
+          "points": 8
+        },
+        {
+          "rang": 19,
+          "equipe": "Atlético Madrid",
+          "code": "ATM",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 2,
+          "pour": 7,
+          "contre": 6,
+          "diff": 1,
+          "points": 8
+        },
+        {
+          "rang": 20,
+          "equipe": "Manchester United",
+          "code": "MAN",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 2,
+          "pour": 11,
+          "contre": 11,
+          "diff": 0,
+          "points": 8
+        },
+        {
+          "rang": 21,
+          "equipe": "Shakhtar Donetsk",
+          "code": "SHK",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 7,
+          "contre": 5,
+          "diff": 2,
+          "points": 7
+        },
+        {
+          "rang": 22,
+          "equipe": "LASK Linz",
+          "code": "LAS",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 12,
+          "contre": 12,
+          "diff": 0,
+          "points": 7
+        },
+        {
+          "rang": 23,
+          "equipe": "VfB Stuttgart",
+          "code": "VFB",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 7,
+          "contre": 7,
+          "diff": 0,
+          "points": 7
+        },
+        {
+          "rang": 24,
+          "equipe": "Viking FK",
+          "code": "VFK",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 12,
+          "contre": 14,
+          "diff": -2,
+          "points": 7
+        },
+        {
+          "rang": 25,
+          "equipe": "Napoli",
+          "code": "NAP",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 10,
+          "contre": 14,
+          "diff": -4,
+          "points": 7
+        },
+        {
+          "rang": 26,
+          "equipe": "RB Leipzig",
+          "code": "RBL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 9,
+          "contre": 13,
+          "diff": -4,
+          "points": 7
+        },
+        {
+          "rang": 27,
+          "equipe": "Lille",
+          "code": "LILL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 7,
+          "contre": 11,
+          "diff": -4,
+          "points": 7
+        },
+        {
+          "rang": 28,
+          "equipe": "Bodo/Glimt",
+          "code": "BODO",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 5,
+          "contre": 13,
+          "diff": -8,
+          "points": 7
+        },
+        {
+          "rang": 29,
+          "equipe": "AS Roma",
+          "code": "ROMA",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 3,
+          "defaites": 2,
+          "pour": 12,
+          "contre": 10,
+          "diff": 2,
+          "points": 6
+        },
+        {
+          "rang": 30,
+          "equipe": "Lens",
+          "code": "RCL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 0,
+          "defaites": 4,
+          "pour": 9,
+          "contre": 19,
+          "diff": -10,
+          "points": 6
+        },
+        {
+          "rang": 31,
+          "equipe": "PSV Eindhoven",
+          "code": "PSV",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 2,
+          "defaites": 3,
+          "pour": 5,
+          "contre": 10,
+          "diff": -5,
+          "points": 5
+        },
+        {
+          "rang": 32,
+          "equipe": "Slavia Prague",
+          "code": "SLP",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 1,
+          "defaites": 4,
+          "pour": 10,
+          "contre": 13,
+          "diff": -3,
+          "points": 4
+        },
+        {
+          "rang": 33,
+          "equipe": "AEK Athens",
+          "code": "AEK",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 1,
+          "defaites": 4,
+          "pour": 8,
+          "contre": 15,
+          "diff": -7,
+          "points": 4
+        },
+        {
+          "rang": 34,
+          "equipe": "Feyenoord Rotterdam",
+          "code": "FEY",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 0,
+          "defaites": 5,
+          "pour": 6,
+          "contre": 15,
+          "diff": -9,
+          "points": 3
+        },
+        {
+          "rang": 35,
+          "equipe": "Sabah FK",
+          "code": "SAB",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 0,
+          "defaites": 5,
+          "pour": 7,
+          "contre": 18,
+          "diff": -11,
+          "points": 3
+        },
+        {
+          "rang": 36,
+          "equipe": "Slovan Bratislava",
+          "code": "SLB",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 0,
+          "nuls": 0,
+          "defaites": 6,
+          "pour": 1,
+          "contre": 22,
+          "diff": -21,
+          "points": 0
+        }
+      ],
+      "affiches": []
+    },
+    {
+      "code": "esp.copa_del_rey",
+      "nom": "Coupe d'Espagne",
+      "resultats": [],
+      "classement": [],
+      "affiches": [
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "18h00",
+          "domicile": "CE Europa",
+          "exterieur": "Málaga",
+          "codeD": "CEE",
+          "codeE": "MCF",
+          "couleurD": "#000000",
+          "couleurE": "#b9e8f0"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "18h00",
+          "domicile": "Zamora CF",
+          "exterieur": "Real Betis",
+          "codeD": "ZAM",
+          "codeE": "BET",
+          "couleurD": "#000000",
+          "couleurE": "#288A00"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "20h00",
+          "domicile": "Antequera CF",
+          "exterieur": "Villarreal",
+          "codeD": "ANT",
+          "codeE": "VIL",
+          "couleurD": "#000000",
+          "couleurE": "#ffff00"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "20h00",
+          "domicile": "FC Cartagena",
+          "exterieur": "Sevilla",
+          "codeD": "CAR",
+          "codeE": "SEV",
+          "couleurD": "#000000",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 13,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "20h00",
+          "domicile": "Real Zaragoza",
+          "exterieur": "Barcelona",
+          "codeD": "ZAR",
+          "codeE": "BAR",
+          "couleurD": "#000099",
+          "couleurE": "#990000"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "18h00",
+          "domicile": "Castellón",
+          "exterieur": "Albacete",
+          "codeD": "CAS",
+          "codeE": "ALB",
+          "couleurD": "#000000",
+          "couleurE": "#BC0814"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "18h00",
+          "domicile": "Girona",
+          "exterieur": "Alavés",
+          "codeD": "GIR",
+          "codeE": "ALA",
+          "couleurD": "#C60000",
+          "couleurE": "#0000ff"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "18h00",
+          "domicile": "Reus FC Reddis",
+          "exterieur": "Real Sociedad",
+          "codeD": "REUS",
+          "codeE": "RSO",
+          "couleurD": "#000000",
+          "couleurE": "#3366CC"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 10,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "20h00",
+          "domicile": "Arosa",
+          "exterieur": "Atlético Madrid",
+          "codeD": "ARO",
+          "codeE": "ATM",
+          "couleurD": "#000000",
+          "couleurE": "#ca3624"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "20h00",
+          "domicile": "Mirandés",
+          "exterieur": "Deportivo",
+          "codeD": "MIR",
+          "codeE": "DEP",
+          "couleurD": "#000000",
+          "couleurE": "#3366CC"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "20h00",
+          "domicile": "Rayo Majadahonda",
+          "exterieur": "Osasuna",
+          "codeD": "MAJ",
+          "codeE": "OSA",
+          "couleurD": "#000000",
+          "couleurE": "#cd0000"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "20h00",
+          "domicile": "Sant Andreu",
+          "exterieur": "Valencia",
+          "codeD": "AND",
+          "codeE": "VAL",
+          "couleurD": "#000000",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "jeudi",
+          "date": "2026-12-17",
+          "heureGMT": "18h00",
+          "domicile": "Cádiz",
+          "exterieur": "Sporting Gijón",
+          "codeD": "CAD",
+          "codeE": "RSG",
+          "couleurD": "#ffff00",
+          "couleurE": "#C8142F"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "jeudi",
+          "date": "2026-12-17",
+          "heureGMT": "18h00",
+          "domicile": "FC Andorra",
+          "exterieur": "Tenerife",
+          "codeD": "AND",
+          "codeE": "TEN",
+          "couleurD": "#000000",
+          "couleurE": "#008bc4"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 6,
+          "jour": "jeudi",
+          "date": "2026-12-17",
+          "heureGMT": "20h00",
+          "domicile": "Granada",
+          "exterieur": "Athletic Club",
+          "codeD": "GRA",
+          "codeE": "ATH",
+          "couleurD": "#C8142F",
+          "couleurE": "#C8142F"
+        },
+        {
+          "competition": "Coupe d'Espagne",
+          "code": "esp.copa_del_rey",
+          "importance": 13,
+          "jour": "jeudi",
+          "date": "2026-12-17",
+          "heureGMT": "20h00",
+          "domicile": "Real Ávila",
+          "exterieur": "Real Madrid",
+          "codeD": "AVI",
+          "codeE": "RMA",
+          "couleurD": "#000000",
+          "couleurE": "#ffffff"
+        }
+      ]
+    },
+    {
+      "code": "eng.league_cup",
+      "nom": "Coupe de la Ligue anglaise",
+      "resultats": [],
+      "classement": [],
+      "affiches": [
+        {
+          "competition": "Coupe de la Ligue anglaise",
+          "code": "eng.league_cup",
+          "importance": 12,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "20h00",
+          "domicile": "Manchester City",
+          "exterieur": "Bradford City",
+          "codeD": "MNC",
+          "codeE": "BRA",
+          "couleurD": "#99c5ea",
+          "couleurE": "#890000"
+        },
+        {
+          "competition": "Coupe de la Ligue anglaise",
+          "code": "eng.league_cup",
+          "importance": 5,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "19h30",
+          "domicile": "Crystal Palace",
+          "exterieur": "Sunderland",
+          "codeD": "CRY",
+          "codeE": "SUN",
+          "couleurD": "#0202fb",
+          "couleurE": "#EB172B"
+        },
+        {
+          "competition": "Coupe de la Ligue anglaise",
+          "code": "eng.league_cup",
+          "importance": 12,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "20h00",
+          "domicile": "Liverpool",
+          "exterieur": "AFC Bournemouth",
+          "codeD": "LIV",
+          "codeE": "BOU",
+          "couleurD": "#d11317",
+          "couleurE": "#f42727"
+        },
+        {
+          "competition": "Coupe de la Ligue anglaise",
+          "code": "eng.league_cup",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-17",
+          "heureGMT": "20h00",
+          "domicile": "Fleetwood Town",
+          "exterieur": "Everton",
+          "codeD": "FLE",
+          "codeE": "EVE",
+          "couleurD": "#C8142F",
+          "couleurE": "#0606fa"
+        }
+      ]
+    },
+    {
+      "code": "eng.fa",
+      "nom": "FA Cup",
+      "resultats": [
+        {
+          "competition": "FA Cup",
+          "code": "eng.fa",
+          "importance": 6,
+          "jour": "lundi",
+          "date": "2026-12-07",
+          "domicile": "Guiseley",
+          "exterieur": "Notts County",
+          "codeD": "GUI",
+          "codeE": "NCO",
+          "couleurD": "#000000",
+          "couleurE": "#1a1a1a",
+          "scoreD": 2,
+          "scoreE": 4,
+          "buts": [
+            {
+              "minute": "4'",
+              "joueur": "Luka Smyth",
+              "equipe": "Notts County",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "22'",
+              "joueur": "Luka Smyth",
+              "equipe": "Notts County",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "35'",
+              "joueur": "Hindolo Mustapha",
+              "equipe": "Notts County",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "51'",
+              "joueur": "Cameron Harry Wilson",
+              "equipe": "Guiseley",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "58'",
+              "joueur": "Cameron Harry Wilson",
+              "equipe": "Guiseley",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "62'",
+              "joueur": "Lucas Ness",
+              "equipe": "Notts County",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        }
+      ],
+      "classement": [],
+      "affiches": []
+    },
+    {
+      "code": "fra.coupe_de_france",
+      "nom": "Coupe de France",
+      "resultats": [],
+      "classement": [],
+      "affiches": [
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 9,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "17h00",
+          "domicile": "Nice",
+          "exterieur": "Toulouse",
+          "codeD": "NICE",
+          "codeE": "TOU",
+          "couleurD": "#ef2f24",
+          "couleurE": "#560080"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "17h00",
+          "domicile": "Nimes",
+          "exterieur": "AS Cannes",
+          "codeD": "NIM",
+          "codeE": "ASC",
+          "couleurD": "#ef2f24",
+          "couleurE": "#8B0000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h45",
+          "domicile": "Bayonne",
+          "exterieur": "Angers",
+          "codeD": "BAY",
+          "codeE": "ANG",
+          "couleurD": "#000000",
+          "couleurE": "#1a1a1a"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h45",
+          "domicile": "Clermont Foot",
+          "exterieur": "Red Star FC 93",
+          "codeD": "CLE",
+          "codeE": "RSFC",
+          "couleurD": "#8C3140",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h45",
+          "domicile": "Oberlauterbach",
+          "exterieur": "Strasbourg",
+          "codeD": "OBE",
+          "codeE": "STR",
+          "couleurD": "#000000",
+          "couleurE": "#0000bf"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h45",
+          "domicile": "Stade Bordelais",
+          "exterieur": "Lorient",
+          "codeD": "BOR",
+          "codeE": "LOR",
+          "couleurD": "#000000",
+          "couleurE": "#f46100"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "19h45",
+          "domicile": "Versailles 78",
+          "exterieur": "Nantes",
+          "codeD": "VER",
+          "codeE": "NAN",
+          "couleurD": "#000000",
+          "couleurE": "#ffff00"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "vendredi",
+          "date": "2026-12-18",
+          "heureGMT": "20h00",
+          "domicile": "Pontarlier",
+          "exterieur": "Saint-Étienne",
+          "codeD": "PON",
+          "codeE": "ASSE",
+          "couleurD": "#000000",
+          "couleurE": "#51cc5f"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "12h00",
+          "domicile": "ES Thaon",
+          "exterieur": "US Quevilly",
+          "codeD": "EST",
+          "codeE": "USQR",
+          "couleurD": "#1434A4",
+          "couleurE": "#E91514"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "12h00",
+          "domicile": "Les Ulis",
+          "exterieur": "St-Ouen L'Aumone",
+          "codeD": "ULS",
+          "codeE": "STO",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "FC Chambly",
+          "exterieur": "Epinal",
+          "codeD": "CHA",
+          "codeE": "EPI",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "FC Limonest",
+          "exterieur": "Annecy",
+          "codeD": "LIM",
+          "codeE": "ANN",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "Montpellier",
+          "exterieur": "La Tamponnaise",
+          "codeD": "MON",
+          "codeE": "LAT",
+          "couleurD": "#011F68",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "Saint-Pryvé Saint Hilaire",
+          "exterieur": "Orléans",
+          "codeD": "SPS",
+          "codeE": "ORL",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "14h30",
+          "domicile": "Stade de Reims",
+          "exterieur": "Rouen",
+          "codeD": "REIM",
+          "codeE": "ROU",
+          "couleurD": "#ef2f24",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h00",
+          "domicile": "Chateaubriant",
+          "exterieur": "Brest",
+          "codeD": "CHA",
+          "codeE": "BRE",
+          "couleurD": "#000000",
+          "couleurE": "#ef2f24"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h00",
+          "domicile": "Lannion",
+          "exterieur": "Le Mans",
+          "codeD": "LAN",
+          "codeE": "MNS",
+          "couleurD": "#000000",
+          "couleurE": "#d62b11"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h00",
+          "domicile": "Racing Club de France",
+          "exterieur": "Le Havre AC",
+          "codeD": "RCF",
+          "codeE": "HAC",
+          "couleurD": "#000000",
+          "couleurE": "#011F68"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h00",
+          "domicile": "St Paul en Jarez",
+          "exterieur": "Troyes",
+          "codeD": "JAR",
+          "codeE": "TRY",
+          "couleurD": "#000000",
+          "couleurE": "#0000bf"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "17h00",
+          "domicile": "Union Cosnoise",
+          "exterieur": "AJ Auxerre",
+          "codeD": "COS",
+          "codeE": "AUX",
+          "couleurD": "#000000",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 12,
+          "jour": "samedi",
+          "date": "2026-12-19",
+          "heureGMT": "20h00",
+          "domicile": "Saint-Pierre Milizac",
+          "exterieur": "Paris Saint-Germain",
+          "codeD": "MIL",
+          "codeE": "PSG",
+          "couleurD": "#000000",
+          "couleurE": "#011F68"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "13h45",
+          "domicile": "Castanet",
+          "exterieur": "Marseille",
+          "codeD": "CAS",
+          "codeE": "OLM",
+          "couleurD": "#000000",
+          "couleurE": "#ffffff"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "13h45",
+          "domicile": "Lyon",
+          "exterieur": "AS Nancy Lorraine",
+          "codeD": "LYON",
+          "codeE": "ASNL",
+          "couleurD": "#ffffff",
+          "couleurE": "#ef2f24"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "13h45",
+          "domicile": "Paris FC",
+          "exterieur": "Sochaux",
+          "codeD": "PAR",
+          "codeE": "SOC",
+          "couleurD": "#000000",
+          "couleurE": "#ffff00"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "13h45",
+          "domicile": "Sablé FC",
+          "exterieur": "Stade Rennais",
+          "codeD": "SAB",
+          "codeE": "REN",
+          "couleurD": "#000000",
+          "couleurE": "#ef2f24"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "13h45",
+          "domicile": "Valenciennes",
+          "exterieur": "Lille",
+          "codeD": "VAFC",
+          "codeE": "LILL",
+          "couleurD": "#ef2f24",
+          "couleurE": "#c2051b"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "Bressuire",
+          "exterieur": "Anglet Genets",
+          "codeD": "BRE",
+          "codeE": "ANG",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "FC Fleury 91",
+          "exterieur": "Concarneau",
+          "codeD": "F91",
+          "codeE": "CON",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "Pays de Saint-Omer",
+          "exterieur": "Racing Besancon",
+          "codeD": "PAY",
+          "codeE": "BES",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "Riviera",
+          "exterieur": "AS Monaco",
+          "codeD": "RIV",
+          "codeE": "MON",
+          "couleurD": "#000000",
+          "couleurE": "#E91514"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 5,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "16h30",
+          "domicile": "US Marseille Endoume",
+          "exterieur": "Bourg-Peronnas",
+          "codeD": "USM",
+          "codeE": "FBBP",
+          "couleurD": "#000000",
+          "couleurE": "#000000"
+        },
+        {
+          "competition": "Coupe de France",
+          "code": "fra.coupe_de_france",
+          "importance": 9,
+          "jour": "dimanche",
+          "date": "2026-12-20",
+          "heureGMT": "20h00",
+          "domicile": "Lens",
+          "exterieur": "Reipertswiller",
+          "codeD": "RCL",
+          "codeE": "REI",
+          "couleurD": "#E91514",
+          "couleurE": "#000000"
+        }
+      ]
+    },
+    {
+      "code": "ita.coppa_italia",
+      "nom": "Coupe d'Italie",
+      "resultats": [],
+      "classement": [],
+      "affiches": [
+        {
+          "competition": "Coupe d'Italie",
+          "code": "ita.coppa_italia",
+          "importance": 5,
+          "jour": "mardi",
+          "date": "2026-12-15",
+          "heureGMT": "20h00",
+          "domicile": "Bologna",
+          "exterieur": "Palermo",
+          "codeD": "BOL",
+          "codeE": "PAL",
+          "couleurD": "#04043d",
+          "couleurE": "#F9BED4"
+        },
+        {
+          "competition": "Coupe d'Italie",
+          "code": "ita.coppa_italia",
+          "importance": 9,
+          "jour": "mercredi",
+          "date": "2026-12-16",
+          "heureGMT": "20h00",
+          "domicile": "Napoli",
+          "exterieur": "Fiorentina",
+          "codeD": "NAP",
+          "codeE": "FIO",
+          "couleurD": "#0677d2",
+          "couleurE": "#4c1d84"
+        }
+      ]
+    },
+    {
+      "code": "uefa.europa",
+      "nom": "Ligue Europa",
+      "resultats": [
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Anderlecht",
+          "exterieur": "TSG Hoffenheim",
+          "codeD": "AND",
+          "codeE": "TSG",
+          "couleurD": "#695196",
+          "couleurE": "#003399",
+          "scoreD": 1,
+          "scoreE": 4,
+          "buts": [
+            {
+              "minute": "22'",
+              "joueur": "Adam Hlozek",
+              "equipe": "TSG Hoffenheim",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "29'",
+              "joueur": "Fisnik Asllani",
+              "equipe": "TSG Hoffenheim",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "43'",
+              "joueur": "Fisnik Asllani",
+              "equipe": "TSG Hoffenheim",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "55'",
+              "joueur": "Fisnik Asllani",
+              "equipe": "TSG Hoffenheim",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+2'",
+              "joueur": "Ali Maamar",
+              "equipe": "Anderlecht",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Ararat-Armenia",
+          "exterieur": "NEC Nijmegen",
+          "codeD": "ARA",
+          "codeE": "NEC",
+          "couleurD": "#000000",
+          "couleurE": "#ef2f24",
+          "scoreD": 2,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "6'",
+              "joueur": "Carlos França",
+              "equipe": "Ararat-Armenia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "32'",
+              "joueur": "Noé Lebreton",
+              "equipe": "NEC Nijmegen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "35'",
+              "joueur": "Carlos França",
+              "equipe": "Ararat-Armenia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "72'",
+              "joueur": "Kaj Sierhuis",
+              "equipe": "NEC Nijmegen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "89'",
+              "joueur": "Bryan Linssen",
+              "equipe": "NEC Nijmegen",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "AZ Alkmaar",
+          "exterieur": "SK Sturm Graz",
+          "codeD": "AZ",
+          "codeE": "STG",
+          "couleurD": "#ef2f24",
+          "couleurE": "#ffffff",
+          "scoreD": 1,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "82'",
+              "joueur": "Bendegúz Kovács",
+              "equipe": "AZ Alkmaar",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "51'",
+              "joueur": "Ro-Zangelo Daal",
+              "equipe": "AZ Alkmaar"
+            }
+          ]
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 12,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Hapoel Be'er",
+          "exterieur": "Juventus",
+          "codeD": "HBE",
+          "codeE": "JUV",
+          "couleurD": "#fd0000",
+          "couleurE": "#000000",
+          "scoreD": 1,
+          "scoreE": 5,
+          "buts": [
+            {
+              "minute": "1'",
+              "joueur": "Jeff Ekhator",
+              "equipe": "Juventus",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "7'",
+              "joueur": "Nico González",
+              "equipe": "Juventus",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "32'",
+              "joueur": "Randal Kolo Muani",
+              "equipe": "Juventus",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "53'",
+              "joueur": "Jeff Ekhator",
+              "equipe": "Juventus",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "80'",
+              "joueur": "Randal Kolo Muani",
+              "equipe": "Juventus",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "87'",
+              "joueur": "João Victor",
+              "equipe": "Hapoel Be'er",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Jagiellonia Bialystok",
+          "exterieur": "Crystal Palace",
+          "codeD": "JAG",
+          "codeE": "CRY",
+          "couleurD": "#FFED00",
+          "couleurE": "#0202fb",
+          "scoreD": 2,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "16'",
+              "joueur": "Jørgen Strand Larsen",
+              "equipe": "Crystal Palace",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "22'",
+              "joueur": "Ousmane Sow",
+              "equipe": "Jagiellonia Bialystok",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "45'+5'",
+              "joueur": "Kajetan Szmyt",
+              "equipe": "Jagiellonia Bialystok",
+              "penalty": true,
+              "csc": false
+            },
+            {
+              "minute": "64'",
+              "joueur": "Eddie Nketiah",
+              "equipe": "Crystal Palace",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 9,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Marseille",
+          "exterieur": "Celta Vigo",
+          "codeD": "OLM",
+          "codeE": "CEL",
+          "couleurD": "#ffffff",
+          "couleurE": "#6cace4",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "70'",
+              "joueur": "Hugo Álvarez",
+              "equipe": "Celta Vigo",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "74'",
+              "joueur": "Igor Paixão",
+              "equipe": "Marseille",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "NK Celje",
+          "exterieur": "Olympiacos",
+          "codeD": "NKC",
+          "codeE": "OLY",
+          "couleurD": "#000099",
+          "couleurE": "#d01729",
+          "scoreD": 1,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "25'",
+              "joueur": "Benjamin Verbic",
+              "equipe": "NK Celje",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "48'",
+              "joueur": "Jota Silva",
+              "equipe": "Olympiacos",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Omonia Nicosia",
+          "exterieur": "Celtic",
+          "codeD": "OMON",
+          "codeE": "CEL",
+          "couleurD": "#025719",
+          "couleurE": "#009921",
+          "scoreD": 2,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "11'",
+              "joueur": "Muamer Tankovic",
+              "equipe": "Omonia Nicosia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "23'",
+              "joueur": "Camilo Durán",
+              "equipe": "Celtic",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "34'",
+              "joueur": "Ewandro",
+              "equipe": "Omonia Nicosia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "48'",
+              "joueur": "Yang Hyun-Jun",
+              "equipe": "Celtic",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "89'",
+              "joueur": "Kasper Høgh",
+              "equipe": "Celtic",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Stade Rennais",
+          "exterieur": "Dinamo Zagreb",
+          "codeD": "REN",
+          "codeE": "DZG",
+          "couleurD": "#ef2f24",
+          "couleurE": "#0000bb",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "15'",
+              "joueur": "Daniel Rodríguez",
+              "equipe": "Dinamo Zagreb",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "60'",
+              "joueur": "Sebastian Szymanski",
+              "equipe": "Stade Rennais",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "80'",
+              "joueur": "Esteban Lepaul",
+              "equipe": "Stade Rennais",
+              "penalty": true,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 12,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "AC Milan",
+          "exterieur": "Sunderland",
+          "codeD": "MIL",
+          "codeE": "SUN",
+          "couleurD": "#e4002b",
+          "couleurE": "#EB172B",
+          "scoreD": 3,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "12'",
+              "joueur": "Gonçalo Ramos",
+              "equipe": "AC Milan",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "34'",
+              "joueur": "Ardon Jashari",
+              "equipe": "AC Milan",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "38'",
+              "joueur": "Francesco Camarda",
+              "equipe": "AC Milan",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "AFC Bournemouth",
+          "exterieur": "Viktoria Plzen",
+          "codeD": "BOU",
+          "codeE": "PLZ",
+          "couleurD": "#f42727",
+          "couleurE": "#0000dd",
+          "scoreD": 2,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "7'",
+              "joueur": "Junior Kroupi",
+              "equipe": "AFC Bournemouth",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "17'",
+              "joueur": "Christophe Kabongo",
+              "equipe": "Viktoria Plzen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "40'",
+              "joueur": "Amine Adli",
+              "equipe": "AFC Bournemouth",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "46'",
+              "joueur": "Filip Prebsl",
+              "equipe": "Viktoria Plzen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "66'",
+              "joueur": "Tobiás Paliscák",
+              "equipe": "Viktoria Plzen",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 9,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Bayer Leverkusen",
+          "exterieur": "Besiktas",
+          "codeD": "B04",
+          "codeE": "BES",
+          "couleurD": "#DA0308",
+          "couleurE": "#ffffff",
+          "scoreD": 4,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "18'",
+              "joueur": "Afonso Moreira",
+              "equipe": "Bayer Leverkusen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "55'",
+              "joueur": "Christian Kofane",
+              "equipe": "Bayer Leverkusen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "86'",
+              "joueur": "Jarell Quansah",
+              "equipe": "Bayer Leverkusen",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "90'+1'",
+              "joueur": "Jarell Quansah",
+              "equipe": "Bayer Leverkusen",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Benfica",
+          "exterieur": "OFI Crete",
+          "codeD": "SLB",
+          "codeE": "OFI",
+          "couleurD": "#ca281d",
+          "couleurE": "#FFFFFF",
+          "scoreD": 6,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "6'",
+              "joueur": "Vangelis Pavlidis",
+              "equipe": "Benfica",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "12'",
+              "joueur": "Claudio Echeverri",
+              "equipe": "Benfica",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "29'",
+              "joueur": "Alexander Bah",
+              "equipe": "Benfica",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "49'",
+              "joueur": "Fredrik Aursnes",
+              "equipe": "Benfica",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "52'",
+              "joueur": "Andreas Schjelderup",
+              "equipe": "Benfica",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "66'",
+              "joueur": "Taxiarchis Fountas",
+              "equipe": "OFI Crete",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "82'",
+              "joueur": "Dodi Lukébakio",
+              "equipe": "Benfica",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Lech Poznan",
+          "exterieur": "Ferencvaros",
+          "codeD": "LECH",
+          "codeE": "FER",
+          "couleurD": "#004B92",
+          "couleurE": "#239B56",
+          "scoreD": 2,
+          "scoreE": 1,
+          "buts": [
+            {
+              "minute": "5'",
+              "joueur": "Nathan Zohoré",
+              "equipe": "Lech Poznan",
+              "penalty": false,
+              "csc": true
+            },
+            {
+              "minute": "37'",
+              "joueur": "Lenny Joseph",
+              "equipe": "Ferencvaros",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "56'",
+              "joueur": "Toon Raemaekers",
+              "equipe": "Lech Poznan",
+              "penalty": false,
+              "csc": true
+            }
+          ],
+          "rouges": [
+            {
+              "minute": "63'",
+              "joueur": "Nathan Zohoré",
+              "equipe": "Ferencvaros"
+            },
+            {
+              "minute": "86'",
+              "joueur": "?",
+              "equipe": "Ferencvaros"
+            }
+          ]
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Levski Sofia",
+          "exterieur": "Lillestrom",
+          "codeD": "LEV",
+          "codeE": "LSK",
+          "couleurD": "#6182cf",
+          "couleurE": "#e8e337",
+          "scoreD": 3,
+          "scoreE": 3,
+          "buts": [
+            {
+              "minute": "7'",
+              "joueur": "Serginho",
+              "equipe": "Levski Sofia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "21'",
+              "joueur": "Thomas Lehne Olsen",
+              "equipe": "Lillestrom",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "49'",
+              "joueur": "El Mehdi El Moubarik",
+              "equipe": "Levski Sofia",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "71'",
+              "joueur": "Ylldren Ibrahimaj",
+              "equipe": "Lillestrom",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "76'",
+              "joueur": "Gustav Nyheim",
+              "equipe": "Lillestrom",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "89'",
+              "joueur": "Kristian Dimitrov",
+              "equipe": "Levski Sofia",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 9,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Lyon",
+          "exterieur": "Union St.-Gilloise",
+          "codeD": "LYON",
+          "codeE": "USG",
+          "couleurD": "#ffffff",
+          "couleurE": "#FCEE33",
+          "scoreD": 2,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "22'",
+              "joueur": "Guilherme Smith",
+              "equipe": "Union St.-Gilloise",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "33'",
+              "joueur": "Kail Boudache",
+              "equipe": "Lyon",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "62'",
+              "joueur": "Corentin Tolisso",
+              "equipe": "Lyon",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "83'",
+              "joueur": "Massiré Sylla",
+              "equipe": "Union St.-Gilloise",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "RB Salzburg",
+          "exterieur": "Sparta Prague",
+          "codeD": "SLZ",
+          "codeE": "SPP",
+          "couleurD": "#d82c3a",
+          "couleurE": "#791b29",
+          "scoreD": 1,
+          "scoreE": 0,
+          "buts": [
+            {
+              "minute": "43'",
+              "joueur": "Nikolas Veratschnig",
+              "equipe": "RB Salzburg",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        },
+        {
+          "competition": "Ligue Europa",
+          "code": "uefa.europa",
+          "importance": 5,
+          "jour": "jeudi",
+          "date": "2026-12-10",
+          "domicile": "Real Sociedad",
+          "exterieur": "Torreense",
+          "codeD": "RSO",
+          "codeE": "TOR",
+          "couleurD": "#3366CC",
+          "couleurE": "#950025",
+          "scoreD": 3,
+          "scoreE": 2,
+          "buts": [
+            {
+              "minute": "43'",
+              "joueur": "Jorge Aguirre",
+              "equipe": "Torreense",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "67'",
+              "joueur": "Malik Abubakari",
+              "equipe": "Torreense",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "73'",
+              "joueur": "Lucas Paes",
+              "equipe": "Real Sociedad",
+              "penalty": false,
+              "csc": true
+            },
+            {
+              "minute": "75'",
+              "joueur": "Takefusa Kubo",
+              "equipe": "Real Sociedad",
+              "penalty": false,
+              "csc": false
+            },
+            {
+              "minute": "86'",
+              "joueur": "Orri Óskarsson",
+              "equipe": "Real Sociedad",
+              "penalty": false,
+              "csc": false
+            }
+          ],
+          "rouges": []
+        }
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Juventus",
+          "code": "JUV",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 5,
+          "nuls": 1,
+          "defaites": 0,
+          "pour": 20,
+          "contre": 6,
+          "diff": 14,
+          "points": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Bayer Leverkusen",
+          "code": "B04",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 5,
+          "nuls": 0,
+          "defaites": 1,
+          "pour": 14,
+          "contre": 1,
+          "diff": 13,
+          "points": 15
+        },
+        {
+          "rang": 3,
+          "equipe": "Benfica",
+          "code": "SLB",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 5,
+          "nuls": 0,
+          "defaites": 1,
+          "pour": 19,
+          "contre": 8,
+          "diff": 11,
+          "points": 15
+        },
+        {
+          "rang": 4,
+          "equipe": "AFC Bournemouth",
+          "code": "BOU",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 5,
+          "nuls": 0,
+          "defaites": 1,
+          "pour": 15,
+          "contre": 6,
+          "diff": 9,
+          "points": 15
+        },
+        {
+          "rang": 5,
+          "equipe": "Ferencvaros",
+          "code": "FER",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 1,
+          "pour": 12,
+          "contre": 5,
+          "diff": 7,
+          "points": 13
+        },
+        {
+          "rang": 6,
+          "equipe": "NEC Nijmegen",
+          "code": "NEC",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 1,
+          "defaites": 1,
+          "pour": 14,
+          "contre": 12,
+          "diff": 2,
+          "points": 13
+        },
+        {
+          "rang": 7,
+          "equipe": "Union St.-Gilloise",
+          "code": "USG",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 3,
+          "defaites": 0,
+          "pour": 14,
+          "contre": 6,
+          "diff": 8,
+          "points": 12
+        },
+        {
+          "rang": 8,
+          "equipe": "AZ Alkmaar",
+          "code": "AZ",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 4,
+          "nuls": 0,
+          "defaites": 2,
+          "pour": 12,
+          "contre": 6,
+          "diff": 6,
+          "points": 12
+        },
+        {
+          "rang": 9,
+          "equipe": "Olympiacos",
+          "code": "OLY",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 2,
+          "defaites": 1,
+          "pour": 7,
+          "contre": 6,
+          "diff": 1,
+          "points": 11
+        },
+        {
+          "rang": 10,
+          "equipe": "TSG Hoffenheim",
+          "code": "TSG",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 1,
+          "defaites": 2,
+          "pour": 13,
+          "contre": 8,
+          "diff": 5,
+          "points": 10
+        },
+        {
+          "rang": 11,
+          "equipe": "Besiktas",
+          "code": "BES",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 1,
+          "defaites": 2,
+          "pour": 13,
+          "contre": 13,
+          "diff": 0,
+          "points": 10
+        },
+        {
+          "rang": 12,
+          "equipe": "RB Salzburg",
+          "code": "SLZ",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 1,
+          "defaites": 2,
+          "pour": 6,
+          "contre": 8,
+          "diff": -2,
+          "points": 10
+        },
+        {
+          "rang": 13,
+          "equipe": "Crystal Palace",
+          "code": "CRY",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 3,
+          "defaites": 1,
+          "pour": 13,
+          "contre": 9,
+          "diff": 4,
+          "points": 9
+        },
+        {
+          "rang": 14,
+          "equipe": "AC Milan",
+          "code": "MIL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 11,
+          "contre": 9,
+          "diff": 2,
+          "points": 9
+        },
+        {
+          "rang": 15,
+          "equipe": "Anderlecht",
+          "code": "AND",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 10,
+          "contre": 8,
+          "diff": 2,
+          "points": 9
+        },
+        {
+          "rang": 16,
+          "equipe": "Viktoria Plzen",
+          "code": "PLZ",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 10,
+          "contre": 9,
+          "diff": 1,
+          "points": 9
+        },
+        {
+          "rang": 17,
+          "equipe": "Stade Rennais",
+          "code": "REN",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 3,
+          "defaites": 1,
+          "pour": 7,
+          "contre": 7,
+          "diff": 0,
+          "points": 9
+        },
+        {
+          "rang": 18,
+          "equipe": "Lyon",
+          "code": "LYON",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 3,
+          "defaites": 1,
+          "pour": 8,
+          "contre": 9,
+          "diff": -1,
+          "points": 9
+        },
+        {
+          "rang": 19,
+          "equipe": "Celtic",
+          "code": "CEL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 3,
+          "nuls": 0,
+          "defaites": 3,
+          "pour": 11,
+          "contre": 14,
+          "diff": -3,
+          "points": 9
+        },
+        {
+          "rang": 20,
+          "equipe": "Real Sociedad",
+          "code": "RSO",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 2,
+          "pour": 13,
+          "contre": 8,
+          "diff": 5,
+          "points": 8
+        },
+        {
+          "rang": 21,
+          "equipe": "Levski Sofia",
+          "code": "LEV",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 2,
+          "pour": 7,
+          "contre": 7,
+          "diff": 0,
+          "points": 8
+        },
+        {
+          "rang": 22,
+          "equipe": "Sunderland",
+          "code": "SUN",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 2,
+          "defaites": 2,
+          "pour": 5,
+          "contre": 8,
+          "diff": -3,
+          "points": 8
+        },
+        {
+          "rang": 23,
+          "equipe": "Dinamo Zagreb",
+          "code": "DZG",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 6,
+          "contre": 8,
+          "diff": -2,
+          "points": 7
+        },
+        {
+          "rang": 24,
+          "equipe": "Marseille",
+          "code": "OLM",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 1,
+          "defaites": 3,
+          "pour": 4,
+          "contre": 7,
+          "diff": -3,
+          "points": 7
+        },
+        {
+          "rang": 25,
+          "equipe": "Torreense",
+          "code": "TOR",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 0,
+          "defaites": 4,
+          "pour": 10,
+          "contre": 14,
+          "diff": -4,
+          "points": 6
+        },
+        {
+          "rang": 26,
+          "equipe": "NK Celje",
+          "code": "NKC",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 3,
+          "defaites": 2,
+          "pour": 6,
+          "contre": 10,
+          "diff": -4,
+          "points": 6
+        },
+        {
+          "rang": 27,
+          "equipe": "Omonia Nicosia",
+          "code": "OMON",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 0,
+          "defaites": 4,
+          "pour": 9,
+          "contre": 14,
+          "diff": -5,
+          "points": 6
+        },
+        {
+          "rang": 28,
+          "equipe": "OFI Crete",
+          "code": "OFI",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 2,
+          "nuls": 0,
+          "defaites": 4,
+          "pour": 7,
+          "contre": 13,
+          "diff": -6,
+          "points": 6
+        },
+        {
+          "rang": 29,
+          "equipe": "Jagiellonia Bialystok",
+          "code": "JAG",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 2,
+          "defaites": 3,
+          "pour": 7,
+          "contre": 10,
+          "diff": -3,
+          "points": 5
+        },
+        {
+          "rang": 30,
+          "equipe": "Lech Poznan",
+          "code": "LECH",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 2,
+          "defaites": 3,
+          "pour": 6,
+          "contre": 15,
+          "diff": -9,
+          "points": 5
+        },
+        {
+          "rang": 31,
+          "equipe": "Sparta Prague",
+          "code": "SPP",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 1,
+          "defaites": 4,
+          "pour": 8,
+          "contre": 11,
+          "diff": -3,
+          "points": 4
+        },
+        {
+          "rang": 32,
+          "equipe": "Celta Vigo",
+          "code": "CEL",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 1,
+          "defaites": 4,
+          "pour": 6,
+          "contre": 9,
+          "diff": -3,
+          "points": 4
+        },
+        {
+          "rang": 33,
+          "equipe": "SK Sturm Graz",
+          "code": "STG",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 1,
+          "nuls": 1,
+          "defaites": 4,
+          "pour": 4,
+          "contre": 10,
+          "diff": -6,
+          "points": 4
+        },
+        {
+          "rang": 34,
+          "equipe": "Lillestrom",
+          "code": "LSK",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 0,
+          "nuls": 3,
+          "defaites": 3,
+          "pour": 5,
+          "contre": 13,
+          "diff": -8,
+          "points": 3
+        },
+        {
+          "rang": 35,
+          "equipe": "Hapoel Be'er",
+          "code": "HBE",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 0,
+          "nuls": 1,
+          "defaites": 5,
+          "pour": 3,
+          "contre": 15,
+          "diff": -12,
+          "points": 1
+        },
+        {
+          "rang": 36,
+          "equipe": "Ararat-Armenia",
+          "code": "ARA",
+          "couleur": null,
+          "joues": 6,
+          "victoires": 0,
+          "nuls": 0,
+          "defaites": 6,
+          "pour": 6,
+          "contre": 19,
+          "diff": -13,
+          "points": 0
+        }
+      ],
+      "affiches": []
     }
   ]
 }
