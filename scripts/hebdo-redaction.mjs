@@ -208,7 +208,7 @@ const grosseAffiche = [...affichesTop].sort((a, b) => b.importance - a.importanc
 const hook = PARTIE === 'avant' && grosseAffiche.length ? grosseAffiche.map((m) => `${nc(m.domicile)} - ${nc(m.exterieur)}`).join(', ') : aLaUne.length ? aLaUne.slice(0, 2).map((m) => `${nc(m.domicile)} ${m.scoreD}-${m.scoreE} ${nc(m.exterieur)}`).join(', ') : resultat[0].titre;
 const script = PARTIE === 'avant'
   ? {date: fin, edition: 'hebdo-avant', partie: 'avant', statut: 'a_valider', debut: fin, fin: decalerJ(fin, 6),
-    titreYoutube: `${hook} | La semaine qui arrive (${dateFr(fin)} au ${dateFr(decalerJ(fin, 6))})`.slice(0, 100), chapitres: resultat}
+    titreYoutube: `${hook} | La semaine qui arrive (${new Date(`${fin}T12:00:00Z`).getUTCDate()}-${dateFr(decalerJ(fin, 6))})`.slice(0, 100), chapitres: resultat}
   : {date: fin, edition: 'hebdo', partie: 'resultats', statut: 'a_valider', debut: donnees.debut, fin: donnees.fin,
     titreYoutube: `${hook} | Le grand tour du foot européen (${dateFr(fin)})`.slice(0, 100), chapitres: resultat};
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
