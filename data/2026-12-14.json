@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-14",
+  "edition": "matin",
+  "format": "duo",
+  "theme": "braise",
+  "statut": "a_valider",
+  "titreYoutube": "Le Real Madrid écrase tout, l'OM monte sur le podium | Ton foot du matin",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Cent victoires en Liga pour José Mourinho, c'est le chiffre fou de ce lundi quatorze décembre.",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ],
+      "surtitre": "Ton foot du jour"
+    },
+    {
+      "type": "info",
+      "voix": "Grâce à ce succès, José Mourinho devient le technicien ayant atteint les cent victoires en Liga le plus rapidement de l'histoire.",
+      "source": "Foot Mercato",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Grâce à ce",
+        "succès"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce jeudi, place à la Ligue Europa Conférence avec l'Ajax Amsterdam qui reçoit Getafe.",
+      "source": "ESPN",
+      "etiquette": "À venir",
+      "domicile": "Ajax Amsterdam",
+      "exterieur": "Getafe",
+      "codeD": "AJA",
+      "codeE": "GET",
+      "couleurD": "#DF1B27",
+      "couleurE": "#0000ff",
+      "quand": "Jeudi · 20h00 GMT",
+      "competition": "Ligue Europa Conférence"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Vingt-deux, c'est le nombre de buts inscrits par Raphinha en Liga cette saison, alors que le championnat n'a pas encore atteint son milieu.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le chiffre",
+      "valeur": 22,
+      "texte": "buts pour Raphinha"
+    },
+    {
+      "type": "info",
+      "voix": "En France, l'Olympique de Marseille s'empare de la deuxième place après son succès contre Lyon. Une solidarité collective qui porte ses fruits.",
+      "source": "RMC Sport",
+      "etiquette": "À la une",
+      "afrique": false,
+      "surtitre": "Ligue 1",
+      "titre": [
+        "En France"
+      ]
+    },
+    {
+      "type": "question",
+      "voix": "L'Ajax Amsterdam peut-il s'imposer à domicile contre Getafe jeudi ? À ton avis ?",
+      "etiquette": "À toi de jouer",
+      "question": "L'Ajax va-t-il gagner ?",
+      "options": [
+        "Oui",
+        "Non",
+        "Match nul"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien manquer. Quel match de Ligue Europa Conférence attends-tu le plus cette semaine ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "ESPN",
+    "Mundo Deportivo (Barça)",
+    "RMC Sport"
+  ]
+}
