@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-14",
+  "edition": "midi",
+  "format": "classique",
+  "theme": "stade",
+  "statut": "a_valider",
+  "titreYoutube": "Mourinho entre dans l'histoire, l'OM s'envole | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut tout le monde. Le Real Madrid a écrasé Osasuna et José Mourinho est entré dans l'histoire avec cent victoires en Liga.",
+      "titre": [
+        "Le gros match"
+      ],
+      "surligne": 1,
+      "surtitre": "Ton foot du jour",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce soir, place à la Serie A. La Juventus reçoit Monza à dix-neuf heures quarante-cinq heure GMT.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Juventus",
+      "exterieur": "Monza",
+      "codeD": "JUV",
+      "codeE": "MON",
+      "couleurD": "#000000",
+      "couleurE": "#C8142F",
+      "quand": "Lundi · 19h45 GMT",
+      "competition": "Serie A"
+    },
+    {
+      "type": "info",
+      "voix": "Le Real Madrid reste au contact du Barça. Cette victoire permet aux Madrilènes d'aborder la fin d'année avec sérénité.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "L'enjeu",
+      "detail": "Le Real Madrid a battu Osasuna cinq à zéro, restant à huit points du FC Barcelone au classement.",
+      "titre": [
+        "Le Real Madrid",
+        "reste au",
+        "contact"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Angleterre, Hull City défie Tottenham à vingt heures heure GMT. Un duel à suivre de près en Premier League.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Hull City",
+      "exterieur": "Tottenham Hotspur",
+      "codeD": "HUL",
+      "codeE": "TOT",
+      "couleurD": "#f28800",
+      "couleurE": "#ffffff",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Premier League"
+    },
+    {
+      "type": "info",
+      "voix": "L'Olympique de Marseille confirme sa forme. Avec huit succès sur les neuf derniers matchs, l'OM s'installe solidement à la deuxième place.",
+      "source": "20 Minutes Sport",
+      "etiquette": "À la une",
+      "afrique": false,
+      "surtitre": "Ligue 1",
+      "lignes": [
+        "L'OM",
+        "solide dauphin"
+      ],
+      "titre": [
+        "L'Olympique de",
+        "Marseille",
+        "confirme sa"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Bravo aux supporters qui donnent tout pour leur club. Abonnez-vous pour ne rien manquer. Quel match tu attends le plus ce soir ?",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Real Madrid)",
+    "20 Minutes Sport"
+  ]
+}
