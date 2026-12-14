@@ -1,0 +1,830 @@
+{
+  "date": "2026-12-14",
+  "edition": "hebdo-avant",
+  "partie": "avant",
+  "statut": "a_valider",
+  "debut": "2026-12-14",
+  "fin": "2026-12-20",
+  "titreYoutube": "Liverpool - Tottenham Hotspur, Arsenal - Man United | La semaine qui arrive (14 décembre au 20 décem",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Programme du 14 au 20 décembre",
+      "puces": [
+        "Real Madrid 5 contre 0 Osasuna en Liga",
+        "Arsenal 4 contre 1 AFC Bournemouth",
+        "Napoli 1 contre 1 AC Milan en Serie A"
+      ],
+      "voix": "Bonjour à tous et bienvenue sur Coup d'Envoi. Ce dimanche en Liga, le Real Madrid a marqué les esprits en s'imposant 5 à 0 contre Osasuna. Arsenal s'est aussi illustré avec un succès 4 à 1 contre AFC Bournemouth en Premier League. En Serie A, Napoli et AC Milan ont partagé les points 1 à 1. Pour la période du 14 décembre au 20 décembre, le programme s'annonce intense pour ces grands clubs. Nous allons analyser ces dynamiques et les conséquences directes sur le classement. Place maintenant à notre tout premier chapitre.",
+      "source": "ESPN",
+      "donnees": {
+        "aLaUne": [
+          {
+            "jour": "dimanche",
+            "competition": "Liga",
+            "domicile": "Real Madrid",
+            "exterieur": "Osasuna",
+            "scoreD": 5,
+            "scoreE": 0,
+            "buts": [
+              {
+                "minute": "23'",
+                "joueur": "Kylian Mbappé",
+                "equipe": "Real Madrid",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "51'",
+                "joueur": "Bernardo Silva",
+                "equipe": "Real Madrid",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "69'",
+                "joueur": "Arda Güler",
+                "equipe": "Real Madrid",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "77'",
+                "joueur": "Vinícius Júnior",
+                "equipe": "Real Madrid",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "87'",
+                "joueur": "Carlos Espí",
+                "equipe": "Real Madrid",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "dimanche",
+            "competition": "Premier League",
+            "domicile": "Arsenal",
+            "exterieur": "AFC Bournemouth",
+            "scoreD": 4,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "9'",
+                "joueur": "Kai Havertz",
+                "equipe": "Arsenal",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "32'",
+                "joueur": "James Hill",
+                "equipe": "AFC Bournemouth",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "52'",
+                "joueur": "Martin Ødegaard",
+                "equipe": "Arsenal",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "56'",
+                "joueur": "Bruno Guimarães",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "75'",
+                "joueur": "Martin Ødegaard",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          },
+          {
+            "jour": "dimanche",
+            "competition": "Serie A",
+            "domicile": "Napoli",
+            "exterieur": "AC Milan",
+            "scoreD": 1,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "46'",
+                "joueur": "Christian Pulisic",
+                "equipe": "AC Milan",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "52'",
+                "joueur": "Scott McTominay",
+                "equipe": "Napoli",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": []
+          }
+        ],
+        "periode": "du 14 décembre au 20 décembre"
+      }
+    },
+    {
+      "id": "prochaines",
+      "type": "prochaines",
+      "badge": "PROCHAINES RENCONTRES",
+      "titre": "Le programme des prochaines rencontres",
+      "puces": [
+        "Juventus accueille Monza ce lundi à 19h45 GMT",
+        "Barcelona affronte Real Zaragoza mardi à 20h00 GMT",
+        "Arsenal reçoit Manchester United dimanche à 16h30 GMT"
+      ],
+      "voix": "Découvrons ensemble le programme détaillé des prochaines affiches pour chacun de ces dix grands clubs européens. La formation de Juventus joue aujourd'hui lundi face à Monza à domicile en Serie A à 19h45 GMT. Le club de Barcelona se déplace sur le terrain de Real Zaragoza en Coupe d'Espagne le mardi à 20h00 GMT. Au même moment mardi à 20h00 GMT, Manchester City affronte Bradford City à domicile en Coupe de la Ligue anglaise. Le club de Liverpool accueille AFC Bournemouth à domicile le mercredi à 20h00 GMT en Coupe de la Ligue anglaise. Jeudi à 20h00 GMT, l'équipe de Real Madrid joue à l'extérieur sur la pelouse de Real Ávila en Coupe d'Espagne. De son côté, Bayern Munich reçoit Werder Bremen à domicile ce vendredi à 19h30 GMT dans le cadre de la Bundesliga. Le club d'Internazionale évolue également ce vendredi à 19h45 GMT à l'extérieur contre la formation de Lecce en Serie A. Pour la journée de samedi à 17h00 GMT, AC Milan joue à domicile face à Como en championnat de Serie A. Plus tard samedi à 20h00 GMT, Paris Saint-Germain dispute son match à l'extérieur face à Saint-Pierre Milizac en Coupe de France. Pour conclure ce programme, Arsenal reçoit Manchester United à domicile le dimanche à 16h30 GMT pour un choc de Premier League.",
+      "source": "ESPN",
+      "donnees": {
+        "prochaines": [
+          {
+            "club": "Juventus",
+            "code": "JUV",
+            "couleur": "#000000",
+            "adversaire": "Monza",
+            "aDomicile": true,
+            "competition": "Serie A",
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "19h45",
+            "aujourdhui": true
+          },
+          {
+            "club": "Barcelona",
+            "code": "BAR",
+            "couleur": "#990000",
+            "adversaire": "Real Zaragoza",
+            "aDomicile": false,
+            "competition": "Coupe d'Espagne",
+            "jour": "mardi",
+            "date": "2026-12-15",
+            "heureGMT": "20h00",
+            "aujourdhui": false
+          },
+          {
+            "club": "Manchester City",
+            "code": "MNC",
+            "couleur": "#99c5ea",
+            "adversaire": "Bradford City",
+            "aDomicile": true,
+            "competition": "Coupe de la Ligue anglaise",
+            "jour": "mardi",
+            "date": "2026-12-15",
+            "heureGMT": "20h00",
+            "aujourdhui": false
+          },
+          {
+            "club": "Liverpool",
+            "code": "LIV",
+            "couleur": "#d11317",
+            "adversaire": "AFC Bournemouth",
+            "aDomicile": true,
+            "competition": "Coupe de la Ligue anglaise",
+            "jour": "mercredi",
+            "date": "2026-12-16",
+            "heureGMT": "20h00",
+            "aujourdhui": false
+          },
+          {
+            "club": "Real Madrid",
+            "code": "RMA",
+            "couleur": "#ffffff",
+            "adversaire": "Real Ávila",
+            "aDomicile": false,
+            "competition": "Coupe d'Espagne",
+            "jour": "jeudi",
+            "date": "2026-12-17",
+            "heureGMT": "20h00",
+            "aujourdhui": false
+          },
+          {
+            "club": "Bayern Munich",
+            "code": "MUN",
+            "couleur": "#dc052d",
+            "adversaire": "Werder Bremen",
+            "aDomicile": true,
+            "competition": "Bundesliga",
+            "jour": "vendredi",
+            "date": "2026-12-18",
+            "heureGMT": "19h30",
+            "aujourdhui": false
+          },
+          {
+            "club": "Internazionale",
+            "code": "INT",
+            "couleur": "#00239c",
+            "adversaire": "Lecce",
+            "aDomicile": false,
+            "competition": "Serie A",
+            "jour": "vendredi",
+            "date": "2026-12-18",
+            "heureGMT": "19h45",
+            "aujourdhui": false
+          },
+          {
+            "club": "AC Milan",
+            "code": "MIL",
+            "couleur": "#e4002b",
+            "adversaire": "Como",
+            "aDomicile": true,
+            "competition": "Serie A",
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "17h00",
+            "aujourdhui": false
+          },
+          {
+            "club": "Paris Saint-Germain",
+            "code": "PSG",
+            "couleur": "#011F68",
+            "adversaire": "Saint-Pierre Milizac",
+            "aDomicile": false,
+            "competition": "Coupe de France",
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "20h00",
+            "aujourdhui": false
+          },
+          {
+            "club": "Arsenal",
+            "code": "ARS",
+            "couleur": "#e20520",
+            "adversaire": "Manchester United",
+            "aDomicile": true,
+            "competition": "Premier League",
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "16h30",
+            "aujourdhui": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "agenda",
+      "type": "agenda",
+      "badge": "LA SEMAINE À VENIR",
+      "titre": "Agenda des sept prochains jours",
+      "puces": [
+        "Juventus vs Monza lundi à 19h45 GMT",
+        "Liverpool vs Tottenham samedi à 17h30 GMT",
+        "Arsenal vs Manchester United dimanche 16h30",
+        "Deportivo vs Real Madrid dimanche 20h00 GMT"
+      ],
+      "voix": "Voici le programme complet des sept prochains jours sur les différents terrains de football. Lundi, l'action débute en Serie A avec la rencontre entre Juventus et Monza à 19h45 GMT. Au même moment en Angleterre, Hull City affronte Tottenham Hotspur à 20h00 GMT en Premier League. Vendredi soir marque le retour du championnat allemand. Bayern Munich accueille Werder Bremen à 19h30 GMT en Bundesliga. En Serie A, le club de Lecce reçoit Internazionale à 19h45 GMT. Le samedi propose une journée particulièrement riche. Manchester City s'oppose à Hull City à 15h00 GMT en Premier League. En Serie A, AC Milan affronte Como à 17h00 GMT. En Angleterre, Liverpool fait face à Tottenham Hotspur à 17h30 GMT dans une grande affiche de Premier League. Le championnat italien enchaîne avec le choc entre AS Roma et Juventus prévu à 19h45 GMT. La soirée du samedi se termine en Espagne où Barcelona reçoit Real Sociedad à 20h00 GMT en Liga. Le dimanche réserve également de très beaux duels. Celta Vigo affronte Atlético Madrid à 15h15 GMT en Liga. En Premier League, Arsenal accueille Manchester United à 16h30 GMT. Pour conclure cette semaine de compétition, Deportivo affronte Real Madrid à 20h00 GMT en Liga.",
+      "source": "ESPN",
+      "donnees": {
+        "affiches": [
+          {
+            "competition": "Serie A",
+            "code": "ita.1",
+            "importance": 14,
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "19h45",
+            "domicile": "Juventus",
+            "exterieur": "Monza",
+            "codeD": "JUV",
+            "codeE": "MON",
+            "couleurD": "#000000",
+            "couleurE": "#C8142F"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "20h00",
+            "domicile": "Hull City",
+            "exterieur": "Tottenham Hotspur",
+            "codeD": "HUL",
+            "codeE": "TOT",
+            "couleurD": "#f28800",
+            "couleurE": "#ffffff"
+          },
+          {
+            "competition": "Bundesliga",
+            "code": "ger.1",
+            "importance": 14,
+            "jour": "vendredi",
+            "date": "2026-12-18",
+            "heureGMT": "19h30",
+            "domicile": "Bayern Munich",
+            "exterieur": "Werder Bremen",
+            "codeD": "MUN",
+            "codeE": "SVW",
+            "couleurD": "#dc052d",
+            "couleurE": "#03915c"
+          },
+          {
+            "competition": "Serie A",
+            "code": "ita.1",
+            "importance": 14,
+            "jour": "vendredi",
+            "date": "2026-12-18",
+            "heureGMT": "19h45",
+            "domicile": "Lecce",
+            "exterieur": "Internazionale",
+            "codeD": "LEC",
+            "codeE": "INT",
+            "couleurD": "#FCED0B",
+            "couleurE": "#00239c"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "15h00",
+            "domicile": "Manchester City",
+            "exterieur": "Hull City",
+            "codeD": "MNC",
+            "codeE": "HUL",
+            "couleurD": "#99c5ea",
+            "couleurE": "#f28800"
+          },
+          {
+            "competition": "Serie A",
+            "code": "ita.1",
+            "importance": 14,
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "17h00",
+            "domicile": "AC Milan",
+            "exterieur": "Como",
+            "codeD": "MIL",
+            "codeE": "COMO",
+            "couleurD": "#e4002b",
+            "couleurE": "#4169E1"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 20,
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "17h30",
+            "domicile": "Liverpool",
+            "exterieur": "Tottenham Hotspur",
+            "codeD": "LIV",
+            "codeE": "TOT",
+            "couleurD": "#d11317",
+            "couleurE": "#ffffff"
+          },
+          {
+            "competition": "Serie A",
+            "code": "ita.1",
+            "importance": 14,
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "19h45",
+            "domicile": "AS Roma",
+            "exterieur": "Juventus",
+            "codeD": "ROMA",
+            "codeE": "JUV",
+            "couleurD": "#990a2c",
+            "couleurE": "#000000"
+          },
+          {
+            "competition": "Liga",
+            "code": "esp.1",
+            "importance": 16,
+            "jour": "samedi",
+            "date": "2026-12-19",
+            "heureGMT": "20h00",
+            "domicile": "Barcelona",
+            "exterieur": "Real Sociedad",
+            "codeD": "BAR",
+            "codeE": "RSO",
+            "couleurD": "#990000",
+            "couleurE": "#3366CC"
+          },
+          {
+            "competition": "Liga",
+            "code": "esp.1",
+            "importance": 13,
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "15h15",
+            "domicile": "Celta Vigo",
+            "exterieur": "Atlético Madrid",
+            "codeD": "CEL",
+            "codeE": "ATM",
+            "couleurD": "#6cace4",
+            "couleurE": "#ca3624"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 20,
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "16h30",
+            "domicile": "Arsenal",
+            "exterieur": "Manchester United",
+            "codeD": "ARS",
+            "codeE": "MAN",
+            "couleurD": "#e20520",
+            "couleurE": "#da020e"
+          },
+          {
+            "competition": "Liga",
+            "code": "esp.1",
+            "importance": 16,
+            "jour": "dimanche",
+            "date": "2026-12-20",
+            "heureGMT": "20h00",
+            "domicile": "Deportivo",
+            "exterieur": "Real Madrid",
+            "codeD": "DEP",
+            "codeE": "RMA",
+            "couleurD": "#3366CC",
+            "couleurE": "#ffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "enjeux",
+      "type": "tops",
+      "badge": "CE QUI SE JOUE",
+      "titre": "Les enjeux des 5 championnats",
+      "puces": [
+        "Barcelona compte 8 points d'avance en Liga",
+        "Paris Saint-Germain mène avec 8 points en Ligue 1",
+        "La Bundesliga est la plus serrée avec 2 points d'écart"
+      ],
+      "voix": "Faisons le point sur la situation au classement dans les cinq grands championnats européens. En Liga, Barcelona occupe la tête avec 48 points et compte 8 points d'avance sur Real Madrid. Les prochains matchs peuvent influer sur cette marge. En Ligue 1, Paris Saint-Germain est en tête avec 35 points, conservant 8 points d'avance sur Marseille. En Premier League, Arsenal devance Manchester City de 6 points avec un total de 34 points. En Serie A, Lazio mène la course avec 39 points, possédant 5 points d'avance sur Internazionale. Enfin, la Bundesliga est le championnat le plus serré de tous selon les chiffres. Borussia Dortmund compte 30 points, soit 2 petits points d'avance sur Bayer Leverkusen. La suite de la compétition s'annonce donc très indécise dans chaque ligue.",
+      "source": "ESPN",
+      "donnees": {
+        "leaders": [
+          {
+            "competition": "Liga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Barcelona",
+                "code": "BAR",
+                "couleur": null,
+                "points": 48
+              },
+              {
+                "rang": 2,
+                "equipe": "Real Madrid",
+                "code": "RMA",
+                "couleur": null,
+                "points": 40
+              },
+              {
+                "rang": 3,
+                "equipe": "Atlético Madrid",
+                "code": "ATM",
+                "couleur": null,
+                "points": 35
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Premier League",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Arsenal",
+                "code": "ARS",
+                "couleur": null,
+                "points": 34
+              },
+              {
+                "rang": 2,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 28
+              },
+              {
+                "rang": 3,
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
+                "couleur": null,
+                "points": 27
+              }
+            ],
+            "ecart": 6
+          },
+          {
+            "competition": "Ligue 1",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Paris Saint-Germain",
+                "code": "PSG",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 2,
+                "equipe": "Marseille",
+                "code": "OLM",
+                "couleur": null,
+                "points": 27
+              },
+              {
+                "rang": 3,
+                "equipe": "Paris FC",
+                "code": "PAR",
+                "couleur": null,
+                "points": 24
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Serie A",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Lazio",
+                "code": "LAZ",
+                "couleur": null,
+                "points": 39
+              },
+              {
+                "rang": 2,
+                "equipe": "Internazionale",
+                "code": "INT",
+                "couleur": null,
+                "points": 34
+              },
+              {
+                "rang": 3,
+                "equipe": "AC Milan",
+                "code": "MIL",
+                "couleur": null,
+                "points": 34
+              }
+            ],
+            "ecart": 5
+          },
+          {
+            "competition": "Bundesliga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Borussia Dortmund",
+                "code": "DOR",
+                "couleur": null,
+                "points": 30
+              },
+              {
+                "rang": 2,
+                "equipe": "Bayer Leverkusen",
+                "code": "B04",
+                "couleur": null,
+                "points": 28
+              },
+              {
+                "rang": 3,
+                "equipe": "SC Freiburg",
+                "code": "SCF",
+                "couleur": null,
+                "points": 27
+              }
+            ],
+            "ecart": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "histoire",
+      "type": "histoire",
+      "badge": "L'HISTOIRE DE LA SEMAINE",
+      "titre": "Succès du Real Madrid et choc en Liga",
+      "puces": [
+        "Real Madrid s'impose 5-0 contre Osasuna",
+        "Barcelona occupe le 1er rang avec 48 points",
+        "Real Madrid pointe à la 2e place avec 40 points"
+      ],
+      "voix": "En Espagne, la dynamique de la capitale reste marquée par une prestation éclatante. Selon Mundo Deportivo, le Real Madrid a terminé son année 2026 au Santiago Bernabéu par un succès net 5-0 contre Osasuna. D'après RMC Sport, l'entraîneur José Mourinho a salué la belle prestation de Vinicius Junior, auteur d'un but lors de cette rencontre. Sur le plan comptable, cette large victoire permet aux Merengue de totaliser 40 points au classement de la Liga. L'équipe occupe le 2e rang mais accuse toujours un retard de 8 points sur le leader. En effet, Barcelona domine la compétition à la 1re place avec 48 points au compteur. Derrière le Real Madrid, Atlético Madrid complète le podium à la 3e position avec 35 points. L'écart de 8 points entre le premier et son dauphin montre la régularité des Catalans. Le Real Madrid devait absolument s'imposer pour ne pas se laisser distancer davantage par le sommet. Ce succès convaincant permet aux Madrilènes de garder la deuxième place avec 5 points d'avance sur leur poursuivant direct.",
+      "source": "Mundo Deportivo, RMC Sport",
+      "donnees": {
+        "classementsLeaders": [
+          {
+            "competition": "Liga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Barcelona",
+                "code": "BAR",
+                "couleur": null,
+                "points": 48
+              },
+              {
+                "rang": 2,
+                "equipe": "Real Madrid",
+                "code": "RMA",
+                "couleur": null,
+                "points": 40
+              },
+              {
+                "rang": 3,
+                "equipe": "Atlético Madrid",
+                "code": "ATM",
+                "couleur": null,
+                "points": 35
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Premier League",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Arsenal",
+                "code": "ARS",
+                "couleur": null,
+                "points": 34
+              },
+              {
+                "rang": 2,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 28
+              },
+              {
+                "rang": 3,
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
+                "couleur": null,
+                "points": 27
+              }
+            ],
+            "ecart": 6
+          },
+          {
+            "competition": "Ligue 1",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Paris Saint-Germain",
+                "code": "PSG",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 2,
+                "equipe": "Marseille",
+                "code": "OLM",
+                "couleur": null,
+                "points": 27
+              },
+              {
+                "rang": 3,
+                "equipe": "Paris FC",
+                "code": "PAR",
+                "couleur": null,
+                "points": 24
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Serie A",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Lazio",
+                "code": "LAZ",
+                "couleur": null,
+                "points": 39
+              },
+              {
+                "rang": 2,
+                "equipe": "Internazionale",
+                "code": "INT",
+                "couleur": null,
+                "points": 34
+              },
+              {
+                "rang": 3,
+                "equipe": "AC Milan",
+                "code": "MIL",
+                "couleur": null,
+                "points": 34
+              }
+            ],
+            "ecart": 5
+          },
+          {
+            "competition": "Bundesliga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Borussia Dortmund",
+                "code": "DOR",
+                "couleur": null,
+                "points": 30
+              },
+              {
+                "rang": 2,
+                "equipe": "Bayer Leverkusen",
+                "code": "B04",
+                "couleur": null,
+                "points": 28
+              },
+              {
+                "rang": 3,
+                "equipe": "SC Freiburg",
+                "code": "SCF",
+                "couleur": null,
+                "points": 27
+              }
+            ],
+            "ecart": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Conclusion et affiche de la semaine",
+      "puces": [
+        "Bayern Munich vs Werder Bremen : vendredi à 19h30 GMT",
+        "Juventus vs Monza : lundi à 19h45 GMT",
+        "Hull City vs Tottenham Hotspur : lundi à 20h00 GMT"
+      ],
+      "voix": "Pour terminer ce tour d'horizon, l'affiche majeure de cette semaine oppose le Bayern Munich au Werder Bremen en Bundesliga. Ce choc très attendu se jouera vendredi à 19h30 GMT. Pensez à vous abonner à Coup d'Envoi pour ne rien manquer de nos futures analyses. Nous vous donnons rendez-vous dimanche soir pour Le grand tour avec le résumé complet de tous les résultats. Toute la rédaction vous souhaite une excellente semaine de football.",
+      "source": "ESPN",
+      "donnees": {
+        "affiches": [
+          {
+            "competition": "Serie A",
+            "code": "ita.1",
+            "importance": 14,
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "19h45",
+            "domicile": "Juventus",
+            "exterieur": "Monza",
+            "codeD": "JUV",
+            "codeE": "MON",
+            "couleurD": "#000000",
+            "couleurE": "#C8142F"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "lundi",
+            "date": "2026-12-14",
+            "heureGMT": "20h00",
+            "domicile": "Hull City",
+            "exterieur": "Tottenham Hotspur",
+            "codeD": "HUL",
+            "codeE": "TOT",
+            "couleurD": "#f28800",
+            "couleurE": "#ffffff"
+          },
+          {
+            "competition": "Bundesliga",
+            "code": "ger.1",
+            "importance": 14,
+            "jour": "vendredi",
+            "date": "2026-12-18",
+            "heureGMT": "19h30",
+            "domicile": "Bayern Munich",
+            "exterieur": "Werder Bremen",
+            "codeD": "MUN",
+            "codeE": "SVW",
+            "couleurD": "#dc052d",
+            "couleurE": "#03915c"
+          }
+        ]
+      }
+    }
+  ]
+}
