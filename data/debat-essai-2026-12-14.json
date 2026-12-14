@@ -1,0 +1,15 @@
+{
+  "titre": "Le Real peut-il rattraper le Barça ? | Le débat",
+  "question": "Le Real peut-il rattraper le Barça ?",
+  "sujet": {"haut": "Liga · dimanche", "dom": "Real Madrid", "ext": "Osasuna", "codeD": "RMA", "codeE": "OSA", "couleurD": "#ffffff", "couleurE": "#c8102e", "bas": "5 - 0"},
+  "personnages": {"A": {"nom": "Kodjo", "role": "fan du Real"}, "B": {"nom": "Léa", "role": "l'analyste"}},
+  "sources": ["ESPN"],
+  "repliques": [
+    {"qui": "A", "texte": "Cinq à zéro contre Osasuna ! Léa, le Real est lancé, le titre est pour nous !"},
+    {"qui": "B", "texte": "Doucement, Kodjo. Le Barça a quarante-huit points, le Real quarante. Huit points d'écart, ce n'est pas rien."},
+    {"qui": "A", "texte": "Huit points, c'est trois matchs ! Mbappé ouvre le score, cinq buteurs différents... personne ne nous arrête !"},
+    {"qui": "B", "texte": "Le Barça a gagné seize matchs sur dix-sept. Une seule défaite. Pour revenir, il faut que Barcelone craque."},
+    {"qui": "A", "texte": "Ils vont craquer. Et dimanche à vingt heures, on va chez le Deportivo : encore trois points !"},
+    {"qui": "B", "texte": "On en reparle dans un mois. Pour moi, le Barça garde sa couronne."}
+  ]
+}

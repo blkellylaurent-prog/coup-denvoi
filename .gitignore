@@ -8,3 +8,4 @@ data/candidats-*.json
 data/*-refuse.json
 data/matchs-*.json
 data/commentaires.json
+public/debat
