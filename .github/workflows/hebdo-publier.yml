@@ -29,7 +29,7 @@ jobs:
       DATE: ${{ inputs.date }}
       CLE: ${{ inputs.partie == 'avant' && format('hebdo-avant-{0}', inputs.date) || format('hebdo-{0}', inputs.date) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Récupération de la vidéo déjà fabriquée
         run: |
           [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
@@ -37,7 +37,7 @@ jobs:
           mkdir -p out
           git --work-tree=out checkout origin/videos -- "$CLE.json" "$CLE.mp4" "$CLE.jpg"
           git reset -q
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm

@@ -38,7 +38,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Jour à fabriquer
         run: |
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
@@ -54,14 +54,14 @@ jobs:
         run: |
           git fetch origin videos --depth=1 2>/dev/null || true
           if [ "${{ inputs.refaire }}" != "true" ] && git cat-file -e "origin/videos:$DATE.mp4" 2>/dev/null; then echo "fait=oui" >> "$GITHUB_OUTPUT"; echo "Vidéo déjà prête pour $DATE."; else echo "fait=non" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.deja.outputs.fait == 'non'
         with:
           node-version: 22
           cache: npm
       - if: steps.deja.outputs.fait == 'non'
         run: npm ci
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.deja.outputs.fait == 'non'
         with:
           python-version: '3.12'
@@ -121,7 +121,7 @@ jobs:
           exit 1
       - name: Vidéo téléchargeable
         if: steps.deja.outputs.fait == 'non'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: video-${{ env.DATE }}
           path: out/

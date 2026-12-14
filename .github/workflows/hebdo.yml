@@ -28,7 +28,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Semaine à couvrir
         run: |
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
@@ -36,12 +36,12 @@ jobs:
           echo "DATE=$D" >> "$GITHUB_ENV"
           if [ "${{ inputs.partie }}" = "avant" ]; then echo "PARTIE=avant" >> "$GITHUB_ENV"; echo "SRC=hebdo-avant-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-avant-$D" >> "$GITHUB_ENV";
           else echo "PARTIE=resultats" >> "$GITHUB_ENV"; echo "SRC=hebdo-script-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-$D" >> "$GITHUB_ENV"; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install edge-tts==7.3.1
@@ -96,7 +96,7 @@ jobs:
           done
           exit 1
       - name: Vidéo téléchargeable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.DEST }}
           path: out/${{ env.SRC }}.*

@@ -27,7 +27,7 @@ jobs:
     env:
       DATE: ${{ inputs.date }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Vérifications
         run: |
           [[ "$DATE" =~ ^(debat-)?[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir)?$ ]] || { echo "Date invalide"; exit 1; }
@@ -46,7 +46,7 @@ jobs:
           mkdir -p out
           git --work-tree=out checkout origin/videos -- "$DATE.json" "$DATE.mp4" "$DATE.jpg"
           git reset -q
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
