@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing} from 'remotion';
+import ICONES from './icones.json';
 import '@fontsource/anton/400.css';
 import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/800.css';
@@ -86,6 +87,22 @@ const Fond: React.FC<{f: number; teinte?: string; image?: string}> = ({f, teinte
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, transparent 35%, rgba(0,0,0,.7) 100%)'}} />
   </AbsoluteFill>
 );
+// Dessins au trait (icônes Tabler, licence MIT) : ils se dessinent trait par trait puis flottent doucement en décor
+const DESSINS_POS = [[1500, 640, 360, -8], [1720, 160, 190, 10], [120, 760, 230, 6]];
+const Dessins: React.FC<{f: number; type: string; graine: number}> = ({f, type, graine}) => {
+  const noms: string[] = (ICONES as any).parType[type] ?? (ICONES as any).parType.resultats;
+  return (<AbsoluteFill style={{pointerEvents: 'none'}}>
+    {noms.map((nom, i) => {
+      const [x, y, t, rot] = DESSINS_POS[(i + graine) % DESSINS_POS.length];
+      const p = pr(f, 4 + i * 10, 50 + i * 10);
+      const traits: [string, Record<string, string>][] = (ICONES as any).traits[nom] ?? [];
+      return (<svg key={nom + i} width={t} height={t} viewBox="0 0 24 24" style={{position: 'absolute', left: x - t / 2, top: y - t / 2 + Math.sin((f + i * 40) / 45) * 14, transform: `rotate(${rot + Math.sin((f + i * 30) / 70) * 4}deg)`, opacity: i === 0 ? 0.16 : 0.11}}
+        fill="none" stroke={K.lime} strokeWidth={1.1} strokeLinecap="round" strokeLinejoin="round">
+        {traits.map(([balise, attrs], k) => React.createElement(balise, {...attrs, key: k, pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - p}))}
+      </svg>);
+    })}
+  </AbsoluteFill>);
+};
 const Entete: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
   const etiquette = ch.badge ?? (ch.comp ? BADGES[ch.comp] : '') ?? '';
   const sous = LIBELLES[ch.type];
@@ -421,6 +438,7 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
   return (
     <AbsoluteFill>
       <Fond f={f} teinte={teinte} image={(ch as any).fond} />
+      <Dessins f={f} type={ch.id === 'enjeux' ? 'classement' : ch.type} graine={i} />
       <AbsoluteFill style={{transform: cam, transformOrigin: '50% 50%'}}>
         {ch.type === 'intro' ? <Intro f={f} p={p} />
           : ch.type === 'resultats' ? <Resultats f={f} ch={ch} piste={piste} />
