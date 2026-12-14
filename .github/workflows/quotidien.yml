@@ -73,6 +73,14 @@ jobs:
       - name: Matchs des grands championnats
         if: steps.deja.outputs.fait == 'non'
         run: node scripts/matchs.mjs "$DATE" || echo "Matchs indisponibles, on continue sans."
+      - name: Commentaires des spectateurs (lecture seule, sans nom)
+        if: steps.deja.outputs.fait == 'non'
+        continue-on-error: true
+        run: node scripts/commentaires.mjs
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Script (Gemini)
         if: steps.deja.outputs.fait == 'non'
         run: node scripts/redaction.mjs "$DATE"

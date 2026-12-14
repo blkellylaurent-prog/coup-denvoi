@@ -49,6 +49,13 @@ jobs:
         run: node scripts/selection.mjs "$DATE"
       - name: Données de la semaine (ESPN)
         run: node scripts/hebdo-donnees.mjs "$DATE"
+      - name: Commentaires des spectateurs (lecture seule, sans nom)
+        continue-on-error: true
+        run: node scripts/commentaires.mjs
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Script (Gemini) avec contrôles
         run: node scripts/hebdo-redaction.mjs "$DATE" "$PARTIE"
       - name: Voix + animation (plusieurs minutes)

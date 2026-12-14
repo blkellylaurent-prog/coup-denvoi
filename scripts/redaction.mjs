@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import {blocCommentaires} from './avis.mjs';
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
 const date = id.slice(0, 10);
@@ -148,7 +149,7 @@ const SUFFIXE = {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine ==
 
 // Pronostic ludique seulement de temps en temps : l'édition de midi du vendredi, samedi et dimanche
 const FIN_PRONO = edition === 'midi' && [5, 6, 0].includes(jourSemaine);
-const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}
+const consigne = `Tu écris le script d'une vidéo verticale d'environ 45 secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}${blocCommentaires()}
 
 ${STRUCTURE}
 

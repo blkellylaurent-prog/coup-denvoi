@@ -15,6 +15,8 @@ meta.titre = meta.titre.replace('Le grand tour Liga et Premier League', 'Le gran
 meta.description = meta.description.replace('Le tour de la semaine en Liga et en Premier League : résultats, classements, grandes histoires, chiffres, buteurs et agenda.', 'Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, grandes histoires, chiffres, buteurs, prochaines rencontres des grands clubs et agenda.');
 // Titre coupé à 100 caractères (fiches du 14/12) : on raccourcit la fin
 meta.titre = meta.titre.replace(/\(14 décembre au 20 décem.*$/, '(14-20 décembre)');
+// Fiches fabriquées avant l'appel à commenter : on l'ajoute avant les sources
+if (!meta.description.includes('💬')) meta.description = meta.description.replace('\n\nSources :', `\n\n${cleFiche.startsWith('hebdo-avant') ? '💬 Ton pronostic pour les grosses affiches ? Écris-le en commentaire : on regarde qui avait vu juste dans le grand tour de dimanche.' : '💬 Le match de la semaine pour toi ? Dis-le en commentaire, on lit tout et on en parle dans les prochaines vidéos.'}\n\nSources :`);
 const enregistrer = () => fs.writeFileSync(fichierMeta, JSON.stringify(meta, null, 2));
 if (meta.youtube) { console.log(`Déjà publié : ${meta.youtube}`); process.exit(0); }
 const {YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN} = process.env;

@@ -51,7 +51,7 @@ if (args.includes('--apercu')) {
   const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie),
-    description: `${script.scenes.map((s) => s.voix).slice(1, -1).join(' ')}\n\nSources : ${sources.join(', ')}\n\n${config.hashtags}`,
+    description: `${script.scenes.map((s) => s.voix).slice(1, -1).join(' ')}\n\n💬 Ton avis en commentaire : on lit tout et on en parle dans les prochaines vidéos.\n\nSources : ${sources.join(', ')}\n\n${config.hashtags}`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps).toFixed(1)} s)`);
 }
