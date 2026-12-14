@@ -71,7 +71,7 @@ const Fond: React.FC<{f: number; teinte?: string; image?: string}> = ({f, teinte
     {image ? (<>
       {/* photo d'ambiance libre (Pexels), lent zoom avant, assombrie pour garder le texte lisible */}
       <Img src={staticFile(image)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + f * 0.0004}) translateX(${-f * 0.05}px)`}} />
-      <AbsoluteFill style={{background: `linear-gradient(180deg, ${teinte}cc 0%, rgba(5,10,8,.78) 55%, rgba(5,10,8,.9) 100%)`}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${teinte}b3 0%, rgba(5,10,8,.66) 55%, rgba(5,10,8,.86) 100%)`}} />
     </>) : null}
     <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${K.gazon2} 0 220px, ${teinte} 220px 440px)`, opacity: image ? 0.1 : 0.5, transform: `translateX(${(f * 0.9) % 440}px)`}} />
     <svg width={1920} height={1080} style={{position: 'absolute', opacity: 0.1}}>
