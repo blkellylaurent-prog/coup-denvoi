@@ -120,7 +120,7 @@ RÈGLES STRICTES :
 const appeler = async (modele, consigne) => {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': cle},
-    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.5, maxOutputTokens: 4096, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
+    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.5, maxOutputTokens: 16384, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 120) ?? ''}`);
@@ -175,16 +175,22 @@ for (const ch of CHAPITRES) {
   const ctx = `${donneesTexte}\n${textes}`;
   const precedent = resultat.at(-1) ? `\nCHAPITRE PRÉCÉDENT (pour l'enchaînement, ne le répète pas) : ${resultat.at(-1).voix.slice(-220)}` : '';
   const consigne = `${REGLES}\n\nCHAPITRE : ${ch.id} — ${ch.consigne}\nLONGUEUR : environ ${ch.mots} mots de voix.${precedent}\n\nDONNÉES (JSON) :\n${donneesTexte}${textes ? `\n\nTEXTES (source | titre | résumé) :\n${textes}` : ''}`;
-  let rep = null, derniere = null;
+  let rep = null, derniere = null, reserve = null;
   for (let essai = 0; essai < 10 && !rep; essai++) {
     const modele = MODELES[essai % MODELES.length];
     try {
       const r = await appeler(modele, consigne);
       const pb = verifier(ch, r, ctx, essai);
-      if (pb.length) { console.warn(`⚠ ${ch.id} (${modele}) : ${pb.join(' ; ')}`); derniere = r; continue; }
+      if (pb.length) {
+        console.warn(`⚠ ${ch.id} (${modele}) : ${pb.join(' ; ')}`); derniere = r;
+        // Seul défaut « trop court » : on le garde en réserve (le plus long), utilisé si rien de mieux ne vient
+        if (pb.every((x) => x.startsWith('trop court')) && (!reserve || r.voix.split(/\s+/).length > reserve.voix.split(/\s+/).length)) reserve = r;
+        continue;
+      }
       rep = r;
     } catch (e) { console.warn(`⚠ ${ch.id} : ${e.message}`); await new Promise((r) => setTimeout(r, 5000 + essai * 2000)); }
   }
+  if (!rep && reserve) { console.warn(`⚠ ${ch.id} : version plus courte gardée (${reserve.voix.split(/\s+/).length} mots)`); rep = reserve; }
   if (!rep) { console.error(`Chapitre « ${ch.id} » impossible à écrire correctement.`); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
   const echapper = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const nomCourt = (src) => src.replace(/\s*\(.*\)/, '').trim();
