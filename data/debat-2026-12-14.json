@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "titre": "Le Real peut-il rattraper le Barça ? | Le débat",
+  "question": "Le Real peut-il rattraper le Barça ?",
+  "sujet": {
+    "haut": "Liga · dimanche",
+    "dom": "Real Madrid",
+    "ext": "Osasuna",
+    "codeD": "RMA",
+    "codeE": "OSA",
+    "couleurD": "#ffffff",
+    "couleurE": "#c8102e",
+    "bas": "5 - 0"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Cinq à zéro contre Osasuna ! Léa, le Real est lancé, le titre est pour nous !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Doucement, Kodjo. Le Barça a quarante-huit points, le Real quarante. Huit points d'écart, ce n'est pas rien.",
+      "emotion": "sceptique",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "A",
+      "texte": "Huit points, c'est trois matchs ! Mbappé ouvre le score, cinq buteurs différents... personne ne nous arrête !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Le Barça a gagné seize matchs sur dix-sept. Une seule défaite. Pour revenir, il faut que Barcelone craque.",
+      "emotion": "pensif",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Ils vont craquer. Et dimanche à vingt heures, on va chez le Deportivo : encore trois points !",
+      "emotion": "joie",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "On en reparle dans un mois. Pour moi, le Barça garde sa couronne.",
+      "emotion": "rire",
+      "reaction": "joie"
+    }
+  ],
+  "statut": "a_valider",
+  "type": "resultat"
+}

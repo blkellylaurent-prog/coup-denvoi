@@ -138,6 +138,14 @@ jobs:
           else
             echo "Publication automatique désactivée : la vidéo $DATE attend ta validation."
           fi
+      - name: Le débat (lundi, mercredi et vendredi, après l'édition de midi)
+        if: steps.deja.outputs.fait == 'non' && endsWith(env.DATE, '-midi')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          J=$(date -u +%u)   # 1 = lundi … 7 = dimanche
+          if [ "$J" = 1 ] || [ "$J" = 3 ] || [ "$J" = 5 ]; then gh workflow run debat.yml; else echo "Pas de débat aujourd'hui."; fi
       - name: Réponses aux commentaires à valider (après l'édition du soir)
         if: steps.deja.outputs.fait == 'non' && endsWith(env.DATE, '-soir')
         continue-on-error: true

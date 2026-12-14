@@ -67,7 +67,7 @@ for (const [i, r] of script.repliques.entries()) {
   }
   fs.rmSync(txt, {force: true});
   const niv = niveaux(mp3);
-  repliques.push({qui: r.qui, texte: r.texte, audio: `debat/${cle}/${path.basename(mp3)}`, debut: t, duree: niv.length, niveaux: niv});
+  repliques.push({qui: r.qui, texte: r.texte, emotion: r.emotion ?? 'neutre', reaction: r.reaction ?? 'neutre', audio: `debat/${cle}/${path.basename(mp3)}`, debut: t, duree: niv.length, niveaux: niv});
   console.log(`🎙 ${r.qui} ${(niv.length / FPS).toFixed(1)} s : ${r.texte.slice(0, 60)}`);
   t += niv.length + PAUSE;
 }
@@ -87,9 +87,10 @@ if (args.includes('--apercu')) {
 } else {
   const sortie = path.join(racine, 'out', `${cle}.mp4`);
   await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: sortie, inputProps, x264Preset: 'veryfast', crf: 23, concurrency: 4});
+  await renderStill({composition, serveUrl, frame: repliques[0].debut + 12, inputProps, output: path.join(racine, 'out', `${cle}.jpg`), imageFormat: 'jpeg', jpegQuality: 88});
   fs.writeFileSync(path.join(racine, 'out', `${cle}.json`), JSON.stringify({
     titre: script.titre, statut: 'a_valider', fichier: `${cle}.mp4`, format: 'vertical',
-    description: `${script.repliques.map((r) => `${script.personnages[r.qui].nom} : ${r.texte}`).join('\n')}\n\n💬 ${script.question} Dis-le en commentaire !\n\nDonnées : ${(script.sources ?? ['ESPN']).join(', ')}.\n\n#foot #football #debat #shorts`,
+    description: `${script.question} ${script.personnages.A.nom} et ${script.personnages.B.nom} ne sont pas d'accord… et toi ?\n\n${script.repliques.map((r) => `${script.personnages[r.qui].nom} : ${r.texte}`).join('\n')}\n\n💬 ${script.question} Dis-le en commentaire !\n\nDonnées : ${(script.sources ?? ['ESPN']).join(', ')}.\n\n#foot #football #debat #shorts`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / FPS).toFixed(1)} s)`);
 }

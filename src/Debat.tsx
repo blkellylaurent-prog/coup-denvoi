@@ -11,7 +11,7 @@ import {K} from './Sport';
 
 const T = '"Anton", sans-serif', S = '"Barlow Condensed", sans-serif', B = '"Barlow", sans-serif';
 
-export type Replique = {qui: 'A' | 'B'; texte: string; audio: string | null; debut: number; duree: number; niveaux: number[]};
+export type Replique = {qui: 'A' | 'B'; texte: string; audio: string | null; debut: number; duree: number; niveaux: number[]; emotion?: string; reaction?: string};
 export type DebatProps = {
   titre: string; compte: string; musique: string | null; question: string;
   sujet: {haut: string; dom: string; ext: string; codeD?: string; codeE?: string; couleurD?: string | null; couleurE?: string | null; bas: string};
@@ -30,68 +30,106 @@ const LOOKS: Record<'A' | 'B', Look> = {
   B: {peau: '#f0c8a8', peauOmbre: '#d9a888', cheveux: '#7a3b1e', maillot: '#1f6feb', maillot2: '#ffffff', style: 'longs', lunettes: true, barbe: false},
 };
 
-const Perso: React.FC<{f: number; qui: 'A' | 'B'; niveau: number; parle: boolean; regard: number}> = ({f, qui, niveau, parle, regard}) => {
+export type Emotion = 'neutre' | 'joie' | 'surprise' | 'sceptique' | 'rire' | 'pensif';
+type Pt = [number, number];
+const mix = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+// Un bras : épaule → coude → main (manche du maillot puis avant-bras)
+const Bras: React.FC<{epaule: Pt; coude: Pt; main: Pt; L: Look}> = ({epaule, coude, main, L}) => (
+  <g>
+    <path d={`M${epaule[0]} ${epaule[1]} L${coude[0]} ${coude[1]}`} stroke={L.maillot} strokeWidth={50} strokeLinecap="round" />
+    <path d={`M${coude[0]} ${coude[1]} L${main[0]} ${main[1]}`} stroke={L.peau} strokeWidth={34} strokeLinecap="round" />
+    <path d={`M${(epaule[0] + coude[0]) / 2} ${(epaule[1] + coude[1]) / 2} L${coude[0]} ${coude[1]}`} stroke={L.maillot2} strokeWidth={50} strokeLinecap="butt" opacity={0.25} />
+    <circle cx={main[0]} cy={main[1]} r={27} fill={L.peau} />
+  </g>
+);
+
+const Perso: React.FC<{f: number; qui: 'A' | 'B'; niveau: number; parle: boolean; regard: number; emotion: Emotion; depuis: number}> = ({f, qui, niveau, parle, regard, emotion, depuis}) => {
   const L = LOOKS[qui];
   const phase = qui === 'A' ? 0 : 37;
-  const souffle = Math.sin((f + phase) / 22) * 4;
-  const tete = Math.sin((f + phase) / 31) * 3 + (parle ? Math.sin(f / 7) * 3 * niveau : 0);
+  const t = Math.min(1, depuis / 8); // l'expression s'installe en quelques images
+  const souffle = Math.sin((f + phase) / 22) * 4 + (emotion === 'rire' ? Math.abs(Math.sin(f / 4)) * -8 : 0);
+  let tete = Math.sin((f + phase) / 31) * 3 + (parle ? Math.sin(f / 7) * 3 * niveau : 0);
+  if (!parle && emotion === 'sceptique') tete += Math.sin(f / 5) * 5 * Math.max(0, 1 - depuis / 40); // petit « non » de la tête
+  if (!parle && emotion === 'joie') tete += Math.sin(f / 4) * 3 * Math.max(0, 1 - depuis / 30);
+  const hoche = !parle && (emotion === 'joie' || emotion === 'neutre') ? Math.max(0, Math.sin(f / 5)) * 6 * Math.max(0, 1 - depuis / 30) : 0;
+  const ferme = emotion === 'rire';
   const cligne = ((f + phase * 3) % 115) < 4 ? 0.1 : 1;
-  const sourcils = parle ? niveau * 10 : 0;
-  const bouche = parle ? 3 + niveau * 30 : 0;
-  const geste = parle ? Math.sin(f / 9 + phase) * 18 * (0.4 + niveau) : Math.sin((f + phase) / 40) * 3;
-  const geste2 = parle ? Math.cos(f / 11 + phase) * 12 * (0.3 + niveau) : 0;
-  const pupX = regard * 6;
+  const grandsYeux = emotion === 'surprise' ? 1.25 : 1;
+  // sourcils : [gauche, droit] (positif = levé)
+  const S0 = {neutre: [0, 0], joie: [6, 6], surprise: [16, 16], sceptique: [14, -4], rire: [8, 8], pensif: [-5, -5]}[emotion];
+  const sg = S0[0] * t + (parle ? niveau * 8 : 0), sd = S0[1] * t + (parle ? niveau * 8 : 0);
+  const pupX = regard * 6 + (emotion === 'pensif' ? -6 : 0), pupY = emotion === 'pensif' ? -6 : 0;
+
+  // bras : repos (mains sur le bureau), geste (main levée), bras croisés (sceptique qui écoute), pointe (vers l'autre)
+  const g = parle ? (0.5 + 0.5 * Math.sin(f / 8 + phase)) * Math.min(1, 0.3 + niveau * 1.2) : 0;
+  const croise = !parle && emotion === 'sceptique' ? t : 0;
+  const pointe = parle && (emotion === 'joie' || emotion === 'surprise') ? 0.6 + 0.4 * Math.sin(f / 10) : 0;
+  const repos = {g: {e: [100, 360] as Pt, c: [62, 470] as Pt, m: [135, 548] as Pt}, d: {e: [300, 360] as Pt, c: [338, 470] as Pt, m: [265, 548] as Pt}};
+  const geste = {g: {c: [55, 440] as Pt, m: [40, 330] as Pt}, d: {c: [345, 440] as Pt, m: [370, 335] as Pt}};
+  const bcroise = {g: {c: [70, 470] as Pt, m: [255, 445] as Pt}, d: {c: [330, 470] as Pt, m: [150, 455] as Pt}};
+  const cote = regard > 0 ? 'd' : 'g'; // le bras qui pointe vers l'autre personnage
+  const bras = (k: 'g' | 'd') => {
+    let c = repos[k].c, m = repos[k].m;
+    const gk = k === 'g' ? g : g * 0.6;
+    c = mix(c, geste[k].c, gk); m = mix(m, geste[k].m, gk);
+    if (k === cote && pointe) { c = mix(c, [k === 'd' ? 360 : 40, 400], pointe); m = mix(m, [k === 'd' ? 455 : -55, 380], pointe); }
+    c = mix(c, bcroise[k].c, croise); m = mix(m, bcroise[k].m, croise);
+    return <Bras epaule={repos[k].e} coude={c} main={m} L={L} />;
+  };
+  const sourire = emotion === 'joie' || emotion === 'rire';
   return (
     <svg viewBox="0 0 400 620" width="100%" height="100%" style={{overflow: 'visible'}}>
       <g transform={`translate(0 ${souffle})`}>
-        {/* cheveux longs derrière la tête */}
         {L.style === 'longs' ? <path d="M95 170 Q90 330 140 370 L260 370 Q310 330 305 170 Z" fill={L.cheveux} /> : null}
-        {/* bras gauche (côté spectateur) */}
-        <g transform={`rotate(${-geste} 110 360)`}>
-          <path d="M110 350 Q60 420 70 500" stroke={L.maillot} strokeWidth={46} strokeLinecap="round" fill="none" />
-          <circle cx={70} cy={505} r={24} fill={L.peau} />
-        </g>
         {/* buste */}
-        <path d="M95 360 Q100 300 200 295 Q300 300 305 360 L320 620 L80 620 Z" fill={L.maillot} />
-        <path d="M170 300 L200 345 L230 300 Z" fill={L.maillot2} />
-        <rect x={80} y={430} width={240} height={14} fill={L.maillot2} opacity={0.5} />
-        <text x={250} y={400} fontFamily={T} fontSize={34} fill={L.maillot2} opacity={0.8}>CE</text>
-        {/* bras droit */}
-        <g transform={`rotate(${geste2} 290 360)`}>
-          <path d="M290 350 Q345 420 330 500" stroke={L.maillot} strokeWidth={46} strokeLinecap="round" fill="none" />
-          <circle cx={330} cy={505} r={24} fill={L.peau} />
-        </g>
+        <path d="M92 365 Q98 300 200 295 Q302 300 308 365 L322 620 L78 620 Z" fill={L.maillot} />
+        <path d="M168 300 L200 348 L232 300 Z" fill={L.maillot2} />
+        <path d="M92 365 Q98 300 200 295 Q302 300 308 365" stroke={L.maillot2} strokeWidth={6} fill="none" opacity={0.35} />
+        <rect x={80} y={430} width={240} height={14} fill={L.maillot2} opacity={0.45} />
+        <text x={236} y={402} fontFamily={T} fontSize={34} fill={L.maillot2} opacity={0.85}>CE</text>
         {/* cou */}
         <rect x={175} y={250} width={50} height={60} rx={14} fill={L.peauOmbre} />
         {/* tête */}
-        <g transform={`rotate(${tete} 200 260)`}>
+        <g transform={`translate(0 ${hoche}) rotate(${tete} 200 260)`}>
           <circle cx={103} cy={185} r={20} fill={L.peauOmbre} />
           <circle cx={297} cy={185} r={20} fill={L.peauOmbre} />
           <ellipse cx={200} cy={175} rx={98} ry={112} fill={L.peau} />
           {L.barbe ? <path d="M110 200 Q115 290 200 292 Q285 290 290 200 Q270 255 200 258 Q130 255 110 200 Z" fill={L.cheveux} opacity={0.85} /> : null}
-          {/* cheveux */}
           {L.style === 'courts'
             ? <path d="M104 160 Q100 62 200 58 Q300 62 296 160 Q285 110 200 104 Q115 110 104 160 Z" fill={L.cheveux} />
             : <path d="M100 175 Q92 55 200 52 Q312 55 300 175 Q280 95 215 92 Q170 120 110 128 Z" fill={L.cheveux} />}
-          {/* sourcils */}
-          <path d={`M140 ${122 - sourcils} Q162 ${112 - sourcils} 182 ${120 - sourcils}`} stroke={L.cheveux} strokeWidth={9} strokeLinecap="round" fill="none" />
-          <path d={`M218 ${120 - sourcils} Q238 ${112 - sourcils} 260 ${122 - sourcils}`} stroke={L.cheveux} strokeWidth={9} strokeLinecap="round" fill="none" />
-          {/* yeux */}
+          {/* joues roses quand il rit ou se réjouit */}
+          {sourire ? <g opacity={0.35 * t}><circle cx={140} cy={205} r={16} fill="#ff6f6f" /><circle cx={260} cy={205} r={16} fill="#ff6f6f" /></g> : null}
+          <path d={`M140 ${122 - sg} Q162 ${112 - sg - (emotion === 'pensif' ? -6 : 0)} 182 ${120 - sg + (emotion === 'pensif' ? 6 : 0)}`} stroke={L.cheveux} strokeWidth={9} strokeLinecap="round" fill="none" />
+          <path d={`M218 ${120 - sd + (emotion === 'pensif' ? 6 : 0)} Q238 ${112 - sd} 260 ${122 - sd}`} stroke={L.cheveux} strokeWidth={9} strokeLinecap="round" fill="none" />
           {[160, 240].map((x) => (
             <g key={x}>
-              <ellipse cx={x} cy={152} rx={19} ry={21 * cligne} fill="#fff" />
-              {cligne > 0.5 ? <circle cx={x + pupX} cy={154} r={9} fill="#1a1a1a" /> : null}
+              {ferme
+                ? <path d={`M${x - 18} 156 Q${x} 136 ${x + 18} 156`} stroke="#1a1a1a" strokeWidth={7} strokeLinecap="round" fill="none" />
+                : (<><ellipse cx={x} cy={152} rx={19 * grandsYeux} ry={21 * cligne * grandsYeux} fill="#fff" />
+                  {cligne > 0.5 ? <circle cx={x + pupX} cy={154 + pupY} r={emotion === 'surprise' ? 7 : 9} fill="#1a1a1a" /> : null}</>)}
             </g>))}
           {L.lunettes ? (<g stroke="#1a1a1a" strokeWidth={5} fill="none"><circle cx={160} cy={152} r={30} /><circle cx={240} cy={152} r={30} /><path d="M190 150 L210 150" /></g>) : null}
-          {/* nez */}
           <path d="M200 165 Q192 195 204 200" stroke={L.peauOmbre} strokeWidth={6} strokeLinecap="round" fill="none" />
           {/* bouche */}
           {parle
-            ? (<g><ellipse cx={200} cy={232} rx={28 + niveau * 6} ry={bouche / 2 + 2} fill="#3a1212" />
-                {bouche > 12 ? <ellipse cx={200} cy={232 + bouche / 4} rx={14} ry={bouche / 6} fill="#d0605e" /> : null}
-                <rect x={176} y={232 - bouche / 2 - 2} width={48} height={Math.min(9, bouche / 3)} rx={3} fill="#fff" /></g>)
-            : <path d="M172 228 Q200 248 228 228" stroke="#3a1212" strokeWidth={7} strokeLinecap="round" fill="none" />}
+            ? (<g>
+                <ellipse cx={200} cy={232} rx={(emotion === 'surprise' ? 20 : 28) + niveau * 6} ry={(3 + niveau * 30) / 2 + 2} fill="#3a1212" />
+                {niveau > 0.3 ? <ellipse cx={200} cy={240 + niveau * 6} rx={14} ry={niveau * 5} fill="#d0605e" /> : null}
+                <rect x={178} y={230 - (3 + niveau * 30) / 2} width={44} height={Math.min(9, 2 + niveau * 8)} rx={3} fill="#fff" />
+                {sourire ? <path d="M166 226 Q170 222 174 228 M226 228 Q230 222 234 226" stroke="#3a1212" strokeWidth={5} fill="none" strokeLinecap="round" /> : null}
+              </g>)
+            : emotion === 'surprise' ? <ellipse cx={200} cy={234} rx={14} ry={18 * t + 4} fill="#3a1212" />
+            : emotion === 'rire' ? <path d="M164 222 Q200 275 236 222 Z" fill="#3a1212" stroke="#3a1212" strokeWidth={4} />
+            : emotion === 'joie' ? <path d="M166 224 Q200 258 234 224" stroke="#3a1212" strokeWidth={8} strokeLinecap="round" fill="none" />
+            : emotion === 'sceptique' ? <path d="M176 236 Q200 230 226 222" stroke="#3a1212" strokeWidth={7} strokeLinecap="round" fill="none" />
+            : emotion === 'pensif' ? <path d="M182 234 L222 234" stroke="#3a1212" strokeWidth={7} strokeLinecap="round" />
+            : <path d="M172 228 Q200 246 228 228" stroke="#3a1212" strokeWidth={7} strokeLinecap="round" fill="none" />}
         </g>
+        {/* bras devant le buste */}
+        {bras('g')}
+        {bras('d')}
       </g>
     </svg>
   );
@@ -126,6 +164,14 @@ export const DebatVideo: React.FC<DebatProps> = (p) => {
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 38%, #1d5c3a 0%, ${K.gazon} 45%, ${K.noir} 100%)`, overflow: 'hidden'}}>
       {p.musique ? <Audio src={staticFile(p.musique)} volume={0.07} /> : null}
       {p.repliques.map((r, i) => r.audio ? <Sequence key={i} from={r.debut} durationInFrames={r.duree + 10}><Audio src={staticFile(r.audio)} /></Sequence> : null)}
+      {/* plateau : mur du fond, écran central, néons */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 520, height: 700, background: 'linear-gradient(180deg, #0f2a1c 0%, #0a1a12 100%)'}} />
+      {[0, 1, 2, 3, 4, 5].map((k) => (<div key={k} style={{position: 'absolute', top: 540, left: k * 190 - 20, width: 150, height: 660, border: '2px solid rgba(198,255,0,.10)', borderRadius: 10}} />))}
+      <div style={{position: 'absolute', top: 600, left: 340, width: 400, height: 260, borderRadius: 18, background: 'linear-gradient(135deg, #102b1d, #06120c)', border: `4px solid rgba(198,255,0,${0.35 + 0.15 * Math.sin(f / 15)})`, boxShadow: '0 0 60px rgba(198,255,0,.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
+        <div style={{fontFamily: T, fontSize: 110, color: K.lime, opacity: 0.9, transform: `scale(${1 + 0.03 * Math.sin(f / 12)})`}}>CE</div>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: K.gris}}>COUP D'ENVOI</div>
+      </div>
+      <div style={{position: 'absolute', top: 1185, left: 0, right: 0, height: 8, background: K.lime, opacity: 0.55, boxShadow: `0 0 30px ${K.lime}`}} />
       {/* projecteurs */}
       {[0, 1].map((k) => (<div key={k} style={{position: 'absolute', top: -200, left: k ? 560 : -80, width: 600, height: 1500, background: 'linear-gradient(180deg, rgba(198,255,0,.10), transparent 70%)', transform: `rotate(${(k ? -14 : 14) + Math.sin(f / 50 + k) * 3}deg)`, transformOrigin: '50% 0'}} />))}
       {/* bandeau titre */}
@@ -148,7 +194,9 @@ export const DebatVideo: React.FC<DebatProps> = (p) => {
             <div key={q} style={{position: 'absolute', bottom: 120, [gauche ? 'left' : 'right']: 20, width: 500, height: 760,
               transform: `translateX(${(1 - arrivee) * (gauche ? -600 : 600)}px) scale(${actif ? 1.06 : 0.97})`, transformOrigin: '50% 100%',
               filter: parleur && !actif ? 'brightness(.72)' : 'none'}}>
-              <Perso f={f} qui={q} niveau={niv(q)} parle={actif} regard={gauche ? 1 : -1} />
+              <Perso f={f} qui={q} niveau={niv(q)} parle={actif} regard={gauche ? 1 : -1}
+                emotion={((derniere ? (derniere.qui === q ? derniere.emotion : derniere.reaction) : 'neutre') ?? 'neutre') as Emotion}
+                depuis={derniere ? f - derniere.debut : f} />
             </div>);
         })}
         {/* bureau */}
