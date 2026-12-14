@@ -16,7 +16,7 @@
         "Arsenal 4, AFC Bournemouth 1",
         "Napoli 1, AC Milan 1 en Serie A"
       ],
-      "voix": "Bonjour à tous, bienvenue sur Coup d'Envoi. Ce week-end, le Real Madrid a impressionné en dominant Osasuna 5 à 0 en Liga. Une démonstration de force qui lance parfaitement cette nouvelle semaine. Les grands clubs européens se préparent désormais pour des échéances cruciales. Le PSG, le Real Madrid, le Barça et le Bayern poursuivent leur quête de points. En Angleterre et en Italie, les cadors doivent confirmer leurs ambitions au classement. Chaque rencontre compte pour la suite de la saison. Restez avec nous pour analyser les enjeux de ces prochaines affiches. Découvrons ensemble ce qui attend les équipes.",
+      "voix": "Bonjour à tous et bienvenue sur Coup d'Envoi. Ce week-end, le Real Madrid a marqué les esprits en s'imposant largement 5 buts à 0 face à Osasuna en Liga. La semaine qui arrive s'annonce intense pour les cadors européens. Le PSG, le Real Madrid, le Barça et le Bayern Munich poursuivent leurs efforts dans leurs championnats respectifs. En Angleterre et en Italie, les clubs luttent pour consolider leur place au classement lors de rencontres décisives. Nous allons maintenant analyser les dynamiques actuelles de ces formations majeures. Restez avec nous pour découvrir les enjeux de cette période du 14 décembre au 20 décembre.",
       "source": "ESPN",
       "donnees": {
         "aLaUne": [
@@ -145,14 +145,13 @@
       "id": "prochaines",
       "type": "prochaines",
       "badge": "PROCHAINES RENCONTRES",
-      "titre": "Le calendrier des grands clubs",
+      "titre": "Les prochaines affiches",
       "puces": [
-        "Juventus contre Monza aujourd'hui à 19h45 GMT",
-        "Barcelona chez Real Zaragoza mardi à 20h00 GMT",
-        "Bayern Munich reçoit Werder Bremen vendredi",
-        "Arsenal accueille Manchester United dimanche"
+        "Juventus contre Monza aujourdhui",
+        "Coupes nationales dès mardi",
+        "Arsenal reçoit Manchester United dimanche"
       ],
-      "voix": "Juventus commence le programme aujourd'hui lundi en Serie A. Le club reçoit Monza à domicile dès 19h45 heure GMT. Mardi, Barcelona dispute son match de Coupe d'Espagne à l'extérieur sur le terrain de Real Zaragoza à 20h00 heure GMT. Au même instant mardi à 20h00 heure GMT, Manchester City affronte Bradford City à domicile en Coupe de la Ligue anglaise. Mercredi à 20h00 heure GMT, Liverpool accueille à domicile AFC Bournemouth dans cette même Coupe de la Ligue anglaise. Jeudi à 20h00 heure GMT, Real Madrid se déplace à l'extérieur contre Real Ávila pour un nouveau rendez-vous de Coupe d'Espagne. Vendredi à 19h30 heure GMT, Bayern Munich joue à domicile face à Werder Bremen en Bundesliga. Le même vendredi à 19h45 heure GMT, Internazionale évolue à l'extérieur face à Lecce en Serie A. Samedi à 17h00 heure GMT, AC Milan reste à domicile contre Como en Serie A. Plus tard samedi à 20h00 heure GMT, Paris Saint-Germain joue à l'extérieur face à Saint-Pierre Milizac en Coupe de France. Enfin dimanche à 16h30 heure GMT, Arsenal reçoit Manchester United à domicile lors d'un grand duel de Premier League.",
+      "voix": "La Juventus ouvre le bal aujourdhui en Serie A contre Monza à domicile, coup denvoi à 19h45 GMT. Mardi, le Barcelona se déplace à Real Zaragoza pour la Coupe dEspagne à 20h00 GMT. Au même moment, Manchester City reçoit Bradford City en Coupe de la Ligue anglaise. Mercredi, Liverpool affronte AFC Bournemouth chez lui à 20h00 GMT pour la Coupe de la Ligue. Le jeudi 17 décembre, le Real Madrid joue à lextérieur contre Real Ávila en Coupe dEspagne à 20h00 GMT. Vendredi, le Bayern Munich accueille le Werder Bremen à 19h30 GMT en Bundesliga, tandis que lInternazionale se déplace à Lecce à 19h45 GMT. Samedi, lAC Milan reçoit Como à 17h00 GMT en Serie A. Le Paris Saint-Germain joue contre Saint-Pierre Milizac à lextérieur pour la Coupe de France à 20h00 GMT. Enfin, Arsenal termine cette série dimanche en recevant Manchester United à 16h30 GMT pour un choc de Premier League. Ces rencontres marquent un tournant majeur pour la suite de la saison européenne.",
       "source": "ESPN",
       "donnees": {
         "prochaines": [
@@ -303,13 +302,13 @@
       "id": "agenda",
       "type": "agenda",
       "badge": "AUSSI CETTE SEMAINE",
-      "titre": "Le programme de la semaine",
+      "titre": "Le programme des autres affiches",
       "puces": [
         "Lundi 20h00 GMT Hull City contre Tottenham",
-        "Samedi 19h45 GMT AS Roma contre Juventus",
-        "Dimanche 20h00 GMT Deportivo contre Real Madrid"
+        "Samedi 19 décembre choc Roma contre Juventus",
+        "Dimanche 20 décembre Real Madrid au Deportivo"
       ],
-      "voix": "La semaine se poursuit lundi à 20h00 heure GMT avec Hull City qui accueille Tottenham Hotspur en Premier League. Le samedi 19 décembre est chargé. À 15h00 heure GMT, Manchester City affronte Hull City. Puis à 17h30 heure GMT, Liverpool reçoit Tottenham Hotspur. La soirée se termine en Italie à 19h45 heure GMT avec le choc entre AS Roma et Juventus. En Espagne, Barcelona joue contre Real Sociedad à 20h00 heure GMT. Dimanche 20 décembre, Celta Vigo défie Atlético Madrid à 15h15 heure GMT. Enfin, Deportivo reçoit Real Madrid à 20h00 heure GMT pour clore ce programme. Ces rencontres permettent aux équipes de consolider leurs positions respectives dans leurs championnats nationaux.",
+      "voix": "La semaine se poursuit lundi avec Hull City qui accueille Tottenham Hotspur à 20h00 GMT. Le samedi 19 décembre est chargé. Manchester City affronte Hull City à 15h00 GMT, suivi par Liverpool contre Tottenham Hotspur à 17h30 GMT. En Italie, la Roma défie la Juventus à 19h45 GMT pour un duel tactique. Le soir, Barcelone reçoit la Real Sociedad à 20h00 GMT. Dimanche 20 décembre, le Celta Vigo joue contre l Atlético Madrid à 15h15 GMT. Enfin, le Deportivo termine cette séquence en recevant le Real Madrid à 20h00 GMT. Ces rencontres permettent aux équipes de consolider leurs positions respectives dans les classements nationaux avant la trêve hivernale.",
       "source": "ESPN",
       "donnees": {
         "affiches": [
@@ -418,14 +417,14 @@
       "id": "enjeux",
       "type": "tops",
       "badge": "CE QUI SE JOUE",
-      "titre": "Les enjeux des championnats européens",
+      "titre": "Enjeux des championnats européens",
       "puces": [
-        "Barcelona compte 8 points d'avance en Liga",
-        "Arsenal domine la Premier League avec 6 points",
-        "Paris Saint-Germain mène avec 8 points",
-        "Bundesliga, un écart serré de 2 points"
+        "Barcelona leader avec 8 points d'avance",
+        "Arsenal devance City de 6 points",
+        "PSG en tête avec 8 points d'écart",
+        "Bundesliga, le championnat le plus serré"
       ],
-      "voix": "En Espagne, Barcelona domine avec 48 points, soit 8 unités de plus que Real Madrid. En Angleterre, Arsenal mène la danse avec 34 points, comptant 6 points d'avance sur Manchester City. En France, Paris Saint-Germain caracole en tête avec 35 points, creusant un écart de 8 points sur Marseille. En Italie, Lazio occupe la première place avec 39 points, possédant 5 points de marge sur Internazionale. Enfin, en Allemagne, Borussia Dortmund est leader avec 30 points, devançant Bayer Leverkusen de seulement 2 points. Les rencontres à venir pourraient modifier ces hiérarchies selon les résultats obtenus sur le terrain. La dynamique actuelle montre que chaque point compte pour maintenir ces positions. La Bundesliga reste le championnat le plus serré parmi les cinq grands, avec un écart minimal de 2 points entre le premier et son dauphin.",
+      "voix": "En Liga, Barcelona domine avec 48 points, soit 8 points d'avance sur le Real Madrid. Une semaine décisive pour maintenir cet écart. En Premier League, Arsenal compte 34 points, devançant Manchester City de 6 points. La pression reste forte pour le leader. Le Paris Saint-Germain mène la Ligue 1 avec 35 points, creusant un écart de 8 points sur Marseille. En Serie A, la Lazio est en tête avec 39 points, soit 5 points de plus que l'Internazionale. Enfin, la Bundesliga présente le classement le plus serré. Le Borussia Dortmund possède 30 points, avec seulement 2 points d'avance sur le Bayer Leverkusen. Chaque match peut modifier la hiérarchie actuelle. Ces dynamiques montrent la fragilité des positions en haut de tableau. La lutte pour le titre reste intense dans tous ces championnats majeurs.",
       "source": "ESPN",
       "donnees": {
         "leaders": [
@@ -571,14 +570,14 @@
       "id": "histoire",
       "type": "histoire",
       "badge": "L'HISTOIRE DE LA SEMAINE",
-      "titre": "Le record de Mourinho au Real Madrid",
+      "titre": "L'ambition du Real Madrid en Liga",
       "puces": [
-        "Cent victoires pour Mourinho en Liga",
-        "Real Madrid à huit points du Barça",
-        "Cinq buts inscrits face à Osasuna"
+        "FC Barcelone premier avec 48 points",
+        "Real Madrid deuxième avec 40 points",
+        "Huit points séparent les deux clubs"
       ],
-      "voix": "Le Real Madrid a récemment marqué les esprits en dominant Osasuna cinq buts à zéro. Selon Mundo Deportivo, cette victoire a permis à José Mourinho d'atteindre le cap symbolique des cent victoires en Liga. Il a réalisé cette performance en seulement cent trente et un matchs, un record historique qui surpasse les statistiques de Pep Guardiola. Cette dynamique positive aide le club à rester compétitif dans un championnat très disputé. Actuellement, le Real Madrid compte quarante points au classement, ce qui le place à huit longueurs du leader, le FC Barcelone. Malgré cet écart, la solidité retrouvée sous la direction de Mourinho semble stabiliser l'équipe madrilène avant la fin de l'année. Chaque point devient crucial pour maintenir la pression sur le sommet du tableau. Le travail collectif reste la priorité pour réduire cette distance avant les prochaines échéances importantes de la saison.",
-      "source": "Mundo Deportivo",
+      "voix": "Le Real Madrid traverse une période de réflexion sur son avenir en Liga. Selon Marca, Florentino Perez envisage une restructuration profonde du championnat espagnol. Il proposerait de diviser les clubs en deux groupes, séparant les huit équipes les plus riches du reste de la compétition. Cette idée audacieuse témoigne de la volonté constante du club madrilène de modeler le paysage footballistique européen. Actuellement, la réalité sportive est tout autre sur le terrain. Le FC Barcelone domine le classement avec 48 points. De son côté, le Real Madrid occupe la deuxième place avec 40 points. Cet écart de 8 points montre la difficulté pour les Merengue de suivre le rythme imposé par les Catalans. La Maison Blanche, forte de son histoire et de ses nombreux titres, doit désormais se concentrer sur ses performances immédiates pour réduire cette distance. La lutte reste ouverte, mais chaque point compte dans cette quête acharnée pour le titre de champion d'Espagne.",
+      "source": "Presse",
       "donnees": {
         "classementsLeaders": [
           {
@@ -722,13 +721,13 @@
     {
       "id": "fin",
       "type": "fin",
-      "titre": "Le programme de la semaine",
+      "titre": "Le choc de Serie A",
       "puces": [
-        "Juventus contre Monza lundi 19h45 GMT",
-        "Hull City reçoit Tottenham lundi 20h00",
-        "Bayern Munich affronte Werder vendredi"
+        "Juventus contre Monza",
+        "Lundi 14 décembre à 19h45 GMT",
+        "Le grand tour dimanche soir"
       ],
-      "voix": "La semaine s'annonce intense avec une affiche majeure en Serie A. Lundi à 19h45 GMT, la Juventus reçoit Monza pour un duel décisif. Ce match est le plus important de notre sélection. Abonnez-vous à Coup d'Envoi pour ne rien manquer de l'actualité. Nous nous retrouvons dimanche soir pour Le grand tour des résultats. Profitez bien de cette nouvelle semaine de football sur tous les terrains européens. À très bientôt pour suivre ensemble le dénouement de ces rencontres passionnantes.",
+      "voix": "La semaine s'annonce intense avec une affiche majeure en Serie A. Lundi à 19h45 GMT, la Juventus reçoit Monza. C'est le choc à ne pas manquer. Abonnez-vous à Coup d'Envoi pour ne rien rater de nos analyses. Qui gagne selon vous, donnez votre score en commentaire. Nous ferons le point dimanche soir lors du grand tour des résultats pour voir qui avait vu juste. Bonne semaine de foot à toutes et à tous.",
       "source": "ESPN",
       "donnees": {
         "affiches": [
