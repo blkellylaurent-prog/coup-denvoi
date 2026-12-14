@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-14",
+  "edition": "soir",
+  "format": "bilan",
+  "theme": "tribune",
+  "statut": "a_valider",
+  "titreYoutube": "Le Bayern Munich en pleine crise | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut à tous, le Bayern Munich est en plein doute après une nouvelle défaite, on fait le point sur les résultats du week-end.",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ],
+      "surtitre": "Ton foot du jour"
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Bayern Munich s'effondre face à Hoffenheim, trois buts à un. Une défaite qui confirme la crise actuelle du club bavarois.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Bundesliga",
+      "domicile": "TSG Hoffenheim",
+      "exterieur": "Bayern Munich",
+      "codeD": "TSG",
+      "codeE": "MUN",
+      "couleurD": "#003399",
+      "couleurE": "#dc052d",
+      "scoreD": 3,
+      "scoreE": 1,
+      "quand": "Terminé"
+    },
+    {
+      "type": "trio",
+      "voix": "Trois buts encaissés pour le Bayern, deux victoires pour Lorient et Leverkusen qui brillent, et un écart de huit points qui maintient le PSG en tête.",
+      "source": "ESPN",
+      "etiquette": "Le bilan en chiffres",
+      "elements": [
+        {
+          "valeur": 3,
+          "texte": "buts encaissés par le bayern"
+        },
+        {
+          "valeur": 2,
+          "texte": "buts marqués par lorient"
+        },
+        {
+          "valeur": 8,
+          "texte": "points d'avance pour le psg"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Bayer Leverkusen s'impose largement trois à zéro à Brême. Cette victoire solide permet au Bayer de rester dans le haut du tableau.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Bundesliga",
+      "domicile": "Werder Bremen",
+      "exterieur": "Bayer Leverkusen",
+      "codeD": "SVW",
+      "codeE": "B04",
+      "couleurD": "#03915c",
+      "couleurE": "#DA0308",
+      "scoreD": 0,
+      "scoreE": 3,
+      "quand": "Terminé"
+    },
+    {
+      "type": "info",
+      "voix": "Walid Regragui est officiellement nommé entraîneur du Stade Rennais. L'ancien sélectionneur du Maroc arrive en Bretagne pour relancer le club.",
+      "source": "France Info Sport",
+      "etiquette": "À la une",
+      "titre": [
+        "Walid Regragui",
+        "est",
+        "officiellement"
+      ]
+    },
+    {
+      "type": "question",
+      "voix": "Le Bayern Munich peut-il se relever rapidement selon vous ?",
+      "etiquette": "Ton avis",
+      "question": "Le Bayern peut-il se relancer ?",
+      "options": [
+        "Oui, dès le prochain",
+        "Non, la crise dure"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonnez-vous pour ne rien manquer. Quel club vous a le plus surpris ce week-end ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "France Info Sport"
+  ]
+}
