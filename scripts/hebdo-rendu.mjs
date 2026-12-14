@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {creerMoteur, genererScenes} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
+import {imagesDeFond} from './images.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(racine, 'config.json'), 'utf8'));
@@ -31,6 +32,9 @@ console.log(`Durée estimée : ${(secondes / 60).toFixed(1)} min`);
 if (voix && script.partie !== 'avant' && secondes < 490) console.warn(`⚠ Moins de 8 min (${(secondes / 60).toFixed(1)} min) : pas de publicité en milieu de vidéo pour cette édition.`);
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
 genererMusique(config.musique ?? 'pulse', secondes + 5, `${script.date}-hebdo`, path.join(racine, 'public', 'musique', `${cle}.wav`));
+// Images de fond libres (Pexels) : seulement pour « La semaine qui arrive » pour l'instant
+const images = script.partie === 'avant' && !args.includes('--sans-images') ? await imagesDeFond(script.chapitres, path.join(racine, 'public'), cle) : {fonds: script.chapitres.map(() => null), credits: []};
+script.chapitres.forEach((c, i) => { if (images.fonds[i]) c.fond = images.fonds[i]; });
 const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
@@ -60,7 +64,7 @@ if (args.includes('--apercu')) {
   const sources = [...new Set(script.chapitres.flatMap((c) => (c.source ?? '').split(', ')).filter(Boolean))];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie), format: 'paysage',
-    description: `${script.partie === 'avant' ? 'La semaine qui arrive dans le football européen : prochaines rencontres des grands clubs (PSG, Real Madrid, Barça, Bayern, clubs anglais et italiens), grosses affiches des championnats et des coupes, ce qui se joue au classement et l’histoire du moment. Le grand tour des résultats sort chaque dimanche soir.' : 'Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, chiffres et buteurs. La semaine qui arrive sort lundi matin.'}\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
+    description: `${script.partie === 'avant' ? 'La semaine qui arrive dans le football européen : prochaines rencontres des grands clubs (PSG, Real Madrid, Barça, Bayern, clubs anglais et italiens), grosses affiches des championnats et des coupes, ce qui se joue au classement et l’histoire du moment. Le grand tour des résultats sort chaque dimanche soir.' : 'Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, chiffres et buteurs. La semaine qui arrive sort lundi matin.'}\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN.${images.credits.length ? ` Photos d'ambiance : ${images.credits.join(', ')} (Pexels).` : ''} Voix et visuels générés par ordinateur ; aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps / 60).toFixed(1)} min)`);
 }

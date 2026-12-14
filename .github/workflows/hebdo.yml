@@ -53,6 +53,8 @@ jobs:
         run: node scripts/hebdo-redaction.mjs "$DATE" "$PARTIE"
       - name: Voix + animation (plusieurs minutes)
         run: node scripts/hebdo-rendu.mjs "data/$SRC.json"
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       - name: Script gardé dans le dépôt
         run: |
           git config user.name "github-actions[bot]"

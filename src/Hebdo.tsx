@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing} from 'remotion';
 import '@fontsource/anton/400.css';
 import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/800.css';
@@ -65,9 +65,14 @@ const focus = (piste: Piste | null, f: number, scores: (phrase: string) => numbe
 };
 
 // ---------- Décor animé ----------
-const Fond: React.FC<{f: number; teinte?: string}> = ({f, teinte = K.gazon}) => (
+const Fond: React.FC<{f: number; teinte?: string; image?: string}> = ({f, teinte = K.gazon, image}) => (
   <AbsoluteFill style={{background: teinte}}>
-    <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${K.gazon2} 0 220px, ${teinte} 220px 440px)`, opacity: 0.5, transform: `translateX(${(f * 0.9) % 440}px)`}} />
+    {image ? (<>
+      {/* photo d'ambiance libre (Pexels), lent zoom avant, assombrie pour garder le texte lisible */}
+      <Img src={staticFile(image)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + f * 0.0004}) translateX(${-f * 0.05}px)`}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${teinte}cc 0%, rgba(5,10,8,.78) 55%, rgba(5,10,8,.9) 100%)`}} />
+    </>) : null}
+    <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${K.gazon2} 0 220px, ${teinte} 220px 440px)`, opacity: image ? 0.1 : 0.5, transform: `translateX(${(f * 0.9) % 440}px)`}} />
     <svg width={1920} height={1080} style={{position: 'absolute', opacity: 0.1}}>
       <circle cx={960} cy={540} r={300} stroke="#fff" strokeWidth={6} fill="none" strokeDasharray={1900} strokeDashoffset={1900 * (1 - pr(f, 0, 50))} transform={`rotate(${f * 0.15} 960 540)`} />
       <line x1={960} y1={0} x2={960} y2={1080} stroke="#fff" strokeWidth={6} strokeDasharray={1080} strokeDashoffset={1080 * (1 - pr(f, 6, 40))} />
@@ -415,7 +420,7 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125;
   return (
     <AbsoluteFill>
-      <Fond f={f} teinte={teinte} />
+      <Fond f={f} teinte={teinte} image={(ch as any).fond} />
       <AbsoluteFill style={{transform: cam, transformOrigin: '50% 50%'}}>
         {ch.type === 'intro' ? <Intro f={f} p={p} />
           : ch.type === 'resultats' ? <Resultats f={f} ch={ch} piste={piste} />
