@@ -1,0 +1,74 @@
+name: Réponses aux commentaires (avec validation)
+
+# 1. Préparation (lancée après l'édition du soir, ou à la main) : Gemini propose des réponses,
+#    rangées dans une fiche GitHub (issue « reponses ») à cocher. Rien n'est envoyé.
+# 2. Quand tu FERMES la fiche (« Close issue », pas « not planned ») : seules les réponses cochées partent sur YouTube.
+on:
+  workflow_dispatch:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reponses
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Préparer les réponses
+        run: node scripts/reponses-preparer.mjs
+      - name: Mémoire des commentaires déjà proposés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/commentaires-vus.json 2>/dev/null || true
+          git commit -q -m "Commentaires déjà proposés" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - name: Fiche à valider
+        run: |
+          [ -f out/reponses.md ] || { echo "Rien à valider aujourd'hui."; exit 0; }
+          gh label create reponses --color C6FF00 --description "Réponses aux commentaires à valider" --force
+          gh issue create --title "Réponses aux commentaires à valider ($(date -u +%d/%m))" --label reponses --body-file out/reponses.md
+
+  envoyer:
+    if: github.event_name == 'issues' && github.event.issue.state_reason == 'completed' && contains(github.event.issue.labels.*.name, 'reponses') && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      FICHE: ${{ github.event.issue.body }}
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Envoyer les réponses cochées
+        run: |
+          printf '%s' "$FICHE" > fiche.md
+          node scripts/reponses-envoyer.mjs fiche.md 2>&1 | tee resultat.txt
+          gh issue comment "$NUMERO" --body "$(tail -1 resultat.txt)"

@@ -138,3 +138,9 @@ jobs:
           else
             echo "Publication automatique désactivée : la vidéo $DATE attend ta validation."
           fi
+      - name: Réponses aux commentaires à valider (après l'édition du soir)
+        if: steps.deja.outputs.fait == 'non' && endsWith(env.DATE, '-soir')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run reponses.yml
