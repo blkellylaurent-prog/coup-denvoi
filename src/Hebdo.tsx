@@ -19,7 +19,7 @@ const alea = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453
 
 type Match = {jour: string; competition: string; domicile: string; exterieur: string; codeD: string; codeE: string; couleurD: string | null; couleurE: string | null; scoreD: number; scoreE: number; buts: {minute: string; joueur: string; equipe: string; penalty: boolean; csc: boolean}[]; rouges: {minute: string; joueur: string; equipe: string}[]};
 type Ligne = {rang: number; equipe: string; code: string; couleur: string | null; joues: number; diff: number; points: number};
-type Affiche = {jour: string; date: string; heureGMT: string; competition: string; domicile: string; exterieur: string};
+type Affiche = {jour: string; date: string; heureGMT: string; competition: string; domicile: string; exterieur: string; codeD?: string; codeE?: string; couleurD?: string | null; couleurE?: string | null};
 export type Chapitre = {id: string; type: string; comp?: string; badge?: string; titre: string; puces: string[]; voix: string; source: string; donnees: any};
 export type HebdoProps = {date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[]; partie?: 'resultats' | 'avant';
   nom: string; compte: string; voix: (Piste | null)[] | null; musique: string | null};
@@ -367,46 +367,70 @@ const Buteurs: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, c
   );
 };
 
+// Quand la voix ne cite personne, l'écran avance quand même tout seul (jamais d'image figée plus de quelques secondes)
+const suivant = (idx: number, depuis: number, f: number, n: number, pas: number) => idx >= 0 ? {i: idx, lf: f - depuis} : {i: Math.floor(f / pas) % Math.max(1, n), lf: f % pas};
+
+// Aussi cette semaine : un jour à la fois, en grand ; la frise des jours en haut montre où on en est
 const Agenda: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
   const aff: Affiche[] = ch.donnees.affiches ?? [];
-  const jours = [...new Set(aff.map((a) => `${a.jour}|${a.date}`))].slice(0, 5);
-  const {idx} = focus(piste, f, (ph) => aff.map((x) => mentionne(ph, x.domicile) + mentionne(ph, x.exterieur)), aff.length, -1);
-  const actif = aff[idx];
+  const jours = [...new Set(aff.map((a) => `${a.jour}|${a.date}`))].slice(0, 6);
+  const {idx, depuis} = focus(piste, f, (ph) => aff.map((x) => mentionne(ph, x.domicile) + mentionne(ph, x.exterieur)), aff.length, -1);
+  const jourFocus = idx >= 0 ? jours.findIndex((j) => j.endsWith(aff[idx].date)) : -1;
+  const {i: k, lf} = suivant(jourFocus, depuis, f, jours.length, 170);
+  const [nom, date] = (jours[k] ?? '|').split('|');
+  const matchs = aff.filter((x) => x.date === date).slice(0, 4);
+  const e = rs(lf, 0, 120);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 70, right: 70, top: 170, display: 'flex', gap: 20, flexWrap: 'wrap'}}>
-        {jours.map((j, k) => {
-          const [nom, date] = j.split('|'); const a = rs(f, 6 + k * 10);
-          return (
-            <div key={j} style={{width: 'calc(33.3% - 14px)', background: 'rgba(0,0,0,.5)', borderRadius: 16, padding: '16px 18px', opacity: a, transform: `translateY(${(1 - a) * 60}px)`}}>
-              <div style={{fontFamily: T, fontSize: 52, color: K.lime, textTransform: 'uppercase'}}>{nom} {Number(date.slice(8))}</div>
-              {aff.filter((x) => x.date === date).slice(0, 4).map((x, i) => (
-                <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, padding: '4px 8px', borderRadius: 8, background: x === actif ? 'rgba(198,255,0,.2)' : 'transparent', boxShadow: x === actif ? '0 0 18px rgba(198,255,0,.4)' : 'none', fontFamily: S, fontWeight: 800, fontSize: 31, color: K.blanc}}>
-                  <span style={{fontFamily: B, fontWeight: 500, color: K.or, width: 100}}>{x.heureGMT}</span>
-                  <span style={{flex: 1}}>{x.domicile} – {x.exterieur}</span>
-                  <span style={{fontFamily: S, fontSize: 22, color: K.gris}}>{ABR[x.competition] ?? ''}</span>
-                </div>))}
-            </div>);
-        })}
+      <div style={{position: 'absolute', left: 70, right: 70, top: 165, display: 'flex', gap: 12}}>
+        {jours.map((j, n) => { const on = n === k; return (
+          <div key={j} style={{flex: 1, textAlign: 'center', padding: '10px 0', borderRadius: 12, background: on ? K.lime : 'rgba(0,0,0,.45)', color: on ? K.noir : K.gris, fontFamily: T, fontSize: 34, transform: `scale(${on ? 1.04 : 1})`}}>
+            {j.split('|')[0].slice(0, 3).toUpperCase()} {Number(j.split('|')[1].slice(8))}</div>); })}
+      </div>
+      <div key={date} style={{position: 'absolute', left: 70, right: 70, top: 270, opacity: e, transform: `translateX(${(1 - e) * 220}px)`}}>
+        <div style={{fontFamily: T, fontSize: 96, color: K.blanc, textTransform: 'uppercase', marginBottom: 18}}>{nom} {Number((date ?? '').slice(8))}</div>
+        {matchs.map((x, i) => { const a = rs(lf, 8 + i * 7), on = idx >= 0 && x === aff[idx]; return (
+          <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, height: 118, marginBottom: 14, padding: '0 28px', borderRadius: 16, background: on ? 'rgba(198,255,0,.2)' : 'rgba(0,0,0,.5)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', opacity: a, transform: `translateY(${(1 - a) * 40}px)`}}>
+            <span style={{fontFamily: T, fontSize: 52, color: K.or, width: 150}}>{x.heureGMT}</span>
+            <Pastille code={x.codeD ?? x.domicile.slice(0, 3).toUpperCase()} couleur={x.couleurD ?? null} taille={74} />
+            <span style={{fontFamily: S, fontWeight: 800, fontSize: 46, color: K.blanc, flex: 1}}>{x.domicile} <span style={{color: K.gris}}>–</span> {x.exterieur}</span>
+            <Pastille code={x.codeE ?? x.exterieur.slice(0, 3).toUpperCase()} couleur={x.couleurE ?? null} taille={74} />
+            <span style={{fontFamily: S, fontWeight: 800, fontSize: 28, color: K.lime, width: 150, textAlign: 'right'}}>{ABR[x.competition] ?? x.competition}</span>
+          </div>); })}
       </div>
       <div style={{position: 'absolute', left: 70, bottom: 150, fontFamily: B, fontWeight: 500, fontSize: 28, color: K.gris}}>Heures GMT</div>
     </AbsoluteFill>
   );
 };
 
+// Prochaines rencontres : une grande affiche pour le club dont parle la voix, la liste complète en petit à droite
 const Prochaines: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f, ch, piste}) => {
-  const l = (ch.donnees.prochaines ?? []) as {club: string; code: string; couleur: string | null; adversaire: string; aDomicile: boolean; competition: string; jour: string; date: string; heureGMT: string; aujourdhui: boolean}[];
-  const {idx} = focus(piste, f, (ph) => l.map((x) => mentionne(ph, x.club) * 2 + mentionne(ph, x.adversaire)), l.length, -1);
+  const l = (ch.donnees.prochaines ?? []) as {club: string; code: string; couleur: string | null; adversaire: string; codeAdv?: string; couleurAdv?: string | null; aDomicile: boolean; competition: string; jour: string; date: string; heureGMT: string; aujourdhui: boolean}[];
+  const {idx, depuis} = focus(piste, f, (ph) => l.map((x) => mentionne(ph, x.club) * 2 + mentionne(ph, x.adversaire)), l.length, -1);
+  const {i: k, lf} = suivant(idx, depuis, f, l.length, 150);
+  const x = l[k];
+  const e = rs(lf, 0, 130);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 70, right: 70, top: 160, display: 'flex', flexWrap: 'wrap', gap: 14}}>
-        {l.slice(0, 10).map((x, i) => { const a = rs(f, 6 + i * 6), on = i === idx; return (
-          <div key={x.club} style={{width: 'calc(50% - 7px)', height: 132, display: 'flex', alignItems: 'center', gap: 16, padding: '0 20px', borderRadius: 16, background: on ? 'rgba(198,255,0,.2)' : 'rgba(0,0,0,.5)', border: on ? `3px solid ${K.lime}` : '3px solid transparent', boxShadow: on ? '0 0 26px rgba(198,255,0,.45)' : 'none', opacity: a, transform: `translateX(${(1 - a) * (i % 2 ? 300 : -300)}px) scale(${on ? 1.02 : 1})`}}>
-            <Pastille code={x.code} couleur={x.couleur} taille={84} />
-            <div style={{flex: 1}}>
-              <div style={{fontFamily: S, fontWeight: 800, fontSize: 36, color: K.blanc}}>{x.club} <span style={{color: K.gris}}>{x.aDomicile ? 'reçoit' : 'se déplace à'}</span> {x.adversaire}</div>
-              <div style={{fontFamily: B, fontWeight: 500, fontSize: 28, color: K.or, marginTop: 4}}>{x.aujourdhui ? 'AUJOURD’HUI' : `${x.jour} ${Number(x.date.slice(8))}`} · {x.heureGMT} GMT · {x.competition}</div>
-            </div>
+      {x ? (<div key={x.club} style={{position: 'absolute', left: 70, top: 175, width: 1090, height: 720, borderRadius: 26, overflow: 'hidden', background: `linear-gradient(135deg, ${(x.couleur ?? '#1d5c3a')}cc, rgba(0,0,0,.72) 70%)`, opacity: e, transform: `scale(${0.9 + 0.1 * e}) translateX(${(1 - e) * -120}px)`, boxShadow: '0 30px 80px rgba(0,0,0,.5)'}}>
+        <div style={{position: 'absolute', left: 50, top: 40, display: 'flex', gap: 14}}>
+          {x.aujourdhui ? <div style={{background: K.rouge, color: K.blanc, fontFamily: T, fontSize: 40, padding: '4px 22px', borderRadius: 8, transform: `scale(${1 + 0.05 * Math.sin(f / 6)})`}}>AUJOURD’HUI</div> : null}
+          <div style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 40, padding: '4px 22px', borderRadius: 8}}>{x.competition.toUpperCase()}</div>
+        </div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 60}}>
+          <div style={{textAlign: 'center', transform: `translateX(${(1 - rs(lf, 4)) * -200}px)`}}><Pastille code={x.code} couleur={x.couleur} taille={210} /><div style={{fontFamily: T, fontSize: 54, color: K.blanc, marginTop: 18}}>{x.club.toUpperCase()}</div></div>
+          <div style={{fontFamily: T, fontSize: 110, color: K.lime, transform: `scale(${rs(lf, 10)})`}}>VS</div>
+          <div style={{textAlign: 'center', transform: `translateX(${(1 - rs(lf, 4)) * 200}px)`}}><Pastille code={x.codeAdv ?? x.adversaire.replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 3).toUpperCase()} couleur={x.couleurAdv ?? null} taille={210} /><div style={{fontFamily: T, fontSize: 54, color: K.blanc, marginTop: 18}}>{x.adversaire.toUpperCase()}</div></div>
+        </div>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 60, textAlign: 'center', fontFamily: S, fontWeight: 800, fontSize: 52, color: K.or, opacity: pr(lf, 14, 26)}}>
+          {x.aujourdhui ? 'AUJOURD’HUI' : `${x.jour.toUpperCase()} ${Number(x.date.slice(8))}`} · {x.heureGMT} GMT · {x.aDomicile ? 'À DOMICILE' : 'À L’EXTÉRIEUR'}</div>
+      </div>) : null}
+      <div style={{position: 'absolute', right: 60, top: 175, width: 600}}>
+        {l.slice(0, 10).map((y, i) => { const on = i === k; return (
+          <div key={y.club} style={{display: 'flex', alignItems: 'center', gap: 12, height: 64, marginBottom: 8, padding: '0 14px', borderRadius: 12, background: on ? 'rgba(198,255,0,.22)' : 'rgba(0,0,0,.45)', border: on ? `2px solid ${K.lime}` : '2px solid transparent', opacity: pr(f, 4 + i * 3, 14 + i * 3)}}>
+            <Pastille code={y.code} couleur={y.couleur} taille={44} />
+            <span style={{flex: 1, fontFamily: S, fontWeight: 800, fontSize: 26, color: on ? K.blanc : K.gris, whiteSpace: 'nowrap', overflow: 'hidden'}}>{y.club} – {y.adversaire}</span>
+            <span style={{fontFamily: B, fontWeight: 500, fontSize: 22, color: K.or}}>{y.aujourdhui ? 'auj.' : `${y.jour.slice(0, 3)} ${Number(y.date.slice(8))}`}</span>
           </div>); })}
       </div>
     </AbsoluteFill>
