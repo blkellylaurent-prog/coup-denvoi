@@ -92,17 +92,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          dossier=$(mktemp -d)
-          git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
-          git reset -q
-          for ext in mp4 jpg json; do [ -f "out/$DATE.$ext" ] && cp "out/$DATE.$ext" "$dossier/"; done
-          cd "$dossier"
-          ls *.json | sort -r | tail -n +46 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
-          rm -rf .git && git init -q -b videos
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Vidéos (dernière : $DATE)"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
+          depot="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          racine=$(pwd)
+          # Ne pousser que si la branche n'a pas bougé (une vidéo paysage peut y être rangée en même temps), sinon recommencer
+          for essai in 1 2 3 4 5; do
+            cd "$racine"; dossier=$(mktemp -d)
+            git fetch -q origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
+            git reset -q
+            avant=$(git rev-parse -q --verify origin/videos || echo "")
+            for ext in mp4 jpg json; do [ -f "out/$DATE.$ext" ] && cp "out/$DATE.$ext" "$dossier/"; done
+            cd "$dossier"
+            ls *.json | sort -r | tail -n +46 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done
+            rm -rf .git && git init -q -b videos
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "Vidéos (dernière : $DATE)"
+            git push -q --force-with-lease="videos:${avant}" "$depot" videos && exit 0
+            echo "La branche videos a bougé : nouvel essai ($essai)"; sleep $((essai * 7))
+          done
+          exit 1
       - name: Vidéo téléchargeable
         if: steps.deja.outputs.fait == 'non'
         uses: actions/upload-artifact@v4

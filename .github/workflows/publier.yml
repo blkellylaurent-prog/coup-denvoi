@@ -73,13 +73,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          dossier=$(mktemp -d)
-          git --work-tree="$dossier" checkout origin/videos -- .
-          git reset -q
-          cp "out/$DATE.json" "$dossier/"
-          cd "$dossier"
-          rm -rf .git && git init -q -b videos
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Publication du $DATE"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
+          depot="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          racine=$(pwd)
+          # Repartir de l'état le plus récent de la branche (une vidéo paysage a pu y être rangée entre-temps), et ne pousser que si elle n'a pas bougé
+          for essai in 1 2 3 4 5; do
+            cd "$racine"; dossier=$(mktemp -d)
+            git fetch -q origin videos
+            avant=$(git rev-parse origin/videos)
+            git --work-tree="$dossier" checkout origin/videos -- .
+            git reset -q
+            cp "out/$DATE.json" "$dossier/"
+            cd "$dossier"
+            rm -rf .git && git init -q -b videos
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "Publication du $DATE"
+            git push -q --force-with-lease="videos:${avant}" "$depot" videos && exit 0
+            echo "La branche videos a bougé : nouvel essai ($essai)"; sleep $((essai * 7))
+          done
+          exit 1

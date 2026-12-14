@@ -68,18 +68,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          dossier=$(mktemp -d)
-          git fetch origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
-          git reset -q
           taille=$(stat -c %s "out/$SRC.mp4"); [ "$taille" -lt 95000000 ] || { echo "Vidéo trop lourde pour la branche videos (${taille} octets) : artefact seulement"; exit 0; }
-          for ext in mp4 jpg json; do cp "out/$SRC.$ext" "$dossier/$DEST.$ext"; done
-          cd "$dossier"
-          for motif in "hebdo-2*.json" "hebdo-avant-*.json"; do ls $motif 2>/dev/null | sort -r | tail -n +5 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done; done
-          rm -rf .git && git init -q -b videos
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "$DEST"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" videos
+          depot="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          racine=$(pwd)
+          # Un autre workflow (publication des Shorts) peut ranger en même temps : on ne pousse que si la branche n'a pas bougé, sinon on recommence
+          for essai in 1 2 3 4 5; do
+            cd "$racine"; dossier=$(mktemp -d)
+            git fetch -q origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
+            git reset -q
+            avant=$(git rev-parse -q --verify origin/videos || echo "")
+            for ext in mp4 jpg json; do cp "out/$SRC.$ext" "$dossier/$DEST.$ext"; done
+            cd "$dossier"
+            for motif in "hebdo-2*.json" "hebdo-avant-*.json"; do ls $motif 2>/dev/null | sort -r | tail -n +5 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done; done
+            rm -rf .git && git init -q -b videos
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "$DEST"
+            git push -q --force-with-lease="videos:${avant}" "$depot" videos && exit 0
+            echo "La branche videos a bougé pendant le rangement : nouvel essai ($essai)"; sleep $((essai * 7))
+          done
+          exit 1
       - name: Vidéo téléchargeable
         uses: actions/upload-artifact@v4
         with:
