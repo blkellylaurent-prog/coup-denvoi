@@ -128,8 +128,10 @@ const SousTitres: React.FC<{piste: Piste | null; f: number}> = ({piste, f}) => {
     </div>
   );
 };
+// Couleur claire (Real, Tottenham…) : texte sombre, sinon blanc
+const clair = (c: string | null) => { const h = (c ?? '').replace('#', ''); if (h.length !== 6) return false; const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b > 170; };
 const Pastille: React.FC<{code: string; couleur: string | null; taille?: number}> = ({code, couleur, taille = 84}) => (
-  <div style={{width: taille, height: taille, borderRadius: taille / 2, background: couleur ?? '#2a6f4a', border: '4px solid #fff', color: '#fff', fontFamily: S, fontWeight: 800, fontSize: taille * 0.4, display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: 1, textShadow: '0 2px 6px rgba(0,0,0,.6)', flexShrink: 0}}>{code}</div>
+  <div style={{width: taille, height: taille, borderRadius: taille / 2, background: couleur ?? '#2a6f4a', border: `4px solid ${clair(couleur) ? K.lime : '#fff'}`, color: clair(couleur) ? '#0b1f14' : '#fff', fontFamily: S, fontWeight: 800, fontSize: taille * 0.4, display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: 1, textShadow: clair(couleur) ? 'none' : '0 2px 6px rgba(0,0,0,.6)', flexShrink: 0}}>{code}</div>
 );
 const Ballon: React.FC<{taille?: number; rot?: number}> = ({taille = 80, rot = 0}) => (
   <svg width={taille} height={taille} viewBox="-50 -50 100 100" style={{transform: `rotate(${rot}deg)`}}>
@@ -141,7 +143,7 @@ const Ballon: React.FC<{taille?: number; rot?: number}> = ({taille = 80, rot = 0
 const Compteur: React.FC<{valeur: number; f: number; d?: number; dur?: number}> = ({valeur, f, d = 0, dur = 30}) => <>{Math.round(valeur * pr(f, d, d + dur))}</>;
 
 // ---------- Chapitres ----------
-const Intro: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
+const Titre: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
     <div style={{position: 'absolute', top: 0, bottom: 0, left: `${-30 + (f * 1.1) % 160}%`, width: '14%', background: 'linear-gradient(90deg, transparent, rgba(198,255,0,.16), transparent)', transform: 'skewX(-14deg)'}} />
     <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 12, opacity: pr(f, 0, 12)}}>SEMAINE DU {dateFr(p.debut).toUpperCase()} AU {dateFr(p.fin).toUpperCase()}</div>
@@ -152,6 +154,35 @@ const Intro: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
     <div style={{position: 'absolute', bottom: 90, left: `${-10 + pr(f, 0, 170) * 120}%`}}><Ballon taille={110} rot={f * 9} /></div>
   </AbsoluteFill>
 );
+
+// Ouverture : le titre seulement 3 secondes, puis les gros faits en grand (score ou affiche), qui changent avec la voix
+const Intro: React.FC<{f: number; p: HebdoProps; ch: Chapitre; piste: Piste | null}> = ({f, p, ch, piste}) => {
+  const TITRE = 95;
+  const vus = new Set<string>();
+  const cartes: {dom: string; ext: string; codeD?: string; codeE?: string; couleurD?: string | null; couleurE?: string | null; haut: string; bas: string}[] = [];
+  for (const m of [...(ch.donnees.aLaUne ?? []), ...(ch.donnees.grandsMatchs ?? [])] as Match[]) {
+    const k = `${m.domicile}|${m.exterieur}`; if (vus.has(k)) continue; vus.add(k);
+    cartes.push({dom: m.domicile, ext: m.exterieur, codeD: m.codeD, codeE: m.codeE, couleurD: m.couleurD, couleurE: m.couleurE, haut: m.competition, bas: `${m.scoreD} - ${m.scoreE}`});
+  }
+  for (const a of (ch.donnees.affiches ?? []) as Affiche[]) cartes.push({dom: a.domicile, ext: a.exterieur, codeD: a.codeD, codeE: a.codeE, couleurD: a.couleurD, couleurE: a.couleurE, haut: `${a.competition} · ${a.jour} ${Number(a.date.slice(8))}`, bas: a.heureGMT});
+  if (f < TITRE || !cartes.length) return <AbsoluteFill style={{opacity: 1 - pr(f, TITRE - 10, TITRE)}}><Titre f={f} p={p} /></AbsoluteFill>;
+  const {idx, depuis} = focus(piste, f, (ph) => cartes.map((c) => mentionne(ph, c.dom) + mentionne(ph, c.ext)), cartes.length, -1);
+  const {i: k, lf} = idx >= 0 ? {i: idx, lf: f - Math.max(depuis, TITRE)} : {i: Math.floor((f - TITRE) / 120) % cartes.length, lf: (f - TITRE) % 120};
+  const c = cartes[k], e = rs(lf, 0, 120), estScore = c.bas.includes(' - ');
+  return (
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+      <div style={{position: 'absolute', top: 70, fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 10}}>{p.partie === 'avant' ? 'LA SEMAINE QUI ARRIVE' : 'LE GRAND TOUR'} · À LA UNE</div>
+      <div key={k} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: e, transform: `scale(${0.85 + 0.15 * e})`}}>
+        <div style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 46, padding: '4px 26px', borderRadius: 8, marginBottom: 40}}>{c.haut.toUpperCase()}</div>
+        <div style={{display: 'flex', alignItems: 'center', gap: 70}}>
+          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', width: 520, transform: `translateX(${(1 - rs(lf, 3)) * -300}px)`}}><Pastille code={c.codeD ?? c.dom.slice(0, 3).toUpperCase()} couleur={c.couleurD ?? null} taille={230} /><div style={{fontFamily: T, fontSize: 64, color: K.blanc, marginTop: 20, textAlign: 'center'}}>{c.dom.toUpperCase()}</div></div>
+          <div style={{fontFamily: T, fontSize: estScore ? 230 : 150, color: estScore ? K.blanc : K.or, transform: `scale(${0.4 + 0.6 * rs(lf, 2)})`, whiteSpace: 'nowrap'}}>{c.bas}</div>
+          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', width: 520, transform: `translateX(${(1 - rs(lf, 3)) * 300}px)`}}><Pastille code={c.codeE ?? c.ext.slice(0, 3).toUpperCase()} couleur={c.couleurE ?? null} taille={230} /><div style={{fontFamily: T, fontSize: 64, color: K.blanc, marginTop: 20, textAlign: 'center'}}>{c.ext.toUpperCase()}</div></div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 const minuteNum = (m: string) => { const n = parseInt(m, 10); return Number.isFinite(n) ? Math.min(95, n) : 0; };
 
@@ -464,7 +495,7 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
       <Fond f={f} teinte={teinte} image={(ch as any).fond} />
       <Dessins f={f} type={ch.id === 'enjeux' ? 'classement' : ch.type} graine={i} />
       <AbsoluteFill style={{transform: cam, transformOrigin: '50% 50%'}}>
-        {ch.type === 'intro' ? <Intro f={f} p={p} />
+        {ch.type === 'intro' ? <Intro f={f} p={p} ch={ch} piste={piste} />
           : ch.type === 'resultats' ? <Resultats f={f} ch={ch} piste={piste} />
           : ch.type === 'bref' ? <Bref f={f} ch={ch} piste={piste} />
           : ch.type === 'classement' ? <Classement f={f} ch={ch} piste={piste} />
