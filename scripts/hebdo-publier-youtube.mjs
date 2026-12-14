@@ -30,8 +30,8 @@ const res = await youtube.videos.insert({
   requestBody: {
     snippet: {title: meta.titre.slice(0, 100), description: meta.description, categoryId: '17', defaultLanguage: 'fr', defaultAudioLanguage: 'fr',
       tags: ['football', 'Liga', 'Premier League', 'Ligue 1', 'Serie A', 'Bundesliga', 'Real Madrid', 'Barça', 'PSG', 'Bayern', cleFiche.includes('avant') ? 'programme de la semaine' : 'résumé de la semaine']},
-    // voix et visuels générés : déclaration « contenu modifié ou synthétique » (charte de monétisation)
-    status: {privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true},
+    // Voix off de synthèse qui n imite personne, visuels animés, aucune image de match : pas de case « contenu synthétique » (décision du 14/12, comme les Shorts)
+    status: {privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false},
   },
   media: {body: fs.createReadStream(path.join(racine, 'out', `${cleFiche}.mp4`))},
 });

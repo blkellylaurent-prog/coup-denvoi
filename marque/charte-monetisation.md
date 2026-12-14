@@ -17,7 +17,7 @@ Ces règles s'appliquent à TOUTE la chaîne (Shorts et vidéos longues). À rel
 6. **Pas de personnage IA sur un sujet sensible** (santé, droit, finance, politique).
 7. **Droits d'auteur** : musique générée par nos soins ; pas de logo de club ni de photo de joueur (codes et couleurs seulement).
 8. **Intégrité** : aucune manipulation de l'engagement (pas de « like pour… », pas d'achat de vues).
-9. **Divulgation** : la voix off est synthétique et les visuels sont générés ; cocher « contenu modifié ou synthétique » dans YouTube Studio si la case est proposée pour ce type de contenu.
+9. **Divulgation** : la voix off est une voix de synthèse qui n'imite aucune personne réelle, les visuels sont clairement animés et il n'y a aucune image de match : la case « contenu modifié ou synthétique » n'est pas cochée (décision du 14/12/2026). Si un jour on clone une vraie voix (même la nôtre) ou on montre des images réalistes, la case devient obligatoire.
 
 ## Vidéo longue (« Le grand tour de la semaine »)
 - Durée visée : 9 à 10 minutes (au-delà de 8 min, des pauses publicitaires intermédiaires deviennent possibles ; à confirmer dans YouTube Studio).
