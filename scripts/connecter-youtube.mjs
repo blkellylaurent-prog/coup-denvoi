@@ -33,7 +33,7 @@ await new Promise((ok) => serveur.listen(0, '127.0.0.1', ok));
 const redirection = `http://127.0.0.1:${serveur.address().port}`;
 const url = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
   client_id: client.client_id, redirect_uri: redirection, response_type: 'code', access_type: 'offline', prompt: 'consent select_account',
-  scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', state: etat,
+  scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl', state: etat,
   code_challenge: defi, code_challenge_method: 'S256',
 })}`;
 
