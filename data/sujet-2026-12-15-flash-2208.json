@@ -1,0 +1,50 @@
+{
+  "sujet": "le Barça de ce soir",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Coupe du Roi",
+      "quand": "2026-12-15T20:00Z",
+      "quandTexte": "Mardi · 20h00 GMT",
+      "domicile": "Real Zaragoza",
+      "exterieur": "Barcelona",
+      "codeD": "ZAR",
+      "codeE": "BAR",
+      "couleurD": "#000099",
+      "couleurE": "#990000",
+      "scoreD": 0,
+      "scoreE": 3,
+      "stade": "Ibercaja Estadio"
+    },
+    {
+      "genre": "affiche",
+      "competition": "Liga",
+      "quand": "2026-12-19T20:00Z",
+      "quandTexte": "Samedi · 20h00 GMT",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "stade": "Spotify Camp Nou"
+    },
+    {
+      "genre": "resultat",
+      "competition": "Liga",
+      "quand": "2026-12-12T17:30Z",
+      "quandTexte": "Samedi · 17h30 GMT",
+      "domicile": "Málaga",
+      "exterieur": "Barcelona",
+      "codeD": "MCF",
+      "codeE": "BAR",
+      "couleurD": "#b9e8f0",
+      "couleurE": "#990000",
+      "scoreD": 0,
+      "scoreE": 6,
+      "stade": "La Rosaleda"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Coupe du Roi, Mardi · 20h00 GMT, Real Zaragoza 0-3 Barcelona, stade Ibercaja Estadio\n\nBUTS ET FAITS DU MATCH :\n- 7' Goal! Real Zaragoza 0, Barcelona 1. Gabriel Jesus (Barcelona) header from the right side of the six yard box to the bottom right corner. Assisted by João Cancelo with a cross.\n- 12' Goal! Real Zaragoza 0, Barcelona 2. Karim Adeyemi (Barcelona) header from the centre of the box to the bottom right corner. Assisted by João Cancelo with a cross.\n- 42' Goal! Real Zaragoza 0, Barcelona 3. Gabriel Jesus (Barcelona) header from the centre of the box to the bottom left corner. Assisted by João Cancelo with a cross following a set piece situation.\n- 66' João Cancelo (Barcelona) is shown the red card.\n\nSTATISTIQUES :\n- Real Zaragoza : fautes 12, cartons jaunes 4, cartons rouges 0, hors-jeu 1, corners 7, arrêts du gardien 3, possession (%) 34.3, tirs 14, tirs cadrés 3, passes réussies 272\n- Barcelona : fautes 14, cartons jaunes 1, cartons rouges 1, hors-jeu 8, corners 5, arrêts du gardien 3, possession (%) 65.7, tirs 9, tirs cadrés 6, passes réussies 622\n\nCOMPOSITIONS DE DÉPART :\n- Real Zaragoza (4-4-2) : Anartz Peña, Diego González, Rubén Iranzo, Raúl Pereira, Jokin Gabilondo, Peter Ademo, Yussif Saidu, Jaime Tobajas, Marcos Cuenca, Pau Sans, Hugo Pinilla\n- Barcelona (4-3-3) : Joan García, Eric García, Jules Koundé, Alejandro Balde, Brian Fariñas, Marc Bernal, Gavi, Dani Olmo, Gabriel Jesus, João Cancelo, Karim Adeyemi\n\nFORME (5 derniers matchs, V/N/D, du plus ancien au plus récent) : Real Zaragoza DVVDN ; Barcelona VVVVV\n\nDERNIERS RÉSULTATS :\n- Real Zaragoza : D 1-1 @ Las Palmas ; L 2-0 vs Málaga ; L 1-0 vs FC Andorra ; W 4-0 @ CD Tudelano ; W 5-0 vs Burgos\n- Barcelona : W 5-1 @ Deportivo ; W 2-1 vs Atlético Madrid ; W 4-1 vs Celta Vigo ; W 2-1 vs Manchester City ; W 6-0 @ Málaga\n\nPROCHAIN MATCH DU CLUB : Liga, Samedi · 20h00 GMT, Barcelona contre Real Sociedad"
+}

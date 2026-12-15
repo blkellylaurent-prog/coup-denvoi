@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-15",
+  "edition": "flash-2208",
+  "format": "flash",
+  "theme": "aube",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça en démonstration en Coupe du Roi | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Barça a-t-il été impitoyable ce soir ? Trois buts, une victoire nette et une qualification pour la suite de la compétition.",
+      "surtitre": "Spécial Barça",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Barça s'impose trois à zéro contre le Real Saragosse en Coupe du Roi au stade Ibercaja Estadio.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "competition": "Coupe du Roi",
+      "domicile": "Real Zaragoza",
+      "exterieur": "Barcelona",
+      "codeD": "ZAR",
+      "codeE": "BAR",
+      "couleurD": "#000099",
+      "couleurE": "#990000",
+      "quand": "Terminé",
+      "scoreD": 0,
+      "scoreE": 3
+    },
+    {
+      "type": "info",
+      "voix": "Gabriel Jesus a ouvert le score à la septième minute, suivi par Karim Adeyemi à la douzième. Jesus a doublé la mise à la quarante-deuxième minute avant l'expulsion de Cancelo.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "titre": [
+        "Gabriel Jesus",
+        "a ouvert le",
+        "score"
+      ]
+    },
+    {
+      "type": "trio",
+      "voix": "Avec soixante-cinq pour cent de possession et six tirs cadrés, le Barça a largement dominé les débats malgré le carton rouge.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "elements": [
+        {
+          "valeur": 65,
+          "texte": "possession (%)"
+        },
+        {
+          "valeur": 6,
+          "texte": "tirs cadrés"
+        },
+        {
+          "valeur": 5,
+          "texte": "corners"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Cette victoire permet au Barça de se qualifier pour les huitièmes de finale. C'est une étape clé pour maintenir leur dynamique actuelle de cinq victoires consécutives.",
+      "source": "Foot Mercato",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Cette victoire",
+        "permet au",
+        "Barça"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le prochain rendez-vous est samedi à vingt heures GMT en Liga contre la Real Sociedad.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "competition": "Liga",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT"
+    },
+    {
+      "type": "question",
+      "voix": "Gabriel Jesus est en feu en ce moment, qu'en penses-tu ?",
+      "etiquette": "Ton avis",
+      "question": "Gabriel Jesus est-il indispensable au Barça ?",
+      "options": [
+        "Oui, un tueur",
+        "Il doit confirmer"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Le Barça ne blague pas cette saison. Abonnez-vous pour ne rien manquer. Quel joueur du Barça vous a le plus impressionné ce soir ?",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
