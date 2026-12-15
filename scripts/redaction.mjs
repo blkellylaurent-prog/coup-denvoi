@@ -154,7 +154,7 @@ const articlesClub = () => {
   const tries = candidats.map((c) => ({c, n: score(c)})).sort((a, b) => b.n - a.n);
   return [...tries.filter((x) => x.n > 0).slice(0, 30), ...tries.filter((x) => x.n === 0).slice(0, 15)].map((x) => x.c);
 };
-FORMATS.flash = [['flash', `Durée visée : 50 à 60 secondes, 8 scènes. VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
+FORMATS.flash = [['flash', `Durée visée : 55 à 70 secondes, 9 scènes. VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
 1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes: ["Coup","d'envoi"], voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
 2. affiche = LE MATCH PRINCIPAL du DOSSIER : recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; ${fini ? 'quand = « Terminé », scoreD et scoreE ; la voix donne le score, la compétition et le stade' : 'quand = quandTexte tel quel ; la voix donne le jour, l’heure GMT, la compétition et le stade'} ; etiquette « Le match » ; source « ESPN ».
 3. ${fini ? 'info : LES BUTS, dans l’ordre, avec la minute, le buteur et le passeur s’il est donné ; un carton rouge s’il y en a. etiquette « Le film du match »' : 'info : la forme des deux équipes (victoires sur les cinq derniers matchs) et le dernier résultat du club. etiquette « La forme »'} ; source « ESPN ».
@@ -162,7 +162,8 @@ FORMATS.flash = [['flash', `Durée visée : 50 à 60 secondes, 8 scènes. VIDÉO
 5. info : ce que ça change au CLASSEMENT (place, points, écart avec le leader ou le poursuivant), seulement avec les chiffres du DOSSIER ; si pas de classement (coupe), la suite dans la compétition ou un joueur clé du DOSSIER. etiquette « Ce que ça change » ; source « ESPN ».
 6. affiche = LE PROCHAIN MATCH DU CLUB (s’il est dans le DOSSIER) : quand = quandTexte tel quel ; etiquette « Prochain rendez-vous » ; la voix dit le jour, l’heure GMT et la compétition ; source « ESPN ». Sinon un chiffre tiré du DOSSIER.
 7. info : L'HOMME DU MATCH ET LES RECORDS. Le joueur le plus décisif selon « JOUEURS DÉCISIFS » (ex. trois passes décisives, un doublé), et TOUT record, première ou chiffre historique (« premier joueur à… », « jamais depuis… », « record ») cité dans les ARTICLES SUR LE CLUB, avec sa source exacte. Rien d'inventé : si aucun article ne parle de record, n'en parle pas. etiquette « L'homme du match » ou « Record » ; source = le nom exact de l'article utilisé, sinon « ESPN ».
-8. fin : titre « À très vite ! » ; voix : appel à s’abonner puis une question courte aux commentaires sur le club (aucun pari).
+8. info : MON ANALYSE. Ton avis de commentateur, à la première personne (« Pour moi… », « Ce que je retiens… »), en 2 phrases : POURQUOI ce résultat (lis les stats et le film du match : possession, buts de la tête sur centres, gardien sollicité, expulsion…) et ce que ça dit du club pour la suite. Aucun fait nouveau. etiquette « Mon analyse » ; titre : 2 ou 3 lignes courtes qui résument ton avis ; source « ESPN ».
+9. fin : titre « À très vite ! » ; voix : appel à s’abonner puis une question courte aux commentaires sur le club (aucun pari).
 Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.
 INTERDIT d'inventer : pas de tour de coupe, de qualification, de série, de record ou de blessure si ce n'est pas ÉCRIT dans le DOSSIER ou les TEXTES. Relis chaque minute et chaque score : « doubler la mise » veut dire passer à deux buts d'écart.
 Cherche le DÉTAIL qui raconte le match (un joueur décisif sur plusieurs buts, un passeur, un carton rouge, un gardien très sollicité) et mets-le en avant.
@@ -187,6 +188,7 @@ VARIÉTÉ ET VALEUR AJOUTÉE (exigées : la chaîne ne doit pas se répéter d'u
 - Scène intro : la voix ${OUVERTURE}.
 - Scène fin : la voix ${CONCLUSION}.
 - Dans au moins deux scènes, ajoute UNE phrase d'analyse « pourquoi ça compte » (ce que ça change au classement, à une série, à la suite) en t'appuyant UNIQUEMENT sur les MATCHS et les TEXTES fournis.
+- ANALYSE PERSONNELLE (obligatoire, c'est la valeur de la chaîne) : dans au moins deux scènes, donne TON avis de commentateur, à la première personne : « Pour moi… », « À mon avis… », « Ce que je retiens… », « Je trouve que… ». Un vrai point de vue argumenté, pas une banalité : pourquoi ce résultat, quel joueur fait la différence, ce que ça dit de l'équipe pour la suite. L'avis s'appuie sur les faits fournis ; il n'ajoute AUCUN fait nouveau (ni chiffre, ni blessure, ni rumeur). Respectueux envers les joueurs et les clubs, jamais de pronostic chiffré ni de pari.
 - Évite les formules toutes faites répétées d'une vidéo à l'autre.
 
 Règles STRICTES :
@@ -315,6 +317,9 @@ const verifier = (s, minScenes, strict = true) => {
     if (!/heure|\bh\d|\d+ ?h\b|midi|minuit/.test(v)) pb.push(`affiche ${x.domicile ?? ''}-${x.exterieur ?? ''} : la voix ne dit pas l'heure`);
     if (!/lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|aujourd|ce soir|demain|cet après-midi|ce midi/.test(v)) pb.push(`affiche ${x.domicile ?? ''}-${x.exterieur ?? ''} : la voix ne dit pas le jour`);
   }
+  // Analyse personnelle : au moins deux scènes où le commentateur donne son avis
+  const AVIS = /pour moi|à mon avis|selon moi|je pense|je trouve|je retiens|ce que je retiens|mon analyse|j'ai aimé|ce qui me frappe|je crois/i;
+  if (strict && (s.scenes ?? []).filter((x) => AVIS.test(x.voix ?? '')).length < 2) pb.push('pas assez d\'analyse personnelle (« Pour moi… », « À mon avis… ») : il en faut dans deux scènes');
   // « doubler la mise » est souvent mal employé (un 3-0 n'est pas doubler la mise) : on fait dire le score à la place
   if ((s.scenes ?? []).some((x) => /(doubl|tripl)\w* la mise/i.test(x.voix ?? ''))) pb.push('« doubler la mise » interdit : dis le score (« trois à zéro »)');
   return pb;
