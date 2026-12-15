@@ -143,6 +143,17 @@ const FORMATS = {
   ],
 };
 const fini = SUJET?.etat === 'fini';
+// Vidéo à la demande : les articles qui parlent du club passent en premier (c'est là que sont les records et les détails)
+const articlesClub = () => {
+  const plat = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const SURNOMS = {Barcelona: ['barca', 'barcelone', 'barcelona'], 'Real Madrid': ['real madrid', 'madrid'], 'Paris Saint-Germain': ['psg', 'paris'], Marseille: ['om', 'marseille'], 'Bayern Munich': ['bayern'], Internazionale: ['inter'], 'Manchester City': ['city', 'manchester city'], 'Manchester United': ['manchester united', 'united']};
+  const m = SUJET.matchs[0];
+  const noms = [m.domicile, m.exterieur].flatMap((n) => [plat(n), ...(SURNOMS[n] ?? [])]);
+  const joueurs = [...SUJET.dossier.matchAll(/^- ([^()]+?) \(/gm)].map((x) => plat(x[1]).split(' ').at(-1)).filter((w) => w.length > 3);
+  const score = (c) => { const t = plat(`${c.titre} ${c.resume}`); return noms.filter((n) => new RegExp(`\\b${n}\\b`).test(t)).length * 3 + joueurs.filter((j) => t.includes(j)).length; };
+  const tries = candidats.map((c) => ({c, n: score(c)})).sort((a, b) => b.n - a.n);
+  return [...tries.filter((x) => x.n > 0).slice(0, 30), ...tries.filter((x) => x.n === 0).slice(0, 15)].map((x) => x.c);
+};
 FORMATS.flash = [['flash', `Durée visée : 50 à 60 secondes, 8 scènes. VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
 1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes: ["Coup","d'envoi"], voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
 2. affiche = LE MATCH PRINCIPAL du DOSSIER : recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; ${fini ? 'quand = « Terminé », scoreD et scoreE ; la voix donne le score, la compétition et le stade' : 'quand = quandTexte tel quel ; la voix donne le jour, l’heure GMT, la compétition et le stade'} ; etiquette « Le match » ; source « ESPN ».
@@ -150,8 +161,8 @@ FORMATS.flash = [['flash', `Durée visée : 50 à 60 secondes, 8 scènes. VIDÉO
 4. trio : etiquette « ${fini ? 'Les stats' : 'Avant le match'} », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés du DOSSIER (${fini ? 'possession, tirs cadrés, corners, arrêts…' : 'points, rang, victoires récentes…'}) ; voix : explique ce que ces chiffres disent du match ; source « ESPN ».
 5. info : ce que ça change au CLASSEMENT (place, points, écart avec le leader ou le poursuivant), seulement avec les chiffres du DOSSIER ; si pas de classement (coupe), la suite dans la compétition ou un joueur clé du DOSSIER. etiquette « Ce que ça change » ; source « ESPN ».
 6. affiche = LE PROCHAIN MATCH DU CLUB (s’il est dans le DOSSIER) : quand = quandTexte tel quel ; etiquette « Prochain rendez-vous » ; la voix dit le jour, l’heure GMT et la compétition ; source « ESPN ». Sinon un chiffre tiré du DOSSIER.
-7. question : etiquette « Ton avis », question courte et neutre sur le club (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun pari.
-8. fin : titre « À très vite ! » ; voix : appel à s’abonner.
+7. info : L'HOMME DU MATCH ET LES RECORDS. Le joueur le plus décisif selon « JOUEURS DÉCISIFS » (ex. trois passes décisives, un doublé), et TOUT record, première ou chiffre historique (« premier joueur à… », « jamais depuis… », « record ») cité dans les ARTICLES SUR LE CLUB, avec sa source exacte. Rien d'inventé : si aucun article ne parle de record, n'en parle pas. etiquette « L'homme du match » ou « Record » ; source = le nom exact de l'article utilisé, sinon « ESPN ».
+8. fin : titre « À très vite ! » ; voix : appel à s’abonner puis une question courte aux commentaires sur le club (aucun pari).
 Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.
 INTERDIT d'inventer : pas de tour de coupe, de qualification, de série, de record ou de blessure si ce n'est pas ÉCRIT dans le DOSSIER ou les TEXTES. Relis chaque minute et chaque score : « doubler la mise » veut dire passer à deux buts d'écart.
 Cherche le DÉTAIL qui raconte le match (un joueur décisif sur plusieurs buts, un passeur, un carton rouge, un gardien très sollicité) et mets-le en avant.
@@ -202,8 +213,8 @@ ${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quand
 DÉJÀ TRAITÉ dans les vidéos précédentes (NE REPRENDS PAS ces sujets. Seule exception : un fait NOUVEAU présent dans les TEXTES — nouveau score, décision, officialisation, évolution de la situation. Dans ce cas la voix commence par « Du nouveau : » et ne dit QUE ce qui est nouveau) :
 ${dejaDit.length ? dejaDit.map((v) => `- ${v}`).join(String.fromCharCode(10)) : '(rien : première vidéo)'}
 
-${SUJET ? `DOSSIER ESPN (sujet demandé : « ${SUJET.sujet} ») :${String.fromCharCode(10)}${SUJET.dossier}${String.fromCharCode(10)}${String.fromCharCode(10)}` : ''}TEXTES (source | titre | résumé) :
-${candidats.slice(0, 60).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
+${SUJET ? `DOSSIER ESPN (sujet demandé : « ${SUJET.sujet} ») :${String.fromCharCode(10)}${SUJET.dossier}${String.fromCharCode(10)}${String.fromCharCode(10)}` : ''}${SUJET ? 'ARTICLES SUR LE CLUB, puis autres TEXTES' : 'TEXTES'} (source | titre | résumé) :
+${(SUJET ? articlesClub() : candidats.slice(0, 60)).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
 
 const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
 const appeler = async (modele) => {

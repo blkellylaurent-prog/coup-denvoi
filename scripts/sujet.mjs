@@ -59,7 +59,21 @@ const STATS = {possessionPct: 'possession (%)', totalShots: 'tirs', shotsOnTarge
 const stats = (s?.boxscore?.teams ?? []).map((t) => `${t.team.displayName} : ${(t.statistics ?? []).filter((x) => STATS[x.name]).map((x) => `${STATS[x.name]} ${x.name === 'possessionPct' ? Math.round(Number(x.displayValue)) : x.displayValue}`).join(', ')}`);
 const TYPES = /goal|penalty - scored|red card|own goal/i;
 const faits = (s?.keyEvents ?? []).filter((k) => TYPES.test(k.type?.text ?? '')).map((k) => `${k.clock?.displayValue ?? ''} ${k.text ?? ''}`.trim());
-const compos = (s?.rosters ?? []).map((r) => `${r.team.displayName} (${r.formation ?? '?'}) : ${(r.roster ?? []).filter((x) => x.starter).map((x) => x.athlete.displayName).join(', ')}`).filter((x) => !x.endsWith(': '));
+// Les joueurs décisifs : buts et passes décisives comptés par joueur (ex. « João Cancelo : 3 passes décisives »)
+const decisifs = {};
+for (const k of s?.keyEvents ?? []) {
+  const t = k.text ?? '';
+  if (!/^Goal!/.test(t) || /own goal/i.test(t)) continue;
+  const buteur = t.match(/\. ([^.()]+?) \(([^)]+)\)/);
+  const passeur = t.match(/Assisted by ([^.]+?)(?: with| following|\.|$)/);
+  if (buteur) (decisifs[buteur[1].trim()] ??= {buts: 0, passes: 0, club: buteur[2]}).buts++;
+  if (passeur) (decisifs[passeur[1].trim()] ??= {buts: 0, passes: 0, club: buteur?.[2] ?? ''}).passes++;
+}
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+const lignesDecisifs = Object.entries(decisifs)
+  .sort((x, y) => (y[1].buts + y[1].passes) - (x[1].buts + x[1].passes))
+  .map(([n, v]) => `${n} (${v.club}) : ${[v.buts ? pluriel(v.buts, 'but') : null, v.passes ? `${pluriel(v.passes, 'passe')} décisive${v.passes > 1 ? 's' : ''}` : null].filter(Boolean).join(' et ')}`);
+const compos =(s?.rosters ?? []).map((r) => `${r.team.displayName} (${r.formation ?? '?'}) : ${(r.roster ?? []).filter((x) => x.starter).map((x) => x.athlete.displayName).join(', ')}`).filter((x) => !x.endsWith(': '));
 const forme = (t) => t.form ? [...t.form].map((x) => ({W: 'V', D: 'N', L: 'D'})[x] ?? x).join('') : null;
 const derniers = (s?.lastFiveGames ?? []).map((t) => `${t.team?.displayName} : ${(t.events ?? []).map((g) => `${g.gameResult ?? ''} ${g.score ?? ''} ${g.atVs ?? ''} ${g.opponent?.displayName ?? ''}`.replace(/\s+/g, ' ').trim()).join(' ; ')}`).filter((x) => !x.endsWith(': '));
 // Classement de la compétition (championnat)
@@ -83,6 +97,7 @@ const L = String.fromCharCode(10);
 const dossier = [
   `MATCH PRINCIPAL (${etat(principal.e) === 'fini' ? 'terminé' : etat(principal.e) === 'en_cours' ? 'EN COURS, score provisoire' : 'à venir'}) : ${m.competition}, ${m.quandTexte}, ${m.domicile} ${m.scoreD != null || etat(principal.e) === 'en_cours' ? `${a.score ?? 0}-${b.score ?? 0}` : 'contre'} ${m.exterieur}${m.stade ? `, stade ${m.stade}` : ''}${s?.gameInfo?.attendance ? `, ${s.gameInfo.attendance} spectateurs` : ''}`,
   faits.length ? `BUTS ET FAITS DU MATCH :${L}${faits.map((f) => `- ${f}`).join(L)}` : null,
+  lignesDecisifs.length ? `JOUEURS DÉCISIFS (compté sur les buts du match) :${L}${lignesDecisifs.map((f) => `- ${f}`).join(L)}` : null,
   stats.length ? `STATISTIQUES :${L}${stats.map((f) => `- ${f}`).join(L)}` : null,
   compos.length ? `COMPOSITIONS DE DÉPART :${L}${compos.map((f) => `- ${f}`).join(L)}` : null,
   [a, b].some(forme) ? `FORME (5 derniers matchs, V/N/D) : ${[a, b].map((t) => forme(t) ? `${t.team.displayName} ${forme(t)}` : null).filter(Boolean).join(' ; ')}` : null,
