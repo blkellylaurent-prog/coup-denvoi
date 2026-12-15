@@ -13,6 +13,9 @@ if (!cle) { console.error('GEMINI_API_KEY manquante (secret du dépôt).'); proc
 const sortie = path.join(racine, 'data', `${id}.json`);
 if (fs.existsSync(sortie) && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide' && !process.env.REFAIRE) { console.log('Script déjà validé : rien à faire.'); process.exit(0); }
 const matchsFichier = path.join(racine, 'data', `matchs-${id}.json`);
+// Détails pour creuser : stade, classement, écart, forme sur 5 matchs (V/N/D), bilan victoires-nuls-défaites, buteurs
+const ctxTexte = (nom, c) => c && Object.keys(c).length ? `${nom} : ${[c.rang ? `${c.rang}e avec ${c.points} points en ${c.joues} matchs` : null, c.ecart, c.forme ? `5 derniers matchs ${c.forme}` : null, c.bilan ? `bilan ${c.bilan} (V-N-D)` : null].filter(Boolean).join(', ')}` : null;
+const detailsMatch = (m) => { const d = [m.stade ? `stade ${m.stade}` : null, ctxTexte(m.domicile, m.contexteD), ctxTexte(m.exterieur, m.contexteE), m.buteurs?.length ? `buteurs : ${m.buteurs.join(', ')}` : null].filter(Boolean); return d.length ? String.fromCharCode(10) + '    ' + d.join(' ; ') : ''; };
 let matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
 const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${id}.json`), 'utf8'));
 // Mémoire : ce qui a déjà été dit dans les vidéos des 3 derniers jours (éditions plus anciennes que celle-ci).
@@ -165,6 +168,9 @@ Règles STRICTES :
 - Plusieurs textes sont en espagnol (Marca, AS, Mundo Deportivo) : traduis-les en français, cite la source telle quelle.
 - Deux scènes d'une même vidéo ne parlent JAMAIS du même sujet.
 - Chaque scène affiche, chiffre ET info a OBLIGATOIREMENT le champ « source » (« ESPN » pour un match de la liste MATCHS, sinon le nom exact d'une source des TEXTES). Respecte le nombre de scènes demandé.
+- PRÉCISION OBLIGATOIRE : chaque fois que tu parles d'un match À VENIR (affiche ou simple mention), dis dans la voix le JOUR, l'HEURE GMT et la COMPÉTITION (ex. « samedi à vingt heures GMT en Liga »). Un match passé : le score exact et qui a marqué si c'est fourni.
+- CREUSE, surtout pour les grands clubs (Real, Barça, PSG, City, Liverpool, Arsenal, Bayern, Inter, Juventus, Milan, OM…) : au lieu d'une généralité, donne un fait concret tiré des détails des MATCHS. Sa place et ses points, l'écart avec le leader ou son avance, ses victoires sur les cinq derniers matchs, le buteur du dernier match. Exemple : pas « le Barça est en forme », mais « le Barça, leader avec quarante-huit points, compte huit d'avance sur le Real ».
+- Dans les 5 derniers matchs (V = victoire, N = nul, D = défaite), compte seulement les victoires ou les défaites (« quatre victoires sur les cinq derniers matchs ») : ne parle pas d'ordre ni de série.
 - N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
 - Rumeurs de transfert : toujours au conditionnel (« serait », « selon ») et dis « selon la presse ». Jamais présentées comme certaines. Évite les rumeurs si possible.
 - Chaque scène info/affiche/chiffre a « source » = EXACTEMENT un nom de source de la liste fournie (ex. « RMC Sport »).
@@ -175,7 +181,7 @@ Règles STRICTES :
 Réponds uniquement en JSON.
 
 MATCHS (grands championnats, source ESPN ; heures en GMT) :
-${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})`).join(String.fromCharCode(10)) : '(aucun)'}
+${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})${detailsMatch(m)}`).join(String.fromCharCode(10)) : '(aucun)'}
 
 DÉJÀ TRAITÉ dans les vidéos précédentes (NE REPRENDS PAS ces sujets. Seule exception : un fait NOUVEAU présent dans les TEXTES — nouveau score, décision, officialisation, évolution de la situation. Dans ce cas la voix commence par « Du nouveau : » et ne dit QUE ce qui est nouveau) :
 ${dejaDit.length ? dejaDit.map((v) => `- ${v}`).join(String.fromCharCode(10)) : '(rien : première vidéo)'}
@@ -270,11 +276,18 @@ const reparer = (s) => {
   });
   return notes;
 };
-const verifier = (s, minScenes) => {
+const verifier = (s, minScenes, strict = true) => {
   const pb = [];
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
   if ((s.scenes?.length ?? 0) < minScenes) pb.push(`trop court (${s.scenes?.length ?? 0} scènes, il en faut ${minScenes})`);
   if (s.scenes?.some((x) => x.type === 'fin' && !x.titre)) s.scenes.find((x) => x.type === 'fin').titre = 'À bientôt !';
+  // Un match à venir : la voix dit le jour ET l'heure (les textes à l'écran ne suffisent pas, beaucoup écoutent sans regarder)
+  for (const x of s.scenes ?? []) {
+    if (!strict || x.type !== 'affiche' || !x.quand || x.quand === 'Terminé') continue;
+    const v = String(x.voix ?? '').toLowerCase();
+    if (!/heure|\bh\d|\d+ ?h\b|midi|minuit/.test(v)) pb.push(`affiche ${x.domicile ?? ''}-${x.exterieur ?? ''} : la voix ne dit pas l'heure`);
+    if (!/lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|aujourd|ce soir|demain|cet après-midi|ce midi/.test(v)) pb.push(`affiche ${x.domicile ?? ''}-${x.exterieur ?? ''} : la voix ne dit pas le jour`);
+  }
   return pb;
 };
 
@@ -284,7 +297,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
   try {
     const s = await appeler(modele);
     const notes = reparer(s);
-    const pb = verifier(s, essai < 6 ? 6 : 5);
+    const pb = verifier(s, essai < 6 ? 6 : 5, essai < 11); // les 3 derniers essais : sans ce contrôle, pour ne jamais rester sans vidéo
     if (notes.length) console.log(`  réparé (${modele}) : ${notes.join(' ; ')}`);
     if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
     script = s; console.log(`✔ Script écrit par ${modele}`);

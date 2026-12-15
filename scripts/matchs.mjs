@@ -24,8 +24,28 @@ const lire = async (code) => {
 };
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const texteQuand = (iso) => { const d = new Date(iso); return `${JOURS[d.getUTCDay()]} · ${String(d.getUTCHours())}h${String(d.getUTCMinutes()).padStart(2, '0')} GMT`; };
+const FORME = {W: 'V', D: 'N', L: 'D'}; // victoire, nul, défaite
+const classement = async (code) => {
+  try {
+    const r = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`, {signal: AbortSignal.timeout(20000)});
+    if (!r.ok) return [];
+    const st = (e, n) => Number(e.stats.find((x) => x.name === n)?.value ?? 0);
+    return ((await r.json()).children?.[0]?.standings?.entries ?? []).map((e) => ({equipe: e.team.displayName, rang: st(e, 'rank'), points: st(e, 'points'), joues: st(e, 'gamesPlayed')})).sort((a, b) => a.rang - b.rang);
+  } catch { return []; }
+};
+// Contexte d'une équipe : place, points, écart avec le leader (ou avance sur le 2e), forme sur 5 matchs, bilan V-N-D
+const contexte = (t, table) => {
+  const l = table.find((x) => x.equipe === t.team.displayName);
+  const ecart = l ? (l.rang === 1 ? `leader, ${l.points - (table[1]?.points ?? l.points)} points d'avance sur ${table[1]?.equipe}` : `à ${table[0].points - l.points} points du leader ${table[0].equipe}`) : null;
+  return {
+    ...(l ? {rang: l.rang, points: l.points, joues: l.joues, ecart} : {}),
+    ...(t.form ? {forme: [...t.form].map((c) => FORME[c] ?? c).join('')} : {}),
+    ...(t.records?.[0]?.summary ? {bilan: t.records[0].summary} : {}),
+  };
+};
 const sortie = [];
 for (const [code, nom, poids] of COMPETITIONS) {
+  const table = code.startsWith('uefa') ? [] : await classement(code);
   {
     for (const e of await lire(code)) {
       const jour = e.date.slice(0, 10).replaceAll('-', '');
@@ -37,7 +57,10 @@ for (const [code, nom, poids] of COMPETITIONS) {
       const nb = [a, b].filter((t) => GROS.includes(t.team.displayName)).length;
       sortie.push({genre, competition: nom, quand: e.date, quandTexte: texteQuand(e.date), domicile: a.team.displayName, exterieur: b.team.displayName,
         codeD: a.team.abbreviation, codeE: b.team.abbreviation, couleurD: a.team.color ? `#${a.team.color}` : null, couleurE: b.team.color ? `#${b.team.color}` : null,
-        ...(fini ? {scoreD: Number(a.score), scoreE: Number(b.score)} : {}), importance: poids + nb * 4 + [a, b].filter((t) => MYTHIQUES.includes(t.team.displayName)).length * 3});
+        ...(fini ? {scoreD: Number(a.score), scoreE: Number(b.score)} : {}),
+        stade: c.venue?.fullName ?? null, contexteD: contexte(a, table), contexteE: contexte(b, table),
+        ...(fini ? {buteurs: (c.details ?? []).filter((d) => d.scoringPlay).map((d) => `${d.athletesInvolved?.[0]?.displayName ?? '?'} ${d.clock?.displayValue ?? ''}${d.penaltyKick ? ' (pen.)' : ''}${d.ownGoal ? ' (csc)' : ''} pour ${d.team?.id === a.team.id ? a.team.displayName : b.team.displayName}`)} : {}),
+        importance: poids + nb * 4 + [a, b].filter((t) => MYTHIQUES.includes(t.team.displayName)).length * 3});
     }
   }
 }
