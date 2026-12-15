@@ -1,0 +1,97 @@
+name: Vidéo à la demande (un club, un match)
+
+# Le bouton : Actions > « Vidéo à la demande » > Run workflow, puis écrire le sujet (ex. « le Barça de ce soir »).
+# Marche aussi depuis l'application GitHub sur téléphone.
+on:
+  workflow_dispatch:
+    inputs:
+      sujet:
+        description: 'Le sujet (ex. « le Barça de ce soir », « le Real », « PSG »)'
+        required: true
+      publier:
+        description: 'Publier tout de suite (décoche pour regarder la vidéo avant de publier)'
+        type: boolean
+        default: true
+
+run-name: Vidéo à la demande · ${{ inputs.sujet }}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: flash
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SUJET: ${{ inputs.sujet }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Nom de la vidéo
+        run: echo "DATE=$(date -u +%F)-flash-$(date -u +%H%M)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts==7.3.1
+      - name: Tout sur le club (ESPN) : match, buts, stats, classement, prochain match
+        run: node scripts/sujet.mjs "$SUJET" "$DATE"
+      - name: Titres du jour (flux RSS)
+        run: node scripts/selection.mjs "$DATE"
+      - name: Script (Gemini)
+        run: node scripts/redaction.mjs "$DATE"
+      - name: Voix + animation
+        run: node scripts/rendu.mjs "data/$DATE.json"
+      - name: Script gardé dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/$DATE.json" "data/sujet-$DATE.json"
+          git commit -q -m "Vidéo à la demande $DATE" || true
+          git pull -q --rebase && git push -q || true
+      - name: Rangement dans la branche videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          depot="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          racine=$(pwd)
+          for essai in 1 2 3 4 5; do
+            cd "$racine"; dossier=$(mktemp -d)
+            git fetch -q origin videos --depth=1 2>/dev/null && git --work-tree="$dossier" checkout origin/videos -- . 2>/dev/null || true
+            git reset -q
+            avant=$(git rev-parse -q --verify origin/videos || echo "")
+            for ext in mp4 jpg json; do [ -f "out/$DATE.$ext" ] && cp "out/$DATE.$ext" "$dossier/"; done
+            cd "$dossier"
+            rm -rf .git && git init -q -b videos
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "Vidéos (dernière : $DATE)"
+            git push -q --force-with-lease="videos:${avant}" "$depot" videos && exit 0
+            echo "La branche videos a bougé : nouvel essai ($essai)"; sleep $((essai * 7))
+          done
+          exit 1
+      - name: Vidéo téléchargeable
+        uses: actions/upload-artifact@v7
+        with:
+          name: video-${{ env.DATE }}
+          path: out/
+          retention-days: 7
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ inputs.publier }}" = "true" ]; then
+            gh workflow run publier.yml -f date="$DATE" -f valide=true
+            echo "Publication lancée : $DATE"
+          else
+            echo "La vidéo $DATE attend ta validation : regarde-la (artefact ci-dessus), puis lance « Publication » avec la date $DATE."
+          fi

@@ -17,14 +17,16 @@ const matchsFichier = path.join(racine, 'data', `matchs-${id}.json`);
 const ctxTexte = (nom, c) => c && Object.keys(c).length ? `${nom} : ${[c.rang ? `${c.rang}e avec ${c.points} points en ${c.joues} matchs` : null, c.ecart, c.forme ? `5 derniers matchs ${c.forme}` : null, c.bilan ? `bilan ${c.bilan} (V-N-D)` : null].filter(Boolean).join(', ')}` : null;
 const detailsMatch = (m) => { const d = [m.stade ? `stade ${m.stade}` : null, ctxTexte(m.domicile, m.contexteD), ctxTexte(m.exterieur, m.contexteE), m.buteurs?.length ? `buteurs : ${m.buteurs.join(', ')}` : null].filter(Boolean); return d.length ? String.fromCharCode(10) + '    ' + d.join(' ; ') : ''; };
 let matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
+// Vidéo à la demande (« le Barça de ce soir ») : tout le Short porte sur ce sujet, avec le dossier ESPN complet
+const SUJET = process.env.SUJET ? JSON.parse(fs.readFileSync(path.join(racine, 'data', `sujet-${id}.json`), 'utf8')) : null;
 const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${id}.json`), 'utf8'));
 // Mémoire : ce qui a déjà été dit dans les vidéos des 3 derniers jours (éditions plus anciennes que celle-ci).
 // Une info passée ne revient que s'il y a du nouveau.
-const ordreEd = (x) => x.slice(0, 10) + ({matin: 0, midi: 1, soir: 2}[x.slice(11)] ?? 0);
+const ordreEd = (x) => x.slice(0, 10) + ({matin: 0, midi: 1, soir: 2}[x.slice(11)] ?? (/^flash-(\d\d)/.test(x.slice(11)) ? (+x.slice(17, 19) < 9 ? 0.5 : +x.slice(17, 19) < 17 ? 1.5 : 2.5) : 0));
 const dejaDit = [];
 const dejaMatchs = new Set();
 for (const f of fs.readdirSync(path.join(racine, 'data'))) {
-  if (!/^\d{4}-\d{2}-\d{2}(-midi|-soir)?\.json$/.test(f)) continue;
+  if (SUJET || !/^\d{4}-\d{2}-\d{2}(-midi|-soir|-flash-\d{4})?\.json$/.test(f)) continue;
   const autre = f.replace('.json', '');
   if (ordreEd(autre) >= ordreEd(id)) continue;
   if (new Date(`${date}T12:00:00Z`) - new Date(`${autre.slice(0, 10)}T12:00:00Z`) > 3 * 86400000) continue;
@@ -34,7 +36,7 @@ for (const f of fs.readdirSync(path.join(racine, 'data'))) {
     if (sc.type === 'affiche') dejaMatchs.add(`${sc.domicile}|${sc.exterieur}|${sc.quand === 'Terminé' ? 'resultat' : 'affiche'}`);
   }
 }
-matchs = matchs.filter((m) => !dejaMatchs.has(`${m.domicile}|${m.exterieur}|${m.genre}`));
+matchs = SUJET ? SUJET.matchs : matchs.filter((m) => !dejaMatchs.has(`${m.domicile}|${m.exterieur}|${m.genre}`));
 const mots = (t) => new Set(t.toLowerCase().normalize('NFD').replace(new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g'), '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3));
 const motsVieux = dejaDit.map(mots);
 const repete = (voix) => {
@@ -44,7 +46,7 @@ const repete = (voix) => {
 };
 const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
-const angle = jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU WEEK-END (le gros match du week-end, avec jour et heure)."
+const angle = SUJET ? "" : jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU WEEK-END (le gros match du week-end, avec jour et heure)."
   : jourSemaine === 6 || jourSemaine === 0 ? "C'est le week-end : parle des matchs du jour ou du lendemain et des résultats de la veille."
   : "Ouvre sur LE grand résultat ou l'info principale de la veille.";
 
@@ -140,7 +142,18 @@ const FORMATS = {
 7. fin : titre « À demain ! » ; voix : appel à s'abonner.`],
   ],
 };
-const liste = FORMATS[edition] ?? FORMATS.matin;
+const fini = SUJET?.etat === 'fini';
+FORMATS.flash = [['flash', `Durée visée : 50 à 60 secondes, 8 scènes. VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
+1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes: ["Coup","d'envoi"], voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
+2. affiche = LE MATCH PRINCIPAL du DOSSIER : recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; ${fini ? 'quand = « Terminé », scoreD et scoreE ; la voix donne le score, la compétition et le stade' : 'quand = quandTexte tel quel ; la voix donne le jour, l’heure GMT, la compétition et le stade'} ; etiquette « Le match » ; source « ESPN ».
+3. ${fini ? 'info : LES BUTS, dans l’ordre, avec la minute, le buteur et le passeur s’il est donné ; un carton rouge s’il y en a. etiquette « Le film du match »' : 'info : la forme des deux équipes (victoires sur les cinq derniers matchs) et le dernier résultat du club. etiquette « La forme »'} ; source « ESPN ».
+4. trio : etiquette « ${fini ? 'Les stats' : 'Avant le match'} », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés du DOSSIER (${fini ? 'possession, tirs cadrés, corners, arrêts…' : 'points, rang, victoires récentes…'}) ; voix : explique ce que ces chiffres disent du match ; source « ESPN ».
+5. info : ce que ça change au CLASSEMENT (place, points, écart avec le leader ou le poursuivant), seulement avec les chiffres du DOSSIER ; si pas de classement (coupe), la suite dans la compétition ou un joueur clé du DOSSIER. etiquette « Ce que ça change » ; source « ESPN ».
+6. affiche = LE PROCHAIN MATCH DU CLUB (s’il est dans le DOSSIER) : quand = quandTexte tel quel ; etiquette « Prochain rendez-vous » ; la voix dit le jour, l’heure GMT et la compétition ; source « ESPN ». Sinon un chiffre tiré du DOSSIER.
+7. question : etiquette « Ton avis », question courte et neutre sur le club (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun pari.
+8. fin : titre « À très vite ! » ; voix : appel à s’abonner.
+Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.`]];
+const liste = SUJET ? FORMATS.flash : FORMATS[edition] ?? FORMATS.matin;
 const [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
 const OUVERTURES = ["commence par une question qui accroche", "commence par le chiffre le plus fou de la vidéo", "commence par « Alors, … » comme si tu parlais à un ami", "commence par le résultat qui a fait le plus de bruit", "commence par une petite phrase d'ambiance sur la journée foot", "commence directement par le nom du grand club du jour"];
@@ -148,7 +161,7 @@ const CONCLUSIONS = ["termine par une question ouverte aux commentaires", "termi
 const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
 const CONCLUSION = CONCLUSIONS[(numJour * 3 + numEd) % CONCLUSIONS.length];
 console.log(`Format du jour : ${format} · thème : ${THEME}`);
-const SUFFIXE = {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine === 0 ? 'Ton foot du week-end' : 'Ton foot du matin', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Ton foot du matin';
+const SUFFIXE = SUJET ? "Coup d'Envoi" : {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine === 0 ? 'Ton foot du week-end' : 'Ton foot du matin', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Ton foot du matin';
 
 // Pronostic ludique seulement de temps en temps : l'édition de midi du vendredi, samedi et dimanche
 const FIN_PRONO = edition === 'midi' && [5, 6, 0].includes(jourSemaine);
@@ -186,7 +199,7 @@ ${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quand
 DÉJÀ TRAITÉ dans les vidéos précédentes (NE REPRENDS PAS ces sujets. Seule exception : un fait NOUVEAU présent dans les TEXTES — nouveau score, décision, officialisation, évolution de la situation. Dans ce cas la voix commence par « Du nouveau : » et ne dit QUE ce qui est nouveau) :
 ${dejaDit.length ? dejaDit.map((v) => `- ${v}`).join(String.fromCharCode(10)) : '(rien : première vidéo)'}
 
-TEXTES (source | titre | résumé) :
+${SUJET ? `DOSSIER ESPN (sujet demandé : « ${SUJET.sujet} ») :${String.fromCharCode(10)}${SUJET.dossier}${String.fromCharCode(10)}${String.fromCharCode(10)}` : ''}TEXTES (source | titre | résumé) :
 ${candidats.slice(0, 60).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
 
 const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];

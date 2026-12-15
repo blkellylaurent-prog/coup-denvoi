@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Vérifications
         run: |
-          [[ "$DATE" =~ ^(debat-)?[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir)?$ ]] || { echo "Date invalide"; exit 1; }
+          [[ "$DATE" =~ ^(debat-)?[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-flash-[0-9]{4})?$ ]] || { echo "Date invalide"; exit 1; }
           test -f "data/$DATE.json" || { echo "Script introuvable"; exit 1; }
           [ "${{ inputs.valide }}" = "true" ] || { echo "Coche « Je confirme avoir regardé la vidéo » pour publier."; exit 1; }
       - name: Validation enregistrée
