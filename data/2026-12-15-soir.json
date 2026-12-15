@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-15",
+  "edition": "soir",
+  "format": "classique",
+  "theme": "stade",
+  "statut": "a_valider",
+  "titreYoutube": "Spectacle en Liga et carton de Rennes ! | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Quelle soirée palpitante sur les terrains européens ! On fait le bilan complet des derniers résultats.",
+      "surtitre": "Les résultats",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Liga, l'Espanyol et le Celta Vigo font match nul un partout. Ce résultat laisse le Celta seizième avec quatorze points.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Liga",
+      "domicile": "Espanyol",
+      "exterieur": "Celta Vigo",
+      "codeD": "ESP",
+      "codeE": "CEL",
+      "couleurD": "#3366CC",
+      "couleurE": "#6cace4",
+      "quand": "Terminé",
+      "scoreD": 1,
+      "scoreE": 1
+    },
+    {
+      "type": "affiche",
+      "voix": "En Ligue Un, Rennes s'impose quatre buts à deux contre Monaco. Succès précieux qui permet aux Rennais d'atteindre la sixième place.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Ligue 1",
+      "domicile": "Stade Rennais",
+      "exterieur": "AS Monaco",
+      "codeD": "REN",
+      "codeE": "MON",
+      "couleurD": "#ef2f24",
+      "couleurE": "#E91514",
+      "quand": "Terminé",
+      "scoreD": 4,
+      "scoreE": 2
+    },
+    {
+      "type": "chiffre",
+      "voix": "Cent soixante-sept millions d'euros ! C'est le pactole perçu chacun par le Real Madrid et le Barça sur les droits télé de LaLiga.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "detail": "Revenus TV pour le Real Madrid et le Barça",
+      "valeur": 167,
+      "texte": "millions d'euros"
+    },
+    {
+      "type": "info",
+      "voix": "Coup de tonnerre en France ! La FFF met à pied Benoît Bastien et Philippe Jeanne après des propos controversés sur l'arbitrage.",
+      "source": "France Info Sport",
+      "etiquette": "À la une",
+      "titre": [
+        "Séisme dans",
+        "l'arbitrage"
+      ],
+      "detail": "Benoît Bastien et Philippe Jeanne suspendus par la FFF"
+    },
+    {
+      "type": "info",
+      "voix": "Focus sur les CAF Awards ! Le vainqueur du Ballon d'Or africain est désigné par les sélectionneurs, capitaines et un jury de journalistes.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "titre": [
+        "Ballon d'Or",
+        "Africain"
+      ],
+      "detail": "Sélectionneurs, capitaines et journalistes au vote",
+      "afrique": true
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi à Coup d'Envoi pour suivre toute l'actu du football. Et à ton avis, quelle est la surprise du jour ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato",
+    "France Info Sport",
+    "Afrik-Foot"
+  ]
+}
