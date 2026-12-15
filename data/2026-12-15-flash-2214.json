@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-15",
+  "edition": "flash-2214",
+  "format": "flash",
+  "theme": "aube",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça en démonstration en Coupe du Roi ! | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Barça a fait le travail ce soir, mais quel a été le score final ?",
+      "surtitre": "Spécial Barça",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le FC Barcelone s'est imposé trois buts à zéro face au Real Saragosse en Coupe du Roi au stade Ibercaja.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "competition": "Coupe du Roi",
+      "domicile": "Real Zaragoza",
+      "exterieur": "Barcelona",
+      "codeD": "ZAR",
+      "codeE": "BAR",
+      "couleurD": "#000099",
+      "couleurE": "#990000",
+      "quand": "Terminé",
+      "scoreD": 0,
+      "scoreE": 3
+    },
+    {
+      "type": "info",
+      "voix": "Gabriel Jesus a ouvert le score dès la septième minute, suivi par Karim Adeyemi, avant que Jesus ne signe un doublé. João Cancelo a été exclu en seconde période.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "titre": [
+        "Jesus",
+        "doublé",
+        "de la tête"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "trio",
+      "voix": "Avec soixante-six pour cent de possession, le Barça a totalement maîtrisé les débats face à une équipe de Saragosse étouffée.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "elements": [
+        {
+          "valeur": 66,
+          "texte": "possession"
+        },
+        {
+          "valeur": 6,
+          "texte": "tirs cadrés"
+        },
+        {
+          "valeur": 622,
+          "texte": "passes réussies"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Grâce à cette victoire, le Barça se qualifie pour les huitièmes de finale de la Coupe du Roi. C'est une étape de plus vers le titre pour les hommes de Hansi Flick.",
+      "source": "Foot Mercato",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Direction",
+        "les huitièmes"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "affiche",
+      "voix": "Le prochain rendez-vous aura lieu ce samedi à vingt heures GMT en Liga contre la Real Sociedad au Camp Nou.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "competition": "Liga",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT"
+    },
+    {
+      "type": "question",
+      "voix": "Donnez votre avis sur la performance du Barça ce soir.",
+      "etiquette": "Ton avis",
+      "question": "Le Barça peut-il gagner la Coupe du Roi ?",
+      "options": [
+        "Oui, largement",
+        "C'est possible",
+        "Trop tôt pour dire"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Le Barça est en feu, c'est le moins qu'on puisse dire. Abonnez-vous pour ne rien manquer. Quel joueur vous a le plus impressionné ce soir ?",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
