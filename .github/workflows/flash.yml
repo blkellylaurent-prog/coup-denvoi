@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install edge-tts==7.3.1
-      - name: Tout sur le club (ESPN) : match, buts, stats, classement, prochain match
+      - name: 'Tout sur le club (ESPN) : match, buts, stats, classement, prochain match'
         run: node scripts/sujet.mjs "$SUJET" "$DATE"
       - name: Titres du jour (flux RSS)
         run: node scripts/selection.mjs "$DATE"
