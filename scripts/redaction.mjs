@@ -152,7 +152,10 @@ FORMATS.flash = [['flash', `Durée visée : 50 à 60 secondes, 8 scènes. VIDÉO
 6. affiche = LE PROCHAIN MATCH DU CLUB (s’il est dans le DOSSIER) : quand = quandTexte tel quel ; etiquette « Prochain rendez-vous » ; la voix dit le jour, l’heure GMT et la compétition ; source « ESPN ». Sinon un chiffre tiré du DOSSIER.
 7. question : etiquette « Ton avis », question courte et neutre sur le club (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun pari.
 8. fin : titre « À très vite ! » ; voix : appel à s’abonner.
-Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.`]];
+Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.
+INTERDIT d'inventer : pas de tour de coupe, de qualification, de série, de record ou de blessure si ce n'est pas ÉCRIT dans le DOSSIER ou les TEXTES. Relis chaque minute et chaque score : « doubler la mise » veut dire passer à deux buts d'écart.
+Cherche le DÉTAIL qui raconte le match (un joueur décisif sur plusieurs buts, un passeur, un carton rouge, un gardien très sollicité) et mets-le en avant.
+Chaque scène info a un « titre » de 2 ou 3 lignes courtes (max 14 caractères par ligne) qui résume le fait, ex. ["Jesus","doublé","de la tête"], et « surligne ».`]];
 const liste = SUJET ? FORMATS.flash : FORMATS[edition] ?? FORMATS.matin;
 const [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];

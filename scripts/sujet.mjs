@@ -56,7 +56,7 @@ const prochain = avenir.find((x) => x.e.date > principal.e.date);
 const s = await lire(`https://site.api.espn.com/apis/site/v2/sports/soccer/${principal.code}/summary?event=${principal.e.id}`);
 const c = principal.e.competitions[0]; const [a, b] = c.competitors;
 const STATS = {possessionPct: 'possession (%)', totalShots: 'tirs', shotsOnTarget: 'tirs cadrés', wonCorners: 'corners', saves: 'arrêts du gardien', foulsCommitted: 'fautes', yellowCards: 'cartons jaunes', redCards: 'cartons rouges', offsides: 'hors-jeu', accuratePasses: 'passes réussies'};
-const stats = (s?.boxscore?.teams ?? []).map((t) => `${t.team.displayName} : ${(t.statistics ?? []).filter((x) => STATS[x.name]).map((x) => `${STATS[x.name]} ${x.displayValue}`).join(', ')}`);
+const stats = (s?.boxscore?.teams ?? []).map((t) => `${t.team.displayName} : ${(t.statistics ?? []).filter((x) => STATS[x.name]).map((x) => `${STATS[x.name]} ${x.name === 'possessionPct' ? Math.round(Number(x.displayValue)) : x.displayValue}`).join(', ')}`);
 const TYPES = /goal|penalty - scored|red card|own goal/i;
 const faits = (s?.keyEvents ?? []).filter((k) => TYPES.test(k.type?.text ?? '')).map((k) => `${k.clock?.displayValue ?? ''} ${k.text ?? ''}`.trim());
 const compos = (s?.rosters ?? []).map((r) => `${r.team.displayName} (${r.formation ?? '?'}) : ${(r.roster ?? []).filter((x) => x.starter).map((x) => x.athlete.displayName).join(', ')}`).filter((x) => !x.endsWith(': '));
@@ -85,7 +85,7 @@ const dossier = [
   faits.length ? `BUTS ET FAITS DU MATCH :${L}${faits.map((f) => `- ${f}`).join(L)}` : null,
   stats.length ? `STATISTIQUES :${L}${stats.map((f) => `- ${f}`).join(L)}` : null,
   compos.length ? `COMPOSITIONS DE DÉPART :${L}${compos.map((f) => `- ${f}`).join(L)}` : null,
-  [a, b].some(forme) ? `FORME (5 derniers matchs, V/N/D, du plus ancien au plus récent) : ${[a, b].map((t) => forme(t) ? `${t.team.displayName} ${forme(t)}` : null).filter(Boolean).join(' ; ')}` : null,
+  [a, b].some(forme) ? `FORME (5 derniers matchs, V/N/D) : ${[a, b].map((t) => forme(t) ? `${t.team.displayName} ${forme(t)}` : null).filter(Boolean).join(' ; ')}` : null,
   derniers.length ? `DERNIERS RÉSULTATS :${L}${derniers.map((f) => `- ${f}`).join(L)}` : null,
   lignesClassement.length ? `CLASSEMENT ${m.competition} :${L}${lignesClassement.map((f) => `- ${f}`).join(L)}` : null,
   prochain ? `PROCHAIN MATCH DU CLUB : ${prochain.nom}, ${texteQuand(prochain.e.date)}, ${prochain.e.competitions[0].competitors[0].team.displayName} contre ${prochain.e.competitions[0].competitors[1].team.displayName}` : null,
