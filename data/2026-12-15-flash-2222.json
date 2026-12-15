@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-15",
+  "edition": "flash-2222",
+  "format": "flash",
+  "theme": "aube",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça en démonstration en Coupe du Roi | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Barça a-t-il tremblé face à Saragosse ? Pas du tout, les Blaugrana ont déroulé pour s'imposer trois buts à zéro.",
+      "surtitre": "Spécial Barça",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Barça s'est imposé trois zéro face au Real Zaragoza au Ibercaja Estadio lors de cette rencontre de Coupe du Roi.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "competition": "Coupe du Roi",
+      "domicile": "Real Zaragoza",
+      "exterieur": "Barcelona",
+      "codeD": "ZAR",
+      "codeE": "BAR",
+      "couleurD": "#000099",
+      "couleurE": "#990000",
+      "quand": "Terminé",
+      "scoreD": 0,
+      "scoreE": 3
+    },
+    {
+      "type": "info",
+      "voix": "Gabriel Jesus a ouvert le score dès la septième minute, suivi par Karim Adeyemi à la douzième. Jesus a doublé la mise avant la pause.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "titre": [
+        "Trois buts",
+        "de la tête"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "trio",
+      "voix": "Avec soixante-six pour cent de possession, le Barça a totalement dominé le jeu et étouffé les velléités offensives de Saragosse.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "elements": [
+        {
+          "valeur": 66,
+          "texte": "possession"
+        },
+        {
+          "valeur": 6,
+          "texte": "tirs cadrés"
+        },
+        {
+          "valeur": 622,
+          "texte": "passes réussies"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Grâce à ce succès, le Barça valide son ticket pour les huitièmes de finale de la Coupe du Roi, où il évitera les clubs de première division.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Direction",
+        "les huitièmes"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "affiche",
+      "voix": "Le prochain rendez-vous aura lieu ce samedi à vingt heures GMT, avec la réception de la Real Sociedad en Liga.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT",
+      "competition": "Coupe du Roi"
+    },
+    {
+      "type": "info",
+      "voix": "João Cancelo a été l'homme du match avec trois passes décisives, tandis que Gabriel Jesus confirme son efficacité redoutable devant le but.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'homme du match",
+      "titre": [
+        "Cancelo",
+        "le chef",
+        "d'orchestre"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "fin",
+      "voix": "C'est tout pour aujourd'hui, n'oublie pas de t'abonner pour ne rien manquer. Quel joueur du Barça t'a le plus impressionné ce soir ?",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Barça)"
+  ]
+}
