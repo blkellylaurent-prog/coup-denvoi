@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-15",
+  "edition": "matin",
+  "format": "classique",
+  "theme": "aube",
+  "statut": "a_valider",
+  "titreYoutube": "Hull City fait tomber Tottenham ! | Ton foot du matin",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Salut a tous, vous voulez connaitre les derniers resultats qui ont secoue la Premier League ?",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ],
+      "surtitre": "Ton foot du jour"
+    },
+    {
+      "type": "affiche",
+      "voix": "Grosse surprise en Angleterre, Hull City a battu Tottenham deux buts a zero. Une victoire qui permet aux Tigers de grimper a la sixieme place du classement.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Hull City",
+      "exterieur": "Tottenham Hotspur",
+      "codeD": "HUL",
+      "codeE": "TOT",
+      "couleurD": "#f28800",
+      "couleurE": "#ffffff",
+      "scoreD": 2,
+      "scoreE": 0,
+      "competition": "Premier League",
+      "quand": "Terminé"
+    },
+    {
+      "type": "affiche",
+      "voix": "Vendredi, place a la Bundesliga avec le Bayern Munich qui recoit le Werder Bremen a dix-neuf heures trente heure GMT.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Bayern Munich",
+      "exterieur": "Werder Bremen",
+      "codeD": "MUN",
+      "codeE": "SVW",
+      "couleurD": "#dc052d",
+      "couleurE": "#03915c",
+      "quand": "Vendredi · 19h30 GMT",
+      "contexte": "Bundesliga",
+      "competition": "Bundesliga"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Cinq, c'est le nombre de matchs sans defaite pour Hull City en Premier League, une serie impressionnante pour le promu.",
+      "source": "BBC Sport Football",
+      "etiquette": "Le chiffre",
+      "valeur": 5,
+      "texte": "matchs sans défaite pour Hull"
+    },
+    {
+      "type": "info",
+      "voix": "Le Senegal brille sur la scene mondiale, les Lionceaux de la Teranga ont decroche une medaille de bronze historique lors du Mondial U17.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "Sénégal U17",
+      "titre": [
+        "Sénégal",
+        "en bronze",
+        "au Mondial"
+      ],
+      "surligne": 2,
+      "afrique": true,
+      "lignes": [
+        "Une première",
+        "historique"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Kylian Mbappé continue de collectionner les distinctions, l'attaquant du Real Madrid a recu un prix special lors des AS Sports Awards.",
+      "source": "RMC Sport",
+      "etiquette": "À la une",
+      "titre": [
+        "Mbappé",
+        "récompensé",
+        "à Madrid"
+      ],
+      "surligne": 1,
+      "afrique": false,
+      "lignes": [
+        "Prix spécial",
+        "reçu lundi"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Insolite en Italie, Adriano Galliani a ete elu president de la Federation a quatre-vingt-deux ans, un choix fort pour le foot italien.",
+      "source": "RMC Sport",
+      "etiquette": "L'insolite",
+      "titre": [
+        "Galliani",
+        "président",
+        "à 82 ans"
+      ],
+      "afrique": false,
+      "lignes": [
+        "Nouveau patron",
+        "du foot italien"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "C'est tout pour aujourd'hui, abonnez-vous pour ne rien manquer. Quel club vous a le plus surpris cette saison ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "BBC Sport Football",
+    "Afrik-Foot",
+    "RMC Sport"
+  ]
+}
