@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "edition": "midi",
+  "format": "enjeu",
+  "theme": "braise",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça en mission Coupe du Roi ! | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, prêt pour une soirée de foot intense ? On fait le tour des affiches qui vont rythmer ta soirée.",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "trio",
+      "voix": "Trois chiffres à retenir : vingt-deux joueurs convoqués par Flick, trois jeunes du centre de formation appelés en renfort, et une envie claire de briller pour les remplaçants.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Avant le coup d'envoi",
+      "elements": [
+        {
+          "valeur": 22,
+          "texte": "joueurs convoqués"
+        },
+        {
+          "valeur": 3,
+          "texte": "jeunes du filial"
+        },
+        {
+          "valeur": 1,
+          "texte": "match de coupe"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "L'enjeu est simple : ce match est une vitrine pour les joueurs qui jouent moins en championnat. C'est l'occasion parfaite pour eux de prouver leur valeur à Hansi Flick.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'enjeu",
+      "detail": "Le match sert de tremplin pour les joueurs en manque de temps de jeu dans l'effectif catalan.",
+      "titre": [
+        "L'enjeu est",
+        "simple"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "À suivre aussi en Italie, un duel tactique entre Lecce et l'Inter Milan ce vendredi soir.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Lecce",
+      "exterieur": "Internazionale",
+      "codeD": "LEC",
+      "codeE": "INT",
+      "couleurD": "#FCED0B",
+      "couleurE": "#00239c",
+      "quand": "Vendredi, 19h45 GMT",
+      "competition": "Serie A"
+    },
+    {
+      "type": "question",
+      "voix": "Le Barça va-t-il s'imposer facilement ce soir selon toi ?",
+      "etiquette": "Ton avis",
+      "question": "Le Barça va-t-il gagner facilement ?",
+      "options": [
+        "Oui, largement",
+        "Non, match serré"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien manquer du foot. Quel match attends-tu le plus ce week-end ?",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Mundo Deportivo (Barça)",
+    "ESPN"
+  ]
+}
