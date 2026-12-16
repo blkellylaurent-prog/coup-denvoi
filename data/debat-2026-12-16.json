@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-16",
+  "titre": "Arsenal sera-t-il champion en Premier League ? | Le débat",
+  "question": "Arsenal gardera-t-il sa première place ?",
+  "statut": "a_valider",
+  "type": "classement",
+  "sujet": {
+    "haut": "Premier League · dimanche",
+    "dom": "Arsenal",
+    "ext": "AFC Bournemouth",
+    "codeD": "ARS",
+    "codeE": "BOU",
+    "couleurD": "#e20520",
+    "couleurE": "#f42727",
+    "bas": "4 - 1"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Arsenal a écrasé Bournemouth 4-1 ! Avec 34 points, les Gunners sont inarrêtables pour le titre cette saison !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Calme-toi Kodjo. Ils ont 34 points en 15 matchs, mais Manchester City arrive juste derrière avec 28 points.",
+      "emotion": "sceptique",
+      "reaction": "rire"
+    },
+    {
+      "qui": "A",
+      "texte": "Manchester quoi ? Arsenal vient de gagner facilement grâce à un doublé de Martin Ødegaard ! Personne ne va les rattraper.",
+      "emotion": "rire",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "B",
+      "texte": "N'oublie pas qu'ils n'ont que 10 victoires pour 1 défaite et 4 nuls. Rien n'est joué avec ce calendrier.",
+      "emotion": "pensif",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Tu cherches toujours la petite bête ! Regarde la dynamique, ils survolent le championnat anglais ! C'est leur année.",
+      "emotion": "surprise",
+      "reaction": "neutre"
+    },
+    {
+      "qui": "B",
+      "texte": "La route est encore longue mes amis. Et vous, vous en pensez quoi dans les commentaires ?",
+      "emotion": "neutre",
+      "reaction": "joie"
+    }
+  ]
+}
