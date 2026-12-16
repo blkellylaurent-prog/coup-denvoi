@@ -20,6 +20,10 @@ on:
         description: 'Réécrire le script même s''il existe (sauf s''il est validé)'
         type: boolean
         default: false
+      essai:
+        description: 'Essai : vidéo téléchargeable seulement (rien de publié ni rangé)'
+        type: boolean
+        default: false
 
 run-name: Vidéo Coup d'Envoi ${{ inputs.date || 'du jour' }} ${{ inputs.edition }}
 
@@ -53,7 +57,7 @@ jobs:
         id: deja
         run: |
           git fetch origin videos --depth=1 2>/dev/null || true
-          if [ "${{ inputs.refaire }}" != "true" ] && git cat-file -e "origin/videos:$DATE.mp4" 2>/dev/null; then echo "fait=oui" >> "$GITHUB_OUTPUT"; echo "Vidéo déjà prête pour $DATE."; else echo "fait=non" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ inputs.refaire }}" != "true" ] && [ "${{ inputs.essai }}" != "true" ] && git cat-file -e "origin/videos:$DATE.mp4" 2>/dev/null; then echo "fait=oui" >> "$GITHUB_OUTPUT"; echo "Vidéo déjà prête pour $DATE."; else echo "fait=non" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v7
         if: steps.deja.outputs.fait == 'non'
         with:
@@ -88,7 +92,7 @@ jobs:
         if: steps.deja.outputs.fait == 'non'
         run: node scripts/rendu.mjs "data/$DATE.json"
       - name: Script gardé dans le dépôt
-        if: steps.deja.outputs.fait == 'non'
+        if: steps.deja.outputs.fait == 'non' && !inputs.essai
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -96,7 +100,7 @@ jobs:
           git commit -q -m "Script du $DATE" || true
           git pull -q --rebase && git push -q || true
       - name: Rangement dans la branche videos (15 derniers jours)
-        if: steps.deja.outputs.fait == 'non'
+        if: steps.deja.outputs.fait == 'non' && !inputs.essai
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -127,7 +131,7 @@ jobs:
           path: out/
           retention-days: 7
       - name: Publication automatique (si activée)
-        if: steps.deja.outputs.fait == 'non'
+        if: steps.deja.outputs.fait == 'non' && !inputs.essai
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -139,7 +143,7 @@ jobs:
             echo "Publication automatique désactivée : la vidéo $DATE attend ta validation."
           fi
       - name: Le débat (lundi, mercredi et vendredi, après l'édition de midi)
-        if: steps.deja.outputs.fait == 'non' && endsWith(env.DATE, '-midi')
+        if: steps.deja.outputs.fait == 'non' && !inputs.essai && endsWith(env.DATE, '-midi')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -147,7 +151,7 @@ jobs:
           J=$(date -u +%u)   # 1 = lundi … 7 = dimanche
           if [ "$J" = 1 ] || [ "$J" = 3 ] || [ "$J" = 5 ]; then gh workflow run debat.yml; else echo "Pas de débat aujourd'hui."; fi
       - name: Réponses aux commentaires à valider (après l'édition du soir)
-        if: steps.deja.outputs.fait == 'non' && endsWith(env.DATE, '-soir')
+        if: steps.deja.outputs.fait == 'non' && !inputs.essai && endsWith(env.DATE, '-soir')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
