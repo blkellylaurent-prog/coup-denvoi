@@ -147,7 +147,7 @@ const REF = date === new Date().toISOString().slice(0, 10) ? Date.now() : Date.p
 const recents = matchs.filter((m) => m.genre === 'resultat' && REF - new Date(m.quand).getTime() < 30 * 3600e3 && (m.gros || m.surprise));
 const SOIR_RICHE = !SUJET && edition === 'soir' && recents.length >= 2;
 const TITRE_INTRO = `lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique)`;
-if (SOIR_RICHE) FORMATS.soir = [['soiree', `Durée visée : 75 à 90 secondes (JAMAIS plus de 90), 10 scènes. ÉDITION DU SOIR LONGUE « La soirée foot » : plusieurs grands clubs ont joué${recents.some((m) => m.surprise) ? ' et il y a eu au moins une SURPRISE' : ''}. On CREUSE les gros matchs de la journée. Structure (dans cet ordre) :
+if (SOIR_RICHE) FORMATS.soir = [['soiree', `Durée visée : 75 à 88 secondes, 10 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). ÉDITION DU SOIR LONGUE « La soirée foot » : plusieurs grands clubs ont joué${recents.some((m) => m.surprise) ? ' et il y a eu au moins une SURPRISE' : ''}. On CREUSE les gros matchs de la journée. Structure (dans cet ordre) :
 1. intro : surtitre « La soirée foot », ${TITRE_INTRO}. Si une SURPRISE figure dans les MATCHS, le titre et la voix partent d'elle.
 2. affiche n°1 = LE RÉSULTAT LE PLUS FORT des dernières heures (une SURPRISE en priorité, sinon le plus grand club) : recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « La surprise » s'il y en a une, sinon « Le résultat » ; source « ESPN ». La voix dit le score, la compétition (et le tour de coupe s'il est fourni), et pourquoi c'est fort.
 3. info : LE FILM DE CE MATCH : les buteurs avec leur minute (champ « buteurs »), les tirs au but s'il y en a eu. etiquette « Le film du match » ; source « ESPN ».
@@ -171,7 +171,7 @@ const articlesClub = () => {
   const tries = candidats.map((c) => ({c, n: score(c)})).sort((a, b) => b.n - a.n);
   return [...tries.filter((x) => x.n > 0).slice(0, 30), ...tries.filter((x) => x.n === 0).slice(0, 15)].map((x) => x.c);
 };
-FORMATS.flash = [['flash', `Durée visée : 75 à 90 secondes (JAMAIS plus de 90), 11 scènes. VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
+FORMATS.flash = [['flash', `Durée visée : 75 à 88 secondes, 11 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
 1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
 2. affiche = LE MATCH PRINCIPAL du DOSSIER : recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; ${fini ? 'quand = « Terminé », scoreD et scoreE ; la voix donne le score, la compétition et le stade' : 'quand = quandTexte tel quel ; la voix donne le jour, l’heure GMT, la compétition et le stade'} ; etiquette « Le match » ; source « ESPN ».
 3. ${fini ? 'info : LES BUTS, dans l’ordre, avec la minute, le buteur et le passeur s’il est donné ; un carton rouge s’il y en a. etiquette « Le film du match »' : 'info : la forme des deux équipes (victoires sur les cinq derniers matchs) et le dernier résultat du club. etiquette « La forme »'} ; source « ESPN ».
@@ -343,9 +343,9 @@ const verifier = (s, minScenes, strict = true) => {
   if (strict && (s.scenes ?? []).filter((x) => AVIS.test(x.voix ?? '')).length < 2) pb.push('pas assez d\'analyse personnelle (« Pour moi… », « À mon avis… ») : il en faut dans deux scènes');
   // « doubler la mise » est souvent mal employé (un 3-0 n'est pas doubler la mise) : on fait dire le score à la place
   if ((s.scenes ?? []).some((x) => /(doubl|tripl)\w* la mise/i.test(x.voix ?? ''))) pb.push('« doubler la mise » interdit : dis le score (« trois à zéro »)');
-  // Garde-fou durée : environ 14 caractères de voix par seconde, plus les transitions ; au-delà de 88 s Facebook refuserait
+  // Garde-fou durée : mesuré sur les vidéos publiées, environ 18 caractères de voix par seconde, transitions comprises ; au-delà de 88 s Facebook refuserait
   const car = (s.scenes ?? []).reduce((n, x) => n + String(x.voix ?? '').length, 0);
-  const sec = car / 14 + (s.scenes?.length ?? 0) * 0.9;
+  const sec = car / 17.5 + 1;
   if (sec > 88) pb.push(`trop long (environ ${Math.round(sec)} s, maximum 88) : raccourcis les voix`);
   return pb;
 };
