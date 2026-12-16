@@ -341,6 +341,8 @@ const verifier = (s, minScenes, strict = true) => {
   // Analyse personnelle : au moins deux scènes où le commentateur donne son avis
   const AVIS = /pour moi|à mon avis|selon moi|je pense|je trouve|je retiens|ce que je retiens|mon analyse|j'ai aimé|ce qui me frappe|je crois/i;
   if (strict && (s.scenes ?? []).filter((x) => AVIS.test(x.voix ?? '')).length < 2) pb.push('pas assez d\'analyse personnelle (« Pour moi… », « À mon avis… ») : il en faut dans deux scènes');
+  // « record » seulement avec un article qui le dit (pas avec les données ESPN seules)
+  for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
   // « doubler la mise » est souvent mal employé (un 3-0 n'est pas doubler la mise) : on fait dire le score à la place
   if ((s.scenes ?? []).some((x) => /(doubl|tripl)\w* la mise/i.test(x.voix ?? ''))) pb.push('« doubler la mise » interdit : dis le score (« trois à zéro »)');
   // Garde-fou durée : mesuré sur les vidéos publiées, environ 18 caractères de voix par seconde, transitions comprises ; au-delà de 88 s Facebook refuserait
@@ -377,7 +379,7 @@ for (const sc of script.scenes) { // nettoyage : champs vides
   const intro = script.scenes.find((x) => x.type === 'intro');
   const aff = script.scenes.find((x) => x.type === 'affiche');
   if (intro) {
-    if (intro.lignes?.some((l) => /coup|envoi/i.test(l)) && aff) intro.lignes = [aff.domicile.split(' ')[0], aff.scoreD != null ? `${aff.scoreD}-${aff.scoreE}` : 'vs', aff.exterieur.split(' ')[0]];
+    if (intro.lignes?.some((l) => /coup|envoi/i.test(l)) && aff) intro.lignes = [aff.codeD || aff.domicile.split(' ')[0], aff.scoreD != null ? `${aff.scoreD}-${aff.scoreE}` : 'vs', aff.codeE || aff.exterieur.split(' ')[0]];
     const minute = Number(id.match(/flash-(\d{4})/)?.[1] ?? 0);
     intro.variante = (numJour * 3 + numEd + minute) % 4;
     if (aff?.couleurD && aff?.couleurE) intro.couleurs = [aff.couleurD, aff.couleurE];
