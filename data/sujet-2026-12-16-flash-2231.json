@@ -1,0 +1,65 @@
+{
+  "sujet": "Liverpool bornmuth, Naples éliminé",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Coupe d'Italie",
+      "quand": "2026-12-16T20:00Z",
+      "quandTexte": "Mercredi · 20h00 GMT",
+      "domicile": "Napoli",
+      "exterieur": "Fiorentina",
+      "codeD": "NAP",
+      "codeE": "FIO",
+      "couleurD": "#0677d2",
+      "couleurE": "#4c1d84",
+      "scoreD": 1,
+      "scoreE": 1,
+      "stade": "Stadio Diego Armando Maradona"
+    },
+    {
+      "genre": "affiche",
+      "competition": "Premier League",
+      "quand": "2026-12-19T17:30Z",
+      "quandTexte": "Samedi · 17h30 GMT",
+      "domicile": "Liverpool",
+      "exterieur": "Tottenham Hotspur",
+      "codeD": "LIV",
+      "codeE": "TOT",
+      "couleurD": "#d11317",
+      "couleurE": "#ffffff",
+      "stade": "Anfield"
+    },
+    {
+      "genre": "resultat",
+      "competition": "Serie A",
+      "quand": "2026-12-13T19:45Z",
+      "quandTexte": "Dimanche · 19h45 GMT",
+      "domicile": "Napoli",
+      "exterieur": "AC Milan",
+      "codeD": "NAP",
+      "codeE": "MIL",
+      "couleurD": "#0677d2",
+      "couleurE": "#e4002b",
+      "scoreD": 1,
+      "scoreE": 1,
+      "stade": "Stadio Diego Armando Maradona"
+    },
+    {
+      "genre": "resultat",
+      "competition": "Coupe de la Ligue anglaise",
+      "quand": "2026-12-16T20:00Z",
+      "quandTexte": "Mercredi · 20h00 GMT",
+      "domicile": "Liverpool",
+      "exterieur": "AFC Bournemouth",
+      "codeD": "LIV",
+      "codeE": "BOU",
+      "couleurD": "#d11317",
+      "couleurE": "#f42727",
+      "scoreD": 4,
+      "scoreE": 2,
+      "stade": "Anfield"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Coupe d'Italie, Mercredi · 20h00 GMT, Napoli 1-1 Fiorentina, stade Stadio Diego Armando Maradona\n\nBUTS ET FAITS DU MATCH :\n- 24' Goal! Napoli 0, Fiorentina 1. Alieu Njie (Fiorentina) right footed shot from the centre of the box to the bottom left corner. Assisted by Beto.\n- 72' Goal! Napoli 1, Fiorentina 1. Costantino Favasuli (Napoli) right footed shot from the centre of the box to the centre of the goal.\n- 90'+6' Scott McTominay (Napoli) is shown the red card for violent conduct.\n- 90'+6' Viery (Fiorentina) is shown the red card for violent conduct.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Alieu Njie (Fiorentina) : 1 but\n- Beto (Fiorentina) : 1 passe décisive\n- Costantino Favasuli (Napoli) : 1 but\n\nSTATISTIQUES :\n- Napoli : fautes 5, cartons jaunes 0, cartons rouges 1, hors-jeu 2, corners 10, arrêts du gardien 5, possession (%) 60, tirs 22, tirs cadrés 7, passes réussies 492\n- Fiorentina : fautes 4, cartons jaunes 1, cartons rouges 1, hors-jeu 1, corners 4, arrêts du gardien 6, possession (%) 40, tirs 18, tirs cadrés 6, passes réussies 310\n\nCOMPOSITIONS DE DÉPART :\n- Napoli (3-4-2-1) : Vanja Milinkovic-Savic, Rafa Marín, Benoît Badiashile, Luca Marianucci, Stanislav Lobotka, Frank Anguissa, Leonardo Spinazzola, Giovanni Di Lorenzo, Lorenzo Lucca, Alisson Santos, Giovane\n- Fiorentina (4-3-3) : David de Gea, Viery, Radu Dragusin, Álex Jiménez, Dodô, Nicolò Fagioli, Arthur Atta, Marco Brescianini, Beto, Alieu Njie, Wilfried Gnonto\n\nFORME (5 derniers matchs, V/N/D) : Napoli DNVDN ; Fiorentina VDVDD\n\nDERNIERS RÉSULTATS :\n- Napoli : D 2-2 @ Manchester City ; D 0-0 @ Sassuolo ; L 1-0 vs Lecce ; W 2-1 vs Club Brugge ; D 1-1 vs AC Milan\n- Fiorentina : D 2-2 vs Juventus ; L 3-0 @ Monza ; L 1-0 @ Udinese ; W 3-1 vs Cagliari ; L 1-0 @ Parma\n\nPROCHAIN MATCH DU CLUB : Premier League, Samedi · 17h30 GMT, Liverpool contre Tottenham Hotspur"
+}

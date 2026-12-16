@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-16",
+  "edition": "flash-2231",
+  "format": "flash",
+  "theme": "nuit",
+  "statut": "a_valider",
+  "titreYoutube": "Naples éliminé, Liverpool en feu : le récap foot du mercredi | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Napoli tombe en Coupe d'Italie tandis que Liverpool régale ses supporters en Coupe de la Ligue.",
+      "surtitre": "Spécial Italie & Angleterre",
+      "lignes": [
+        "Napoli",
+        "éliminé",
+        "Liverpool",
+        "4-2"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#0677d2",
+        "#4c1d84"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Napoli a été éliminé par la Fiorentina aux tirs au but après un match nul un partout au stade Diego Armando Maradona en Coupe d'Italie.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Napoli",
+      "exterieur": "Fiorentina",
+      "codeD": "NAP",
+      "codeE": "FIO",
+      "couleurD": "#0677d2",
+      "couleurE": "#4c1d84",
+      "quand": "Terminé",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Coupe d'Italie"
+    },
+    {
+      "type": "info",
+      "voix": "Alieu Njie a ouvert le score pour la Viola à la vingt-quatrième minute sur une passe de Beto, avant l'égalisation de Costantino Favasuli à la soixante-douzième.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "titre": [
+        "Njie",
+        "et",
+        "Favasuli"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant du match arrive à la quatre-vingt-seizième minute avec les cartons rouges simultanés de Scott McTominay et Viery pour une bagarre violente.",
+      "source": "Foot Mercato",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Bagarre",
+        "générale"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "trio",
+      "voix": "Avec soixante pour cent de possession et vingt-deux tirs, le Napoli a dominé mais a manqué de réalisme face aux six arrêts du gardien adverse.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "elements": [
+        {
+          "valeur": 60,
+          "texte": "possession napoli"
+        },
+        {
+          "valeur": 22,
+          "texte": "tirs napoli"
+        },
+        {
+          "valeur": 6,
+          "texte": "arrêts fiorentina"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le Napoli a évolué en trois-quatre-deux-un contre le quatre-trois-trois de la Fiorentina. Pour moi, Naples a trop gâché malgré une nette supériorité technique.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "titre": [
+        "3-4-2-1",
+        "contre",
+        "4-3-3"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Cette défaite aux tirs au but met fin au parcours du Napoli en Coupe d'Italie, une compétition où ils espéraient pourtant aller loin cette saison.",
+      "source": "Foot Mercato",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Fin",
+        "de",
+        "parcours"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "affiche",
+      "voix": "Liverpool rejoue samedi à dix-sept heures trente GMT en Premier League contre Tottenham à Anfield.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Liverpool",
+      "exterieur": "Tottenham",
+      "codeD": "LIV",
+      "codeE": "TOT",
+      "couleurD": "#d11317",
+      "couleurE": "#ffffff",
+      "competition": "Premier League",
+      "quand": "Samedi · 17h30 GMT"
+    },
+    {
+      "type": "info",
+      "voix": "Liverpool a brillé en s'imposant quatre buts à deux face à Bournemouth lors de ce quart de finale de la Coupe de la Ligue anglaise.",
+      "source": "Foot Mercato",
+      "etiquette": "Record",
+      "titre": [
+        "Liverpool",
+        "qualifié"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Pour moi, cette victoire de Liverpool montre leur force offensive actuelle. Ce que je retiens, c'est leur capacité à marquer quatre buts dans un match à enjeu.",
+      "source": "ESPN",
+      "etiquette": "Mon analyse",
+      "titre": [
+        "Liverpool",
+        "très",
+        "offensif"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "fin",
+      "voix": "Bravo aux supporters qui soutiennent leurs clubs avec passion. Abonne-toi pour ne rien manquer. Quel club t'a le plus surpris ce soir ?",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
