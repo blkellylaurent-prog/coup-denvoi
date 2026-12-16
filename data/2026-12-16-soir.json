@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-16",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "braise",
+  "statut": "a_valider",
+  "titreYoutube": "Le PSG champion du monde | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le PSG conserve son titre mondial, Liverpool et l'Atlético impressionnent en coupe, et une surprise majeure en Espagne.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "PSG",
+        "Champion",
+        "du monde"
+      ],
+      "variante": 3,
+      "couleurs": [
+        "#2a6f4a",
+        "#2a6f4a"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le PSG s'impose deux à zéro face aux Mamelodi Sundowns en finale de la Coupe intercontinentale. Une victoire maîtrisée qui confirme la domination parisienne sur la scène mondiale.",
+      "source": "RMC Sport",
+      "etiquette": "Le résultat",
+      "domicile": "PSG",
+      "exterieur": "Mamelodi Sundowns",
+      "scoreD": 2,
+      "scoreE": 0,
+      "quand": "Terminé",
+      "competition": "Football",
+      "codeD": "PSG",
+      "couleurD": "#2a6f4a",
+      "codeE": "MAM",
+      "couleurE": "#2a6f4a"
+    },
+    {
+      "type": "info",
+      "voix": "Ferran Torres a ouvert le score avant que le jeune Quentin Ndjantou ne scelle le succès. Pour moi, ce doublé prouve que Luis Enrique possède un groupe très mature et ambitieux.",
+      "source": "RMC Sport",
+      "titre": [
+        "Le film",
+        "du match"
+      ],
+      "surligne": 1,
+      "etiquette": "À la une"
+    },
+    {
+      "type": "affiche",
+      "voix": "En Coupe du Roi, l'Atlético de Madrid a étrillé Arosa cinq à zéro. Une démonstration de force nécessaire pour relancer leur dynamique.",
+      "source": "Foot Mercato",
+      "etiquette": "Le résultat",
+      "domicile": "Arosa",
+      "exterieur": "Atlético Madrid",
+      "scoreD": 0,
+      "scoreE": 5,
+      "codeD": "ARO",
+      "codeE": "ATM",
+      "couleurD": "#000000",
+      "couleurE": "#ca3624",
+      "competition": "Coupe du Roi",
+      "quand": "Terminé"
+    },
+    {
+      "type": "info",
+      "voix": "Arnau Ortiz a signé un quadruplé impressionnant. Je trouve que cette victoire permet aux hommes de Simeone de retrouver de la confiance après une période compliquée.",
+      "source": "Foot Mercato",
+      "titre": [
+        "Mon",
+        "analyse"
+      ],
+      "surligne": 1,
+      "etiquette": "À la une"
+    },
+    {
+      "type": "affiche",
+      "voix": "Coup de tonnerre en Coupe du Roi, Villarreal est éliminé aux tirs au but par Antequera. C'est la surprise totale de cette soirée espagnole.",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "Antequera CF",
+      "exterieur": "Villarreal",
+      "scoreD": 1,
+      "scoreE": 1,
+      "codeD": "ANT",
+      "codeE": "VIL",
+      "couleurD": "#000000",
+      "couleurE": "#ffff00",
+      "competition": "Coupe du Roi",
+      "quand": "Terminé"
+    },
+    {
+      "type": "info",
+      "voix": "Après un nul un partout, Antequera s'impose quatre à deux aux tirs au but. Cela change tout pour Villarreal qui quitte la compétition prématurément face à une division inférieure.",
+      "source": "ESPN",
+      "titre": [
+        "Ce que",
+        "ça change"
+      ],
+      "etiquette": "À la une"
+    },
+    {
+      "type": "trio",
+      "voix": "Six buts pour Liverpool, cinq pour City et deux pour le PSG. Une soirée prolifique avec des clubs qui ont assuré leur rang en coupe.",
+      "source": "ESPN",
+      "etiquette": "La soirée en chiffres",
+      "elements": [
+        {
+          "valeur": 6,
+          "texte": "buts de liverpool"
+        },
+        {
+          "valeur": 5,
+          "texte": "buts de city"
+        },
+        {
+          "valeur": 2,
+          "texte": "buts du psg"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Demain, le Real Madrid se déplace sur la pelouse du Real Ávila à vingt heures GMT pour le compte de la Coupe du Roi.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Real Ávila",
+      "exterieur": "Real Madrid",
+      "quand": "Jeudi · 20h00 GMT",
+      "codeD": "AVI",
+      "codeE": "RMA",
+      "couleurD": "#000000",
+      "couleurE": "#ffffff",
+      "competition": "Coupe du Roi"
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien manquer. Selon toi, quel club européen est le plus impressionnant en ce moment ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "RMC Sport",
+    "Foot Mercato",
+    "ESPN"
+  ]
+}
