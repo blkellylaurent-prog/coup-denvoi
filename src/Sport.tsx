@@ -60,7 +60,71 @@ const SousTitres: React.FC<{piste: Piste; f: number; sombre?: boolean}> = ({pist
 
 type P = {f: number; nom: string; compte: string; piste: Piste | null};
 
-const Intro: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
+// Taille du titre choc selon la ligne la plus longue (il doit tenir dans 940 px)
+const tailleTitre = (lignes: string[]) => Math.min(230, Math.floor(1700 / Math.max(4, ...lignes.map((l) => l.length))));
+const Marque: React.FC<{f: number; couleur?: string}> = ({f, couleur = K.blanc}) => (
+  <div style={{position: 'absolute', top: 90, left: 0, right: 0, textAlign: 'center', fontFamily: T, fontSize: 44, letterSpacing: 10, color: couleur, opacity: pr(f, 4, 14)}}>COUP D'ENVOI</div>
+);
+const Intro: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = (props) => {
+  const v = props.s.variante ?? 0;
+  return v === 1 ? <IntroChute {...props} /> : v === 2 ? <IntroDuel {...props} /> : v === 3 ? <IntroZoom {...props} /> : <IntroBiseau {...props} />;
+};
+// 1. Les mots tombent un par un, une barre de couleur souligne
+const IntroChute: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
+  const fs = tailleTitre(s.lignes);
+  return (<AbsoluteFill>
+    <Pelouse f={f} />
+    <AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} />
+    <Marque f={f} couleur={K.lime} />
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60}}>
+      <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 8, opacity: pr(f, 0, 8), marginBottom: 20}}>{s.surtitre.toUpperCase()}</div>
+      {s.lignes.map((l, i) => { const t = rs(f, 4 + i * 7, 220); return (
+        <div key={i} style={{fontFamily: T, fontSize: fs, lineHeight: 1.08, color: i === 1 ? K.lime : K.blanc, transform: `translateY(${(1 - t) * -700}px) rotate(${(1 - t) * (i % 2 ? 8 : -8)}deg)`, textShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{l.toUpperCase()}</div>); })}
+      <div style={{height: 16, width: 700 * pr(f, 18, 34), background: K.lime, marginTop: 26, borderRadius: 8}} />
+    </AbsoluteFill>
+    {piste ? <SousTitres piste={piste} f={f} /> : null}
+    <Pied compte={compte} />
+  </AbsoluteFill>);
+};
+// 2. L'écran se coupe en deux aux couleurs des deux équipes, le titre arrive au centre
+const IntroDuel: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
+  const [c1, c2] = (s.couleurs ?? [K.gazon2, K.rouge]).map(sombre);
+  const o = rs(f, 0, 120), t = rs(f, 10, 160), fs = tailleTitre(s.lignes);
+  return (<AbsoluteFill style={{background: K.noir}}>
+    <div style={{position: 'absolute', inset: 0, background: c1, clipPath: 'polygon(0 0, 100% 0, 0 100%)', transform: `translate(${(1 - o) * -1100}px, ${(1 - o) * -600}px)`}} />
+    <div style={{position: 'absolute', inset: 0, background: c2, clipPath: 'polygon(100% 0, 100% 100%, 0 100%)', transform: `translate(${(1 - o) * 1100}px, ${(1 - o) * 600}px)`}} />
+    <div style={{position: 'absolute', left: -100, right: -100, top: 955, height: 10, background: K.blanc, transform: `rotate(-60.6deg) scaleX(${o})`}} />
+    <Marque f={f} />
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60}}>
+      <div style={{background: K.noir, padding: '18px 40px 28px', transform: `scale(${t})`, boxShadow: '0 20px 50px rgba(0,0,0,.5)', textAlign: 'center'}}>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 6}}>{s.surtitre.toUpperCase()}</div>
+        {s.lignes.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: Math.min(fs, 190), lineHeight: 1.08, color: K.blanc}}>{l.toUpperCase()}</div>)}
+      </div>
+    </AbsoluteFill>
+    {piste ? <SousTitres piste={piste} f={f} /> : null}
+    <Pied compte={compte} />
+  </AbsoluteFill>);
+};
+// 3. Éclair blanc, le titre arrive de très près (zoom arrière) avec un anneau qui tourne
+const IntroZoom: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
+  const z = rs(f, 2, 90), fs = tailleTitre(s.lignes);
+  return (<AbsoluteFill>
+    <Pelouse f={f} />
+    <svg width="1080" height="1920" style={{position: 'absolute'}}>
+      <circle cx="540" cy="900" r={420 + Math.sin(f / 10) * 12} stroke={K.lime} strokeWidth="14" fill="none" strokeDasharray="60 40" transform={`rotate(${f * 2} 540 900)`} opacity={pr(f, 6, 18)} />
+    </svg>
+    <AbsoluteFill style={{background: K.blanc, opacity: interpolate(f, [0, 8], [1, 0], {extrapolateRight: 'clamp'})}} />
+    <Marque f={f} />
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60, transform: `scale(${4 - 3 * z})`, filter: `blur(${(1 - z) * 12}px)`}}>
+      {s.lignes.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: fs, lineHeight: 1.08, color: i === s.lignes.length - 1 ? K.lime : K.blanc, textShadow: '0 8px 30px rgba(0,0,0,.6)'}}>{l.toUpperCase()}</div>)}
+      <div style={{fontFamily: S, fontWeight: 800, fontSize: 48, color: K.blanc, letterSpacing: 8, marginTop: 24, background: 'rgba(0,0,0,.5)', padding: '6px 24px'}}>{s.surtitre.toUpperCase()}</div>
+    </AbsoluteFill>
+    {piste ? <SousTitres piste={piste} f={f} /> : null}
+    <Pied compte={compte} />
+  </AbsoluteFill>);
+};
+// 0. Le biseau de couleur qui balaie l'écran (l'intro historique, avec le titre choc)
+const IntroBiseau: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
   const a = rs(f, 0), b = rs(f, 6), c = rs(f, 12);
   return (<AbsoluteFill>
     <Pelouse f={f} />
@@ -68,7 +132,7 @@ const Intro: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, c
     <AbsoluteFill style={{justifyContent: 'center', padding: 70}}>
       <div style={{fontFamily: S, fontWeight: 800, fontSize: 54, color: K.noir, letterSpacing: 6, transform: `translateX(${(1 - a) * -300}px)`}}>{s.surtitre.toUpperCase()}</div>
       {s.lignes.map((l, i) => (
-        <div key={i} style={{fontFamily: T, fontSize: 220, lineHeight: 0.92, color: K.noir, transform: `translateX(${(1 - [b, c, c][Math.min(i, 2)]) * -900}px)`}}>{l.toUpperCase()}</div>
+        <div key={i} style={{fontFamily: T, fontSize: tailleTitre(s.lignes), lineHeight: 1.05, color: K.noir, transform: `translateX(${(1 - [b, c, c][Math.min(i, 2)]) * -900}px)`}}>{l.toUpperCase()}</div>
       ))}
     </AbsoluteFill>
     {piste ? <SousTitres piste={piste} f={f} sombre /> : null}

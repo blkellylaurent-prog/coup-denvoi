@@ -69,7 +69,7 @@ const SCHEMA = {type: 'object', properties: {titreYoutube: {type: 'string'}, sce
 
 const STRUCTURES = {
   matin: `Durée visée : 45 à 55 secondes, 8 scènes. Structure (dans cet ordre) :
-1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche n°1 = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS (grandes équipes, grande compétition, le plus récent en priorité). Recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source = « ESPN ». La voix donne le score et ce qu'il signifie (qui gagne, où, avec combien de buts). Si aucun résultat dans la liste, prends l'info principale des textes en scène « info ».
 3. affiche n°2 = LE GROS MATCH À VENIR : la plus grosse affiche À VENIR de la liste MATCHS ; quand = quandTexte tel quel (il contient déjà « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; contexte court (la compétition suffit). Dans la voix, dis « heure GMT » (jamais « heure de Lomé »). Le vendredi et le week-end, ce match est la star de la vidéo.
 4. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (ex. total de buts d'une soirée, écart de buts, nombre de sélections, victoires de suite) : valeur entière, texte court en minuscules (ex. « buts en un match »), detail court, etiquette « Le chiffre », source exacte. Pas un chiffre sans intérêt (pas un âge, pas un numéro de journée).
@@ -78,7 +78,7 @@ const STRUCTURES = {
 7. info insolite ou fun : etiquette « L'insolite », même format.
 8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`,
   midi: `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DE MIDI « Le gros match » : tout tourne autour de l'affiche à venir. Structure (dans cet ordre) :
-1. intro : surtitre « Le gros match », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre « Le gros match », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche n°1 = LA PLUS GROSSE AFFICHE À VENIR de la liste MATCHS (grandes équipes, grande compétition, la plus proche dans le temps en priorité) : recopie EXACTEMENT noms, codes, couleurs ; quand = quandTexte tel quel (contient « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; dans la voix dis « heure GMT » (jamais « heure de Lomé »).
 3. info : l'enjeu de ce match (classement, forme, blessés, historique) UNIQUEMENT s'il figure dans les textes fournis ; sinon une info foot forte sur l'une des deux équipes. etiquette « L'enjeu ».
 4. affiche n°2 = LA DEUXIÈME AFFICHE À VENIR de la liste (autre match) : mêmes règles, etiquette « À suivre ».
@@ -86,7 +86,7 @@ const STRUCTURES = {
 6. info Afrique ou grosse info foot du moment : etiquette « Afrique » (afrique=true) si les textes parlent d'un joueur africain ou du Togo, sinon « À la une ».
 7. fin : titre « À ce soir ! » ; voix : appel à s'abonner.`,
   soir: `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DU SOIR « Les résultats » : le bilan de la journée. Structure (dans cet ordre) :
-1. intro : surtitre « Les résultats », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre « Les résultats », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche n°1 = LE PLUS GROS RÉSULTAT TERMINÉ de la liste MATCHS (le plus récent et le plus important) : recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
 3. affiche n°2 = UN AUTRE GROS RÉSULTAT TERMINÉ (autre match, autre compétition si possible) : mêmes règles, etiquette « Le résultat ».
 4. chiffre : un chiffre marquant TIRÉ DES RÉSULTATS OU DES TEXTES (total de buts, écart, série) : valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte.
@@ -102,7 +102,7 @@ const FORMATS = {
   matin: [
     ['classique', STRUCTURES.matin],
     ['trio', `Durée visée : 45 à 55 secondes, 7 scènes. FORMAT « 3 CHIFFRES DU JOUR ». Structure (dans cet ordre) :
-1. intro : surtitre « Les 3 chiffres du jour », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre « Les 3 chiffres du jour », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS ; recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
 3. trio : etiquette « 3 chiffres », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des MATCHS ou des TEXTES (buts, écart, série, âge…), source exacte ; voix : tu commentes les trois chiffres et expliques POURQUOI ils comptent (en 2 phrases courtes).
 4. info Afrique : afrique=true, etiquette « Afrique », badge, titre 2 à 3 lignes courtes (max 14 caractères par ligne), surligne.
@@ -110,7 +110,7 @@ const FORMATS = {
 6. question : etiquette « Ton avis », question courte et neutre pour les commentaires (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
 7. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`],
     ['duo', `Durée visée : 45 à 55 secondes, 8 scènes. FORMAT « HIER / CE SOIR ». Structure (dans cet ordre) :
-1. intro : surtitre « Hier et ce soir », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre « Hier et ce soir », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche n°1 = LE GRAND RÉSULTAT (match TERMINÉ le plus important de la liste MATCHS) : recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Hier » ; source « ESPN ».
 3. info : ce que ce résultat change (classement, série, enjeu) UNIQUEMENT s'il figure dans les textes ; sinon une info forte sur l'une des équipes. etiquette « Ce que ça change ».
 4. affiche n°2 = LE GROS MATCH À VENIR (liste MATCHS) : quand = quandTexte tel quel ; etiquette « À venir » ; source « ESPN ».
@@ -122,7 +122,7 @@ const FORMATS = {
   midi: [
     ['classique', STRUCTURES.midi],
     ['enjeu', `Durée visée : 40 à 50 secondes, 7 scènes. FORMAT « L'ENJEU ». ÉDITION DE MIDI « Le gros match » : tout tourne autour de l'affiche à venir. Structure (dans cet ordre) :
-1. intro : surtitre « Le gros match », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre « Le gros match », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche = LA PLUS GROSSE AFFICHE À VENIR de la liste MATCHS : recopie EXACTEMENT noms, codes, couleurs ; quand = quandTexte tel quel (contient « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; dis « heure GMT ».
 3. trio : etiquette « Avant le coup d'envoi », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des MATCHS ou des TEXTES concernant ces équipes ou ce championnat, source exacte ; voix : commente les trois chiffres.
 4. info : l'enjeu (classement, forme, blessés) UNIQUEMENT s'il figure dans les textes ; sinon une info foot forte. etiquette « L'enjeu ».
@@ -133,7 +133,7 @@ const FORMATS = {
   soir: [
     ['classique', STRUCTURES.soir],
     ['bilan', `Durée visée : 40 à 50 secondes, 7 scènes. FORMAT « LE BILAN ». ÉDITION DU SOIR « Les résultats ». Structure (dans cet ordre) :
-1. intro : surtitre « Le bilan du jour », lignes: ["Coup","d'envoi"], voix : salut + promesse (1 phrase).
+1. intro : surtitre « Le bilan du jour », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
 2. affiche n°1 = LE PLUS GROS RÉSULTAT TERMINÉ de la liste MATCHS : recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
 3. trio : etiquette « Le bilan en chiffres », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des RÉSULTATS ou des TEXTES (total de buts, écart, série), source exacte ; voix : commente les trois chiffres.
 4. affiche n°2 = UN AUTRE GROS RÉSULTAT TERMINÉ (autre compétition si possible) : mêmes règles.
@@ -155,7 +155,7 @@ const articlesClub = () => {
   return [...tries.filter((x) => x.n > 0).slice(0, 30), ...tries.filter((x) => x.n === 0).slice(0, 15)].map((x) => x.c);
 };
 FORMATS.flash = [['flash', `Durée visée : 55 à 70 secondes, 9 scènes. VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
-1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes: ["Coup","d'envoi"], voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
+1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
 2. affiche = LE MATCH PRINCIPAL du DOSSIER : recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; ${fini ? 'quand = « Terminé », scoreD et scoreE ; la voix donne le score, la compétition et le stade' : 'quand = quandTexte tel quel ; la voix donne le jour, l’heure GMT, la compétition et le stade'} ; etiquette « Le match » ; source « ESPN ».
 3. ${fini ? 'info : LES BUTS, dans l’ordre, avec la minute, le buteur et le passeur s’il est donné ; un carton rouge s’il y en a. etiquette « Le film du match »' : 'info : la forme des deux équipes (victoires sur les cinq derniers matchs) et le dernier résultat du club. etiquette « La forme »'} ; source « ESPN ».
 4. trio : etiquette « ${fini ? 'Les stats' : 'Avant le match'} », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés du DOSSIER (${fini ? 'possession, tirs cadrés, corners, arrêts…' : 'points, rang, victoires récentes…'}) ; voix : explique ce que ces chiffres disent du match ; source « ESPN ».
@@ -346,6 +346,17 @@ for (const sc of script.scenes) { // nettoyage : champs vides
   if (sc.type === 'fin' && Array.isArray(sc.titre)) sc.titre = sc.titre.join(' ');
   if (sc.type === 'info' && typeof sc.titre === 'string') sc.titre = sc.titre.split(String.fromCharCode(10)).map((x) => x.trim()).filter(Boolean);
   if (sc.type === 'info' && sc.surligne != null && !(sc.surligne >= 0 && sc.surligne < sc.titre.length)) delete sc.surligne;
+}
+// L'intro ne se ressemble pas d'une vidéo à l'autre : 4 mises en scène qui tournent, aux couleurs du match principal
+{
+  const intro = script.scenes.find((x) => x.type === 'intro');
+  const aff = script.scenes.find((x) => x.type === 'affiche');
+  if (intro) {
+    if (intro.lignes?.some((l) => /coup|envoi/i.test(l)) && aff) intro.lignes = [aff.domicile.split(' ')[0], aff.scoreD != null ? `${aff.scoreD}-${aff.scoreE}` : 'vs', aff.exterieur.split(' ')[0]];
+    const minute = Number(id.match(/flash-(\d{4})/)?.[1] ?? 0);
+    intro.variante = (numJour * 3 + numEd + minute) % 4;
+    if (aff?.couleurD && aff?.couleurE) intro.couleurs = [aff.couleurD, aff.couleurE];
+  }
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
