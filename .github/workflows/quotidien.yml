@@ -6,8 +6,8 @@ on:
     - cron: '47 6 * * *'    # renfort matin
     - cron: '17 11 * * *'   # édition de midi
     - cron: '47 12 * * *'   # renfort midi
-    - cron: '17 20 * * *'   # édition du soir
-    - cron: '47 21 * * *'   # renfort soir
+    - cron: '30 22 * * *'   # édition du soir (après les matchs de 20h GMT)
+    - cron: '15 23 * * *'   # renfort soir
   workflow_dispatch:
     inputs:
       date:

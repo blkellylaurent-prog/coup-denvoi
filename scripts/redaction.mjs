@@ -143,7 +143,7 @@ const FORMATS = {
   ],
 };
 // Soir riche : un grand club a joué ou une surprise a eu lieu dans les dernières 30 h → version longue (75 à 90 s), qui creuse les gros matchs
-const REF = date === new Date().toISOString().slice(0, 10) ? Date.now() : Date.parse(date + 'T21:00:00Z');
+const REF = date === new Date().toISOString().slice(0, 10) ? Date.now() : Date.parse(date + 'T22:30:00Z');
 const recents = matchs.filter((m) => m.genre === 'resultat' && REF - new Date(m.quand).getTime() < 30 * 3600e3 && (m.gros || m.surprise));
 const SOIR_RICHE = !SUJET && edition === 'soir' && recents.length >= 2;
 const TITRE_INTRO = `lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique)`;

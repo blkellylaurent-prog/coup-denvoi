@@ -18,7 +18,7 @@ const GROS = ['Paris Saint-Germain', 'Marseille', 'Lyon', 'Monaco', 'Lille', 'Le
 const MYTHIQUES = ['Real Madrid', 'Barcelona', 'Paris Saint-Germain', 'Manchester City', 'Liverpool', 'Bayern Munich', 'Arsenal'];
 const ajouter = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replaceAll('-', ''); };
 // Heure de référence : maintenant si on fabrique la vidéo du jour, sinon l'heure de l'édition demandée
-const HEURE_ED = {matin: 6, midi: 12, soir: 21}[id.slice(11)] ?? 6;
+const HEURE_ED = {matin: 6, midi: 12, soir: 22}[id.slice(11)] ?? 6;
 const maintenant = date === new Date().toISOString().slice(0, 10) ? Date.now() : new Date(`${date}T${String(HEURE_ED).padStart(2, '0')}:00:00Z`).getTime();
 const JOURS_LUS = [-2, -1, 0, 1, 2, 3];
 
