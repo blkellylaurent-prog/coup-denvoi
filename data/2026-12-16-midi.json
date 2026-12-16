@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-16",
+  "edition": "midi",
+  "format": "classique",
+  "theme": "aube",
+  "statut": "a_valider",
+  "titreYoutube": "Manchester City et Hull City en Premier League ! | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Dix-sept points séparent Manchester City et Hull City avant leur choc de samedi !",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Choc",
+        "en",
+        "Angleterre"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#99c5ea",
+        "#f28800"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi à quinze heures GMT en Premier League, Manchester City affronte Hull City à l'Etihad Stadium.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "competition": "Premier League",
+      "domicile": "Manchester City",
+      "exterieur": "Hull City",
+      "codeD": "MNC",
+      "codeE": "HUL",
+      "couleurD": "#99c5ea",
+      "couleurE": "#f28800",
+      "quand": "Samedi · 15h00 GMT"
+    },
+    {
+      "type": "info",
+      "voix": "À mon avis, Manchester City doit absolument l'emporter pour réduire l'écart de six points avec le leader Arsenal.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "detail": "Manchester City est deuxième avec vingt-huit points en quinze matchs, à six points du leader Arsenal.",
+      "titre": [
+        "À mon avis"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi à dix-sept heures trente GMT en Premier League, Liverpool reçoit Tottenham Hotspur à Anfield.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "competition": "Premier League",
+      "domicile": "Liverpool",
+      "exterieur": "Tottenham Hotspur",
+      "codeD": "LIV",
+      "codeE": "TOT",
+      "couleurD": "#d11317",
+      "couleurE": "#ffffff",
+      "quand": "Samedi · 17h30 GMT"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Quatre, c'est le nombre de victoires obtenues par Hull City sur ses cinq derniers matchs en championnat.",
+      "source": "ESPN",
+      "etiquette": "Le chiffre",
+      "valeur": 4,
+      "texte": "victoires sur les cinq derniers matchs"
+    },
+    {
+      "type": "info",
+      "voix": "Pour moi, la belle série de Hull City, sixième avec vingt-quatre points, prouve que le promu peut accrocher le top cinq.",
+      "source": "ESPN",
+      "etiquette": "À la une",
+      "afrique": false,
+      "lignes": [
+        "Série",
+        "en",
+        "cours"
+      ],
+      "titre": [
+        "Pour moi"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonnez-vous à la chaîne pour ne rien rater du foot. Quel match tu attends le plus ce week-end ?",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
