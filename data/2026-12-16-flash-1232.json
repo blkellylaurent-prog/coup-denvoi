@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-16",
+  "edition": "flash-1232",
+  "format": "flash",
+  "theme": "nuit",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça écrase tout ! | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Barça a frappé fort hier soir en Coupe du Roi avec une victoire nette trois buts à zéro.",
+      "titre": [
+        "Barça",
+        "3-0",
+        "Victoire"
+      ],
+      "surtitre": "Ton foot du jour",
+      "lignes": [
+        "Real",
+        "0-3",
+        "Barcelona"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#000099",
+        "#990000"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le FC Barcelone s'est imposé trois buts à zéro face au Real Zaragoza au stade Ibercaja en Coupe du Roi.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Real Zaragoza",
+      "exterieur": "Barcelona",
+      "codeD": "ZAR",
+      "codeE": "BAR",
+      "couleurD": "#000099",
+      "couleurE": "#990000",
+      "quand": "Terminé",
+      "scoreD": 0,
+      "scoreE": 3,
+      "competition": "Coupe du Roi"
+    },
+    {
+      "type": "info",
+      "voix": "Gabriel Jesus a ouvert le score dès la septième minute, suivi par Karim Adeyemi à la douzième, avant que Jesus ne signe un doublé juste avant la pause.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "titre": [
+        "Jesus",
+        "doublé",
+        "Adeyemi"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant du match est l'expulsion de João Cancelo à la soixante-sixième minute, obligeant le Barça à finir la rencontre en infériorité numérique.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Carton rouge",
+        "pour Cancelo"
+      ]
+    },
+    {
+      "type": "trio",
+      "voix": "Avec soixante-six pour cent de possession, le Barça a totalement dominé le jeu et étouffé son adversaire malgré le carton rouge.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "elements": [
+        {
+          "valeur": 66,
+          "texte": "possession"
+        },
+        {
+          "valeur": 6,
+          "texte": "tirs cadrés"
+        },
+        {
+          "valeur": 5,
+          "texte": "corners"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Alignés en quatre-trois-trois, les hommes de Hansi Flick ont déroulé. Pour moi, leur capacité à créer des occasions malgré la pression est impressionnante.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "titre": [
+        "4-3-3",
+        "Domination"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Cette victoire qualifie le Barça pour les huitièmes de finale de la Coupe du Roi, confirmant leur excellente forme actuelle.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Direction",
+        "les 8emes"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "affiche",
+      "voix": "Le prochain rendez-vous est samedi à vingt heures GMT, pour un choc en Liga face à la Real Sociedad au Camp Nou.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT",
+      "competition": "Coupe du Roi"
+    },
+    {
+      "type": "info",
+      "voix": "João Cancelo a été l'homme du match avec trois passes décisives, un record d'efficacité pour le latéral barcelonais.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "titre": [
+        "Cancelo",
+        "3 passes D"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Pour moi, ce résultat montre la profondeur de ce groupe. Je retiens surtout la solidité défensive malgré l'expulsion, signe d'une équipe très mature.",
+      "source": "ESPN",
+      "etiquette": "Mon analyse",
+      "titre": [
+        "Maturité",
+        "tactique"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "fin",
+      "voix": "Continuez de soutenir votre club, abonnez-vous pour ne rien manquer. Selon vous, quel joueur sera décisif ce week-end en Liga ?",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Barça)"
+  ]
+}
