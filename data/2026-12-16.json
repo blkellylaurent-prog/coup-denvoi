@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-16",
+  "edition": "matin",
+  "format": "trio",
+  "theme": "nuit",
+  "statut": "a_valider",
+  "titreYoutube": "Rayan Cherki régale avec Manchester City ! | Ton foot du matin",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Manchester City a régalé hier soir ! Salut l'équipe, c'est parti pour tes trois chiffres et le récap foot du matin !",
+      "surtitre": "Les 3 chiffres du jour",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ]
+    },
+    {
+      "type": "trio",
+      "voix": "Trois passes et un but pour Rayan Cherki lors de ce carton cinq zéro. Je trouve que Cherki prouve enfin son immense talent au haut niveau.",
+      "source": "RMC Sport",
+      "etiquette": "3 chiffres",
+      "elements": [
+        {
+          "valeur": 5,
+          "texte": "buts pour city"
+        },
+        {
+          "valeur": 3,
+          "texte": "passes de cherki"
+        },
+        {
+          "valeur": 1,
+          "texte": "but pour cherki"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Pape Thiaw révèle n'avoir reçu aucune félicitation de sa fédération après le titre de la CAN rétabli par le TAS. À mon avis, c'est un manque de respect inexplicable.",
+      "source": "Foot Mercato",
+      "etiquette": "Afrique",
+      "badge": "SÉNÉGAL",
+      "titre": [
+        "Pape Thiaw",
+        "pas félicité",
+        "au Sénégal"
+      ],
+      "surligne": 1,
+      "afrique": true
+    },
+    {
+      "type": "info",
+      "voix": "Frank McCourt a révélé avoir pensé à Arsène Wenger pour lancer son projet à Marseille. Ce que je retiens, c'est que l'OM visait déjà l'excellence dès le départ.",
+      "source": "Foot Mercato",
+      "etiquette": "À la une",
+      "badge": "LIGUE 1",
+      "titre": [
+        "McCourt visait",
+        "Arsène Wenger",
+        "pour l'OM"
+      ],
+      "surligne": 1,
+      "afrique": false
+    },
+    {
+      "type": "question",
+      "voix": "Donne-moi ton avis en commentaire : Rayan Cherki doit-il devenir titulaire indiscutable à Manchester City ?",
+      "etiquette": "Ton avis",
+      "question": "Cherki doit-il être titulaire à Manchester City ?",
+      "options": [
+        "Oui, indiscutable",
+        "Non, pas encore"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Force à tous les supporters ! Abonne-toi pour ne rien rater. Quel match tu attends le plus ce week-end ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "RMC Sport",
+    "Foot Mercato"
+  ]
+}
