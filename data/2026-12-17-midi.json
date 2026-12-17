@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-17",
+  "edition": "midi",
+  "format": "enjeu",
+  "theme": "nuit",
+  "statut": "a_valider",
+  "titreYoutube": "Choc Arsenal Manchester United et le retour de Pedri ! | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Arsenal peut-il créer un écart définitif face à Manchester United ce week-end ?",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Arsenal",
+        "choc",
+        "United"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#e20520",
+        "#da020e"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Dimanche à seize heures trente GMT en Premier League, le leader Arsenal reçoit Manchester United à l'Emirates Stadium.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "competition": "Premier League",
+      "domicile": "Arsenal",
+      "exterieur": "Manchester United",
+      "codeD": "ARS",
+      "codeE": "MAN",
+      "couleurD": "#e20520",
+      "couleurE": "#da020e",
+      "quand": "Dimanche · 16h30 GMT"
+    },
+    {
+      "type": "trio",
+      "voix": "Trente-quatre points pour les Gunners, six d'avance en tête, et une dix-neuvième place inquiétante pour United. Pour moi, cet écart traduit une crise profonde chez les Red Devils.",
+      "source": "ESPN",
+      "etiquette": "Avant le coup d'envoi",
+      "elements": [
+        {
+          "valeur": 34,
+          "texte": "points pour arsenal leader"
+        },
+        {
+          "valeur": 6,
+          "texte": "points d'avance sur city"
+        },
+        {
+          "valeur": 19,
+          "texte": "place de manchester united"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Bonne nouvelle au Barça avec le retour de Pedri et Xavi Espart à l'entraînement. Ce que je retiens, c'est que leur retour renforce le milieu pour maintenir la première place.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'enjeu",
+      "detail": "Pedri et Xavi Espart ont réintégré le groupe avant la réception de la Real Sociedad samedi.",
+      "titre": [
+        "Bonne nouvelle",
+        "au Barça avec",
+        "le"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi à dix-sept heures trente GMT en Bundesliga, le leader Dortmund se déplace à Leipzig. Un choc qui compte énormément pour la course au titre.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "competition": "Bundesliga",
+      "domicile": "RB Leipzig",
+      "exterieur": "Borussia Dortmund",
+      "codeD": "RBL",
+      "codeE": "DOR",
+      "couleurD": "#ffffff",
+      "couleurE": "#ffee00",
+      "quand": "Samedi · 17h30 GMT"
+    },
+    {
+      "type": "question",
+      "voix": "Arsenal va-t-il s'imposer facilement dimanche contre Manchester United ?",
+      "etiquette": "Ton avis",
+      "question": "Arsenal va-t-il battre Manchester United ?",
+      "options": [
+        "Victoire Arsenal",
+        "Match nul",
+        "Victoire United"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Qui va remporter ce choc anglais, à ton avis ? Abonne-toi à Coup d'Envoi pour ne rien rater !",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Barça)"
+  ]
+}
