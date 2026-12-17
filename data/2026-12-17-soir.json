@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-17",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "aube",
+  "statut": "a_valider",
+  "titreYoutube": "Le Real assure, carton total en coupe | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, gros cartons et frissons en coupe, le Real Madrid a dû s'employer face au petit poucet.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "Real",
+        "Madrid",
+        "assure"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Coupe du Roi, le Real Madrid s'impose trois buts à un sur la pelouse du Real Ávila, évitant le piège de peu.",
+      "source": "ESPN",
+      "domicile": "Real Ávila",
+      "exterieur": "Real Madrid",
+      "codeD": "AVI",
+      "codeE": "RMA",
+      "couleurD": "#000000",
+      "couleurE": "#ffffff",
+      "scoreD": 1,
+      "scoreE": 3,
+      "competition": "Coupe du Roi",
+      "quand": "Terminé",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "Pour moi, cette victoire montre que la profondeur de banc fait la différence, même dans la douleur.",
+      "source": "ESPN",
+      "titre": [
+        "Le film",
+        "du match"
+      ],
+      "surligne": 0,
+      "detail": "Denzel Dumfries, Carlos Espí et Vinícius Júnior ont marqué pour le Real Madrid.",
+      "etiquette": "À la une"
+    },
+    {
+      "type": "affiche",
+      "voix": "En Coupe de la Ligue anglaise, Manchester City étrond Bradford City sur le score sans appel de cinq buts à zéro.",
+      "source": "ESPN",
+      "domicile": "Manchester City",
+      "exterieur": "Bradford City",
+      "codeD": "MNC",
+      "codeE": "BRA",
+      "couleurD": "#99c5ea",
+      "couleurE": "#890000",
+      "scoreD": 5,
+      "scoreE": 0,
+      "competition": "Coupe de la Ligue anglaise",
+      "quand": "Terminé",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "À mon avis, une telle maîtrise offensive confirme que City monte en puissance au cœur de l'hiver.",
+      "source": "ESPN",
+      "titre": [
+        "Analyse",
+        "totale"
+      ],
+      "surligne": 0,
+      "detail": "Nico O'Reilly, Rico Lewis, Rayan Aït-Nouri et Rayan Cherki ont inscrit les buts mancuniens.",
+      "etiquette": "À la une"
+    },
+    {
+      "type": "affiche",
+      "voix": "En Angleterre toujours, Liverpool domine Bournemouth quatre buts à deux pour se qualifier.",
+      "source": "ESPN",
+      "domicile": "Liverpool",
+      "exterieur": "AFC Bournemouth",
+      "codeD": "LIV",
+      "codeE": "BOU",
+      "couleurD": "#d11317",
+      "couleurE": "#f42727",
+      "scoreD": 4,
+      "scoreE": 2,
+      "competition": "Coupe de la Ligue anglaise",
+      "quand": "Terminé",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "Ce succès permet aux Reds de garder le rythme et de foncer vers le dernier carré de la compétition.",
+      "source": "ESPN",
+      "titre": [
+        "La suite",
+        "en coupe"
+      ],
+      "surligne": 0,
+      "detail": "James McConnell, un doublé de Víctor Muñoz et Trey Nyoni ont scellé la victoire de Liverpool.",
+      "etiquette": "À la une"
+    },
+    {
+      "type": "trio",
+      "voix": "Trois chiffres marquent cette soirée, voyons cela ensemble.",
+      "source": "ESPN",
+      "elements": [
+        {
+          "valeur": 3,
+          "texte": "buts pour le real"
+        },
+        {
+          "valeur": 5,
+          "texte": "buts pour city"
+        },
+        {
+          "valeur": 4,
+          "texte": "buts pour liverpool"
+        }
+      ],
+      "etiquette": "3 chiffres"
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi à treize heures trente GMT en Premier League, Brentford affronte Newcastle United.",
+      "source": "ESPN",
+      "domicile": "Brentford",
+      "exterieur": "Newcastle United",
+      "codeD": "BRE",
+      "codeE": "NEW",
+      "couleurD": "#f42727",
+      "couleurE": "#000000",
+      "quand": "Samedi à 12h30 GMT",
+      "competition": "Premier League",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "fin",
+      "voix": "Gardez la passion du foot, abonnez-vous à la chaîne. Quel club va surprendre tout le monde ce week-end ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
