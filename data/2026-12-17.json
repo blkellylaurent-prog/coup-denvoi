@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-17",
+  "edition": "matin",
+  "format": "duo",
+  "theme": "tribune",
+  "statut": "a_valider",
+  "titreYoutube": "Le PSG sur le toit du monde ! | Ton foot du matin",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Paris Saint-Germain est intouchable. Les Parisiens viennent de remporter la Coupe intercontinentale pour la deuxième année consécutive.",
+      "surtitre": "Hier et ce soir",
+      "lignes": [
+        "PSG",
+        "ROI",
+        "DU MONDE"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#011F68",
+        "#F9BED4"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le PSG a dominé les Mamelodi Sundowns deux buts à zéro en finale. Une victoire maîtrisée qui confirme leur statut mondial.",
+      "source": "RMC Sport",
+      "etiquette": "Hier",
+      "competition": "Coupe intercontinentale",
+      "domicile": "PSG",
+      "exterieur": "Mamelodi Sundowns",
+      "codeD": "PSG",
+      "codeE": "SUN",
+      "couleurD": "#011F68",
+      "couleurE": "#F9BED4",
+      "quand": "Terminé",
+      "scoreD": 2,
+      "scoreE": 0
+    },
+    {
+      "type": "info",
+      "voix": "Pour moi, ce titre prouve que Luis Enrique a réussi à bâtir un groupe mature. C'est une nouvelle dimension pour le club.",
+      "source": "Foot Mercato",
+      "etiquette": "Ce que ça change",
+      "detail": "Le PSG confirme son changement de dimension en rejoignant les plus grands clubs de l'histoire.",
+      "titre": [
+        "Pour moi"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Demain vendredi à dix-sept heures GMT, place à la Coupe de France avec Nice qui reçoit Toulouse.",
+      "source": "ESPN",
+      "etiquette": "À venir",
+      "competition": "Coupe de France",
+      "domicile": "Nice",
+      "exterieur": "Toulouse",
+      "codeD": "NICE",
+      "codeE": "TOU",
+      "couleurD": "#ef2f24",
+      "couleurE": "#560080",
+      "quand": "Vendredi · 17h00 GMT"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Neuf cent quatre-vingt-onze, c'est le nombre total de buts inscrits par Cristiano Ronaldo en carrière après son doublé hier.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "valeur": 991,
+      "texte": "buts pour CR7"
+    },
+    {
+      "type": "info",
+      "voix": "Le jeune Quentin Ndjantou continue de briller avec le PSG. À mon avis, il devient un élément indispensable pour Luis Enrique.",
+      "source": "Foot Mercato",
+      "etiquette": "À la une",
+      "afrique": false,
+      "surtitre": "Le talent monte",
+      "titre": [
+        "Le jeune",
+        "Quentin",
+        "Ndjantou"
+      ]
+    },
+    {
+      "type": "question",
+      "voix": "Le PSG peut-il conserver ce niveau de performance toute la saison selon vous ?",
+      "etiquette": "À toi de jouer",
+      "question": "Le PSG peut-il rester sur ce rythme ?",
+      "options": [
+        "Oui, c'est solide",
+        "Non, ça va baisser"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "On se retrouve demain pour suivre le choc de Coupe de France. Quel match de coupe attendez-vous le plus ce week-end ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "RMC Sport",
+    "Foot Mercato",
+    "ESPN"
+  ]
+}
