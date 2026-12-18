@@ -1,0 +1,20 @@
+{
+  "sujet": "Match de Bayern de ce soir",
+  "etat": "a_venir",
+  "matchs": [
+    {
+      "genre": "affiche",
+      "competition": "Bundesliga",
+      "quand": "2026-12-18T19:30Z",
+      "quandTexte": "Vendredi · 19h30 GMT",
+      "domicile": "Bayern Munich",
+      "exterieur": "Werder Bremen",
+      "codeD": "MUN",
+      "codeE": "SVW",
+      "couleurD": "#dc052d",
+      "couleurE": "#03915c",
+      "stade": "Allianz Arena"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (à venir) : Bundesliga, Vendredi · 19h30 GMT, Bayern Munich contre Werder Bremen, stade Allianz Arena\n\nSTATISTIQUES :\n- Bayern Munich : \n- Werder Bremen : \n\nFORME (5 derniers matchs, V/N/D) : Bayern Munich DDVVN ; Werder Bremen DDNVD\n\nDERNIERS RÉSULTATS :\n- Bayern Munich : D 0-0 @ Hamburg SV ; W 6-1 vs Hertha Berlin ; W 1-0 vs SC Paderborn 07 ; L 5-3 vs Slavia Prague ; L 3-1 @ TSG Hoffenheim\n- Werder Bremen : L 1-0 @ VfB Stuttgart ; W 4-0 vs Hamburg SV ; D 3-3 vs Borussia Mönchengladbach ; L 2-1 @ Eintracht Frankfurt ; L 3-0 vs Bayer Leverkusen\n\nCLASSEMENT Bundesliga :\n- 1. Borussia Dortmund 30 pts (13 matchs, différence +12)\n- 2. Bayer Leverkusen 28 pts (13 matchs, différence +13)\n- 3. SC Freiburg 27 pts (13 matchs, différence +14)\n- 4. Bayern Munich 26 pts (13 matchs, différence +19)\n- 5. RB Leipzig 22 pts (13 matchs, différence +13)\n- 7. Werder Bremen 19 pts (13 matchs, différence +2)"
+}

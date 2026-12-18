@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-18",
+  "edition": "flash-1315",
+  "format": "flash",
+  "theme": "stade",
+  "statut": "a_valider",
+  "titreYoutube": "Bayern Munich : Victoire obligatoire ce soir en Bundesliga ! | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Bayern Munich joue très gros ce soir. Relégué à quatre points de Dortmund, le club bavarois doit s'imposer pour rester dans la course au titre.",
+      "surtitre": "Spécial Bayern",
+      "lignes": [
+        "Bayern",
+        "au pied",
+        "du mur"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#dc052d",
+        "#03915c"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Rendez-vous ce vendredi à dix-neuf heures trente GMT en Bundesliga. Le Bayern reçoit le Werder Brême à l'Allianz Arena pour un choc capital.",
+      "etiquette": "Le match",
+      "domicile": "Bayern Munich",
+      "exterieur": "Werder Bremen",
+      "codeD": "MUN",
+      "codeE": "SVW",
+      "couleurD": "#dc052d",
+      "couleurE": "#03915c",
+      "quand": "Vendredi · 19h30 GMT",
+      "contexte": "Allianz Arena",
+      "competition": "Bundesliga",
+      "source": "ESPN"
+    },
+    {
+      "type": "info",
+      "voix": "Le Bayern sort d'un nul zéro partout à Hambourg et compte deux victoires sur ses cinq derniers matchs. Le Werder n'en compte qu'une seule.",
+      "source": "ESPN",
+      "etiquette": "La forme",
+      "titre": [
+        "Deux",
+        "victoires",
+        "récentes"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "info",
+      "voix": "En coulisses, Olise retient l'attention. Lié jusqu'en deux mille vingt-neuf, l'ailier français n'a pas encore répondu à l'offre de prolongation du Bayern.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "Le groupe",
+      "titre": [
+        "Olise",
+        "au coeur",
+        "des débats"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "trio",
+      "voix": "Vingt-six points, une quatrième place et dix-neuf de différence de buts. Le Bayern reste très prolifique mais perd trop de points en route.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 26,
+          "texte": "points pris"
+        },
+        {
+          "valeur": 4,
+          "texte": "rang actuel"
+        },
+        {
+          "valeur": 19,
+          "texte": "différence de buts"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Tenu en échec le week-end passé, Munich doit écarter le jeu et mettre de la vitesse pour percer le bloc très bas des visiteurs.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "titre": [
+        "Percer",
+        "le bloc",
+        "adverse"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Avec vingt-six points, une victoire permettrait au Bayern de grimper sur le podium et de revenir à un point du leader Dortmund.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Viser",
+        "le podium"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "chiffre",
+      "voix": "Sept points séparent le Bayern, quatrième, du Werder Brême qui occupe la septième place avec dix-neuf points en treize journées.",
+      "source": "ESPN",
+      "etiquette": "Le chiffre",
+      "valeur": 7,
+      "texte": "points d'écart"
+    },
+    {
+      "type": "info",
+      "voix": "Selon la presse, Munich préparerait en secret un coup à plus de soixante-dix millions d'euros pour muscler son effectif dès cet hiver.",
+      "source": "Foot Mercato",
+      "etiquette": "L'homme clé",
+      "titre": [
+        "Mercato",
+        "à 70 millions"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Le Bayern est souvent puni sur les transitions rapides. La discipline à la perte du ballon contre les contres de Brême décidera du match.",
+      "source": "ESPN",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Vigilance",
+        "sur les",
+        "contres"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien manquer ! Quel est ton joueur préféré au Bayern Munich cette saison ?",
+      "titre": "À très vite !",
+      "surligne": 0
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Real Madrid)",
+    "Foot Mercato"
+  ]
+}
