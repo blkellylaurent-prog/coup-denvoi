@@ -87,6 +87,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Script (Gemini)
         if: steps.deja.outputs.fait == 'non'
+        env:
+          REFAIRE: ${{ inputs.essai && '1' || '' }}
         run: node scripts/redaction.mjs "$DATE"
       - name: Voix + animation
         if: steps.deja.outputs.fait == 'non'
