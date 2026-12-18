@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-18",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "nuit",
+  "statut": "a_valider",
+  "titreYoutube": "LA SURPRISE BAYONNE ! | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Trois buts, zéro encaissé, et une élimination historique pour Angers face à Bayonne en Coupe de France.",
+      "titre": [
+        "La soirée",
+        "foot"
+      ],
+      "lignes": [
+        "Bayonne",
+        "3-0",
+        "Angers"
+      ],
+      "surtitre": "Ton foot du jour",
+      "variante": 1,
+      "couleurs": [
+        "#000000",
+        "#1a1a1a"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "C'est la surprise de la soirée. Bayonne, club de division inférieure, a éliminé Angers trois buts à zéro en Coupe de France.",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "Bayonne",
+      "exterieur": "Angers",
+      "scoreD": 3,
+      "scoreE": 0,
+      "codeD": "BAY",
+      "codeE": "ANG",
+      "couleurD": "#000000",
+      "couleurE": "#1a1a1a",
+      "competition": "Coupe de France",
+      "quand": "Terminé"
+    },
+    {
+      "type": "info",
+      "voix": "Le match a basculé avec les buts de Mario Fortunato à la cinquantième, Youssouf Koné à la soixante-dix-huitième et Mehdi Nfati à la quatre-vingt-huitième minute.",
+      "source": "ESPN",
+      "titre": [
+        "Le film",
+        "du match"
+      ],
+      "surligne": 1,
+      "lignes": [
+        "Fortunato 50'",
+        "Koné 78'",
+        "Nfati 88'"
+      ],
+      "etiquette": "À la une"
+    },
+    {
+      "type": "affiche",
+      "voix": "En Serie A, l'Inter Milan a étrillé Lecce cinq buts à un, confirmant sa puissance offensive malgré une possession partagée.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Lecce",
+      "exterieur": "Internazionale",
+      "scoreD": 1,
+      "scoreE": 5,
+      "codeD": "LEC",
+      "codeE": "INT",
+      "couleurD": "#FCED0B",
+      "couleurE": "#00239c",
+      "competition": "Serie A",
+      "quand": "Terminé"
+    },
+    {
+      "type": "info",
+      "voix": "L'Inter a dominé techniquement avec soixante-huit pour cent de possession. Cette victoire permet aux Milanais de revenir à cinq points du leader, la Lazio.",
+      "source": "ESPN",
+      "titre": [
+        "L'analyse"
+      ],
+      "lignes": [
+        "Inter",
+        "efficace"
+      ],
+      "etiquette": "À la une"
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Bayern Munich s'impose deux à zéro face au Werder Brême en Bundesliga, grâce à des buts de Luis Díaz et Dayot Upamecano.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Bayern Munich",
+      "exterieur": "Werder Bremen",
+      "scoreD": 2,
+      "scoreE": 0,
+      "codeD": "MUN",
+      "codeE": "SVW",
+      "couleurD": "#dc052d",
+      "couleurE": "#03915c",
+      "competition": "Bundesliga",
+      "quand": "Terminé"
+    },
+    {
+      "type": "trio",
+      "voix": "Une soirée prolifique avec vingt-sept buts inscrits au total sur ces matchs, un écart impressionnant de quatre buts pour l'Inter et une élimination majeure pour Angers.",
+      "source": "ESPN",
+      "etiquette": "La soirée en chiffres",
+      "elements": [
+        {
+          "valeur": 27,
+          "texte": "buts marqués"
+        },
+        {
+          "valeur": 4,
+          "texte": "écart inter"
+        },
+        {
+          "valeur": 1,
+          "texte": "surprise bayonne"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le fait du jour est pour Nicolò Barella, auteur d'un doublé décisif lors de la victoire de l'Inter Milan face à Lecce.",
+      "source": "ESPN",
+      "titre": [
+        "Le fait",
+        "du jour"
+      ],
+      "surligne": 1,
+      "lignes": [
+        "Barella",
+        "doublé"
+      ],
+      "etiquette": "À la une"
+    },
+    {
+      "type": "fin",
+      "voix": "Félicitations aux petits clubs qui ont tout donné ce soir. Abonnez-vous pour ne rien manquer. Quel résultat vous a le plus surpris aujourd'hui ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
