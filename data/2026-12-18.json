@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-18",
+  "edition": "matin",
+  "format": "classique",
+  "theme": "stade",
+  "statut": "a_valider",
+  "titreYoutube": "Sensation en Coupe du Roi et choc en Liga ! | Ton foot du week-end",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Sensation totale en Espagne avec l'élimination surprise d'Osasuna face au Rayo Majadahonda.",
+      "surtitre": "Ton foot du week-end",
+      "lignes": [
+        "Osasuna",
+        "au tapis"
+      ],
+      "variante": 3,
+      "couleurs": [
+        "#000000",
+        "#cd0000"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Coupe du Roi, le Rayo Majadahonda élimine Osasuna deux buts à un. Pour moi, voir ce club de division inférieure renverser une équipe d'élite prouve toute la magie de cette coupe.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Coupe du Roi",
+      "domicile": "Rayo Majadahonda",
+      "exterieur": "Osasuna",
+      "codeD": "MAJ",
+      "codeE": "OSA",
+      "couleurD": "#000000",
+      "couleurE": "#cd0000",
+      "scoreD": 2,
+      "scoreE": 1,
+      "quand": "Terminé"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Trois cent quatre-vingt-six millions d'euros. C'est la somme colossale versée en salaires par les clubs anglais pour leurs joueurs indisponibles sur blessure.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "valeur": 386,
+      "texte": "millions d'euros"
+    },
+    {
+      "type": "info",
+      "voix": "Prêté à Santander par Rennes, l'attaquant marocain Yassir Zabiri affole les recruteurs avec ses buts. Trois clubs de Premier League surveillent de très près sa situation.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "Mercato",
+      "afrique": true,
+      "surtitre": "Pépites",
+      "titre": [
+        "Prêté à",
+        "Santander par",
+        "Rennes"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Après le succès du Real Madrid en coupe, Endrick a publiquement annoncé son désir de partir cet hiver pour trouver du temps de jeu. À mon avis, c'est un choix fort pour ne pas freiner sa progression.",
+      "source": "RMC Sport",
+      "etiquette": "À la une",
+      "badge": "Real Madrid",
+      "afrique": false,
+      "surtitre": "Déclaration",
+      "titre": [
+        "Après le",
+        "succès du Real",
+        "Madrid"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Scène surréaliste à Munich où un homme est resté perché six heures sur un projecteur du centre d'entraînement en réclamant d'échanger avec Joshua Kimmich avant d'être interpellé.",
+      "source": "RMC Sport",
+      "etiquette": "L'insolite",
+      "badge": "Bayern",
+      "afrique": false,
+      "surtitre": "Fait divers",
+      "titre": [
+        "Scène",
+        "surréaliste à",
+        "Munich où"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien rater des affiches du week-end. Quel choc as-tu le plus hâte de regarder ?",
+      "surtitre": "Bon week-end !",
+      "titre": "À bientôt !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato",
+    "Afrik-Foot",
+    "RMC Sport"
+  ]
+}
