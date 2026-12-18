@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-18",
+  "titre": "Arsenal - Manchester United : le choc ! | Le débat",
+  "question": "Arsenal va-t-il battre Manchester United ?",
+  "statut": "a_valider",
+  "type": "affiche",
+  "sujet": {
+    "haut": "Premier League · dimanche 20",
+    "dom": "Arsenal",
+    "ext": "Manchester United",
+    "codeD": "ARS",
+    "codeE": "MAN",
+    "couleurD": "#e20520",
+    "couleurE": "#da020e",
+    "bas": "16h30"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Ce dimanche à 16h30 GMT, Arsenal va écraser Manchester United ! On domine la Premier League avec 34 points !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Calme-toi Kodjo. C'est vrai, Arsenal compte 10 victoires en 15 matchs, mais ce genre de choc reste toujours imprévisible.",
+      "emotion": "neutre",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Imprévisible ? Avec seulement 1 défaite cette saison, notre fauteuil de leader au sommet est totalement mérité et solide !",
+      "emotion": "joie",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "B",
+      "texte": "Certes, mais Manchester City pousse juste derrière avec 28 points. Le moindre faux pas d'Arsenal relancerait la course au titre !",
+      "emotion": "pensif",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "A",
+      "texte": "Avec 4 nuls et 10 victoires, ce bilan est en béton armé. Manchester United n'a aucune chance !",
+      "emotion": "joie",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "On verra bien ce dimanche ! Selon vous, Arsenal va s'imposer ou Manchester United va créer la grosse surprise ?",
+      "emotion": "rire",
+      "reaction": "neutre"
+    }
+  ]
+}
