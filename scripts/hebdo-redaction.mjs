@@ -117,7 +117,7 @@ RÈGLES STRICTES :
 - Pas de paris, de cotes, de bookmakers, de pronostic chiffré. Pas de rumeur sur la vie privée, pas d'insulte, pas de politique.
 - Ne dis « meilleure attaque », « meilleure défense » ou « leader » que si les DONNÉES l'indiquent explicitement (champ records, rang 1). Ne compare jamais deux équipes sans les deux chiffres dans les données.
 - Explique le « pourquoi » (écarts, dynamique, séries) à partir des chiffres : c'est une analyse, pas une lecture de tableau.
-- ANALYSE PERSONNELLE : au moins deux fois dans le chapitre, donne TON avis de commentateur à la première personne (« Pour moi… », « À mon avis… », « Ce que je retiens… »), argumenté par les faits : ce qui fait la différence, le joueur clé, ce que ça annonce. Un vrai point de vue, respectueux, sans fait nouveau ni pronostic chiffré.
+- ANALYSE : au moins deux fois dans le chapitre, une lecture du match dite NATURELLEMENT, comme un consultant à la télé qui affirme ce qu'il voit (ex. « Le Barça a gagné ce match dans les airs : trois buts de la tête sur centre. »). JAMAIS de formule d'opinion (« pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens », « ce que je retiens »), argumentée par les faits : ce qui fait la différence, le joueur clé, ce que ça annonce. Un vrai point de vue, respectueux, sans fait nouveau ni pronostic chiffré.
 - Ne recopie jamais une phrase d'un article : reformule avec tes mots et cite la source (« selon … »).
 - Écris les nombres en chiffres, les heures en « heure GMT ». Les noms de clubs comme dans les données.
 - Les puces : 2 à 4 faits très courts (60 caractères maximum chacun) affichés à l'écran, tous issus des données. Le titre : 40 caractères maximum, sans point.

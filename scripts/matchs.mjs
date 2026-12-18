@@ -105,11 +105,54 @@ await Promise.all(COMPETITIONS.map(async ([code, nom, poids]) => {
       stade: c.venue?.fullName ?? null, contexteD: cD, contexteE: cE, gros: nb > 0,
       ...(surp ? {surprise: surp} : {}),
       ...(fini ? {buteurs: (c.details ?? []).filter((d) => d.scoringPlay).map((d) => `${d.athletesInvolved?.[0]?.displayName ?? '?'} ${d.clock?.displayValue ?? ''}${d.penaltyKick ? ' (pen.)' : ''}${d.ownGoal ? ' (csc)' : ''} pour ${d.team?.id === a.team.id ? a.team.displayName : b.team.displayName}`)} : {}),
-      importance: poids + nb * 4 + [a, b].filter((t) => MYTHIQUES.includes(t.team.displayName)).length * 3 + bonusProche(e.date, fini, nb > 0 || !!surp) + (surp ? 8 : 0)});
+      importance: poids + nb * 4 + [a, b].filter((t) => MYTHIQUES.includes(t.team.displayName)).length * 3 + bonusProche(e.date, fini, nb > 0 || !!surp) + (surp ? 8 : 0),
+      _code: code, _id: e.id});
   }
 }));
 sortie.sort((x, y) => y.importance - x.importance || (x.genre === 'resultat' ? y.quand.localeCompare(x.quand) : x.quand.localeCompare(y.quand)));
 const varie = (liste, n) => { const compte = {}; return liste.filter((m) => m.gros || m.surprise || (compte[m.competition] = (compte[m.competition] ?? 0) + 1) <= 3).slice(0, n); };
-const garde = [...varie(sortie.filter((m) => m.genre === 'resultat'), 14), ...varie(sortie.filter((m) => m.genre === 'affiche'), 12)];
+// Chaque édition a son périmètre : le matin fait le point (résultats récents et matchs à venir),
+// midi parle UNIQUEMENT des matchs du jour, le soir fait le récap UNIQUEMENT des matchs joués aujourd'hui.
+const edition = id.slice(11) || 'matin';
+const duJour = (m) => m.quand.slice(0, 10) === date;
+let garde;
+if (edition === 'midi') {
+  let affiches = sortie.filter((m) => m.genre === 'affiche' && duJour(m));
+  if (!affiches.length) { // pas de match aujourd'hui : le prochain jour de matchs
+    const prochainJour = sortie.filter((m) => m.genre === 'affiche').map((m) => m.quand.slice(0, 10)).sort()[0];
+    affiches = sortie.filter((m) => m.genre === 'affiche' && m.quand.slice(0, 10) === prochainJour);
+  }
+  garde = varie(affiches, 12);
+} else if (edition === 'soir') {
+  garde = varie(sortie.filter((m) => m.genre === 'resultat' && duJour(m)), 14);
+} else {
+  garde = [...varie(sortie.filter((m) => m.genre === 'resultat'), 14), ...varie(sortie.filter((m) => m.genre === 'affiche'), 12)];
+}
+// Le soir : on creuse les plus gros matchs du jour (passeurs, cartons rouges, joueurs décisifs, stats) avec le détail ESPN
+if (edition === 'soir') {
+  const STATS = {possessionPct: 'possession %', totalShots: 'tirs', shotsOnTarget: 'tirs cadrés', saves: 'arrêts du gardien'};
+  await Promise.all(garde.slice(0, 6).map(async (m) => {
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${m._code}/summary?event=${m._id}`, {signal: AbortSignal.timeout(20000)});
+      if (!r.ok) return;
+      const s = await r.json();
+      const decisifs = {};
+      for (const k of s.keyEvents ?? []) {
+        const t = k.text ?? '';
+        if (/red card/i.test(k.type?.text ?? '')) (m.rouges ??= []).push(`${k.clock?.displayValue ?? ''} ${t}`.trim());
+        if (!/^Goal!/.test(t) || /own goal/i.test(t)) continue;
+        const buteur = t.match(/\. ([^.()]+?) \(([^)]+)\)/);
+        const passeur = t.match(/Assisted by ([^.]+?)(?: with| following|\.|$)/);
+        if (buteur) (decisifs[buteur[1].trim()] ??= {buts: 0, passes: 0}).buts++;
+        if (passeur) (decisifs[passeur[1].trim()] ??= {buts: 0, passes: 0}).passes++;
+      }
+      m.decisifs = Object.entries(decisifs).filter(([, v]) => v.buts >= 2 || v.passes >= 1)
+        .map(([n, v]) => `${n} : ${[v.buts ? `${v.buts} but${v.buts > 1 ? 's' : ''}` : null, v.passes ? `${v.passes} passe${v.passes > 1 ? 's' : ''} décisive${v.passes > 1 ? 's' : ''}` : null].filter(Boolean).join(' et ')}`);
+      m.stats = (s.boxscore?.teams ?? []).map((t) => `${t.team.displayName} ${(t.statistics ?? []).filter((x) => STATS[x.name]).map((x) => `${STATS[x.name]} ${x.name === 'possessionPct' ? Math.round(Number(x.displayValue)) : x.displayValue}`).join(', ')}`);
+      if (s.gameInfo?.attendance) m.spectateurs = s.gameInfo.attendance;
+    } catch {}
+  }));
+}
+for (const m of garde) { delete m._code; delete m._id; }
 fs.writeFileSync(path.join(racine, 'data', `matchs-${id}.json`), JSON.stringify(garde, null, 2));
 console.log(`${garde.filter((m) => m.genre === 'resultat').length} résultats (${garde.filter((m) => m.surprise).length} surprises), ${garde.filter((m) => m.genre === 'affiche').length} affiches → data/matchs-${id}.json`);
