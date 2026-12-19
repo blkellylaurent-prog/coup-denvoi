@@ -37,6 +37,7 @@ export const genererMusique = (style, duree, graine, sortie) => {
     for (let i = Math.max(0, i0); i < i1; i++) {
       const t = (i - i0) / TAUX;
       let env = t < attaque ? t / attaque : t < dureeNote ? 1 : Math.exp(-(t - dureeNote) / (chute / 3));
+      env *= Math.min(1, (i1 - i) / (TAUX * 0.02)); // la note s'éteint jusqu'à zéro (sinon petit clic à la coupure)
       const ph = 2 * Math.PI * f * t;
       let v = forme === 'sinus' ? Math.sin(ph)
         : forme === 'doux' ? Math.sin(ph) + 0.25 * Math.sin(2 * ph) + 0.1 * Math.sin(3 * ph)

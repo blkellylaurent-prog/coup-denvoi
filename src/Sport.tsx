@@ -22,7 +22,7 @@ export const THEMES: Record<string, {gazon: string; gazon2: string; lime: string
 let DECOR: 'rayures' | 'diagonale' | 'points' | 'tribune' | 'etoiles' = 'rayures';
 const T_FONT = '"Anton", sans-serif';
 const T = T_FONT, S = '"Barlow Condensed", sans-serif', B = '"Barlow", sans-serif';
-export type VideoProps = Script & {nom: string; compte: string; voix: (Piste | null)[] | null; musique: string | null};
+export type VideoProps = Script & {nom: string; compte: string; voix: (Piste | null)[] | null; voixPiste?: string | null; musique: string | null};
 
 const rs = (f: number, d = 0, stiff = 140) => spring({frame: f - d, fps: 30, config: {damping: 14, stiffness: stiff, mass: 0.7}});
 const pr = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
@@ -361,11 +361,12 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
   Object.assign(K, {gazon: theme.gazon, gazon2: theme.gazon2, lime: theme.lime}); DECOR = theme.decor;
   return (
     <AbsoluteFill style={{backgroundColor: K.noir}}>
-      {props.musique ? <Audio src={staticFile(props.musique)} volume={0.14} loop /> : null}
+      {props.musique ? <Audio src={staticFile(props.musique)} volume={0.14} /> : null}
+      {props.voixPiste ? <Audio src={staticFile(props.voixPiste)} /> : null}
       {props.scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.type}`}>
           <Scene s={s} nom={props.nom} compte={props.compte} piste={props.voix?.[i] ?? null} duree={t.durees[i]} index={i} nInfo={i + (Number(String(props.date ?? '').slice(8, 10)) || 0)} />
-          {props.voix?.[i] ? <Sequence from={MARGE_VOIX}><Audio src={staticFile(props.voix[i]!.src)} /></Sequence> : null}
+          {props.voix?.[i] && !props.voixPiste ? <Sequence from={MARGE_VOIX}><Audio src={staticFile(props.voix[i]!.src)} /></Sequence> : null}
         </Sequence>
       ))}
       <AbsoluteFill style={{pointerEvents: 'none'}}><div style={{position: 'absolute', top: 0, left: 0, height: 10, width: `${(frame / Math.max(1, t.total - 1)) * 100}%`, background: K.lime}} /></AbsoluteFill>

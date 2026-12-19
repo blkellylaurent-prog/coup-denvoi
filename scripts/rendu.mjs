@@ -3,7 +3,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {creerMoteur, genererScenes, genererScenesGemini} from './voix.mjs';
+import {creerMoteur, genererScenes, genererScenesGemini, assemblerPiste} from './voix.mjs';
 import {ajouterPhotos} from './images.mjs';
 import {genererMusique} from './musique.mjs';
 
@@ -42,10 +42,12 @@ if (!args.includes('--sans-photos')) {
   try { creditsPhotos = await ajouterPhotos(script, cle, path.join(racine, 'public')); console.log(`🖼  ${creditsPhotos.length} photos libres`); }
   catch (e) { console.warn(`⚠ photos : ${e.message}`); }
 }
-const total = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.2 : 3), 0) + 3 : 30;
+// Une seule piste de voix (pas de claquement aux raccords) ; la musique dure toute la vidéo, sans reboucler
+const pisteUnique = voix ? assemblerPiste(voix, path.join(racine, 'public'), cle) : null;
+const total = pisteUnique ? pisteUnique.secondes + 2 : 30;
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
 genererMusique(config.musique ?? 'pulse', total, `${cle}-sport`, path.join(racine, 'public', 'musique', `${cle}.wav`));
-const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
+const inputProps = {...script, nom: config.nom, compte: config.compte, voix, voixPiste: pisteUnique?.src ?? null, musique: `musique/${cle}.wav`};
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 const composition = await selectComposition({serveUrl, id: 'Sport', inputProps});

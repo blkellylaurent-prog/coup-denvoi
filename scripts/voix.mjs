@@ -373,3 +373,26 @@ export const genererScenesGemini = async (moteur, scenes, dossierPublic, cle, ed
     return null;
   }
 };
+
+// ---------- Une seule piste de voix pour toute la vidéo ----------
+// Des sons séparés par scène claquent aux raccords (le lecteur coupe et relance le son) :
+// on colle toutes les voix dans UN fichier, chacune à l'image exacte où sa scène commence.
+// Même calcul que calculer() dans src/timing.ts (FPS 30, MARGE_VOIX 8, FIN_SCENE 12, 3 s minimum).
+export const assemblerPiste = (pistes, dossierPublic, cle) => {
+  const FPS = 30, MARGE = 8, FIN = 12, MIN = 3;
+  const durees = pistes.map((p) => Math.max(MIN * FPS, p ? MARGE + Math.ceil(p.duree * FPS) + FIN : MIN * FPS));
+  const total = durees.reduce((a, b) => a + b, 0);
+  const tout = new Int16Array(Math.ceil((total / FPS) * TAUX));
+  let debut = 0;
+  pistes.forEach((p, i) => {
+    if (p) {
+      const buf = fs.readFileSync(path.join(dossierPublic, p.src)).subarray(44);
+      const ech = new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1);
+      tout.set(ech.subarray(0, Math.max(0, tout.length - Math.round(((debut + MARGE) / FPS) * TAUX))), Math.round(((debut + MARGE) / FPS) * TAUX));
+    }
+    debut += durees[i];
+  });
+  const rel = `voix/${cle}/piste.wav`;
+  ecrireWav(path.join(dossierPublic, rel), tout);
+  return {src: rel, secondes: total / FPS};
+};
