@@ -3,17 +3,17 @@
   "edition": "soir",
   "format": "soiree",
   "theme": "tribune",
-  "statut": "valide",
-  "angle": "Dortmund craque à Leipzig et perd sa place de leader sur un festival d'indiscipline",
-  "titreYoutube": "Dortmund chute à Leipzig et cède le trône à Leverkusen | Les résultats",
+  "statut": "a_valider",
+  "angle": "Leipzig fait tomber Dortmund pendant que le Barça enchaîne même réduit à dix",
+  "titreYoutube": "Dortmund s'effondre à Leipzig, le Barça déroule à dix | Les résultats",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Dortmund a totalement perdu ses nerfs ce samedi soir sur le terrain de Leipzig en encaissant deux buts et deux cartons rouges.",
+      "voix": "Dortmund s'incline à Leipzig et laisse filer le sommet pendant que le Barça déroule malgré une expulsion. Voici le grand récapitulatif des matchs de ce samedi.",
       "surtitre": "La soirée foot",
       "lignes": [
         "Dortmund",
-        "à terre",
+        "chute à",
         "Leipzig"
       ],
       "variante": 4,
@@ -24,7 +24,7 @@
     },
     {
       "type": "affiche",
-      "voix": "Coup de tonnerre en Bundesliga. Leipzig fait tomber le Borussia Dortmund deux buts à zéro et lui arrache la tête du championnat.",
+      "voix": "C'est la grosse surprise en Bundesliga. Leipzig bat le Borussia Dortmund deux buts à zéro. Le deuxième du championnat concède un revers retentissant à l'extérieur.",
       "source": "ESPN",
       "etiquette": "La surprise",
       "domicile": "RB Leipzig",
@@ -35,9 +35,6 @@
       "couleurE": "#ffee00",
       "scoreD": 2,
       "scoreE": 0,
-      "equipe": "RB Leipzig",
-      "nom": "Christopher Nkunku",
-      "club": "RB Leipzig",
       "competition": "Bundesliga",
       "stade": "Red Bull Arena",
       "ville": "Leipzig",
@@ -45,7 +42,7 @@
     },
     {
       "type": "frise",
-      "voix": "Christopher Nkunku frappe dès la dixième minute sur un service d'Antonio Nusa. Puis Waldemar Anton est expulsé à la trente-sixième avant un doublé de Nkunku à la quatre-vingt-unième.",
+      "voix": "Christopher Nkunku s'offre un doublé aux dixième et quatre-vingt-unième minutes. Dortmund a complètement déjoué en écopant de deux cartons rouges pour Anton et Ryerson.",
       "source": "ESPN",
       "etiquette": "Le film du match",
       "domicile": "RB Leipzig",
@@ -88,7 +85,7 @@
     },
     {
       "type": "duel",
-      "voix": "Vingt tirs à onze et soixante-et-un pour cent de possession pour les Catalans. Même réduits à dix à la trente-huitième minute, ils n'ont concédé que quatre tirs cadrés.",
+      "voix": "Soixante-un pour cent de possession et vingt tirs pour Barcelone. Malgré l'expulsion de Gerard Martín à la trente-huitième minute, les Catalans ont totalement étouffé la Real.",
       "source": "ESPN",
       "etiquette": "Les stats",
       "domicile": "Barcelona",
@@ -125,82 +122,83 @@
     },
     {
       "type": "info",
-      "voix": "Dortmund a cadré zéro tir en quatre-vingt-dix minutes et a fini à neuf joueurs. À l'inverse, Barcelone a su rester tranchant à dix contre onze en marquant encore en seconde période.",
+      "voix": "Dortmund s'est effondré avec seulement sept tirs tentés et deux exclusions. Le Barça gagne mais perd son gardien Joan Garcia sur blessure. La régularité barcelonaise reste toutefois totale.",
       "source": "ESPN",
       "etiquette": "L'analyse",
       "titre": [
-        "Deux destins",
-        "sous tension"
+        "Dortmund coule",
+        "Barça solide"
       ],
-      "surligne": 1,
-      "detail": "Leipzig et le Barça intraitables à domicile."
+      "surligne": 0,
+      "detail": "Leipzig étouffe le BVB pendant que Barcelone surmonte son carton rouge."
     },
     {
       "type": "affiche",
-      "voix": "À Anfield, Liverpool prend le dessus sur Tottenham deux buts à un grâce à un doublé de Cody Gakpo.",
+      "voix": "Autre surprise du soir en Serie A. L'AC Milan concède le match nul un partout à domicile contre Como. Pulisic avait pourtant ouvert le score avant la réplique de Nico Paz.",
       "source": "ESPN",
-      "etiquette": "Le résultat",
-      "domicile": "Liverpool",
-      "exterieur": "Tottenham Hotspur",
-      "codeD": "LIV",
-      "codeE": "TOT",
-      "couleurD": "#d11317",
-      "couleurE": "#ffffff",
-      "scoreD": 2,
+      "etiquette": "La surprise",
+      "domicile": "AC Milan",
+      "exterieur": "Como",
+      "codeD": "MIL",
+      "codeE": "COMO",
+      "couleurD": "#e4002b",
+      "couleurE": "#4169E1",
+      "scoreD": 1,
       "scoreE": 1,
-      "equipe": "Liverpool",
-      "nom": "Cody Gakpo",
-      "club": "Liverpool",
-      "competition": "Premier League",
-      "stade": "Anfield",
-      "ville": "Liverpool",
+      "competition": "Serie A",
+      "stade": "San Siro",
+      "ville": "Milano",
       "quand": "Terminé"
     },
     {
       "type": "classement",
-      "voix": "Ce revers coûte très cher au Borussia Dortmund. Le Bayer Leverkusen reprend la tête de Bundesliga avec trente-et-un points, reléguant Dortmund à la deuxième place avec trente unités.",
+      "voix": "Avec cette douzième victoire d'affilée, le Barça compte cinquante et un points en tête de LaLiga et prend onze longueurs d'avance sur le Real Madrid.",
       "source": "ESPN",
       "etiquette": "Ce que ça change",
-      "equipe": "Borussia Dortmund",
-      "nom": "Borussia Dortmund",
-      "club": "Borussia Dortmund",
-      "competition": "Bundesliga",
+      "equipe": "Barcelona",
+      "competition": "Liga",
       "rangs": [
         {
           "rang": 1,
-          "equipe": "Bayer Leverkusen",
-          "points": 31,
-          "joues": 14
+          "equipe": "Barcelona",
+          "points": 51,
+          "joues": 18
         },
         {
           "rang": 2,
-          "equipe": "Borussia Dortmund",
-          "points": 30,
-          "joues": 14
+          "equipe": "Real Madrid",
+          "points": 40,
+          "joues": 17
         },
         {
           "rang": 3,
-          "equipe": "Bayern Munich",
-          "points": 29,
-          "joues": 14
+          "equipe": "Atlético Madrid",
+          "points": 35,
+          "joues": 17
         },
         {
           "rang": 4,
-          "equipe": "SC Freiburg",
-          "points": 27,
-          "joues": 13
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
         },
         {
           "rang": 5,
-          "equipe": "RB Leipzig",
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 7,
+          "equipe": "Real Sociedad",
           "points": 25,
-          "joues": 14
+          "joues": 18
         }
       ]
     },
     {
       "type": "joueur",
-      "voix": "Le grand bonhomme de la soirée en Liga s'appelle Raphinha. Deux buts marqués dans les cinq premières minutes de jeu et une passe décisive pour João Cancelo.",
+      "voix": "L'homme du jour se nomme Raphinha. Deux buts en cinq minutes pour plier la rencontre et porter son total à vingt-quatre réalisations en championnat cette saison.",
       "source": "ESPN",
       "etiquette": "Le détail qui tue",
       "nom": "Raphinha",
@@ -219,7 +217,7 @@
     },
     {
       "type": "fin",
-      "voix": "Dortmund peut-il encore viser le titre de champion cette saison ? Donne ton avis en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Qui est le grand bonhomme de cette journée de foot ? Abonne-toi pour ne rien rater.",
       "titre": "À demain !"
     }
   ],
