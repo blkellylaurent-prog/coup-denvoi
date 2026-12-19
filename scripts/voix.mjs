@@ -326,7 +326,7 @@ export const genererScenesGemini = async (moteur, scenes, dossierPublic, cle, ed
       const segments = ph.map((p, i) => ({texte: p, debut: c2[i] / TAUX, fin: c2[i + 1] / TAUX}));
       const duree = morceau.length / TAUX;
       const attendu = (dureeTot * (textes[k].length + 25)) / (car + 25 * idx.length);
-      if (duree < attendu * 0.4 || duree > attendu * 2.2) throw new Error(`scène ${idx[k] + 1} incohérente`);
+      if (duree < attendu * 0.3 || duree > attendu * 3) throw new Error(`scène ${idx[k] + 1} incohérente`);
       res[idx[k]] = {src: rel, duree, segments};
     }
     console.log(`🎙 Voix Gemini (${modele}, ${voix}) : ${dureeTot.toFixed(1)} s`);

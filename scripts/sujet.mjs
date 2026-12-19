@@ -52,6 +52,20 @@ const finis = trouves.filter((x) => etat(x.e) === 'fini');
 const avenir = trouves.filter((x) => etat(x.e) === 'a_venir');
 const principal = duJour.at(-1) ?? finis.at(-1) ?? avenir[0];
 const prochain = avenir.find((x) => x.e.date > principal.e.date);
+// Match EN COURS : une vidéo faite pendant le match mélangerait l'avant et l'après.
+// On attend le coup de sifflet final (contrôle toutes les 4 minutes, 2 h 30 au plus), puis on fait la vidéo d'après-match.
+if (etat(principal.e) === 'en_cours') {
+  console.log(`Match en cours (${principal.e.status?.displayClock ?? ''}) : on attend la fin pour faire la vidéo.`);
+  const limite = Date.now() + 150 * 60000;
+  while (Date.now() < limite) {
+    await new Promise((r) => setTimeout(r, 4 * 60000));
+    const j = await lire(`https://site.api.espn.com/apis/site/v2/sports/soccer/${principal.code}/scoreboard?dates=${principal.e.date.slice(0, 10).replaceAll('-', '')}`);
+    const e = j?.events?.find((x) => x.id === principal.e.id);
+    if (e) principal.e = e;
+    if (etat(principal.e) === 'fini') { console.log('Match terminé : place à la vidéo.'); break; }
+  }
+  if (etat(principal.e) !== 'fini') { console.error('Le match n’est toujours pas terminé : vidéo annulée pour ne pas dire de bêtise.'); process.exit(1); }
+}
 
 // 2. Le détail du match principal
 const s = await lire(`https://site.api.espn.com/apis/site/v2/sports/soccer/${principal.code}/summary?event=${principal.e.id}`);
@@ -91,7 +105,7 @@ const versMatch = (x) => {
   const cc = x.e.competitions[0]; const [d, ex] = cc.competitors; const fini = etat(x.e) === 'fini';
   return {genre: fini ? 'resultat' : 'affiche', competition: x.nom, quand: x.e.date, quandTexte: texteQuand(x.e.date), domicile: d.team.displayName, exterieur: ex.team.displayName,
     codeD: d.team.abbreviation, codeE: ex.team.abbreviation, couleurD: d.team.color ? `#${d.team.color}` : null, couleurE: ex.team.color ? `#${ex.team.color}` : null,
-    ...(fini ? {scoreD: Number(d.score), scoreE: Number(ex.score)} : {}), stade: cc.venue?.fullName ?? null};
+    ...(fini ? {scoreD: Number(d.score), scoreE: Number(ex.score)} : {}), stade: cc.venue?.fullName ?? null, ville: cc.venue?.address?.city ?? null};
 };
 const m = versMatch(principal);
 // Données structurées pour les scènes remplies par le code (frise, duel de stats, compo, joueur, classement)

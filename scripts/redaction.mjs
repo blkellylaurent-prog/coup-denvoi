@@ -262,7 +262,7 @@ const MODELES = ['gemini-3.5-flash', 'gemini-3.5-flash', 'gemini-flash-latest', 
 const appeler = async (modele, texte = consigne, schema = SCHEMA, temperature = 0.5) => {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': cle},
-    body: JSON.stringify({contents: [{parts: [{text: texte}]}], generationConfig: {temperature, maxOutputTokens: 8192, responseMimeType: 'application/json', responseJsonSchema: schema}}),
+    body: JSON.stringify({contents: [{parts: [{text: texte}]}], generationConfig: {temperature, maxOutputTokens: 16384, responseMimeType: 'application/json', responseJsonSchema: schema}}),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
@@ -331,6 +331,10 @@ const remplirDonnees = (sc) => {
 const reparer = (s) => {
   const notes = [];
   const garde = [];
+  const TU = [[/\bAbonnez-vous\b/g, 'Abonne-toi'], [/\babonnez-vous\b/g, 'abonne-toi'], [/\bDites-moi\b/g, 'Dis-moi'], [/\bdites-moi\b/g, 'dis-moi'], [/\bDites-nous\b/g, 'Dis-nous'], [/\bdites-nous\b/g, 'dis-nous'],
+    [/\bvotre avis\b/gi, 'ton avis'], [/\bVotre\b/g, 'Ton'], [/\bvotre\b/g, 'ton'], [/\bvos\b/g, 'tes'], [/\bVos\b/g, 'Tes'], [/\bpensez-vous\b/g, 'penses-tu'], [/\bPensez-vous\b/g, 'Penses-tu'],
+    [/\bvoyez-vous\b/g, 'vois-tu'], [/\bVoyez-vous\b/g, 'Vois-tu'], [/\bcommentez\b/g, 'commente'], [/\bCommentez\b/g, 'Commente'], [/\bsuivez\b/g, 'suis'], [/\bSuivez\b/g, 'Suis']];
+  for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') for (const [re, t] of TU) sc[k] = sc[k].replace(re, t);
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
     if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
@@ -342,7 +346,7 @@ const reparer = (s) => {
     if (sc.type === 'affiche') {
       const m = trouverMatch(sc.domicile || sc.exterieur, sc.domicile ? sc.exterieur : undefined);
       if (m) {
-        for (const k of ['domicile', 'exterieur', 'codeD', 'codeE', 'couleurD', 'couleurE', 'competition']) sc[k] = m[k] ?? sc[k];
+        for (const k of ['domicile', 'exterieur', 'codeD', 'codeE', 'couleurD', 'couleurE', 'competition', 'stade', 'ville']) sc[k] = m[k] ?? sc[k];
         if (m.genre === 'resultat') { sc.quand = 'Terminé'; sc.scoreD = m.scoreD; sc.scoreE = m.scoreE; } else sc.quand = m.quandTexte;
         sc.source = 'ESPN';
       }
@@ -375,6 +379,11 @@ const reparer = (s) => {
     }
     if (sc.type === 'info') sc.etiquette ||= sc.afrique ? 'Afrique' : 'À la une';
     if (sc.type === 'fin' && !sc.titre) sc.titre = 'À bientôt !';
+    if (['affiche', 'chiffre', 'info', 'trio'].includes(sc.type) && !sc.source) {
+      const a = mots(`${sc.voix ?? ''} ${[].concat(sc.titre ?? []).join(' ')}`);
+      const meilleur = candidats.map((c) => ({c, n: [...mots(`${c.titre} ${c.resume}`)].filter((w) => a.has(w)).length})).sort((x, y) => y.n - x.n)[0];
+      sc.source = meilleur?.n >= 3 ? meilleur.c.source : 'ESPN';
+    }
     if (['affiche', 'chiffre', 'info', 'trio'].includes(sc.type) && !SOURCES.has(sc.source)) {
       const proche = [...SOURCES].find((x) => norm(x) === norm(sc.source) || (norm(sc.source).length >= 2 && (norm(x).startsWith(norm(sc.source)) || norm(sc.source).startsWith(norm(x)))));
       if (proche) sc.source = proche;
@@ -400,6 +409,12 @@ const reparer = (s) => {
     if (j >= 0) { notes.push(`scène « ${sc.type} » retirée (répète une autre scène)`); return false; }
     vus.push(a); return true;
   });
+  const t = s.scenes;
+  for (let i = 1; i < t.length - 1; i++) {
+    if (t[i].type !== t[i - 1].type) continue;
+    const j = t.findIndex((x, k) => k > i && k < t.length - 1 && x.type !== t[i - 1].type && x.type !== (t[i + 1]?.type ?? '') && t[k - 1].type !== t[i].type && (t[k + 1]?.type ?? '') !== t[i].type);
+    if (j > 0) { [t[i], t[j]] = [t[j], t[i]]; notes.push(`scènes ${i + 1} et ${j + 1} échangées (même type côte à côte)`); }
+  }
   return notes;
 };
 

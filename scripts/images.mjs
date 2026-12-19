@@ -1,93 +1,166 @@
-// Vraies photos en fond des vidéos paysage, même méthode que Tech en 60 (actu-tech-ia-essai/scripts/photos.mjs) :
-// 1. Gemini propose, pour chaque chapitre, une courte recherche de photo en anglais (concrète, sans marque, personne ni logo).
-// 2. Une banque de photos libres donne une photo paysage, téléchargée dans public/images/<clé>/ :
-//    Pixabay (PIXABAY_API_KEY), sinon Pexels (PEXELS_API_KEY), sinon Openverse (sans clé, domaine public seulement : CC0 et PDM).
-// Jamais de photo de match ni de joueur : des ambiances (stade, tribunes, ballon, pelouse, supporters).
-// Si quelque chose échoue : le chapitre garde la photo précédente (ou le décor animé habituel).
+// Photos réelles LIBRES DE DROITS (Wikimedia Commons, via Wikidata) pour illustrer les scènes :
+// ville du match, stade, portrait du joueur, trophée de la compétition, supporters du club.
+// Seules les licences libres sont gardées (domaine public, CC0, CC BY, CC BY-SA), jamais NC ou ND,
+// et chaque photo garde son auteur et sa licence pour le crédit à l'écran et dans la description.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const PEXELS = process.env.PEXELS_API_KEY ?? '';
-const PIXABAY = process.env.PIXABAY_API_KEY ?? '';
-const GEMINI = process.env.GEMINI_API_KEY ?? '';
-const AGENT = {'User-Agent': 'StudioVideos/1.0 (generateur de videos)'};
-const MODELES = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest'];
-
-// Recherche de secours par type de chapitre (sans Gemini)
-const DEFAUT = {
-  intro: 'football stadium night', prochaines: 'empty football stadium', agenda: 'stadium crowd', tops: 'golden trophy',
-  histoire: 'football supporters', resultats: 'soccer ball grass', bref: 'football pitch', classement: 'stadium seats',
-  chiffres: 'stadium floodlights', buteurs: 'soccer goal net', fin: 'fireworks night sky',
+const UA = {'User-Agent': 'video-render-bot/1.0 (free-licensed images only)'};
+const LIBRE = /^(CC0|Public domain|PD|CC BY(-SA)? \d(\.\d)?|CC BY(-SA)?)/i;
+const INTERDIT = /\b(NC|ND)\b|non-?commercial|no ?deriv/i;
+const SANS_HTML = (t) => String(t ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+// Wikimedia limite les robots : une requête à la fois, espacées, et on patiente si le serveur demande de ralentir
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+let derniere = 0;
+const json = async (url) => {
+  for (let essai = 0; essai < 5; essai++) {
+    const attente = derniere + 700 - Date.now();
+    if (attente > 0) await pause(attente);
+    derniere = Date.now();
+    const r = await fetch(url, {headers: UA});
+    if (r.status === 429 || r.status >= 500) { await pause(3000 * (essai + 1)); continue; }
+    if (!r.ok) throw new Error(`${r.status} ${url.slice(0, 80)}`);
+    return r.json();
+  }
+  throw new Error(`trop de refus ${url.slice(0, 80)}`);
 };
 
-const recherches = async (chapitres) => {
-  const defauts = chapitres.map((c) => DEFAUT[c.type] ?? 'football stadium');
-  if (!GEMINI) return defauts;
-  const textes = chapitres.map((c) => `${c.titre} : ${String(c.voix ?? '').slice(0, 220)}`);
-  const prompt = `Vidéo de football. Pour chacun des ${textes.length} chapitres ci-dessous, donne UNE recherche de photo d'AMBIANCE en anglais (2 à 4 mots), concrète et visuelle : stade, tribunes, supporters de dos, ballon, pelouse, filets, projecteurs, trophée, ville du club… JAMAIS de nom de joueur, de club, de marque ni de logo, jamais une action de match. Réponds seulement par un tableau JSON de ${textes.length} chaînes, dans le même ordre.\n\n${textes.map((t, i) => `${i + 1}. ${t}`).join('\n')}`;
-  for (const modele of MODELES) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(60000), headers: {'x-goog-api-key': GEMINI, 'Content-Type': 'application/json'},
-        body: JSON.stringify({contents: [{parts: [{text: prompt}]}], generationConfig: {responseMimeType: 'application/json', maxOutputTokens: 4096}}),
-      });
-      if (!r.ok) continue;
-      const liste = JSON.parse((await r.json()).candidates?.[0]?.content?.parts?.[0]?.text ?? '[]');
-      if (Array.isArray(liste) && liste.length >= textes.length) return liste.slice(0, textes.length).map((x, i) => String(x || defauts[i]));
-    } catch { /* modèle suivant */ }
-  }
-  return defauts;
+// Ce qu'on attend dans la description Wikidata, selon le genre de sujet
+const GENRES = {
+  ville: /city|town|commune|comune|municipality|capital|ville|ciudad|stadt|metropol|borough/i,
+  stade: /stadium|stade|stadio|estadio|arena|ground|park/i,
+  joueur: /footballer|football player|soccer player|footballeur|calciatore|futbolista/i,
+  club: /football club|association football|soccer club|club de football|calcio|fútbol|fußball/i,
+  competition: /football (competition|tournament|league|cup)|association football|soccer/i,
 };
 
-// Renvoie une liste de photos {id, url, auteur, banque}
-const chercher = async (requete) => {
-  const q = encodeURIComponent(requete);
-  if (PIXABAY) {
-    const r = await fetch(`https://pixabay.com/api/?key=${PIXABAY}&q=${q}&image_type=photo&orientation=horizontal&safesearch=true&per_page=20`, {signal: AbortSignal.timeout(30000)});
-    if (!r.ok) throw new Error(`Pixabay ${r.status}`);
-    return ((await r.json()).hits ?? []).map((x) => ({id: `px${x.id}`, url: x.largeImageURL, auteur: x.user, banque: 'Pixabay'}));
+const chercherEntite = async (texte, genre) => {
+  for (const langue of ['fr', 'en']) {
+    const j = await json(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&limit=8&language=${langue}&uselang=en&search=${encodeURIComponent(texte)}`);
+    const e = (j.search ?? []).find((x) => GENRES[genre].test(x.description ?? ''));
+    if (e) return e.id;
   }
-  if (PEXELS) {
-    const r = await fetch(`https://api.pexels.com/v1/search?query=${q}&orientation=landscape&per_page=15`, {headers: {Authorization: PEXELS}, signal: AbortSignal.timeout(30000)});
-    if (!r.ok) throw new Error(`Pexels ${r.status}`);
-    return ((await r.json()).photos ?? []).map((x) => ({id: `pe${x.id}`, url: x.src.large2x ?? x.src.large, auteur: x.photographer, banque: 'Pexels'}));
-  }
-  const r = await fetch(`https://api.openverse.org/v1/images/?q=${q}&license=cc0,pdm&category=photograph&aspect_ratio=wide&mature=false&page_size=20`, {headers: AGENT, signal: AbortSignal.timeout(30000)});
-  if (!r.ok) throw new Error(`Openverse ${r.status}`);
-  return ((await r.json()).results ?? []).filter((x) => x.url && (x.width ?? 0) >= 1000)
-    .map((x) => ({id: `ov${x.id}`, url: x.url, auteur: x.creator || 'auteur inconnu', banque: `Openverse ${x.license}`}));
+  return null;
 };
 
-const hasard = (graine) => { let h = 2166136261; for (const c of String(graine)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const infosFichier = async (fichier) => {
+  const j = await json(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1080&titles=${encodeURIComponent('File:' + fichier)}`);
+  const p = Object.values(j.query?.pages ?? {})[0];
+  const ii = p?.imageinfo?.[0];
+  if (!ii) return null;
+  const m = ii.extmetadata ?? {};
+  const licence = SANS_HTML(m.LicenseShortName?.value);
+  if (!LIBRE.test(licence) || INTERDIT.test(licence) || INTERDIT.test(SANS_HTML(m.UsageTerms?.value))) return null;
+  if (ii.width < 600) return null;
+  const auteur = SANS_HTML(m.Artist?.value).slice(0, 60) || 'Wikimedia Commons';
+  return {url: ii.thumburl ?? ii.url, page: ii.descriptionurl, licence, auteur, largeur: ii.thumbwidth, hauteur: ii.thumbheight};
+};
 
-// Renvoie {fonds: [chemin pour staticFile | null], credits: [« auteur (banque) »]}
-export const imagesDeFond = async (chapitres, dossierPublic, cle) => {
-  const dossier = path.join(dossierPublic, 'images', cle);
-  fs.rmSync(dossier, {recursive: true, force: true});
-  fs.mkdirSync(dossier, {recursive: true});
-  const req = await recherches(chapitres);
-  const prises = new Set(), credits = new Set(), fonds = [];
-  const graine = hasard(cle);
-  for (let i = 0; i < chapitres.length; i++) {
-    try {
-      let photos = await chercher(req[i]);
-      if (!photos.length) photos = await chercher(DEFAUT[chapitres[i].type] ?? 'football stadium');
-      if (!photos.filter((p) => !prises.has(p.id)).length) photos = await chercher(['football stadium', 'soccer ball', 'stadium lights', 'football field'][i % 4]);
-      const libres = photos.filter((p) => !prises.has(p.id));
-      const choix = libres[(graine + i) % Math.max(1, Math.min(6, libres.length))] ?? photos[0];
-      if (!choix) throw new Error('aucune photo');
-      prises.add(choix.id);
-      const img = await fetch(choix.url, {headers: AGENT, signal: AbortSignal.timeout(60000)});
-      if (!img.ok) throw new Error(`téléchargement ${img.status}`);
-      const nom = `${String(i + 1).padStart(2, '0')}.jpg`;
-      fs.writeFileSync(path.join(dossier, nom), Buffer.from(await img.arrayBuffer()));
-      fonds.push(`images/${cle}/${nom}`);
-      credits.add(`${choix.auteur} (${choix.banque})`);
-      console.log(`  📷 ${i + 1}. « ${req[i]} » → ${choix.auteur} (${choix.banque})`);
-    } catch (e) {
-      console.warn(`  ⚠ photo ${i + 1} (« ${req[i]} ») : ${e.message}`);
-      fonds.push(fonds.at(-1) ?? null);
+// Image principale (P18) d'une entité Wikidata
+const imageEntite = async (texte, genre) => {
+  const id = await chercherEntite(texte, genre);
+  if (!id) return null;
+  const j = await json(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P18&entity=${id}`);
+  for (const c of j.claims?.P18 ?? []) {
+    const info = await infosFichier(c.mainsnak?.datavalue?.value);
+    if (info) return {...info, wikidata: id};
+  }
+  return null;
+};
+
+// Recherche libre dans Commons (supporters, ambiance), en écartant les photos d'action de match
+const imageRecherche = async (requete, portrait = false) => {
+  const mots = requete.split(' ').filter((m) => m.length > 3 && !/^(supporters|fans|tifosi|ultras|museum|stadium|trophy|skyline|panorama)$/i.test(m)).map((m) => m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  const j = await json(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=15&srsearch=${encodeURIComponent(requete + ' filetype:bitmap')}`);
+  for (const r of j.query?.search ?? []) {
+    const titre = r.title.replace(/^File:/, '');
+    if (/\b(vs?|versus|match|game|derby|final|goal|tackle)\b|\d+[-–]\d+/i.test(titre)) continue;
+    const tn = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (mots.length && !mots.some((m) => tn.includes(m))) continue;
+    const info = await infosFichier(titre);
+    if (info && info.largeur >= info.hauteur * 0.6) return info;
+  }
+  return null;
+};
+
+// sujet : {genre: 'ville'|'stade'|'joueur'|'club'|'competition'|'supporters', texte}
+// Noms ESPN → noms courants sur Commons (les fichiers y sont nommés en anglais ou dans la langue du club)
+const ALIAS = {Internazionale: 'Inter Milan', 'Bayern Munich': 'FC Bayern', Barcelona: 'FC Barcelona', 'Paris Saint-Germain': 'PSG', 'AC Milan': 'AC Milan', 'Atletico Madrid': 'Atlético Madrid', Juventus: 'Juventus', 'Olympique de Marseille': 'Olympique de Marseille', 'Olympique Lyonnais': 'Olympique Lyonnais'};
+const RECHERCHES = {
+  supporters: (t) => [`${t} supporters`, `${t} fans`, `${t} tifosi`, `${t} ultras`],
+  club: (t) => [`${t} supporters`, `${t} fans`, `${t} museum`],
+  stade: (t) => [t, `${t} stadium`],
+  competition: (t) => [t, `${t} trophy`],
+  ville: (t) => [`${t} skyline`, `${t} panorama`],
+  joueur: (t) => [t],
+};
+export const trouverPhoto = async (sujet) => {
+  try {
+    const texte = ALIAS[sujet.texte] ?? sujet.texte;
+    if (sujet.genre !== 'supporters') {
+      const p = await imageEntite(texte, sujet.genre);
+      if (p) return p;
     }
+    for (const q of RECHERCHES[sujet.genre](texte)) {
+      const p = await imageRecherche(q, sujet.genre === 'joueur');
+      if (p) return p;
+    }
+    return null;
+  } catch (e) {
+    console.warn(`⚠ photo « ${sujet.texte} » : ${e.message}`);
+    return null;
   }
-  return {fonds, credits: [...credits]};
 };
+
+const NOMS_COMPETITIONS = {'Ligue des champions': 'UEFA Champions League trophy', 'Ligue Europa': 'UEFA Europa League trophy', 'Ligue Europa Conférence': 'UEFA Conference League', 'Coupe de France': 'Coupe de France', 'Coupe du Roi': 'Copa del Rey', 'FA Cup': 'FA Cup', 'Ligue 1': 'Ligue 1', 'Premier League': 'Premier League', 'Liga': 'La Liga', 'Serie A': 'Serie A', 'Bundesliga': 'Meisterschale'};
+
+// Choisit le sujet de photo de chaque scène (au plus 6 photos, jamais deux fois la même)
+export const sujetsScenes = (script) => {
+  const affiches = script.scenes.filter((s) => s.type === 'affiche' || s.type === 'frise' || s.type === 'duel');
+  const principal = affiches[0];
+  const clubs = [...new Set(affiches.flatMap((a) => [a.domicile, a.exterieur]).filter(Boolean))];
+  let nInfo = 0;
+  return script.scenes.map((s) => {
+    if (s.type === 'intro' && principal?.ville) return {genre: 'ville', texte: principal.ville};
+    if (s.type === 'affiche' && s.stade) return {genre: 'stade', texte: s.stade};
+    if (s.type === 'affiche' && s.ville) return {genre: 'ville', texte: s.ville};
+    if (s.type === 'joueur' && s.nom) return {genre: 'joueur', texte: s.nom};
+    if (s.type === 'classement' && s.competition) return {genre: 'competition', texte: NOMS_COMPETITIONS[s.competition] ?? s.competition};
+    if (s.type === 'info' && clubs.length) { const c = clubs[nInfo++ % clubs.length]; return nInfo % 2 ? {genre: 'club', texte: c} : {genre: 'supporters', texte: c}; }
+    if (s.type === 'question' && clubs.length) return {genre: 'supporters', texte: clubs[0]};
+    return null;
+  });
+};
+
+// Télécharge les photos dans public/photos/<cle>/ et les accroche aux scènes (s.photo = {src, credit})
+export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
+  const sujets = sujetsScenes(script);
+  const vues = new Set();
+  const credits = [];
+  let n = 0;
+  for (let i = 0; i < script.scenes.length && n < max; i++) {
+    if (!sujets[i]) continue;
+    const p = await trouverPhoto(sujets[i]);
+    if (!p || vues.has(p.url)) continue;
+    vues.add(p.url);
+    const r = await fetch(p.url, {headers: UA});
+    if (!r.ok) continue;
+    const rel = `photos/${cle}/${String(i + 1).padStart(2, '0')}.jpg`;
+    fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
+    fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await r.arrayBuffer()));
+    const credit = `Photo : ${p.auteur} · ${p.licence} · Wikimedia Commons`;
+    script.scenes[i].photo = {src: rel, credit};
+    credits.push(`${credit} (${p.page})`);
+    n++;
+  }
+  return credits;
+};
+
+// Essai : node scripts/images.mjs data/AAAA-MM-JJ.json → liste les photos trouvées, sans rien télécharger
+if (process.argv[1]?.endsWith('images.mjs')) {
+  const script = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+  const sujets = sujetsScenes(script);
+  const res = [];
+  for (const [i, s] of sujets.entries()) if (s) res.push({scene: i + 1, type: script.scenes[i].type, ...s, photo: await trouverPhoto(s)});
+  console.log(JSON.stringify(res, null, 2));
+}

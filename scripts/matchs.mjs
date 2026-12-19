@@ -103,7 +103,7 @@ await Promise.all(COMPETITIONS.map(async ([code, nom, poids]) => {
       ...(fini ? {scoreD: Number(a.score), scoreE: Number(b.score)} : {}),
       ...(c.notes?.[0]?.headline ? {tour: c.notes[0].headline} : {}),
       ...(fini && a.shootoutScore != null ? {tab: `${a.shootoutScore}-${b.shootoutScore} aux tirs au but`} : {}),
-      stade: c.venue?.fullName ?? null, contexteD: cD, contexteE: cE, gros: nb > 0,
+      stade: c.venue?.fullName ?? null, ville: c.venue?.address?.city ?? null, contexteD: cD, contexteE: cE, gros: nb > 0,
       ...(surp ? {surprise: surp} : {}),
       ...(fini ? {buteurs: (c.details ?? []).filter((d) => d.scoringPlay).map((d) => `${d.athletesInvolved?.[0]?.displayName ?? '?'} ${d.clock?.displayValue ?? ''}${d.penaltyKick ? ' (pen.)' : ''}${d.ownGoal ? ' (csc)' : ''} pour ${d.team?.id === a.team.id ? a.team.displayName : b.team.displayName}`)} : {}),
       importance: poids + nb * 4 + [a, b].filter((t) => MYTHIQUES.includes(t.team.displayName)).length * 3 + bonusProche(e.date, fini, nb > 0 || !!surp) + (surp ? 8 : 0),
