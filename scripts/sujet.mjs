@@ -3,6 +3,7 @@
 // Usage : node scripts/sujet.mjs "le Barça de ce soir" AAAA-MM-JJ-flash-HHMM  → data/sujet-<id>.json
 import fs from 'node:fs';
 import path from 'node:path';
+import {detailMatch} from './detail-match.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const sujet = process.argv[2] ?? '';
@@ -93,6 +94,9 @@ const versMatch = (x) => {
     ...(fini ? {scoreD: Number(d.score), scoreE: Number(ex.score)} : {}), stade: cc.venue?.fullName ?? null};
 };
 const m = versMatch(principal);
+// Données structurées pour les scènes remplies par le code (frise, duel de stats, compo, joueur, classement)
+if (etat(principal.e) === 'fini') { const d = await detailMatch(principal.code, principal.e.id); if (d) Object.assign(m, d); }
+if (classement.length) m.classement = classement.filter((l, i) => i < 5 || [m.domicile, m.exterieur].includes(l.equipe)).map((l) => ({rang: l.rang, equipe: l.equipe, points: l.points, joues: l.joues}));
 const L = String.fromCharCode(10);
 const dossier = [
   `MATCH PRINCIPAL (${etat(principal.e) === 'fini' ? 'terminé' : etat(principal.e) === 'en_cours' ? 'EN COURS, score provisoire' : 'à venir'}) : ${m.competition}, ${m.quandTexte}, ${m.domicile} ${m.scoreD != null || etat(principal.e) === 'en_cours' ? `${a.score ?? 0}-${b.score ?? 0}` : 'contre'} ${m.exterieur}${m.stade ? `, stade ${m.stade}` : ''}${s?.gameInfo?.attendance ? `, ${s.gameInfo.attendance} spectateurs` : ''}`,

@@ -3,6 +3,7 @@
 // Usage : node scripts/matchs.mjs [AAAA-MM-JJ[-edition]]  → data/matchs-ID.json
 import fs from 'node:fs';
 import path from 'node:path';
+import {detailMatch} from './detail-match.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
@@ -126,32 +127,22 @@ if (edition === 'midi') {
 } else if (edition === 'soir') {
   garde = varie(sortie.filter((m) => m.genre === 'resultat' && duJour(m)), 14);
 } else {
-  garde = [...varie(sortie.filter((m) => m.genre === 'resultat'), 14), ...varie(sortie.filter((m) => m.genre === 'affiche'), 12)];
+  // matin : le programme (les résultats ont déjà été racontés la veille au soir)
+  garde = varie(sortie.filter((m) => m.genre === 'affiche'), 14);
 }
-// Le soir : on creuse les plus gros matchs du jour (passeurs, cartons rouges, joueurs décisifs, stats) avec le détail ESPN
+// Le soir : on creuse les plus gros matchs du jour (frise des buts, passeurs, cartons rouges, stats, compositions)
 if (edition === 'soir') {
-  const STATS = {possessionPct: 'possession %', totalShots: 'tirs', shotsOnTarget: 'tirs cadrés', saves: 'arrêts du gardien'};
   await Promise.all(garde.slice(0, 6).map(async (m) => {
-    try {
-      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${m._code}/summary?event=${m._id}`, {signal: AbortSignal.timeout(20000)});
-      if (!r.ok) return;
-      const s = await r.json();
-      const decisifs = {};
-      for (const k of s.keyEvents ?? []) {
-        const t = k.text ?? '';
-        if (/red card/i.test(k.type?.text ?? '')) (m.rouges ??= []).push(`${k.clock?.displayValue ?? ''} ${t}`.trim());
-        if (!/^Goal!/.test(t) || /own goal/i.test(t)) continue;
-        const buteur = t.match(/\. ([^.()]+?) \(([^)]+)\)/);
-        const passeur = t.match(/Assisted by ([^.]+?)(?: with| following|\.|$)/);
-        if (buteur) (decisifs[buteur[1].trim()] ??= {buts: 0, passes: 0}).buts++;
-        if (passeur) (decisifs[passeur[1].trim()] ??= {buts: 0, passes: 0}).passes++;
-      }
-      m.decisifs = Object.entries(decisifs).filter(([, v]) => v.buts >= 2 || v.passes >= 1)
-        .map(([n, v]) => `${n} : ${[v.buts ? `${v.buts} but${v.buts > 1 ? 's' : ''}` : null, v.passes ? `${v.passes} passe${v.passes > 1 ? 's' : ''} décisive${v.passes > 1 ? 's' : ''}` : null].filter(Boolean).join(' et ')}`);
-      m.stats = (s.boxscore?.teams ?? []).map((t) => `${t.team.displayName} ${(t.statistics ?? []).filter((x) => STATS[x.name]).map((x) => `${STATS[x.name]} ${x.name === 'possessionPct' ? Math.round(Number(x.displayValue)) : x.displayValue}`).join(', ')}`);
-      if (s.gameInfo?.attendance) m.spectateurs = s.gameInfo.attendance;
-    } catch {}
+    const d = await detailMatch(m._code, m._id);
+    if (!d) return;
+    Object.assign(m, d);
+    m.stats = d.statsNum.possession ? [`possession ${d.statsNum.possession.join('-')}`, d.statsNum.tirs ? `tirs ${d.statsNum.tirs.join('-')}` : null, d.statsNum.cadres ? `tirs cadrés ${d.statsNum.cadres.join('-')}` : null, d.statsNum.arrets ? `arrêts ${d.statsNum.arrets.join('-')}` : null].filter(Boolean) : [];
   }));
+}
+// Classement (championnats) : les 5 premiers et les deux équipes, pour la scène « classement »
+for (const m of garde) {
+  const t = TABLES[m._code];
+  if (t?.length) m.classement = t.filter((l, i) => i < 5 || [m.domicile, m.exterieur].includes(l.equipe)).map((l) => ({rang: l.rang, equipe: l.equipe, points: l.points, joues: l.joues}));
 }
 for (const m of garde) { delete m._code; delete m._id; }
 fs.writeFileSync(path.join(racine, 'data', `matchs-${id}.json`), JSON.stringify(garde, null, 2));

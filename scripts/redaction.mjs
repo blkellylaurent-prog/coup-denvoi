@@ -48,14 +48,14 @@ const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday:
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
 const angle = SUJET ? "" : edition === 'midi' ? `PÉRIMÈTRE STRICT : on ne parle QUE des matchs qui se jouent aujourd'hui (${jour}), ceux de la liste MATCHS. Aucun résultat d'hier ni match des jours suivants.`
   : edition === 'soir' ? `PÉRIMÈTRE STRICT : c'est le RÉCAP des matchs joués AUJOURD'HUI (${jour}), ceux de la liste MATCHS : scores, buteurs, passeurs, cartons rouges, joueurs décisifs, faits et records du jour. Aucun match d'hier ou d'avant, aucun match à venir. Si la liste MATCHS est vide, parle des grandes infos foot de la journée.`
-  : jourSemaine === 5 ? "C'est vendredi : la vidéo est l'AFFICHE DU WEEK-END (le gros match du week-end, avec jour et heure)."
-  : jourSemaine === 6 || jourSemaine === 0 ? "C'est le week-end : parle des matchs du jour ou du lendemain et des résultats de la veille."
-  : "Ouvre sur LE grand résultat ou l'info principale de la veille.";
+  : `PÉRIMÈTRE : LE PROGRAMME, les matchs à venir (aujourd'hui d'abord, puis${jourSemaine === 5 ? ' le week-end' : ' les jours suivants'}) et les vraies nouveautés récentes. AUCUN résultat d'hier : il a déjà été raconté hier soir.`;
 
+const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
+const numEd = {matin: 0, midi: 1, soir: 2}[edition] ?? 0;
 const SCENE = {
   type: 'object',
   properties: {
-    type: {type: 'string', enum: ['intro', 'affiche', 'chiffre', 'info', 'trio', 'question', 'fin']},
+    type: {type: 'string', enum: ['intro', 'affiche', 'chiffre', 'info', 'trio', 'question', 'fin', 'frise', 'duel', 'compo', 'classement', 'joueur']},
     voix: {type: 'string'}, source: {type: 'string'}, etiquette: {type: 'string'}, badge: {type: 'string'},
     titre: {type: 'array', items: {type: 'string'}}, surligne: {type: 'integer'}, detail: {type: 'string'}, afrique: {type: 'boolean'},
     surtitre: {type: 'string'}, lignes: {type: 'array', items: {type: 'string'}},
@@ -64,103 +64,94 @@ const SCENE = {
     elements: {type: 'array', items: {type: 'object', properties: {valeur: {type: 'number'}, texte: {type: 'string'}}, required: ['valeur', 'texte']}},
     question: {type: 'string'}, options: {type: 'array', items: {type: 'string'}},
     valeur: {type: 'number'}, texte: {type: 'string'}, scoreD: {type: 'integer'}, scoreE: {type: 'integer'},
+    equipe: {type: 'string'}, nom: {type: 'string'}, club: {type: 'string'},
   },
   required: ['type', 'voix'],
 };
-const SCHEMA = {type: 'object', properties: {titreYoutube: {type: 'string'}, scenes: {type: 'array', items: SCENE}}, required: ['titreYoutube', 'scenes']};
+const SCHEMA = {type: 'object', properties: {angle: {type: 'string'}, titreYoutube: {type: 'string'}, scenes: {type: 'array', items: SCENE}}, required: ['angle', 'titreYoutube', 'scenes']};
+
+// Briques réutilisées dans les structures
+const TITRE_INTRO = `lignes = LE TITRE CHOC en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré de l'ANGLE (ex. ["Barça","3-0","Jesus x2"], ["Lazio","seule","en tête"]). JAMAIS « Coup d'envoi » ; voix : entre DIRECTEMENT dans le vif avec ce fait, 1 phrase, pas de « Salut »`;
+const AFF_VENIR = `recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; quand = quandTexte tel quel (contient « GMT ») ; source « ESPN » ; la voix dit le JOUR, l'HEURE GMT et la COMPÉTITION`;
+const AFF_FINI = `recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE de la liste MATCHS ; quand = « Terminé » ; source « ESPN »`;
+const FIN = (titre) => `fin : titre « ${titre} » ; voix : une QUESTION courte au public, au « tu », SANS AUCUNE AFFIRMATION dedans (ex. « Ton homme du match ? », « Barça ou Real Sociedad, qui gagne ce soir ? »), puis « Abonne-toi pour ne rien rater. »`;
 
 const STRUCTURES = {
-  matin: `Durée visée : 45 à 55 secondes, 8 scènes. Structure (dans cet ordre) :
-1. intro : surtitre (ex. « Ton foot du matin » ou « Ton foot du week-end »), lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche n°1 = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS (grandes équipes, grande compétition, le plus récent en priorité). Recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source = « ESPN ». La voix donne le score et ce qu'il signifie (qui gagne, où, avec combien de buts). Si aucun résultat dans la liste, prends l'info principale des textes en scène « info ».
-3. affiche n°2 = LE GROS MATCH À VENIR : la plus grosse affiche À VENIR de la liste MATCHS ; quand = quandTexte tel quel (il contient déjà « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; contexte court (la compétition suffit). Dans la voix, dis « heure GMT » (jamais « heure de Lomé »). Le vendredi et le week-end, ce match est la star de la vidéo.
-4. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (ex. total de buts d'une soirée, écart de buts, nombre de sélections, victoires de suite) : valeur entière, texte court en minuscules (ex. « buts en un match »), detail court, etiquette « Le chiffre », source exacte. Pas un chiffre sans intérêt (pas un âge, pas un numéro de journée).
-5. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club), titre : 2 à 3 lignes courtes (max 14 caractères par ligne), surligne = numéro de la ligne à mettre en couleur, detail court. Préfère un joueur africain en Europe, les Éperviers du Togo, la CAN.
-6. info 2 = UNE AUTRE GROSSE INFO FOOT des grands championnats (hors rumeur) : afrique=false, etiquette « À la une », même format.
-7. info insolite ou fun : etiquette « L'insolite », même format.
-8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`,
-  midi: `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DE MIDI « Le gros match » : tout tourne autour de l'affiche à venir. Structure (dans cet ordre) :
-1. intro : surtitre « Le gros match », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche n°1 = LA PLUS GROSSE AFFICHE À VENIR de la liste MATCHS (grandes équipes, grande compétition, la plus proche dans le temps en priorité) : recopie EXACTEMENT noms, codes, couleurs ; quand = quandTexte tel quel (contient « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; dans la voix dis « heure GMT » (jamais « heure de Lomé »).
-3. info : l'enjeu de ce match (classement, forme, blessés, historique) UNIQUEMENT s'il figure dans les textes fournis ; sinon une info foot forte sur l'une des deux équipes. etiquette « L'enjeu ».
-4. affiche n°2 = LA DEUXIÈME AFFICHE À VENIR de la liste (autre match) : mêmes règles, etiquette « À suivre ».
-5. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte).
-6. info Afrique ou grosse info foot du moment : etiquette « Afrique » (afrique=true) si les textes parlent d'un joueur africain ou du Togo, sinon « À la une ».
-7. fin : titre « À ce soir ! » ; voix : appel à s'abonner.`,
-  soir: `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DU SOIR « Les résultats » : le bilan de la journée. Structure (dans cet ordre) :
-1. intro : surtitre « Les résultats », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche n°1 = LE PLUS GROS RÉSULTAT TERMINÉ de la liste MATCHS (le plus récent et le plus important) : recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
-3. affiche n°2 = UN AUTRE GROS RÉSULTAT TERMINÉ (autre match, autre compétition si possible) : mêmes règles, etiquette « Le résultat ».
-4. chiffre : un chiffre marquant TIRÉ DES RÉSULTATS OU DES TEXTES (total de buts, écart, série) : valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte.
-5. info : la grosse info foot de la journée (hors rumeur) : etiquette « À la une ».
-6. info Afrique ou insolite : etiquette « Afrique » (afrique=true) si possible, sinon « L'insolite ».
-7. fin : titre « À demain ! » ; voix : appel à s'abonner.`,
-};
-
-// Rotation des formats : le même format ne revient pas deux jours de suite pour une même édition, et les 3 éditions du jour diffèrent.
-const numJour = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000);
-const numEd = {matin: 0, midi: 1, soir: 2}[edition] ?? 0;
-const FORMATS = {
+  // Le matin : LE PROGRAMME. Les résultats d'hier ont déjà été racontés la veille au soir : on n'y revient pas.
   matin: [
-    ['classique', STRUCTURES.matin],
-    ['trio', `Durée visée : 45 à 55 secondes, 7 scènes. FORMAT « 3 CHIFFRES DU JOUR ». Structure (dans cet ordre) :
-1. intro : surtitre « Les 3 chiffres du jour », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche = LE GRAND RÉSULTAT : le plus gros match TERMINÉ de la liste MATCHS ; recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
-3. trio : etiquette « 3 chiffres », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des MATCHS ou des TEXTES (buts, écart, série, âge…), source exacte ; voix : tu commentes les trois chiffres et expliques POURQUOI ils comptent (en 2 phrases courtes).
-4. info Afrique : afrique=true, etiquette « Afrique », badge, titre 2 à 3 lignes courtes (max 14 caractères par ligne), surligne.
-5. info « À la une » : une grosse info foot des grands championnats (hors rumeur), même format.
-6. question : etiquette « Ton avis », question courte et neutre pour les commentaires (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
-7. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`],
-    ['duo', `Durée visée : 45 à 55 secondes, 8 scènes. FORMAT « HIER / CE SOIR ». Structure (dans cet ordre) :
-1. intro : surtitre « Hier et ce soir », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche n°1 = LE GRAND RÉSULTAT (match TERMINÉ le plus important de la liste MATCHS) : recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Hier » ; source « ESPN ».
-3. info : ce que ce résultat change (classement, série, enjeu) UNIQUEMENT s'il figure dans les textes ; sinon une info forte sur l'une des équipes. etiquette « Ce que ça change ».
-4. affiche n°2 = LE GROS MATCH À VENIR (liste MATCHS) : quand = quandTexte tel quel ; etiquette « À venir » ; source « ESPN ».
-5. chiffre : un chiffre marquant TIRÉ DES MATCHS OU DES TEXTES (valeur entière, texte court en minuscules, detail court, etiquette « Le chiffre », source exacte).
-6. info Afrique : afrique=true, etiquette « Afrique », badge, titre 2 à 3 lignes courtes, surligne.
-7. question : etiquette « À toi de jouer », question courte et neutre sur le match à venir (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
-8. fin : titre « À demain ! » (ou « Bon week-end ! » le vendredi), voix : appel à s'abonner.`],
+    ['programme', `Durée visée : 45 à 55 secondes, 8 scènes. ÉDITION DU MATIN « Le programme » : les matchs qui arrivent et les vraies nouveautés. AUCUN résultat d'hier (déjà raconté hier soir). Structure (dans cet ordre) :
+1. intro : surtitre « Le programme », ${TITRE_INTRO}.
+2. affiche = LE GROS MATCH du jour (sinon le plus proche) : ${AFF_VENIR} ; etiquette « Le gros match ».
+3. classement : equipe = une des deux équipes de ce match, competition = son championnat ; la voix explique ce qui se joue au classement (places, points, écart). etiquette « L'enjeu ». (Seulement si ce match est en championnat ; sinon une info sur l'enjeu tirée des TEXTES.)
+4. affiche n°2 = un autre match important aujourd'hui ou demain, autre compétition si possible : ${AFF_VENIR} ; etiquette « À suivre ».
+5. info : DU NOUVEAU, une vraie nouveauté récente des TEXTES (blessure, retour, officialisation, déclaration) qui n'est PAS dans DÉJÀ DIT. etiquette « Du nouveau ».
+6. info Afrique : afrique=true, etiquette « Afrique », badge (compétition ou club). Préfère un joueur africain en Europe, les Éperviers du Togo, la CAN.
+7. affiche n°3 = un troisième match à venir (autre championnat) : ${AFF_VENIR} ; etiquette « Ce week-end » ou « À suivre ».
+8. ${FIN(jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`],
+    ['agenda', `Durée visée : 45 à 55 secondes, 7 scènes. ÉDITION DU MATIN « L'agenda » : les matchs à venir, du plus proche au plus lointain. AUCUN résultat d'hier. Structure (dans cet ordre) :
+1. intro : surtitre « L'agenda foot », ${TITRE_INTRO}.
+2. affiche = LE match le plus attendu du jour : ${AFF_VENIR} ; etiquette « Aujourd'hui ».
+3. info : L'ENJEU de ce match (forme, absents, série) UNIQUEMENT avec les détails des MATCHS ou les TEXTES. etiquette « L'enjeu ».
+4. trio : etiquette « Avant le match », EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des détails des MATCHS (points, rang, victoires sur les cinq derniers matchs) ; source « ESPN ».
+5. affiche n°2 = un autre gros match à venir (autre championnat) : ${AFF_VENIR} ; etiquette « À suivre ».
+6. info : DU NOUVEAU (blessure, retour, officialisation) des TEXTES récents, absent de DÉJÀ DIT, ou info Afrique (afrique=true). etiquette « Du nouveau » ou « Afrique ».
+7. ${FIN(jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`],
   ],
   midi: [
-    ['classique', STRUCTURES.midi],
-    ['enjeu', `Durée visée : 40 à 50 secondes, 7 scènes. FORMAT « L'ENJEU ». ÉDITION DE MIDI « Le gros match » : tout tourne autour de l'affiche à venir. Structure (dans cet ordre) :
-1. intro : surtitre « Le gros match », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche = LA PLUS GROSSE AFFICHE À VENIR de la liste MATCHS : recopie EXACTEMENT noms, codes, couleurs ; quand = quandTexte tel quel (contient « GMT ») ; etiquette « Le gros match » ; source « ESPN » ; dis « heure GMT ».
-3. trio : etiquette « Avant le coup d'envoi », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des MATCHS ou des TEXTES concernant ces équipes ou ce championnat, source exacte ; voix : commente les trois chiffres.
-4. info : l'enjeu (classement, forme, blessés) UNIQUEMENT s'il figure dans les textes ; sinon une info foot forte. etiquette « L'enjeu ».
-5. affiche n°2 = UNE AUTRE AFFICHE À VENIR (autre match, autre championnat si possible) ; etiquette « À suivre ».
-6. question : etiquette « Ton avis », question courte et neutre (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun argent, aucun pari.
-7. fin : titre « À ce soir ! » ; voix : appel à s'abonner.`],
+    ['classique', `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DE MIDI « Le gros match » : UNIQUEMENT les matchs d'aujourd'hui. Structure (dans cet ordre) :
+1. intro : surtitre « Le gros match », ${TITRE_INTRO}.
+2. affiche = LA PLUS GROSSE AFFICHE du jour : ${AFF_VENIR} ; etiquette « Le gros match ».
+3. classement : equipe = une des deux équipes, competition = le championnat ; la voix dit ce qui se joue (places, points, écart). etiquette « Ce qui se joue ». (Si c'est une coupe : une info « L'enjeu » tirée des TEXTES à la place.)
+4. info : L'ENJEU côté terrain (forme sur les cinq derniers matchs, absents, dernier résultat) UNIQUEMENT avec les détails des MATCHS ou les TEXTES. etiquette « L'enjeu ».
+5. affiche n°2 = une autre affiche du jour (autre championnat si possible) : ${AFF_VENIR} ; etiquette « À suivre ».
+6. info Afrique (afrique=true) si les TEXTES parlent d'un joueur africain ou du Togo, sinon une info « Du nouveau » sur un club qui joue aujourd'hui.
+7. ${FIN('À ce soir !')}`],
+    ['enjeu', `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION DE MIDI « Avant le coup d'envoi » : UNIQUEMENT les matchs d'aujourd'hui. Structure (dans cet ordre) :
+1. intro : surtitre « Avant le coup d'envoi », ${TITRE_INTRO}.
+2. affiche = LA PLUS GROSSE AFFICHE du jour : ${AFF_VENIR} ; etiquette « Le gros match ».
+3. trio : etiquette « Avant le match », EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des détails des MATCHS sur ces deux équipes ; source « ESPN » ; la voix explique ce que ces chiffres annoncent.
+4. info : L'ANALYSE : ce qui va décider du match, dit comme un consultant (voir ÉCRITURE HUMAINE). etiquette « La clé du match ».
+5. affiche n°2 = une autre affiche du jour : ${AFF_VENIR} ; etiquette « À suivre ».
+6. classement (si une des affiches est en championnat : equipe = une de ses équipes) sinon info « Du nouveau » des TEXTES. etiquette « Ce qui se joue ».
+7. ${FIN('À ce soir !')}`],
   ],
+  // Le soir : LE RÉCAP des matchs joués aujourd'hui, et seulement d'aujourd'hui
   soir: [
-    ['classique', STRUCTURES.soir],
-    ['bilan', `Durée visée : 40 à 50 secondes, 7 scènes. FORMAT « LE BILAN ». ÉDITION DU SOIR « Les résultats ». Structure (dans cet ordre) :
-1. intro : surtitre « Le bilan du jour », lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique).
-2. affiche n°1 = LE PLUS GROS RÉSULTAT TERMINÉ de la liste MATCHS : recopie EXACTEMENT noms, codes, couleurs, scores ; quand = « Terminé » ; etiquette « Le résultat » ; source « ESPN ».
-3. trio : etiquette « Le bilan en chiffres », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des RÉSULTATS ou des TEXTES (total de buts, écart, série), source exacte ; voix : commente les trois chiffres.
-4. affiche n°2 = UN AUTRE GROS RÉSULTAT TERMINÉ (autre compétition si possible) : mêmes règles.
-5. info : la grosse info foot de la journée (hors rumeur) : etiquette « À la une ».
-6. question : etiquette « Ton avis », question courte et neutre sur la journée (max 60 caractères), options = 2 ou 3 réponses courtes (max 18 caractères) ; aucun pari.
-7. fin : titre « À demain ! » ; voix : appel à s'abonner.`],
+    ['classique', `Durée visée : 45 à 55 secondes, 8 scènes. ÉDITION DU SOIR « Les résultats » : UNIQUEMENT les matchs joués aujourd'hui. Structure (dans cet ordre) :
+1. intro : surtitre « Les résultats », ${TITRE_INTRO}.
+2. affiche n°1 = LE RÉSULTAT LE PLUS FORT du jour (une SURPRISE en priorité, sinon le plus grand club) : ${AFF_FINI} ; etiquette « La surprise » ou « Le résultat ».
+3. frise : domicile et exterieur = ce même match ; la voix raconte les buts dans l'ordre (minute, buteur, passeur s'il est donné). etiquette « Le film du match ».
+4. affiche n°2 = un autre grand résultat du jour (autre compétition si possible) : ${AFF_FINI} ; etiquette « Le résultat ».
+5. duel : domicile et exterieur = un des deux matchs ; la voix dit ce que les stats racontent (qui a eu le ballon, qui a tiré). etiquette « Les stats ».
+6. info : L'ANALYSE de la soirée, avec nuance (voir ÉCRITURE HUMAINE). etiquette « L'analyse ».
+7. joueur : nom = LE joueur le plus décisif du jour (champ « joueurs décisifs »), club = son club. etiquette « Le détail qui tue ». La voix dit le petit fait que personne n'a vu (un passeur, un doublé, un arrêt).
+8. ${FIN('À demain !')}`],
+    ['bilan', `Durée visée : 45 à 55 secondes, 8 scènes. ÉDITION DU SOIR « Le bilan » : UNIQUEMENT les matchs joués aujourd'hui. Structure (dans cet ordre) :
+1. intro : surtitre « Le bilan du jour », ${TITRE_INTRO}.
+2. affiche n°1 = LE RÉSULTAT LE PLUS FORT du jour : ${AFF_FINI} ; etiquette « Le résultat ».
+3. duel : domicile et exterieur = ce même match ; la voix dit ce que les stats racontent. etiquette « Les stats ».
+4. affiche n°2 = un autre résultat du jour (autre compétition) : ${AFF_FINI} ; etiquette « Le résultat ».
+5. frise : domicile et exterieur = ce match n°2 ; la voix raconte ses buts. etiquette « Le film du match ».
+6. classement : si un des matchs est en championnat, equipe = l'équipe concernée ; la voix dit ce que ça change. etiquette « Ce que ça change ». Sinon une info « Ce que ça change » (qualification en coupe).
+7. joueur : LE joueur décisif du jour. etiquette « Le détail qui tue ».
+8. ${FIN('À demain !')}`],
   ],
 };
-// Soir riche : un grand club a joué ou une surprise a eu lieu dans les dernières 30 h → version longue (75 à 90 s), qui creuse les gros matchs
+// Soir riche : au moins deux grands clubs ou une surprise aujourd'hui → version longue (75 à 88 s), qui creuse
 const REF = date === new Date().toISOString().slice(0, 10) ? Date.now() : Date.parse(date + 'T22:30:00Z');
 const recents = matchs.filter((m) => m.genre === 'resultat' && REF - new Date(m.quand).getTime() < 24 * 3600e3 && (m.gros || m.surprise));
 const SOIR_RICHE = !SUJET && edition === 'soir' && recents.length >= 2;
-const TITRE_INTRO = `lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : entre DIRECTEMENT dans le vif avec ce fait fort (1 phrase, pas de « Salut » systématique)`;
-if (SOIR_RICHE) FORMATS.soir = [['soiree', `Durée visée : 75 à 88 secondes, 10 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). ÉDITION DU SOIR LONGUE « La soirée foot » : plusieurs grands clubs ont joué${recents.some((m) => m.surprise) ? ' et il y a eu au moins une SURPRISE' : ''}. On CREUSE les gros matchs de la journée. Structure (dans cet ordre) :
-1. intro : surtitre « La soirée foot », ${TITRE_INTRO}. Si une SURPRISE figure dans les MATCHS, le titre et la voix partent d'elle.
-2. affiche n°1 = LE RÉSULTAT LE PLUS FORT des dernières heures (une SURPRISE en priorité, sinon le plus grand club) : recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE ; quand = « Terminé » ; etiquette « La surprise » s'il y en a une, sinon « Le résultat » ; source « ESPN ». La voix dit le score, la compétition (et le tour de coupe s'il est fourni), et pourquoi c'est fort.
-3. info : LE FILM DE CE MATCH : les buteurs avec leur minute (champ « buteurs »), les tirs au but s'il y en a eu. etiquette « Le film du match » ; source « ESPN ».
-4. affiche n°2 = UN AUTRE GRAND CLUB qui a joué (autre compétition si possible) : mêmes règles, etiquette « Le résultat ».
-5. info : L'ANALYSE de ces deux matchs, dite NATURELLEMENT, comme un consultant à la télé qui affirme ce qu'il voit (ex. « Le Barça a gagné ce match dans les airs : trois buts de la tête sur centre. »). JAMAIS de formule d'opinion (« pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens », « ce que je retiens ») ; 2 phrases argumentées (pourquoi ce résultat, ce que ça dit de l'équipe). Aucun fait nouveau. etiquette « L'analyse ».
-6. affiche n°3 = UN TROISIÈME RÉSULTAT d'un grand club ou une autre SURPRISE : mêmes règles. Sinon un chiffre tiré des MATCHS.
-7. info : CE QUE ÇA CHANGE : classement, écart avec le leader, qualification en coupe, avec les chiffres des MATCHS. etiquette « Ce que ça change ».
-8. trio : etiquette « La soirée en chiffres », EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des RÉSULTATS (total de buts, écart, tirs au but, série) ; source « ESPN » ; voix : commente les trois chiffres.
-9. info : LE FAIT DU JOUR : le joueur le plus décisif de la journée (champ « joueurs décisifs » : doublé, triplé, plusieurs passes décisives), un carton rouge marquant, ou un record ou une première cité dans un ARTICLE du jour (avec sa source exacte). Rien d'inventé. etiquette « Le fait du jour » ou « Record ».
-10. fin : titre « À demain ! » ; voix : appel à s'abonner puis une question courte aux commentaires sur la soirée (aucun pari).
-Chaque scène info a un « titre » de 2 ou 3 lignes courtes (max 14 caractères par ligne) et « surligne ».`]];
+if (SOIR_RICHE) STRUCTURES.soir = [['soiree', `Durée visée : 75 à 88 secondes, 10 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). ÉDITION DU SOIR LONGUE « La soirée foot » : UNIQUEMENT les matchs joués aujourd'hui${recents.some((m) => m.surprise) ? ', dont au moins une SURPRISE' : ''}. Structure (dans cet ordre) :
+1. intro : surtitre « La soirée foot », ${TITRE_INTRO}. Une SURPRISE passe en premier.
+2. affiche n°1 = LE RÉSULTAT LE PLUS FORT (SURPRISE en priorité) : ${AFF_FINI} ; etiquette « La surprise » ou « Le résultat » ; la voix dit le score, la compétition (et le tour) et pourquoi c'est fort.
+3. frise : domicile et exterieur = ce même match ; la voix raconte les buts (minute, buteur, passeur). etiquette « Le film du match ».
+4. affiche n°2 = un autre grand club qui a joué aujourd'hui : ${AFF_FINI} ; etiquette « Le résultat ».
+5. duel : domicile et exterieur = ce match n°2 ; la voix lit les stats. etiquette « Les stats ».
+6. info : L'ANALYSE des deux matchs, avec nuance (voir ÉCRITURE HUMAINE). etiquette « L'analyse ».
+7. affiche n°3 = un troisième résultat d'un grand club ou une autre SURPRISE : ${AFF_FINI} ; etiquette « Le résultat ».
+8. classement : equipe = une équipe d'un match de championnat du jour ; la voix dit ce que ça change. etiquette « Ce que ça change ». (Si aucun championnat : une info « Ce que ça change » sur la qualification.)
+9. joueur : LE joueur le plus décisif de la soirée (champ « joueurs décisifs »). etiquette « Le détail qui tue ».
+10. ${FIN('À demain !')}`]];
 const fini = SUJET?.etat === 'fini';
 // Vidéo à la demande : les articles qui parlent du club passent en premier (c'est là que sont les records et les détails)
 const articlesClub = () => {
@@ -173,79 +164,105 @@ const articlesClub = () => {
   const tries = candidats.map((c) => ({c, n: score(c)})).sort((a, b) => b.n - a.n);
   return [...tries.filter((x) => x.n > 0).slice(0, 30), ...tries.filter((x) => x.n === 0).slice(0, 15)].map((x) => x.c);
 };
-FORMATS.flash = [['flash', `Durée visée : 75 à 88 secondes, 11 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). VIDÉO SPÉCIALE « ${SUJET?.sujet} » : TOUTE la vidéo porte sur ce club et ce match, rien d’autre. Appuie-toi sur le DOSSIER (données ESPN) : c’est ta matière principale, va dans le détail. Structure (dans cet ordre) :
-1. intro : surtitre court sur le club (ex. « Spécial Barça »), lignes = LE TITRE CHOC de la vidéo en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré du fait le plus fort (ex. ["Barça","3-0","Jesus x2"], ["Mbappé","encore"], ["Choc","au sommet"]). JAMAIS « Coup d'envoi » (la marque est déjà à l'écran) ; voix : une phrase qui accroche avec ${fini ? 'le score' : "l’enjeu"}.
-2. affiche = LE MATCH PRINCIPAL du DOSSIER : recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; ${fini ? 'quand = « Terminé », scoreD et scoreE ; la voix donne le score, la compétition et le stade' : 'quand = quandTexte tel quel ; la voix donne le jour, l’heure GMT, la compétition et le stade'} ; etiquette « Le match » ; source « ESPN ».
-3. ${fini ? 'info : LES BUTS, dans l’ordre, avec la minute, le buteur et le passeur s’il est donné ; un carton rouge s’il y en a. etiquette « Le film du match »' : 'info : la forme des deux équipes (victoires sur les cinq derniers matchs) et le dernier résultat du club. etiquette « La forme »'} ; source « ESPN ».
-4. info : ${fini ? 'LE TOURNANT : le moment qui a fait basculer le match (un but, un carton rouge, un changement), avec la minute exacte tirée du DOSSIER, et pourquoi il a tout changé' : 'LES ABSENTS ET LE GROUPE : un joueur clé, un retour ou une absence, UNIQUEMENT si le DOSSIER ou les ARTICLES en parlent, sinon le dernier match des deux équipes'}. etiquette « ${fini ? 'Le tournant' : 'Le groupe'} » ; source « ESPN » ou le nom exact de l’article.
-5. trio : etiquette « ${fini ? 'Les stats' : 'Avant le match'} », elements = EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés du DOSSIER (${fini ? 'possession, tirs cadrés, corners, arrêts…' : 'points, rang, victoires récentes…'}) ; voix : explique ce que ces chiffres disent du match ; source « ESPN ».
-6. info : LE PLAN DE JEU : les compositions (système de jeu) du DOSSIER et ce que les chiffres montrent du style (qui a eu le ballon, qui a tiré le plus), puis ce que ça explique du résultat, dit naturellement. etiquette « Le plan de jeu » ; source « ESPN ».
-7. info : ce que ça change au CLASSEMENT (place, points, écart avec le leader ou le poursuivant), seulement avec les chiffres du DOSSIER ; si pas de classement (coupe), la suite dans la compétition ou un joueur clé du DOSSIER. etiquette « Ce que ça change » ; source « ESPN ».
-8. affiche = LE PROCHAIN MATCH DU CLUB (s’il est dans le DOSSIER) : quand = quandTexte tel quel ; etiquette « Prochain rendez-vous » ; la voix dit le jour, l’heure GMT et la compétition ; source « ESPN ». Sinon un chiffre tiré du DOSSIER.
-9. info : L'HOMME DU MATCH ET LES RECORDS. Le joueur le plus décisif selon « JOUEURS DÉCISIFS » (ex. trois passes décisives, un doublé), et TOUT record, première ou chiffre historique (« premier joueur à… », « jamais depuis… », « record ») cité dans les ARTICLES SUR LE CLUB, avec sa source exacte. Rien d'inventé : si aucun article ne parle de record, n'en parle pas. etiquette « L'homme du match » ou « Record » ; source = le nom exact de l'article utilisé, sinon « ESPN ».
-10. info : L'ANALYSE, dite NATURELLEMENT, comme un consultant à la télé qui affirme ce qu'il voit (ex. « Le Barça a gagné ce match dans les airs : trois buts de la tête sur centre. »). JAMAIS de formule d'opinion (« pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens », « ce que je retiens »), en 2 phrases : POURQUOI ce résultat (lis les stats et le film du match : possession, buts de la tête sur centres, gardien sollicité, expulsion…) et ce que ça dit du club pour la suite. Aucun fait nouveau. etiquette « L'analyse » ; titre : 2 ou 3 lignes courtes qui résument cette lecture ; source « ESPN ».
-11. fin : titre « À très vite ! » ; voix : appel à s’abonner puis une question courte aux commentaires sur le club (aucun pari).
-Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.
-INTERDIT d'inventer : pas de tour de coupe, de qualification, de série, de record ou de blessure si ce n'est pas ÉCRIT dans le DOSSIER ou les TEXTES. Relis chaque minute et chaque score : « doubler la mise » veut dire passer à deux buts d'écart.
-Cherche le DÉTAIL qui raconte le match (un joueur décisif sur plusieurs buts, un passeur, un carton rouge, un gardien très sollicité) et mets-le en avant.
-Chaque scène info a un « titre » de 2 ou 3 lignes courtes (max 14 caractères par ligne) qui résume le fait, ex. ["Jesus","doublé","de la tête"], et « surligne ».`]];
-const liste = SUJET ? FORMATS.flash : FORMATS[edition] ?? FORMATS.matin;
+const COMMUN_FLASH = `Les textes du DOSSIER sont en anglais : traduis en français. Noms de joueurs tels quels.
+INTERDIT d'inventer : pas de tour de coupe, de qualification, de série, de record, de blessure ni de chiffre de saison (buts de la saison, victoires de suite) si ce n'est pas ÉCRIT dans le DOSSIER ou les ARTICLES. Relis chaque minute et chaque score.
+Chaque scène info a un « titre » de 2 ou 3 lignes courtes (max 14 caractères par ligne) qui résume le fait, et « surligne ».`;
+STRUCTURES.flash = [[fini ? 'flash-apres' : 'flash-avant', fini
+  ? `Durée visée : 75 à 88 secondes, 11 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). VIDÉO SPÉCIALE « ${SUJET?.sujet} », APRÈS LE MATCH : toute la vidéo porte sur ce match. Le DOSSIER (ESPN) est ta matière principale. Structure (dans cet ordre) :
+1. intro : surtitre court sur le club (ex. « Spécial Barça »), ${TITRE_INTRO}.
+2. affiche = LE MATCH PRINCIPAL : ${AFF_FINI} ; etiquette « Le match » ; la voix donne le score, la compétition et le stade.
+3. frise : domicile et exterieur = ce match ; la voix raconte les buts dans l'ordre (minute, buteur, passeur), et un carton rouge s'il y en a. etiquette « Le film du match ».
+4. info : LE TOURNANT, le moment qui a fait basculer le match (but, carton rouge, changement), avec sa minute, et pourquoi. etiquette « Le tournant ».
+5. duel : domicile et exterieur = ce match ; la voix dit ce que les stats racontent. etiquette « Les stats ».
+6. compo : equipe = le club du sujet ; la voix dit le système de jeu et ce qu'il a donné. etiquette « Le plan de jeu ».
+7. classement : equipe = le club du sujet (si championnat) ; la voix dit ce que ça change. Si c'est une coupe : une info « La suite » sur la qualification, seulement si le DOSSIER ou un ARTICLE le dit. etiquette « Ce que ça change ».
+8. joueur : nom = l'homme du match selon « JOUEURS DÉCISIFS », club = son club ; la voix dit ce qu'il a fait. Un record seulement s'il est écrit dans un ARTICLE (avec sa source). etiquette « L'homme du match ».
+9. info : L'ANALYSE, avec nuance (voir ÉCRITURE HUMAINE). etiquette « L'analyse ».
+10. affiche = LE PROCHAIN MATCH DU CLUB (s'il est dans le DOSSIER) : ${AFF_VENIR} ; etiquette « Prochain rendez-vous ».
+11. ${FIN('À très vite !')}
+${COMMUN_FLASH}`
+  : `Durée visée : 70 à 85 secondes, 10 scènes, soit 1200 à 1450 caractères de voix AU TOTAL. VIDÉO SPÉCIALE « ${SUJET?.sujet} », AVANT LE MATCH : toute la vidéo porte sur ce match à venir. Il n'a PAS encore eu lieu : aucun « homme du match », aucun résultat. Le DOSSIER (ESPN) est ta matière principale. Structure (dans cet ordre) :
+1. intro : surtitre court sur le club (ex. « Spécial Barça »), ${TITRE_INTRO}.
+2. affiche = LE MATCH À VENIR : ${AFF_VENIR} ; etiquette « Le match » ; la voix dit aussi le stade.
+3. info : LA FORME, les derniers résultats des deux équipes tirés du DOSSIER (« DERNIERS RÉSULTATS »), avec les scores. etiquette « La forme ».
+4. classement : equipe = le club du sujet (si championnat) ; la voix dit ce qui se joue. etiquette « Ce qui se joue ».
+5. info : L'ADVERSAIRE, ce que le DOSSIER dit de lui (place, forme, derniers scores). etiquette « L'adversaire ».
+6. info : LE GROUPE, un absent ou un retour UNIQUEMENT si un ARTICLE le dit (avec sa source) ; sinon le dernier match du club raconté avec son score. etiquette « Le groupe ».
+7. joueur : nom = un joueur à suivre, cité dans un ARTICLE ou dans le DOSSIER, club = son club ; la voix dit pourquoi, SANS chiffre de saison inventé. etiquette « L'homme à suivre ».
+8. info : LA CLÉ DU MATCH, ce qui va décider, dit comme un consultant, avec nuance et humilité (personne ne connaît le score). etiquette « La clé du match ».
+9. question : question courte au « tu » sans affirmation (ex. « Barça ou Real Sociedad ? »), options = 2 ou 3 réponses courtes ; aucun pari. etiquette « Ton avis ».
+10. ${FIN('À ce soir !')}
+${COMMUN_FLASH}`]];
+const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
 const [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
-const OUVERTURES = ["commence par une question qui accroche", "commence par le chiffre le plus fou de la vidéo", "commence par « Alors, … » comme si tu parlais à un ami", "commence par le résultat qui a fait le plus de bruit", "commence par une petite phrase d'ambiance sur la journée foot", "commence directement par le nom du grand club du jour"];
-const CONCLUSIONS = ["termine par une question ouverte aux commentaires", "termine par une petite phrase drôle puis l'appel à s'abonner", "termine en annonçant ce qui arrive demain ou ce soir", "termine par un « à ton avis ? » puis l'appel à s'abonner", "termine par une phrase d'encouragement aux supporters, puis l'appel à s'abonner"];
+const OUVERTURES = ["pose une question qui accroche", "part du chiffre le plus fort", "commence par « Alors… » comme si tu parlais à un ami", "part directement du fait qui fait le plus de bruit", "commence par le nom du club au cœur de l'ANGLE"];
 const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
-const CONCLUSION = edition === 'soir' ? CONCLUSIONS.filter((c) => !/demain/.test(c))[(numJour * 3) % 4] : CONCLUSIONS[(numJour * 3 + numEd) % CONCLUSIONS.length];
 console.log(`Format du jour : ${format} · thème : ${THEME}`);
-const SUFFIXE = SUJET ? "Coup d'Envoi" : {matin: jourSemaine === 5 || jourSemaine === 6 || jourSemaine === 0 ? 'Ton foot du week-end' : 'Ton foot du matin', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Ton foot du matin';
+const SUFFIXE = SUJET ? "Coup d'Envoi" : {matin: 'Le programme', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Coup d\'Envoi';
 
-// Pronostic ludique seulement de temps en temps : l'édition de midi du vendredi, samedi et dimanche
-const FIN_PRONO = edition === 'midi' && [5, 6, 0].includes(jourSemaine);
-const consigne = `Tu écris le script d'une vidéo verticale d'environ ${SUJET || SOIR_RICHE ? '80' : '45'} secondes pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Ton : énergique, simple, mots courts, comme un grand frère qui raconte le foot. Date : ${jour}. ${angle}${blocCommentaires()}
+// Ce que la chaîne a déjà dit, avec sa date : sert à ne pas se répéter ET à faire un rappel (« Mardi, on se demandait… »)
+const memoire = dejaDit.slice(-40).map((v) => `- ${v}`).join(String.fromCharCode(10));
+const textes = (SUJET ? articlesClub() : (edition === 'soir' ? candidats.filter((c) => c.date >= `${date}T06:00`) : edition === 'matin' ? candidats.filter((c) => c.date >= new Date(Date.parse(`${date}T06:00:00Z`) - 16 * 3600e3).toISOString()) : candidats)).slice(0, 60);
+const DONNEES = `MATCHS (source ESPN ; heures en GMT) :
+${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})${detailsMatch(m)}`).join(String.fromCharCode(10)) : '(aucun)'}
+
+${SUJET ? `DOSSIER ESPN (sujet demandé : « ${SUJET.sujet} ») :${String.fromCharCode(10)}${SUJET.dossier}${String.fromCharCode(10)}${String.fromCharCode(10)}` : ''}${SUJET ? 'ARTICLES SUR LE CLUB, puis autres TEXTES' : 'TEXTES'} (source | date | titre | résumé) :
+${(textes.length ? textes : candidats.slice(0, 40)).map((c) => `- ${c.source} | ${String(c.date ?? '').slice(0, 10)} | ${c.titre} | ${c.resume}`).join('\n')}`;
+
+const consigne = `Tu écris le script d'une vidéo verticale pour « Coup d'Envoi », une chaîne de foot en français pour un public d'Afrique de l'Ouest (Togo) et de France. Tu écris comme un vrai chroniqueur foot qui parle à un pote : simple, vivant, précis. Date : ${jour}. ${angle}${blocCommentaires()}
+
+D'ABORD, choisis l'ANGLE (champ « angle », non lu à voix haute) : UNE idée forte que toute la vidéo défend, tirée des données (ex. « Le Real passe, mais il a encore souffert face à une équipe de troisième division »). L'intro pose cet angle, l'analyse le développe, chaque scène le sert.
 
 ${STRUCTURE}
 
-VARIÉTÉ ET VALEUR AJOUTÉE (exigées : la chaîne ne doit pas se répéter d'un jour à l'autre) :
-- Scène intro : la voix ${OUVERTURE}.
-- Scène fin : la voix ${CONCLUSION}.
-- Dans au moins deux scènes, ajoute UNE phrase d'analyse « pourquoi ça compte » (ce que ça change au classement, à une série, à la suite) en t'appuyant UNIQUEMENT sur les MATCHS et les TEXTES fournis.
-- ANALYSE (obligatoire, c'est la valeur de la chaîne) : dans au moins deux scènes, une vraie lecture du jeu dite NATURELLEMENT, comme un consultant à la télé qui affirme ce qu'il voit (ex. « Le Barça a gagné ce match dans les airs : trois buts de la tête sur centre. »). JAMAIS de formule d'opinion (« pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens », « ce que je retiens »). Un vrai point de vue argumenté, pas une banalité : pourquoi ce résultat, quel joueur fait la différence, ce que ça dit de l'équipe pour la suite. L'avis s'appuie sur les faits fournis ; il n'ajoute AUCUN fait nouveau (ni chiffre, ni blessure, ni rumeur). Respectueux envers les joueurs et les clubs, jamais de pronostic chiffré ni de pari.
-- Évite les formules toutes faites répétées d'une vidéo à l'autre.
+ÉCRITURE HUMAINE (c'est ce qui fait la valeur de la chaîne) :
+- Intro : la voix ${OUVERTURE}.
+- DU CONCRET, PAS DES ADJECTIFS : un chiffre ou un fait du match plutôt qu'un qualificatif. Pas « l'Athletic a été impressionnant » mais « vingt-six tirs, quinze cadrés : le gardien de Grenade a passé la soirée à plonger ».
+- LA NUANCE : dans l'analyse, un point fort ET une limite (« Le Real passe, mais vingt-six tirs pour trois buts, c'est léger »). Jamais de louange vide.
+- L'ANALYSE se dit comme un consultant à la télé qui affirme ce qu'il voit, sans formule d'opinion (jamais « pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens »).
+- L'ORAL : phrases courtes ; au plus deux relances parlées dans la vidéo (« Et là… », « Attention… », « Le problème, c'est que… »). Toujours « tu », JAMAIS « vous » ni « abonnez-vous ».
+- L'HUMILITÉ : sur l'avenir, pas de certitude (« c'est toute la question », « réponse samedi »).
+- LA MÉMOIRE : si un fait nouveau répond à quelque chose de DÉJÀ DIT, tu peux faire UN rappel (« Mardi, on se demandait si la Juve allait réagir. Réponse : non. »).
+- MOTS INTERDITS (clichés de texte automatique) : « démonstration », « machine », « inarrêtable », « impressionnant », « en beauté », « véritable », « confirme sa puissance », « une victoire qui… », trois adjectifs à la suite.
 
-Règles STRICTES :
-- Scène fin : ${FIN_PRONO ? "un appel à s'abonner puis UNE question de pronostic pour les commentaires, ludique et sans pari (ex. « Ton score pour ce match ? », « Qui gagne selon toi ? »). Aucun argent, aucune cote." : "un appel à s'abonner puis une QUESTION NEUTRE pour les commentaires (ex. « Quel match tu attends le plus ? », « Ton joueur du week-end ? »). PAS de pronostic cette fois."}
-${edition !== 'matin' && !SUJET ? '- PÉRIMÈTRE : respecte STRICTEMENT le périmètre de l’édition donné plus haut.' + String.fromCharCode(10) : ''}- PROXIMITÉ D'ABORD : la liste MATCHS est triée du plus proche et du plus important au moins important. Parle d'abord de ce qui vient de se jouer et de ce qui se joue AUJOURD'HUI ou DEMAIN, grands clubs en tête (coupes comprises : Coupe du Roi, FA Cup, Coupe de la Ligue, Coupe de France, Coupe d'Italie, Coupe d'Allemagne). Un match dans plusieurs jours ne passe JAMAIS devant un match proche d'un grand club.
-- SURPRISES : un match marqué SURPRISE (grand club battu, petit club qui élimine un club de première division) est une info forte : mets-le en avant et explique pourquoi c'est une surprise, avec les chiffres fournis.
-- Couvre TOUS les grands championnats, pas seulement la France : Liga (Real Madrid, FC Barcelone, Atlético), Premier League, Serie A, Bundesliga, Ligue des champions. Si la liste MATCHS contient un match du Real Madrid ou du Barça, il passe en priorité. Deux affiches ou résultats d'une même vidéo viennent de championnats DIFFÉRENTS si possible.
-- Plusieurs textes sont en espagnol (Marca, AS, Mundo Deportivo) : traduis-les en français, cite la source telle quelle.
-- Deux scènes d'une même vidéo ne parlent JAMAIS du même sujet.
-- Chaque scène affiche, chiffre ET info a OBLIGATOIREMENT le champ « source » (« ESPN » pour un match de la liste MATCHS, sinon le nom exact d'une source des TEXTES). Respecte le nombre de scènes demandé.
-- PRÉCISION OBLIGATOIRE : chaque fois que tu parles d'un match À VENIR (affiche ou simple mention), dis dans la voix le JOUR, l'HEURE GMT et la COMPÉTITION (ex. « samedi à vingt heures GMT en Liga »). Un match passé : le score exact et qui a marqué si c'est fourni.
-- CREUSE, surtout pour les grands clubs (Real, Barça, PSG, City, Liverpool, Arsenal, Bayern, Inter, Juventus, Milan, OM…) : au lieu d'une généralité, donne un fait concret tiré des détails des MATCHS. Sa place et ses points, l'écart avec le leader ou son avance, ses victoires sur les cinq derniers matchs, le buteur du dernier match. Exemple : pas « le Barça est en forme », mais « le Barça, leader avec quarante-huit points, compte huit d'avance sur le Real ».
-- Dans les 5 derniers matchs (V = victoire, N = nul, D = défaite), compte seulement les victoires ou les défaites (« quatre victoires sur les cinq derniers matchs ») : ne parle pas d'ordre ni de série.
-- N'utilise QUE des faits présents dans les textes fournis. Jamais de score, d'heure, de nom ou de chiffre inventé. En cas de doute, saute l'info.
-- Rumeurs de transfert : toujours au conditionnel (« serait », « selon ») et dis « selon la presse ». Jamais présentées comme certaines. Évite les rumeurs si possible.
-- Chaque scène info/affiche/chiffre a « source » = EXACTEMENT un nom de source de la liste fournie (ex. « RMC Sport »).
-- « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres écrits en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, pas de paris sportifs.
-- titreYoutube : accrocheur, max 90 caractères, termine par « | ${SUFFIXE} ».
-- Pas de contenu sur les décès, drames ou accusations graves.
-- JAMAIS de tiret cadratin (« — » ou « – ») dans aucun texte : utilise une virgule, un point ou deux-points.
-Réponds uniquement en JSON.
+JUSTESSE (règle absolue) :
+- CHAQUE fait, nom, score, minute et chiffre vient des MATCHS, du DOSSIER ou des TEXTES. Rien d'autre. Pas de chiffre de saison, de série, de record, de blessure ou de qualification qui n'y est pas écrit. En cas de doute, n'en parle pas.
+- La question de fin et les questions ne contiennent AUCUNE affirmation (pas « le Barça va-t-il finir l'année sans encaisser de but ? »).
+- Dans les 5 derniers matchs (V/N/D), compte seulement les victoires ou les défaites (« quatre victoires sur les cinq derniers matchs ») : ne parle pas d'ordre ni de série.
+- Rumeur de transfert : au conditionnel, « selon la presse ». Évite-les si possible.
+- Un match marqué SURPRISE : explique pourquoi c'est une surprise, avec les chiffres fournis.
 
-MATCHS (grands championnats, source ESPN ; heures en GMT) :
-${matchs.length ? matchs.map((m) => `- ${m.genre} | ${m.competition} | ${m.quandTexte} | ${m.domicile} (${m.codeD}, ${m.couleurD}) ${m.scoreD != null ? `${m.scoreD}-${m.scoreE}` : 'contre'} ${m.exterieur} (${m.codeE}, ${m.couleurE})${detailsMatch(m)}`).join(String.fromCharCode(10)) : '(aucun)'}
+TYPES DE SCÈNES (les écrans « frise », « duel », « compo », « classement », « joueur » sont dessinés à partir des données ESPN : donne seulement les champs indiqués, recopiés EXACTEMENT de la liste MATCHS) :
+- frise : domicile, exterieur (un match TERMINÉ), etiquette.
+- duel : domicile, exterieur (un match TERMINÉ), etiquette.
+- compo : equipe (nom exact), etiquette.
+- classement : equipe (nom exact, une équipe de championnat), competition, etiquette.
+- joueur : nom (exact), club (nom exact), etiquette.
+- info : etiquette, badge (facultatif), titre (2 ou 3 lignes courtes, max 14 caractères), surligne, detail court.
+- Deux scènes qui se suivent n'ont JAMAIS le même type.
 
-DÉJÀ TRAITÉ dans les vidéos précédentes (NE REPRENDS PAS ces sujets. Seule exception : un fait NOUVEAU présent dans les TEXTES — nouveau score, décision, officialisation, évolution de la situation. Dans ce cas la voix commence par « Du nouveau : » et ne dit QUE ce qui est nouveau) :
-${dejaDit.length ? dejaDit.map((v) => `- ${v}`).join(String.fromCharCode(10)) : '(rien : première vidéo)'}
+Règles de forme :
+- Chaque scène affiche, chiffre, info, trio a le champ « source » : « ESPN » pour les données de match, sinon le nom EXACT d'une source des TEXTES. Les scènes frise, duel, compo, classement, joueur : source « ESPN ».
+- Respecte le nombre de scènes demandé. Deux scènes ne parlent jamais du même sujet.
+- « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, aucun pari ni cote.
+- titreYoutube : accrocheur et VRAI, max 90 caractères, termine par « | ${SUFFIXE} ».
+- Pas de contenu sur les décès, drames ou accusations graves. JAMAIS de tiret cadratin (« — » ou « – »).
+- Textes en espagnol (Marca, AS, Mundo Deportivo) : traduis, cite la source telle quelle.
+${edition !== 'matin' && !SUJET ? '- PÉRIMÈTRE : respecte STRICTEMENT le périmètre de l’édition donné plus haut.' + String.fromCharCode(10) : ''}Réponds uniquement en JSON.
 
-${SUJET ? `DOSSIER ESPN (sujet demandé : « ${SUJET.sujet} ») :${String.fromCharCode(10)}${SUJET.dossier}${String.fromCharCode(10)}${String.fromCharCode(10)}` : ''}${SUJET ? 'ARTICLES SUR LE CLUB, puis autres TEXTES' : 'TEXTES'} (source | titre | résumé) :
-${(SUJET ? articlesClub() : (edition === 'soir' ? candidats.filter((c) => c.date >= `${date}T06:00`) : candidats).slice(0, 60)).map((c) => `- ${c.source} | ${c.titre} | ${c.resume}`).join('\n')}`;
+${DONNEES}
 
-const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
-const appeler = async (modele) => {
+DÉJÀ DIT dans les vidéos précédentes (NE LE REPRENDS PAS ; seule exception : un fait NOUVEAU des TEXTES, annoncé par « Du nouveau : ») :
+${memoire || '(rien : première vidéo)'}`;
+
+
+// Le bon modèle d'abord : s'il est saturé, on attend et on réessaie avant de passer au modèle léger (dernier secours)
+const MODELES = ['gemini-3.5-flash', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'];
+const appeler = async (modele, texte = consigne, schema = SCHEMA, temperature = 0.5) => {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': cle},
-    body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {temperature: 0.4, maxOutputTokens: 8192, responseMimeType: 'application/json', responseJsonSchema: SCHEMA}}),
+    body: JSON.stringify({contents: [{parts: [{text: texte}]}], generationConfig: {temperature, maxOutputTokens: 8192, responseMimeType: 'application/json', responseJsonSchema: schema}}),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
@@ -254,23 +271,80 @@ const appeler = async (modele) => {
 
 const tousMatchs = matchs;
 const SOURCES = new Set([...candidats.map((c) => c.source), 'ESPN']);
-const norm = (t) => String(t ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const norm = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const memeEquipe = (a, b) => { const x = norm(a), y = norm(b); return !!x && !!y && (x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x)))); };
+const trouverMatch = (d, e) => tousMatchs.find((m) => (memeEquipe(m.domicile, d) && (!e || memeEquipe(m.exterieur, e))) || (memeEquipe(m.exterieur, d) && (!e || memeEquipe(m.domicile, e))) || (memeEquipe(m.domicile, e) && memeEquipe(m.exterieur, d)));
+// Les écrans dessinés à partir des données (frise, duel, compo, classement, joueur) : le code les remplit, le modèle ne fait que choisir
+const remplirDonnees = (sc) => {
+  if (sc.type === 'frise' || sc.type === 'duel') {
+    const m = trouverMatch(sc.domicile, sc.exterieur);
+    if (!m || m.genre !== 'resultat') return 'match introuvable ou pas terminé';
+    Object.assign(sc, {domicile: m.domicile, exterieur: m.exterieur, codeD: m.codeD, codeE: m.codeE, couleurD: m.couleurD ?? '#2a6f4a', couleurE: m.couleurE ?? '#8a1f2b', scoreD: m.scoreD, scoreE: m.scoreE, competition: m.competition, source: 'ESPN'});
+    if (sc.type === 'frise') {
+      if (!m.evenements?.length) return 'pas de détail des buts';
+      sc.evenements = m.evenements.slice(0, 10);
+    } else {
+      const st = m.statsNum ?? {};
+      sc.lignes = [['possession', 'possession (%)'], ['tirs', 'tirs'], ['cadres', 'tirs cadrés'], ['corners', 'corners']].filter(([k]) => st[k]).map(([k, t]) => ({texte: t, d: st[k][0], e: st[k][1]})).slice(0, 4);
+      if (sc.lignes.length < 2) return 'pas de statistiques';
+    }
+    return null;
+  }
+  if (sc.type === 'compo') {
+    const m = tousMatchs.find((x) => x.compos && (memeEquipe(x.domicile, sc.equipe) || memeEquipe(x.exterieur, sc.equipe)));
+    if (!m) return 'composition introuvable';
+    const cote = memeEquipe(m.domicile, sc.equipe) ? 'D' : 'E';
+    const c = m.compos[cote];
+    if (!c) return 'composition introuvable';
+    Object.assign(sc, {equipe: cote === 'D' ? m.domicile : m.exterieur, couleur: (cote === 'D' ? m.couleurD : m.couleurE) ?? '#2a6f4a', systeme: c.systeme, lignesCompo: c.lignes, source: 'ESPN'});
+    return null;
+  }
+  if (sc.type === 'classement') {
+    const m = tousMatchs.find((x) => x.classement?.some((l) => memeEquipe(l.equipe, sc.equipe)));
+    if (!m) return 'classement introuvable';
+    const l = m.classement.find((y) => memeEquipe(y.equipe, sc.equipe));
+    Object.assign(sc, {equipe: l.equipe, competition: m.competition, rangs: m.classement, source: 'ESPN'});
+    return null;
+  }
+  if (sc.type === 'joueur') {
+    if (!sc.nom) return 'joueur sans nom';
+    const nomN = norm(sc.nom.split(' ').at(-1));
+    for (const m of tousMatchs) {
+      const d = (m.decisifsNum ?? []).find((x) => norm(x.nom).endsWith(nomN) || norm(x.nom) === norm(sc.nom));
+      if (d) {
+        Object.assign(sc, {nom: d.nom, club: d.cote === 'D' ? m.domicile : m.exterieur, couleur: (d.cote === 'D' ? m.couleurD : m.couleurE) ?? '#2a6f4a', source: 'ESPN',
+          elements: [d.buts ? {valeur: d.buts, texte: d.buts > 1 ? 'buts' : 'but'} : null, d.passes ? {valeur: d.passes, texte: d.passes > 1 ? 'passes décisives' : 'passe décisive'} : null].filter(Boolean)});
+        return null;
+      }
+    }
+    // Joueur hors des données de match (« l'homme à suivre ») : pas de chiffre affiché, seulement le nom et le club
+    delete sc.elements;
+    const m = trouverMatch(sc.club);
+    sc.couleur = m ? (memeEquipe(m.domicile, sc.club) ? m.couleurD : m.couleurE) ?? '#2a6f4a' : '#2a6f4a';
+    if (!sc.club) return 'joueur sans club';
+    sc.source = SOURCES.has(sc.source) ? sc.source : 'ESPN';
+    return null;
+  }
+  return null;
+};
 // Répare au lieu de rejeter : une source mal écrite est corrigée, une scène inutilisable est retirée.
 const reparer = (s) => {
   const notes = [];
   const garde = [];
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
-    // Champs obligatoires pour l'animation : valeurs par défaut, sinon la scène est retirée
-    if (sc.type === 'intro') { sc.surtitre ||= 'Ton foot du jour'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
+    if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
+    if (['frise', 'duel', 'compo', 'classement', 'joueur'].includes(sc.type)) {
+      const pb = remplirDonnees(sc);
+      if (pb) { notes.push(`scène ${n} (${sc.type}) retirée : ${pb}`); return; }
+      sc.etiquette ||= {frise: 'Le film du match', duel: 'Les stats', compo: 'Le plan de jeu', classement: 'Le classement', joueur: 'Le joueur'}[sc.type];
+    }
     if (sc.type === 'affiche') {
-      // Les modèles légers oublient des champs : on les retrouve dans la liste ESPN (même équipe) plutôt que de perdre la scène
-      const nomA = norm(sc.domicile || sc.exterieur || '');
-      const m = nomA ? matchs.concat(tousMatchs).find((x) => norm(x.domicile) === nomA || norm(x.exterieur) === nomA || norm(x.domicile) === norm(sc.exterieur) || norm(x.exterieur) === norm(sc.domicile)) : null;
+      const m = trouverMatch(sc.domicile || sc.exterieur, sc.domicile ? sc.exterieur : undefined);
       if (m) {
-        for (const k of ['domicile', 'exterieur', 'codeD', 'codeE', 'couleurD', 'couleurE', 'competition']) sc[k] ||= m[k];
-        if (!sc.quand) sc.quand = m.genre === 'resultat' ? 'Terminé' : m.quandTexte;
-        if (m.genre === 'resultat' && sc.quand === 'Terminé') { sc.scoreD ??= m.scoreD; sc.scoreE ??= m.scoreE; }
+        for (const k of ['domicile', 'exterieur', 'codeD', 'codeE', 'couleurD', 'couleurE', 'competition']) sc[k] = m[k] ?? sc[k];
+        if (m.genre === 'resultat') { sc.quand = 'Terminé'; sc.scoreD = m.scoreD; sc.scoreE = m.scoreE; } else sc.quand = m.quandTexte;
+        sc.source = 'ESPN';
       }
       if (!sc.quand && sc.scoreD != null) sc.quand = 'Terminé';
       sc.etiquette ||= 'Le gros match'; sc.competition ||= 'Football';
@@ -319,7 +393,7 @@ const reparer = (s) => {
     garde.push(sc);
   });
   const vus = [];
-  s.scenes = garde.filter((sc, i) => {
+  s.scenes = garde.filter((sc) => {
     if (!['info', 'chiffre', 'trio'].includes(sc.type) || !sc.voix) return true;
     const a = mots(sc.voix);
     const j = vus.findIndex((b) => { const m = Math.min(a.size, b.size); return m >= 4 && [...a].filter((w) => b.has(w)).length / m > 0.5; });
@@ -328,6 +402,30 @@ const reparer = (s) => {
   });
   return notes;
 };
+
+// Chiffres AFFICHÉS à l'écran (chiffre, trio, titres) : ils doivent exister dans les données, ou être la somme ou l'écart de deux d'entre eux
+const nombresDonnees = (() => {
+  const t = `${DONNEES} ${jour}`;
+  const ns = new Set([...t.matchAll(/\d+/g)].map((x) => Number(x[0])).filter((n) => n < 100000));
+  const base = [...ns].filter((n) => n <= 200);
+  const derives = new Set(ns);
+  for (const a of base) for (const b of base) { derives.add(a + b); derives.add(Math.abs(a - b)); }
+  return derives;
+})();
+const chiffresFaux = (s) => {
+  const faux = [];
+  for (const x of s.scenes ?? []) {
+    const vus = [];
+    if (x.type === 'chiffre') vus.push(x.valeur);
+    if (x.type === 'trio') vus.push(...(x.elements ?? []).map((e) => e.valeur));
+    if (x.type === 'info') vus.push(...(x.titre ?? []).flatMap((l) => [...String(l).matchAll(/\d+/g)].map((m) => Number(m[0]))));
+    for (const v of vus) if (typeof v === 'number' && v > 5 && !nombresDonnees.has(Math.round(v))) faux.push(`${v} (${x.type})`);
+  }
+  return faux;
+};
+
+const CLICHES = /démonstration|\bmachine\b|inarrêtable|impressionnant|en beauté|\bvéritable\b|confirme (sa|son|leur) (puissance|domination|statut)|une victoire qui|de main de maître|sans appel/i;
+const VOUS = /\b(vous|votre|vos|abonnez|dites-moi|dites)\b/i;
 const verifier = (s, minScenes, strict = true) => {
   const pb = [];
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
@@ -340,18 +438,44 @@ const verifier = (s, minScenes, strict = true) => {
     if (!/heure|\bh\d|\d+ ?h\b|midi|minuit/.test(v)) pb.push(`affiche ${x.domicile ?? ''}-${x.exterieur ?? ''} : la voix ne dit pas l'heure`);
     if (!/lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|aujourd|ce soir|demain|cet après-midi|ce midi/.test(v)) pb.push(`affiche ${x.domicile ?? ''}-${x.exterieur ?? ''} : la voix ne dit pas le jour`);
   }
-  // L'analyse se dit naturellement : pas de « pour moi », « selon moi », « à mon avis »…
+  const voix = (s.scenes ?? []).map((x) => `${x.voix ?? ''} ${x.question ?? ''}`);
   const AVIS = /pour moi|à mon avis|selon moi|je pense|je trouve|je retiens|j'ai aimé|ce qui me frappe|je crois/i;
-  if (strict && (s.scenes ?? []).some((x) => AVIS.test(x.voix ?? ''))) pb.push('formule d’opinion interdite (« pour moi », « à mon avis », « je pense »…) : dis l’analyse directement, comme un consultant');
-  // « record » seulement avec un article qui le dit (pas avec les données ESPN seules)
+  if (strict && voix.some((v) => AVIS.test(v))) pb.push('formule d’opinion interdite (« pour moi », « à mon avis », « je pense »…) : dis l’analyse directement, comme un consultant');
+  if (strict && voix.some((v) => VOUS.test(v))) pb.push('vouvoiement interdit : toujours « tu » (« abonne-toi », « dis-moi »)');
+  if (strict && voix.some((v) => CLICHES.test(v))) pb.push(`cliché interdit : « ${voix.find((v) => CLICHES.test(v)).match(CLICHES)[0]} »`);
+  // Deux scènes qui se suivent n'ont pas le même type (c'est ce qui rendait les vidéos monotones)
+  const suites = (s.scenes ?? []).filter((x, i, t) => i > 0 && x.type === t[i - 1].type).length;
+  if (strict && suites > 0) pb.push('deux scènes de même type se suivent : alterne les types');
+  const faux = chiffresFaux(s);
+  if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
-  // « doubler la mise » est souvent mal employé (un 3-0 n'est pas doubler la mise) : on fait dire le score à la place
   if ((s.scenes ?? []).some((x) => /(doubl|tripl)\w* la mise/i.test(x.voix ?? ''))) pb.push('« doubler la mise » interdit : dis le score (« trois à zéro »)');
-  // Garde-fou durée : mesuré sur les vidéos publiées, environ 18 caractères de voix par seconde, transitions comprises ; au-delà de 88 s Facebook refuserait
+  // Garde-fou durée : mesuré sur les vidéos publiées, environ 18 caractères de voix par seconde ; au-delà de 88 s Facebook refuserait
   const car = (s.scenes ?? []).reduce((n, x) => n + String(x.voix ?? '').length, 0);
   const sec = car / 17.5 + 1;
   if (sec > 88) pb.push(`trop long (environ ${Math.round(sec)} s, maximum 88) : raccourcis les voix`);
   return pb;
+};
+
+// RELECTURE DES FAITS : une deuxième lecture compare chaque phrase aux données et corrige ou retire ce qui n'est pas appuyé
+const SCHEMA_RELECTURE = {type: 'object', properties: {problemes: {type: 'array', items: {type: 'object', properties: {scene: {type: 'integer'}, phrase: {type: 'string'}, raison: {type: 'string'}, correction: {type: 'string'}}, required: ['scene', 'phrase', 'raison', 'correction']}}}, required: ['problemes']};
+const relire = async (s) => {
+  const lignes = s.scenes.map((x, i) => `${i + 1}. [${x.type}] voix : « ${x.voix ?? ''} »${x.titre ? ` | écran : ${[].concat(x.titre).join(' / ')}` : ''}${x.question ? ` | question : ${x.question} (${(x.options ?? []).join(' / ')})` : ''}${x.elements ? ` | chiffres : ${x.elements.map((e) => `${e.valeur} ${e.texte}`).join(', ')}` : ''}${x.type === 'chiffre' ? ` | chiffre : ${x.valeur} ${x.texte}` : ''}`).join(String.fromCharCode(10));
+  const texte = `Tu es le vérificateur des faits d'une chaîne de foot. Date : ${jour}. Voici les DONNÉES (seule vérité) puis le SCRIPT d'une vidéo.
+Pour CHAQUE scène, vérifie chaque fait : score, minute, buteur, passeur, nombre (points, buts, victoires, tirs), classement, série, record, blessure, qualification, jour et heure, et toute affirmation cachée dans une question (« sans encaisser de but » alors que l'équipe a encaissé des buts, etc.).
+Un fait est FAUX s'il contredit les DONNÉES, et NON APPUYÉ s'il n'y figure pas (même s'il est vraisemblable). Les opinions et analyses qui découlent des faits fournis sont acceptées. Les nombres écrits en lettres valent leurs chiffres. Un écart ou une somme calculé juste à partir des DONNÉES est accepté.
+Pour chaque problème : scene = numéro, phrase = la phrase en cause, raison courte, correction = la VOIX ENTIÈRE de la scène réécrite au même ton (« tu », phrases courtes, nombres en lettres, max 200 caractères) sans le fait faux, ou "" si la scène doit être retirée.
+Si tout est juste, renvoie une liste vide. Réponds en JSON.
+
+${DONNEES}
+
+SCRIPT :
+${lignes}`;
+  for (const modele of ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash']) {
+    try { return (await appeler(modele, texte, SCHEMA_RELECTURE, 0)).problemes ?? []; }
+    catch (e) { console.warn(`⚠ relecture : ${e.message}`); await new Promise((r) => setTimeout(r, 8000)); }
+  }
+  return null; // relecture impossible : on garde les contrôles automatiques seulement
 };
 
 let script, derniere;
@@ -359,18 +483,41 @@ for (let essai = 0; essai < 14 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
   try {
     const s = await appeler(modele);
-    const notes = reparer(s);
-    const pb = verifier(s, SUJET || SOIR_RICHE ? (essai < 6 ? 9 : 7) : essai < 6 ? 6 : 5, essai < 11); // les 3 derniers essais : sans ce contrôle, pour ne jamais rester sans vidéo
+    let notes = reparer(s);
+    const min = SUJET || SOIR_RICHE ? (essai < 6 ? 9 : 7) : essai < 6 ? 6 : 5;
+    const strict = essai < 11; // les 3 derniers essais : contrôles de style levés, pour ne jamais rester sans vidéo (la relecture des faits reste)
+    let pb = verifier(s, min, strict);
     if (notes.length) console.log(`  réparé (${modele}) : ${notes.join(' ; ')}`);
     if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
+    const problemes = await relire(s);
+    if (problemes?.length) {
+      console.log(`  relecture : ${problemes.length} problème(s) : ${problemes.map((p) => `scène ${p.scene} « ${p.phrase.slice(0, 60)} » (${p.raison.slice(0, 60)})`).join(' ; ')}`);
+      if (problemes.length > 4 && strict) { derniere = s; console.warn('⚠ trop d’erreurs de faits : on réécrit'); continue; }
+      const aRetirer = new Set();
+      for (const p of problemes) {
+        const sc = s.scenes[p.scene - 1];
+        if (!sc) continue;
+        if (p.correction?.trim() && !VOUS.test(p.correction) && p.correction.length <= 260) sc.voix = p.correction.trim();
+        else if (!['intro', 'fin', 'affiche'].includes(sc.type)) aRetirer.add(p.scene - 1);
+        else if (sc.type === 'fin') sc.voix = 'Ton avis en commentaire ? Abonne-toi pour ne rien rater.';
+        else { derniere = s; aRetirer.add(-1); }
+        // un titre d'écran qui reprend le fait faux : on le retire, le titre de secours sera tiré de la voix corrigée
+        if (sc.type === 'info' && p.phrase && [].concat(sc.titre ?? []).some((l) => p.phrase.toLowerCase().includes(String(l).toLowerCase()))) delete sc.titre;
+      }
+      if (aRetirer.has(-1) && strict) { console.warn('⚠ fait faux dans une scène essentielle : on réécrit'); continue; }
+      s.scenes = s.scenes.filter((_, i) => !aRetirer.has(i));
+      notes = reparer(s);
+      pb = verifier(s, min - 1, false).filter((x) => !/^trop long/.test(x) || true);
+      if (pb.length) { console.warn(`⚠ après relecture : ${pb.join(' ; ')}`); derniere = s; continue; }
+    } else if (problemes) console.log('  relecture : aucun fait faux');
     script = s; console.log(`✔ Script écrit par ${modele}`);
-  } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 6000 + essai * 2000)); }
+  } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 10000 + essai * 4000)); }
 }
 if (!script) { console.error('Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
 for (const sc of script.scenes) { // nettoyage : champs vides
   for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
   if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
-  if (sc.type !== 'affiche') { delete sc.scoreD; delete sc.scoreE; }
+  if (!['affiche', 'frise', 'duel'].includes(sc.type)) { delete sc.scoreD; delete sc.scoreE; }
   if (sc.type === 'affiche' && sc.quand !== 'Terminé') { delete sc.scoreD; delete sc.scoreE; }
   if (sc.type === 'fin' && Array.isArray(sc.titre)) sc.titre = sc.titre.join(' ');
   if (sc.type === 'info' && typeof sc.titre === 'string') sc.titre = sc.titre.split(String.fromCharCode(10)).map((x) => x.trim()).filter(Boolean);

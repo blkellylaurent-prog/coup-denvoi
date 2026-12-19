@@ -3,7 +3,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import {creerMoteur, genererScenes} from './voix.mjs';
+import {creerMoteur, genererScenes, genererScenesGemini} from './voix.mjs';
 import {genererMusique} from './musique.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -26,8 +26,13 @@ if (!args.includes('--sans-voix')) {
   const dossierPublic = path.join(racine, 'public');
   fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
   const moteur = await creerMoteur(config);
-  voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, config);
-  console.log(`🎙  Voix prête (${moteur.nom()} ${nomVoix})`);
+  // Voix Gemini d'abord (plus naturelle), Edge en secours
+  voix = await genererScenesGemini(moteur, script.scenes, dossierPublic, cle, /-flash-/.test(cle) ? 'flash' : script.edition);
+  if (!voix) {
+    fs.rmSync(path.join(dossierPublic, 'voix', cle), {recursive: true, force: true});
+    voix = await genererScenes(moteur, script.scenes, dossierPublic, cle, config);
+    console.log(`🎙  Voix prête (${moteur.nom()} ${nomVoix})`);
+  }
 }
 const total = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.2 : 3), 0) + 3 : 30;
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});

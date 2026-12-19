@@ -5,6 +5,7 @@ import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/800.css';
 import '@fontsource/barlow/500.css';
 import {calculer, MARGE_VOIX, Piste, SceneSport, Script} from './timing';
+import {Frise, Duel, Compo, Classement, Joueur} from './Ecrans';
 
 export const K = {noir: '#0A0D0B', gazon: '#0E3B22', gazon2: '#12522D', lime: '#C6FF00', rouge: '#FF3D2E', blanc: '#FFFFFF', gris: '#9DB3A5', or: '#FFC400'};
 // Thèmes : chaque édition / format a sa palette et son décor (la vidéo ne se ressemble pas tous les jours)
@@ -188,9 +189,11 @@ const Chiffre: React.FC<P & {s: Extract<SceneSport, {type: 'chiffre'}>}> = ({f, 
   </AbsoluteFill>);
 };
 
-const Info: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>}> = ({f, s, nom, compte, piste}) => {
+const Info: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>; dispo?: number}> = ({f, s, nom, compte, piste, dispo = 0}) => {
   const a = rs(f, 0);
   const couleur = s.afrique ? K.or : K.lime;
+  if (dispo === 1) return <InfoCentre f={f} s={s} nom={nom} compte={compte} piste={piste} couleur={couleur} />;
+  if (dispo === 2) return <InfoHaut f={f} s={s} nom={nom} compte={compte} piste={piste} couleur={couleur} />;
   return (<AbsoluteFill>
     <Pelouse f={f} teinte={s.afrique ? '#241006' : '#0B2F1C'} />
     <AbsoluteFill style={{background: `linear-gradient(180deg, transparent 35%, ${K.noir} 100%)`}} />
@@ -208,6 +211,41 @@ const Info: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>}> = ({f, s, nom
     <Pied source={s.source} compte={compte} />
   </AbsoluteFill>);
 };
+
+// Info, mise en page « centre » : un bloc de couleur penché au milieu de l'écran
+const InfoCentre: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>; couleur: string}> = ({f, s, nom, compte, piste, couleur}) => {
+  const a = rs(f, 0, 160);
+  return (<AbsoluteFill>
+    <AbsoluteFill style={{background: K.noir}} />
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, ${K.gazon2} 0%, ${K.noir} 70%)`}} />
+    <Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 200}}>
+      {s.badge ? <div style={{fontFamily: S, fontWeight: 800, fontSize: 46, color: couleur, letterSpacing: 8, marginBottom: 26, opacity: pr(f, 4, 12)}}>{s.badge.toUpperCase()}</div> : null}
+      <div style={{background: couleur, padding: '36px 56px', transform: `rotate(-3deg) scale(${0.6 + 0.4 * a})`, opacity: a, boxShadow: '0 20px 50px rgba(0,0,0,.5)', maxWidth: 960}}>
+        {s.titre.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: 124, lineHeight: 1.0, color: K.noir, textAlign: 'center', opacity: i === s.surligne ? 1 : 0.92, textDecoration: i === s.surligne ? 'underline' : 'none', textDecorationThickness: 8}}>{l.toUpperCase()}</div>)}
+      </div>
+      {s.detail ? <div style={{fontFamily: B, fontWeight: 500, fontSize: 44, color: K.gris, marginTop: 50, padding: '0 90px', textAlign: 'center', opacity: pr(f, 18, 30)}}>{s.detail}</div> : null}
+    </AbsoluteFill>
+    {piste ? <SousTitres piste={piste} f={f} /> : null}
+    <Pied source={s.source} compte={compte} />
+  </AbsoluteFill>);
+};
+// Info, mise en page « haut » : grande barre verticale à gauche, texte en haut, ligne par ligne
+const InfoHaut: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>; couleur: string}> = ({f, s, nom, compte, piste, couleur}) => (
+  <AbsoluteFill>
+    <Pelouse f={f} teinte={s.afrique ? '#241006' : K.gazon} />
+    <AbsoluteFill style={{background: `linear-gradient(0deg, transparent 40%, ${K.noir} 100%)`}} />
+    <Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
+    <div style={{position: 'absolute', top: 280, left: 60, width: 22, height: 120 + s.titre.length * 150 * pr(f, 0, 16), background: couleur}} />
+    <div style={{position: 'absolute', top: 300, left: 120, right: 60}}>
+      {s.badge ? <div style={{fontFamily: S, fontWeight: 800, fontSize: 46, color: couleur, letterSpacing: 6, opacity: pr(f, 2, 10)}}>{s.badge.toUpperCase()}</div> : null}
+      {s.titre.map((l, i) => { const b = rs(f, 4 + i * 6, 170); return <div key={i} style={{fontFamily: T, fontSize: 150, lineHeight: 1.0, color: i === s.surligne ? couleur : K.blanc, transform: `translateX(${(1 - b) * 600}px)`, opacity: b}}>{l.toUpperCase()}</div>; })}
+      {s.detail ? <div style={{fontFamily: B, fontWeight: 500, fontSize: 44, color: K.gris, marginTop: 30, opacity: pr(f, 20, 32)}}>{s.detail}</div> : null}
+    </div>
+    {piste ? <SousTitres piste={piste} f={f} /> : null}
+    <Pied source={s.source} compte={compte} />
+  </AbsoluteFill>
+);
 
 const Trio: React.FC<P & {s: Extract<SceneSport, {type: 'trio'}>}> = ({f, s, nom, compte, piste}) => (
   <AbsoluteFill>
@@ -267,7 +305,7 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
       {props.musique ? <Audio src={staticFile(props.musique)} volume={0.14} loop /> : null}
       {props.scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.type}`}>
-          <Scene s={s} nom={props.nom} compte={props.compte} piste={props.voix?.[i] ?? null} duree={t.durees[i]} />
+          <Scene s={s} nom={props.nom} compte={props.compte} piste={props.voix?.[i] ?? null} duree={t.durees[i]} index={i} nInfo={props.scenes.slice(0, i).filter((x) => x.type === 'info').length} />
           {props.voix?.[i] ? <Sequence from={MARGE_VOIX}><Audio src={staticFile(props.voix[i]!.src)} /></Sequence> : null}
         </Sequence>
       ))}
@@ -277,9 +315,12 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
   );
 };
 
-const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste | null; duree: number}> = ({s, nom, compte, piste, duree}) => {
+const OUTILS = {K, T: T_FONT, S, B, Pelouse, Bandeau, Pied, SousTitres, sombre};
+const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste | null; duree: number; index: number; nInfo: number}> = ({s, nom, compte, piste, duree, index, nInfo}) => {
   const f = useCurrentFrame();
   const p = {f, nom, compte, piste};
+  const q = {...p, duree, o: OUTILS};
+  const style = index % 3; // trois transitions qui tournent : balayage, éclair blanc, rideau vertical
   const T = 11; // durée du balayage (images)
   // le panneau lime entre par la gauche à la fin de la scène (couvre l'écran), puis sort par la droite au début de la suivante
   const entree = interpolate(f, [duree - T, duree], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
@@ -288,8 +329,11 @@ const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste 
   const aEntree = s.type !== 'fin' && f > duree - T;
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125; // en % de la largeur
   return (<AbsoluteFill>
-    {s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? <Chiffre {...p} s={s} /> : s.type === 'info' ? <Info {...p} s={s} /> : s.type === 'trio' ? <Trio {...p} s={s} /> : s.type === 'question' ? <Question {...p} s={s} /> : <Fin {...p} s={s} />}
-    {aSortie || aEntree ? (<>
+    {s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? <Chiffre {...p} s={s} /> : s.type === 'info' ? <Info {...p} s={s} dispo={nInfo % 3} /> : s.type === 'trio' ? <Trio {...p} s={s} />
+      : s.type === 'question' ? <Question {...p} s={s} /> : s.type === 'frise' ? <Frise {...q} s={s} /> : s.type === 'duel' ? <Duel {...q} s={s} /> : s.type === 'compo' ? <Compo {...q} s={s} /> : s.type === 'classement' ? <Classement {...q} s={s} /> : s.type === 'joueur' ? <Joueur {...q} s={s} /> : <Fin {...p} s={s as Extract<SceneSport, {type: 'fin'}>} />}
+    {(aSortie || aEntree) && style === 1 ? <AbsoluteFill style={{background: '#fff', opacity: aSortie ? 1 - sortie : entree}} /> : null}
+    {(aSortie || aEntree) && style === 2 ? <div style={{position: 'absolute', left: 0, right: 0, height: '100%', top: `${aSortie ? -sortie * 100 : (1 - entree) * 100}%`, background: K.lime, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><div style={{fontFamily: T_FONT, fontSize: 150, color: K.noir, opacity: 0.9}}>COUP D'ENVOI</div></div> : null}
+    {(aSortie || aEntree) && style === 0 ? (<>
       <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x - 12}%`, width: '125%', background: K.blanc, transform: 'skewX(-14deg)'}} />
       <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x}%`, width: '125%', background: K.lime, transform: 'skewX(-14deg)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <div style={{fontFamily: T_FONT, fontSize: 170, color: K.noir, transform: 'skewX(14deg)', whiteSpace: 'nowrap', opacity: 0.9}}>COUP D'ENVOI</div>

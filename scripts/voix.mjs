@@ -187,7 +187,7 @@ export const creerMoteur = async (config) => {
     fs.rmSync(`${base}.wav`, {force: true});
     return adoucir(rogner(ech));
   };
-  return {phrase, nom: () => moteur};
+  return {phrase, prononcer, nom: () => moteur};
 };
 
 // ---------- Découpage et pauses ----------
@@ -236,4 +236,103 @@ export const genererScenes = async (moteur, scenes, dossierPublic, cle, config) 
     res.push({src: rel, duree, segments});
   }
   return res;
+};
+
+// ---------- Voix Gemini (plus naturelle) ----------
+// Un seul appel pour toute la vidéo (le quota gratuit est compté en appels), puis la piste est coupée
+// en scènes et en phrases sur les silences les plus proches des coupures attendues.
+// Au moindre doute (appel refusé, découpage incohérent), on renvoie null et Edge prend le relais.
+const VOIX_GEMINI = {matin: 'Puck', midi: 'Charon', soir: 'Fenrir', flash: 'Orus'};
+const silences = (ech, minDuree = 0.22) => {
+  const pas = Math.round(TAUX * 0.02);
+  const res = [];
+  let debut = -1;
+  for (let i = 0; i + pas <= ech.length; i += pas) {
+    let s = 0;
+    for (let j = i; j < i + pas; j += 4) s += Math.abs(ech[j]);
+    const calme = s / (pas / 4) < 300;
+    if (calme && debut < 0) debut = i;
+    if (!calme && debut >= 0) { if ((i - debut) / TAUX >= minDuree) res.push({debut, fin: i, milieu: (debut + i) >> 1}); debut = -1; }
+  }
+  return res;
+};
+// Coupe [a, b) en n morceaux dont les longueurs suivent les poids, en s'accrochant aux silences
+const couper = (sil, a, b, poids, tolerance) => {
+  const tot = poids.reduce((x, y) => x + y, 0);
+  const coupes = [a];
+  let cumul = 0;
+  for (let k = 0; k < poids.length - 1; k++) {
+    cumul += poids[k];
+    const attendu = a + ((b - a) * cumul) / tot;
+    const prec = coupes.at(-1);
+    const cand = sil.filter((x) => x.milieu > prec + TAUX * 0.3 && x.milieu < b - TAUX * 0.3);
+    if (!cand.length) return null;
+    const best = cand.reduce((m, x) => (Math.abs(x.milieu - attendu) < Math.abs(m.milieu - attendu) ? x : m));
+    if (Math.abs(best.milieu - attendu) > tolerance * (b - a)) return null;
+    coupes.push(best.milieu);
+  }
+  coupes.push(b);
+  return coupes;
+};
+let modeleTts;
+const trouverModeleTts = async (cle) => {
+  if (modeleTts) return modeleTts;
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {headers: {'x-goog-api-key': cle}});
+  const j = await r.json();
+  const noms = (j.models ?? []).map((m) => m.name.replace('models/', '')).filter((n) => /tts/i.test(n) && !/pro/i.test(n));
+  noms.sort((x, y) => (/preview/.test(x) ? 1 : 0) - (/preview/.test(y) ? 1 : 0) || y.localeCompare(x));
+  modeleTts = noms[0];
+  return modeleTts;
+};
+export const genererScenesGemini = async (moteur, scenes, dossierPublic, cle, edition) => {
+  const apiCle = process.env.GEMINI_API_KEY;
+  if (!apiCle || process.env.VOIX_EDGE) return null;
+  try {
+    const modele = await trouverModeleTts(apiCle);
+    if (!modele) throw new Error('aucun modèle de voix Gemini');
+    const voix = VOIX_GEMINI[edition] ?? 'Orus';
+    const idx = scenes.map((s, i) => (s.voix?.trim() ? i : -1)).filter((i) => i >= 0);
+    const textes = idx.map((i) => moteur.prononcer(scenes[i].voix.trim()));
+    const consigne = `Lis ce texte en français comme un journaliste sportif à la radio : voix vivante et chaleureuse, rythme soutenu mais naturel, un peu plus d'énergie sur les scores et les buts, sans exagérer. Marque une vraie pause entre chaque paragraphe. Ne dis rien d'autre que le texte.\n\n${textes.join('\n\n')}`;
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+      method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiCle},
+      body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voix}}}}}),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
+    const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+    if (!part) throw new Error('pas d’audio dans la réponse');
+    const taux = Number(/rate=(\d+)/.exec(part.inlineData.mimeType ?? '')?.[1] ?? TAUX);
+    if (taux !== TAUX) throw new Error(`fréquence inattendue ${taux}`);
+    const buf = Buffer.from(part.inlineData.data, 'base64');
+    const tout = rogner(new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1));
+    const car = textes.reduce((n, t) => n + t.length, 0);
+    const dureeTot = tout.length / TAUX;
+    // Débit plausible : entre 10 et 26 caractères par seconde, sinon la voix a sauté ou répété du texte
+    if (car / dureeTot < 10 || car / dureeTot > 26) throw new Error(`débit incohérent (${(car / dureeTot).toFixed(1)} car/s)`);
+    const sil = silences(tout);
+    const coupes = couper(sil, 0, tout.length, textes.map((t) => t.length + 25), 0.12);
+    if (!coupes) throw new Error('découpage en scènes impossible');
+    const res = scenes.map(() => null);
+    for (let k = 0; k < idx.length; k++) {
+      const morceau = adoucir(rogner(tout.subarray(coupes[k], coupes[k + 1])));
+      const rel = `voix/${cle}/scene-${String(idx[k] + 1).padStart(2, '0')}.wav`;
+      ecrireWav(path.join(dossierPublic, rel), morceau);
+      // sous-titres : phrases calées sur les silences de la scène, sinon au prorata des caractères
+      const ph = phrases(scenes[idx[k]].voix.trim());
+      const silS = silences(morceau, 0.12);
+      const c2 = couper(silS, 0, morceau.length, ph.map((p) => p.length + 8), 0.2)
+        ?? ph.reduce((acc, p, i) => (acc.push(acc[i] + (morceau.length * (p.length + 8)) / ph.reduce((n, q) => n + q.length + 8, 0)), acc), [0]);
+      const segments = ph.map((p, i) => ({texte: p, debut: c2[i] / TAUX, fin: c2[i + 1] / TAUX}));
+      const duree = morceau.length / TAUX;
+      const attendu = (dureeTot * (textes[k].length + 25)) / (car + 25 * idx.length);
+      if (duree < attendu * 0.4 || duree > attendu * 2.2) throw new Error(`scène ${idx[k] + 1} incohérente`);
+      res[idx[k]] = {src: rel, duree, segments};
+    }
+    console.log(`🎙 Voix Gemini (${modele}, ${voix}) : ${dureeTot.toFixed(1)} s`);
+    return res;
+  } catch (e) {
+    console.warn(`⚠ Voix Gemini indisponible, voix Edge à la place : ${e.message}`);
+    return null;
+  }
 };
