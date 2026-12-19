@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-19",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "tribune",
+  "statut": "a_valider",
+  "angle": "Dortmund craque à Leipzig et perd sa place de leader sur un festival d'indiscipline",
+  "titreYoutube": "Dortmund chute à Leipzig et cède le trône à Leverkusen | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Dortmund a totalement perdu ses nerfs ce samedi soir sur le terrain de Leipzig en encaissant deux buts et deux cartons rouges.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "Dortmund",
+        "à terre",
+        "Leipzig"
+      ],
+      "variante": 4,
+      "couleurs": [
+        "#ffffff",
+        "#ffee00"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Coup de tonnerre en Bundesliga. Leipzig fait tomber le Borussia Dortmund deux buts à zéro et lui arrache la tête du championnat.",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "RB Leipzig",
+      "exterieur": "Borussia Dortmund",
+      "codeD": "RBL",
+      "codeE": "DOR",
+      "couleurD": "#ffffff",
+      "couleurE": "#ffee00",
+      "scoreD": 2,
+      "scoreE": 0,
+      "equipe": "RB Leipzig",
+      "nom": "Christopher Nkunku",
+      "club": "RB Leipzig",
+      "competition": "Bundesliga",
+      "stade": "Red Bull Arena",
+      "ville": "Leipzig",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Christopher Nkunku frappe dès la dixième minute sur un service d'Antonio Nusa. Puis Waldemar Anton est expulsé à la trente-sixième avant un doublé de Nkunku à la quatre-vingt-unième.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "RB Leipzig",
+      "exterieur": "Borussia Dortmund",
+      "codeD": "RBL",
+      "codeE": "DOR",
+      "couleurD": "#ffffff",
+      "couleurE": "#ffee00",
+      "scoreD": 2,
+      "scoreE": 0,
+      "competition": "Bundesliga",
+      "evenements": [
+        {
+          "minute": 10,
+          "type": "but",
+          "joueur": "Christopher Nkunku",
+          "passeur": "Antonio Nusa",
+          "cote": "D"
+        },
+        {
+          "minute": 36,
+          "type": "rouge",
+          "joueur": "Waldemar Anton",
+          "cote": "E"
+        },
+        {
+          "minute": 79,
+          "type": "rouge",
+          "joueur": "Julian Ryerson",
+          "cote": "E"
+        },
+        {
+          "minute": 81,
+          "type": "but",
+          "joueur": "Christopher Nkunku",
+          "passeur": "Christoph Baumgartner",
+          "cote": "D"
+        }
+      ]
+    },
+    {
+      "type": "duel",
+      "voix": "Vingt tirs à onze et soixante-et-un pour cent de possession pour les Catalans. Même réduits à dix à la trente-huitième minute, ils n'ont concédé que quatre tirs cadrés.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "scoreD": 3,
+      "scoreE": 0,
+      "competition": "Liga",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 61,
+          "e": 39
+        },
+        {
+          "texte": "tirs",
+          "d": 20,
+          "e": 11
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 7,
+          "e": 4
+        },
+        {
+          "texte": "corners",
+          "d": 6,
+          "e": 4
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Dortmund a cadré zéro tir en quatre-vingt-dix minutes et a fini à neuf joueurs. À l'inverse, Barcelone a su rester tranchant à dix contre onze en marquant encore en seconde période.",
+      "source": "ESPN",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Deux destins",
+        "sous tension"
+      ],
+      "surligne": 1,
+      "detail": "Leipzig et le Barça intraitables à domicile."
+    },
+    {
+      "type": "affiche",
+      "voix": "À Anfield, Liverpool prend le dessus sur Tottenham deux buts à un grâce à un doublé de Cody Gakpo.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Liverpool",
+      "exterieur": "Tottenham Hotspur",
+      "codeD": "LIV",
+      "codeE": "TOT",
+      "couleurD": "#d11317",
+      "couleurE": "#ffffff",
+      "scoreD": 2,
+      "scoreE": 1,
+      "equipe": "Liverpool",
+      "nom": "Cody Gakpo",
+      "club": "Liverpool",
+      "competition": "Premier League",
+      "stade": "Anfield",
+      "ville": "Liverpool",
+      "quand": "Terminé"
+    },
+    {
+      "type": "classement",
+      "voix": "Ce revers coûte très cher au Borussia Dortmund. Le Bayer Leverkusen reprend la tête de Bundesliga avec trente-et-un points, reléguant Dortmund à la deuxième place avec trente unités.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Borussia Dortmund",
+      "nom": "Borussia Dortmund",
+      "club": "Borussia Dortmund",
+      "competition": "Bundesliga",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Bayer Leverkusen",
+          "points": 31,
+          "joues": 14
+        },
+        {
+          "rang": 2,
+          "equipe": "Borussia Dortmund",
+          "points": 30,
+          "joues": 14
+        },
+        {
+          "rang": 3,
+          "equipe": "Bayern Munich",
+          "points": 29,
+          "joues": 14
+        },
+        {
+          "rang": 4,
+          "equipe": "SC Freiburg",
+          "points": 27,
+          "joues": 13
+        },
+        {
+          "rang": 5,
+          "equipe": "RB Leipzig",
+          "points": 25,
+          "joues": 14
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Le grand bonhomme de la soirée en Liga s'appelle Raphinha. Deux buts marqués dans les cinq premières minutes de jeu et une passe décisive pour João Cancelo.",
+      "source": "ESPN",
+      "etiquette": "Le détail qui tue",
+      "nom": "Raphinha",
+      "club": "Barcelona",
+      "couleur": "#990000",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Dortmund peut-il encore viser le titre de champion cette saison ? Donne ton avis en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
