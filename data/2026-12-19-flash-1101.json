@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-19",
+  "edition": "flash-1101",
+  "format": "flash",
+  "theme": "braise",
+  "statut": "a_valider",
+  "titreYoutube": "Le Barça de Hansi Flick est inarrêtable ! | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, le Barça termine son année deux mille vingt-six en beauté ce soir au Camp Nou.",
+      "titre": [
+        "Spécial",
+        "Barça",
+        "Invaincu"
+      ],
+      "surtitre": "Ton foot du jour",
+      "lignes": [
+        "BAR",
+        "vs",
+        "RSO"
+      ],
+      "variante": 3,
+      "couleurs": [
+        "#990000",
+        "#3366CC"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le leader barcelonais reçoit la Real Sociedad ce samedi à vingt heures GMT en Liga au Spotify Camp Nou.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT",
+      "competition": "Liga"
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça est sur une série impressionnante de dix victoires consécutives toutes compétitions confondues.",
+      "source": "RMC Sport",
+      "etiquette": "La forme",
+      "titre": [
+        "Barça",
+        "dix",
+        "victoires"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Bonne nouvelle pour Hansi Flick, Pedri et Xavi Espart sont de retour dans le groupe pour ce soir.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le groupe",
+      "titre": [
+        "Pedri",
+        "et Espart",
+        "de retour"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "trio",
+      "voix": "Avec quarante-huit points, le Barça domine la Liga et compte huit longueurs d'avance sur le Real Madrid.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 48,
+          "texte": "points du barça"
+        },
+        {
+          "valeur": 8,
+          "texte": "points d'avance"
+        },
+        {
+          "valeur": 17,
+          "texte": "matchs joués"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça est une véritable machine à marquer avec une moyenne de quatre buts par match cette saison.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le plan de jeu",
+      "titre": [
+        "Machine",
+        "à marquer"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "info",
+      "voix": "Une victoire permettrait aux Catalans de sécuriser une avance confortable pour aborder l'année deux mille vingt-sept.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Ce que ça change",
+      "titre": [
+        "Confort",
+        "au sommet"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Raphinha porte l'attaque avec vingt-huit buts inscrits toutes compétitions confondues depuis le début de saison.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'homme du match",
+      "titre": [
+        "Raphinha",
+        "vingt-huit",
+        "buts"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça a su bâtir une équipe jeune et performante qui a largement dominé le championnat cette année.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Une année",
+        "presque",
+        "parfaite"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "La Real Sociedad reste un adversaire dangereux qui cherche à stopper la série victorieuse des Blaugranas.",
+      "source": "RMC Sport",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Dernier",
+        "écueil"
+      ],
+      "surligne": 0
+    },
+    {
+      "type": "fin",
+      "voix": "Abonnez-vous pour ne rien manquer. Selon toi, le Barça va-t-il finir l'année sans encaisser de but, à ton avis ?",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport",
+    "Mundo Deportivo (Barça)"
+  ]
+}

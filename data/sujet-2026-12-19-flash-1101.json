@@ -1,0 +1,20 @@
+{
+  "sujet": "Le Barça de ce soir",
+  "etat": "a_venir",
+  "matchs": [
+    {
+      "genre": "affiche",
+      "competition": "Liga",
+      "quand": "2026-12-19T20:00Z",
+      "quandTexte": "Samedi · 20h00 GMT",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "stade": "Spotify Camp Nou"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (à venir) : Liga, Samedi · 20h00 GMT, Barcelona contre Real Sociedad, stade Spotify Camp Nou\n\nSTATISTIQUES :\n- Barcelona : \n- Real Sociedad : \n\nFORME (5 derniers matchs, V/N/D) : Barcelona VVVVV ; Real Sociedad VVVDD\n\nDERNIERS RÉSULTATS :\n- Barcelona : W 2-1 vs Atlético Madrid ; W 4-1 vs Celta Vigo ; W 2-1 vs Manchester City ; W 6-0 @ Málaga ; W 3-0 @ Real Zaragoza\n- Real Sociedad : L 4-0 vs Real Madrid ; L 3-1 @ Villarreal ; W 3-2 vs Torreense ; W 2-0 vs Getafe ; W 2-1 @ Reus FC Reddis\n\nCLASSEMENT Liga :\n- 1. Barcelona 48 pts (17 matchs, différence +50)\n- 2. Real Madrid 40 pts (17 matchs, différence +30)\n- 3. Atlético Madrid 35 pts (17 matchs, différence +15)\n- 4. Real Betis 31 pts (16 matchs, différence +5)\n- 5. Sevilla 26 pts (16 matchs, différence +5)\n- 6. Real Sociedad 25 pts (17 matchs, différence -6)"
+}
