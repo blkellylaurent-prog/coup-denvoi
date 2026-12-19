@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-19",
+  "edition": "flash-1048",
+  "format": "flash",
+  "theme": "braise",
+  "statut": "a_valider",
+  "titreYoutube": "Barça - Real Sociedad : le choc au Camp Nou avant 2027 ! | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, le Barça conclut son année deux mille vingt-six au Camp Nou face à la Real Sociedad pour consolider sa place de leader.",
+      "surtitre": "Spécial Barça",
+      "lignes": [
+        "Barça",
+        "en feu",
+        "ce soir"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#990000",
+        "#3366CC"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Coup d'envoi ce samedi à vingt heures GMT en Liga au Spotify Camp Nou. Un grand rendez-vous pour finir l'année.",
+      "etiquette": "Le match",
+      "detail": "17e journée",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT",
+      "contexte": "Spotify Camp Nou",
+      "options": [],
+      "valeur": 0,
+      "competition": "Liga",
+      "source": "ESPN"
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça brille avec cinq victoires sur ses cinq derniers matchs. De son côté, la Real Sociedad compte trois victoires et deux défaites.",
+      "source": "ESPN",
+      "etiquette": "La forme",
+      "badge": "Forme",
+      "titre": [
+        "Cinq victoires",
+        "de suite",
+        "pour le Barça"
+      ],
+      "surligne": 1,
+      "surtitre": "Cinq derniers matchs"
+    },
+    {
+      "type": "info",
+      "voix": "Pedri et Xavi Espart réintègrent le groupe catalan. Laissé au repos en Coupe du Roi, Raphinha retrouve sa place dans le onze de départ.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "Le groupe",
+      "badge": "Effectif",
+      "titre": [
+        "Retour de",
+        "Pedri et de",
+        "Raphinha"
+      ],
+      "surligne": 2,
+      "surtitre": "Infirmerie et groupe"
+    },
+    {
+      "type": "trio",
+      "voix": "Ces chiffres illustrent l'écart : quarante-huit points et plus cinquante de différentiel pour Barcelone, contre vingt-cinq points pour la Real.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 48,
+          "texte": "points du barça"
+        },
+        {
+          "valeur": 25,
+          "texte": "points de la real"
+        },
+        {
+          "valeur": 50,
+          "texte": "différence de buts"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça étouffe ses rivaux par un pressing haut et tourne à quatre buts par match. Cette agressivité offensive punit la moindre erreur.",
+      "source": "AS (Liga)",
+      "etiquette": "Le plan de jeu",
+      "badge": "Tactique",
+      "titre": [
+        "Une attaque",
+        "mitraillette",
+        "à 4 buts/match"
+      ],
+      "surligne": 1,
+      "surtitre": "Style de jeu"
+    },
+    {
+      "type": "info",
+      "voix": "Pourquoi ça compte au classement ? Une victoire permet aux Catalans de conserver huit points d'avance sur le Real Madrid avant la trêve.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "badge": "Liga",
+      "titre": [
+        "Huit points",
+        "d'avance sur",
+        "le Real Madrid"
+      ],
+      "surligne": 1,
+      "surtitre": "Au classement"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Le Barça reste sur dix victoires consécutives. Pourquoi ça compte ? Cette série renforce la confiance du groupe pour aborder deux mille vingt-sept.",
+      "source": "RMC Sport",
+      "etiquette": "La statistique",
+      "badge": "Série",
+      "titre": [
+        "Dix victoires",
+        "d'affilée",
+        "toutes compets"
+      ],
+      "surligne": 1,
+      "surtitre": "Dynamique",
+      "valeur": 10,
+      "texte": "victoires consécutives"
+    },
+    {
+      "type": "info",
+      "voix": "Repositionné dans l'axe, Raphinha est étincelant. Le Brésilien a déjà inscrit vingt-huit buts cette saison et reste le danger principal.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "L'homme du match",
+      "badge": "Buteur",
+      "titre": [
+        "Raphinha",
+        "28 buts au",
+        "compteur"
+      ],
+      "surligne": 1,
+      "surtitre": "Joueur clé"
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça fait la différence par sa verticalité au milieu et sa finition clinique. Cette capacité à concrétiser les temps forts plie les matchs.",
+      "source": "ESPN",
+      "etiquette": "L'analyse",
+      "badge": "Consultant",
+      "titre": [
+        "La clé :",
+        "l'efficacité",
+        "offensive"
+      ],
+      "surligne": 2,
+      "surtitre": "Lecture du jeu"
+    },
+    {
+      "type": "fin",
+      "voix": "La Real Sociedad peut-elle piéger le Barça ce soir, à ton avis ? Abonne-toi à Coup d'Envoi pour ne rien rater !",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Real Madrid)",
+    "AS (Liga)",
+    "RMC Sport"
+  ]
+}
