@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-19",
+  "edition": "flash-2116",
+  "format": "flash-apres",
+  "theme": "braise",
+  "statut": "a_valider",
+  "angle": "L'Inter s'impose largement à Lecce grâce à un réalisme chirurgical, mais sa défense a concédé beaucoup trop d'occasions.",
+  "titreYoutube": "Lecce 1-5 Inter : un festival offensif qui cache des failles | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Cinq buts marqués en seulement huit tirs, comment expliquer une telle efficacité sans parler de réussite insolente ?",
+      "surtitre": "Spécial Inter",
+      "lignes": [
+        "Inter",
+        "Clinique",
+        "1-5"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#FCED0B",
+        "#00239c"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Serie A, l'Inter s'impose cinq buts à un sur la pelouse de Lecce au stade Via Del Mare.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Lecce",
+      "exterieur": "Internazionale",
+      "codeD": "LEC",
+      "codeE": "INT",
+      "couleurD": "#FCED0B",
+      "couleurE": "#00239c",
+      "scoreD": 1,
+      "scoreE": 5,
+      "competition": "Serie A",
+      "stade": "Via Del Mare",
+      "ville": "Lecce",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Esposito et Barella par deux fois frappent avant la pause. Après la réduction de Geubbels, Thuram puis Bonny terminent le festival.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Lecce",
+      "exterieur": "Internazionale",
+      "codeD": "LEC",
+      "codeE": "INT",
+      "couleurD": "#FCED0B",
+      "couleurE": "#00239c",
+      "scoreD": 1,
+      "scoreE": 5,
+      "competition": "Serie A",
+      "evenements": [
+        {
+          "minute": 15,
+          "type": "but",
+          "joueur": "Pio Esposito",
+          "passeur": "Lautaro Martínez",
+          "cote": "E"
+        },
+        {
+          "minute": 17,
+          "type": "but",
+          "joueur": "Nicolò Barella",
+          "passeur": "Federico Dimarco",
+          "cote": "E"
+        },
+        {
+          "minute": 43,
+          "type": "but",
+          "joueur": "Nicolò Barella",
+          "passeur": "Lautaro Martínez",
+          "cote": "E"
+        },
+        {
+          "minute": 55,
+          "type": "but",
+          "joueur": "Willem Geubbels",
+          "passeur": "Konan N’Dri",
+          "cote": "D"
+        },
+        {
+          "minute": 64,
+          "type": "but",
+          "joueur": "Marcus Thuram",
+          "passeur": "Pio Esposito",
+          "cote": "E"
+        },
+        {
+          "minute": 83,
+          "type": "but",
+          "joueur": "Ange-Yoan Bonny",
+          "passeur": "Federico Dimarco",
+          "cote": "E"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant arrive à la dix-septième minute. Deux minutes après le premier but, Barella frappe de loin et éteint tout suspense.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Le break",
+        "express"
+      ],
+      "surligne": 0,
+      "detail": "Deux buts en deux minutes"
+    },
+    {
+      "type": "duel",
+      "voix": "Ces chiffres racontent un duel surprenant : Lecce a tenté dix-huit tirs, mais l'Inter n'a eu besoin que de huit frappes pour marquer cinq fois.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Lecce",
+      "exterieur": "Internazionale",
+      "codeD": "LEC",
+      "codeE": "INT",
+      "couleurD": "#FCED0B",
+      "couleurE": "#00239c",
+      "scoreD": 1,
+      "scoreE": 5,
+      "competition": "Serie A",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 32,
+          "e": 68
+        },
+        {
+          "texte": "tirs",
+          "d": 18,
+          "e": 8
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 8,
+          "e": 7
+        },
+        {
+          "texte": "corners",
+          "d": 8,
+          "e": 1
+        }
+      ]
+    },
+    {
+      "type": "compo",
+      "voix": "Dans son trois cinq deux, l'Inter a confisqué le ballon avec soixante-huit pour cent de possession et six cent quarante-trois passes réussies.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "equipe": "Internazionale",
+      "couleur": "#00239c",
+      "systeme": "3-5-2",
+      "lignesCompo": [
+        [
+          "Ivan Provedel"
+        ],
+        [
+          "Yann Bisseck",
+          "Manuel Akanji",
+          "Benjamin Pavard"
+        ],
+        [
+          "Henrikh Mkhitaryan",
+          "Federico Dimarco",
+          "Nicolò Barella",
+          "Djed Spence",
+          "Aleksandar Stankovic"
+        ],
+        [
+          "Lautaro Martínez",
+          "Pio Esposito"
+        ]
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Ce large succès permet aux Milanais de consolider leur deuxième place avec trente-sept points, à cinq longueurs de la Lazio.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Internazionale",
+      "nom": "Internazionale",
+      "club": "Internazionale",
+      "competition": "Serie A",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Lazio",
+          "points": 42,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Internazionale",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "AC Milan",
+          "points": 35,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "AS Roma",
+          "points": 33,
+          "joues": 15
+        },
+        {
+          "rang": 5,
+          "equipe": "Como",
+          "points": 33,
+          "joues": 16
+        },
+        {
+          "rang": 16,
+          "equipe": "Lecce",
+          "points": 13,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Auteur d'un doublé en première mi-temps, Nicolò Barella a illuminé l'entrejeu avec deux frappes splendides pour guider les siens.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "nom": "Nicolò Barella",
+      "club": "Internazionale",
+      "couleur": "#00239c",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "L'attaque a brillé par son réalisme, mais la défense a concédé huit tirs cadrés. Heureusement que le gardien a multiplié les parades.",
+      "source": "ESPN",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Réalisme fou",
+        "doute derrière"
+      ],
+      "surligne": 0,
+      "detail": "Huit tirs cadrés concédés"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Sept arrêts pour le gardien milanais : ce total prouve bien que le score de cinq buts à un cache d'inquiétantes secousses en défense.",
+      "source": "ESPN",
+      "etiquette": "Le chiffre",
+      "valeur": 7,
+      "texte": "Arrêts de Provedel"
+    },
+    {
+      "type": "fin",
+      "voix": "Ton homme du match entre Barella et Esposito ? Abonne-toi pour ne rien rater.",
+      "source": "ESPN",
+      "etiquette": "À très vite !",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}

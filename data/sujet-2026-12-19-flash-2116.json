@@ -1,0 +1,235 @@
+{
+  "sujet": "Inter",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Serie A",
+      "quand": "2026-12-18T19:45Z",
+      "quandTexte": "Vendredi · 19h45 GMT",
+      "domicile": "Lecce",
+      "exterieur": "Internazionale",
+      "codeD": "LEC",
+      "codeE": "INT",
+      "couleurD": "#FCED0B",
+      "couleurE": "#00239c",
+      "scoreD": 1,
+      "scoreE": 5,
+      "stade": "Via Del Mare",
+      "ville": "Lecce",
+      "evenements": [
+        {
+          "minute": 15,
+          "type": "but",
+          "joueur": "Pio Esposito",
+          "passeur": "Lautaro Martínez",
+          "cote": "E"
+        },
+        {
+          "minute": 17,
+          "type": "but",
+          "joueur": "Nicolò Barella",
+          "passeur": "Federico Dimarco",
+          "cote": "E"
+        },
+        {
+          "minute": 43,
+          "type": "but",
+          "joueur": "Nicolò Barella",
+          "passeur": "Lautaro Martínez",
+          "cote": "E"
+        },
+        {
+          "minute": 55,
+          "type": "but",
+          "joueur": "Willem Geubbels",
+          "passeur": "Konan N’Dri",
+          "cote": "D"
+        },
+        {
+          "minute": 64,
+          "type": "but",
+          "joueur": "Marcus Thuram",
+          "passeur": "Pio Esposito",
+          "cote": "E"
+        },
+        {
+          "minute": 83,
+          "type": "but",
+          "joueur": "Ange-Yoan Bonny",
+          "passeur": "Federico Dimarco",
+          "cote": "E"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "Pio Esposito",
+          "buts": 1,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Lautaro Martínez",
+          "buts": 0,
+          "passes": 2,
+          "cote": "E"
+        },
+        {
+          "nom": "Nicolò Barella",
+          "buts": 2,
+          "passes": 0,
+          "cote": "E"
+        },
+        {
+          "nom": "Federico Dimarco",
+          "buts": 0,
+          "passes": 2,
+          "cote": "E"
+        },
+        {
+          "nom": "Willem Geubbels",
+          "buts": 1,
+          "passes": 0,
+          "cote": "D"
+        },
+        {
+          "nom": "Konan N’Dri",
+          "buts": 0,
+          "passes": 1,
+          "cote": "D"
+        },
+        {
+          "nom": "Marcus Thuram",
+          "buts": 1,
+          "passes": 0,
+          "cote": "E"
+        },
+        {
+          "nom": "Ange-Yoan Bonny",
+          "buts": 1,
+          "passes": 0,
+          "cote": "E"
+        }
+      ],
+      "decisifs": [
+        "Pio Esposito : 1 but et 1 passe décisive",
+        "Lautaro Martínez : 2 passes décisives",
+        "Nicolò Barella : 2 buts",
+        "Federico Dimarco : 2 passes décisives",
+        "Konan N’Dri : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          32,
+          68
+        ],
+        "tirs": [
+          18,
+          8
+        ],
+        "cadres": [
+          8,
+          7
+        ],
+        "corners": [
+          8,
+          1
+        ],
+        "arrets": [
+          2,
+          7
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "5-3-2",
+          "lignes": [
+            [
+              "Wladimiro Falcone"
+            ],
+            [
+              "Jamil Siebert",
+              "Antonino Gallo",
+              "Kialonda Gaspar",
+              "Danilo Veiga",
+              "Ali Dembélé"
+            ],
+            [
+              "Youssef Maleh",
+              "Oumar Ngom",
+              "Lassana Coulibaly"
+            ],
+            [
+              "Amar Ahmed",
+              "Willem Geubbels"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "3-5-2",
+          "lignes": [
+            [
+              "Ivan Provedel"
+            ],
+            [
+              "Yann Bisseck",
+              "Manuel Akanji",
+              "Benjamin Pavard"
+            ],
+            [
+              "Henrikh Mkhitaryan",
+              "Federico Dimarco",
+              "Nicolò Barella",
+              "Djed Spence",
+              "Aleksandar Stankovic"
+            ],
+            [
+              "Lautaro Martínez",
+              "Pio Esposito"
+            ]
+          ]
+        }
+      },
+      "rouges": [],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Lazio",
+          "points": 42,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Internazionale",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "AC Milan",
+          "points": 35,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "AS Roma",
+          "points": 33,
+          "joues": 15
+        },
+        {
+          "rang": 5,
+          "equipe": "Como",
+          "points": 33,
+          "joues": 16
+        },
+        {
+          "rang": 16,
+          "equipe": "Lecce",
+          "points": 13,
+          "joues": 16
+        }
+      ]
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Serie A, Vendredi · 19h45 GMT, Lecce 1-5 Internazionale, stade Via Del Mare\n\nBUTS ET FAITS DU MATCH :\n- 15' Goal! Lecce 0, Inter Milan 1. Francesco Pio Esposito (Inter Milan) left footed shot from the left side of the six yard box to the top left corner. Assisted by Lautaro Martínez.\n- 17' Goal! Lecce 0, Inter Milan 2. Nicolò Barella (Inter Milan) right footed shot from outside the box to the bottom left corner. Assisted by Federico Dimarco with a through ball.\n- 43' Goal! Lecce 0, Inter Milan 3. Nicolò Barella (Inter Milan) right footed shot from the centre of the box to the top left corner. Assisted by Lautaro Martínez with a headed pass.\n- 55' Goal! Lecce 1, Inter Milan 3. Willem Geubbels (Lecce) right footed shot from the centre of the box to the bottom left corner. Assisted by Konan N’Dri following a fast break.\n- 64' Goal! Lecce 1, Inter Milan 4. Marcus Thuram (Inter Milan) right footed shot from the centre of the box to the centre of the goal. Assisted by Francesco Pio Esposito.\n- 83' Goal! Lecce 1, Inter Milan 5. Ange-Yoan Bonny (Inter Milan) left footed shot from the centre of the box to the bottom right corner. Assisted by Federico Dimarco following a fast break.Goal awarded following VAR Review.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Francesco Pio Esposito (Inter Milan) : 1 but et 1 passe décisive\n- Lautaro Martínez (Inter Milan) : 2 passes décisives\n- Nicolò Barella (Inter Milan) : 2 buts\n- Federico Dimarco (Inter Milan) : 2 passes décisives\n- Willem Geubbels (Lecce) : 1 but\n- Konan N’Dri (Lecce) : 1 passe décisive\n- Marcus Thuram (Inter Milan) : 1 but\n- Ange-Yoan Bonny (Inter Milan) : 1 but\n\nSTATISTIQUES :\n- Lecce : fautes 14, cartons jaunes 0, cartons rouges 0, hors-jeu 1, corners 8, arrêts du gardien 2, possession (%) 32, tirs 18, tirs cadrés 8, passes réussies 245\n- Internazionale : fautes 8, cartons jaunes 0, cartons rouges 0, hors-jeu 3, corners 1, arrêts du gardien 7, possession (%) 68, tirs 8, tirs cadrés 7, passes réussies 643\n\nCOMPOSITIONS DE DÉPART :\n- Lecce (5-3-2) : Wladimiro Falcone, Kialonda Gaspar, Jamil Siebert, Danilo Veiga, Antonino Gallo, Ali Dembélé, Oumar Ngom, Youssef Maleh, Lassana Coulibaly, Amar Ahmed, Willem Geubbels\n- Internazionale (3-5-2) : Ivan Provedel, Manuel Akanji, Yann Bisseck, Benjamin Pavard, Henrikh Mkhitaryan, Nicolò Barella, Aleksandar Stankovic, Federico Dimarco, Djed Spence, Lautaro Martínez, Pio Esposito\n\nFORME (5 derniers matchs, V/N/D) : Lecce DDVDD ; Internazionale VNDNV\n\nDERNIERS RÉSULTATS :\n- Lecce : D 1-1 @ Torino ; L 3-0 @ Lazio ; L 2-1 vs Atalanta ; W 1-0 @ Napoli ; L 1-0 vs Sassuolo\n- Internazionale : W 4-0 vs Genoa ; W 1-0 vs Genoa ; D 4-4 @ Frosinone ; L 2-1 @ Borussia Dortmund ; D 3-3 vs Torino\n\nCLASSEMENT Serie A :\n- 1. Lazio 42 pts (16 matchs, différence +25)\n- 2. Internazionale 37 pts (16 matchs, différence +23)\n- 3. AC Milan 35 pts (16 matchs, différence +16)\n- 4. AS Roma 33 pts (15 matchs, différence +27)\n- 5. Como 33 pts (16 matchs, différence +12)\n- 16. Lecce 13 pts (16 matchs, différence -18)"
+}
