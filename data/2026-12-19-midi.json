@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-19",
+  "edition": "midi",
+  "format": "enjeu",
+  "theme": "stade",
+  "statut": "a_valider",
+  "titreYoutube": "PSG en Coupe, choc en Bundesliga et Serie A : le programme du samedi 19 décembre | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le foot ne s'arrête jamais, et ce samedi dix-neuf décembre nous offre une journée intense avec des chocs européens et le début de la Coupe de France.",
+      "titre": [
+        "Samedi",
+        "Foot",
+        "Choc"
+      ],
+      "surligne": 2,
+      "surtitre": "Ton foot du jour",
+      "lignes": [
+        "MIL",
+        "vs",
+        "PSG"
+      ],
+      "variante": 3,
+      "couleurs": [
+        "#000000",
+        "#011F68"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le gros match, c'est ce soir à vingt heures GMT en Coupe de France. Le Paris Saint-Germain se déplace pour affronter Saint-Pierre Milizac au stade Francis-Le Blé.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Saint-Pierre Milizac",
+      "exterieur": "Paris Saint-Germain",
+      "codeD": "MIL",
+      "codeE": "PSG",
+      "couleurD": "#000000",
+      "couleurE": "#011F68",
+      "quand": "Samedi 20h00 GMT",
+      "competition": "Coupe de France"
+    },
+    {
+      "type": "trio",
+      "voix": "Regardez ces chiffres pour le choc de Bundesliga entre Leverkusen et Francfort. Le Bayer est troisième avec vingt-huit points, tandis que Francfort en compte vingt.",
+      "source": "ESPN",
+      "etiquette": "Avant le coup d'envoi",
+      "elements": [
+        {
+          "valeur": 28,
+          "texte": "points leverkusen"
+        },
+        {
+          "valeur": 20,
+          "texte": "points francfort"
+        },
+        {
+          "valeur": 13,
+          "texte": "matchs joués"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Leverkusen doit gagner pour réduire l'écart de deux points avec Dortmund. Une victoire leur permettrait de rester au contact dans cette course au titre très serrée.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "detail": "Le Bayer Leverkusen est à deux points du leader Borussia Dortmund.",
+      "titre": [
+        "Leverkusen",
+        "doit gagner",
+        "pour réduire"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "À suivre également en Serie A, samedi à dix-sept heures GMT, l'AC Milan reçoit Como à San Siro pour un duel crucial dans le haut du classement.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "AC Milan",
+      "exterieur": "Como",
+      "codeD": "MIL",
+      "codeE": "COMO",
+      "couleurD": "#e4002b",
+      "couleurE": "#4169E1",
+      "quand": "Samedi 17h00 GMT",
+      "competition": "Serie A"
+    },
+    {
+      "type": "question",
+      "voix": "Le PSG va-t-il éviter le piège face aux amateurs de Milizac ?",
+      "etiquette": "Ton avis",
+      "question": "Le PSG va-t-il s'imposer facilement ce soir ?",
+      "options": [
+        "Oui largement",
+        "Non, match dur"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Bon match à tous les supporters, profitez bien de cette journée de foot. Abonnez-vous pour ne rien manquer et dites-moi, quel est votre pronostic pour le PSG ?",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
