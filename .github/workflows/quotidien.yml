@@ -138,6 +138,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           AUTO=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/reglages.json','utf8')).publication_auto===true)}catch{console.log('false')}")
+          RELU=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/$DATE.json','utf8')).relu!==false)}catch{console.log('true')}")
+          if [ "$RELU" != "true" ]; then AUTO=false; echo "Relecture des faits impossible : pas de publication automatique."; fi
           if [ "$AUTO" = "true" ]; then
             echo "Publication automatique activée : on publie $DATE."
             gh workflow run publier.yml -f date="$DATE" -f valide=true

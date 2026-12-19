@@ -460,6 +460,12 @@ const verifier = (s, minScenes, strict = true) => {
   // Le titre parle d'un grand club dès qu'il y en a un dans la vidéo (c'est ce que les gens cherchent)
   const grandDansVideo = (s.scenes ?? []).some((x) => GRANDS.test(`${x.domicile ?? ''} ${x.exterieur ?? ''} ${x.equipe ?? ''} ${x.club ?? ''}`));
   if (strict && grandDansVideo && !GRANDS.test(String(s.titreYoutube ?? '').split('|')[0])) pb.push('titre : nomme le grand club de la vidéo au début');
+  let dernier = null;
+  for (const x of s.scenes ?? []) {
+    if (x.type === 'affiche') dernier = x;
+    if (strict && ['frise', 'duel'].includes(x.type) && dernier && !(memeEquipe(x.domicile, dernier.domicile) && memeEquipe(x.exterieur, dernier.exterieur)))
+      pb.push(`scène ${x.type} sur ${x.domicile}-${x.exterieur} : elle doit suivre l'affiche de CE match (présente le match avant d'en montrer le film ou les stats)`);
+  }
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
@@ -492,7 +498,7 @@ ${lignes}`;
   return null; // relecture impossible : on garde les contrôles automatiques seulement
 };
 
-let script, derniere;
+let script, derniere, relu = false;
 for (let essai = 0; essai < 14 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
   try {
@@ -504,6 +510,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
     if (notes.length) console.log(`  réparé (${modele}) : ${notes.join(' ; ')}`);
     if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
     const problemes = await relire(s);
+    relu = problemes !== null;
     if (problemes?.length) {
       console.log(`  relecture : ${problemes.length} problème(s) : ${problemes.map((p) => `scène ${p.scene} « ${p.phrase.slice(0, 60)} » (${p.raison.slice(0, 60)})`).join(' ; ')}`);
       if (problemes.length > 4 && strict) { derniere = s; console.warn('⚠ trop d’erreurs de faits : on réécrit'); continue; }
@@ -559,5 +566,5 @@ let theme = THEME;
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
 const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
-fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme, statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
+fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme, relu, statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
 console.log(`→ ${sortie}`);

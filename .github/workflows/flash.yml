@@ -89,6 +89,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          RELU=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('data/$DATE.json','utf8')).relu!==false)}catch{console.log('true')}")
+          if [ "$RELU" != "true" ]; then echo "Relecture des faits impossible (quota Gemini) : la vidéo $DATE attend ta validation."; exit 0; fi
           if [ "${{ inputs.publier }}" = "true" ]; then
             gh workflow run publier.yml -f date="$DATE" -f valide=true
             echo "Publication lancée : $DATE"
