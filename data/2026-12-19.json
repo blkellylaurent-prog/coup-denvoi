@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-19",
+  "edition": "matin",
+  "format": "trio",
+  "theme": "braise",
+  "statut": "a_valider",
+  "titreYoutube": "La Lazio leader, le Bayern gagne et la Coupe de France | Ton foot du week-end",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, le foot européen a tremblé hier soir avec des résultats fous en Italie et en France.",
+      "titre": [
+        "Lazio",
+        "Leader",
+        "Coupe"
+      ],
+      "surligne": 0,
+      "surtitre": "Ton foot du jour",
+      "lignes": [
+        "FRO",
+        "2-6",
+        "LAZ"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#FACF08",
+        "#74bde7"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Serie A, la Lazio a écrasé Frosinone six buts à deux, confirmant sa place de leader avec cinq points d'avance.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "competition": "Serie A",
+      "domicile": "Frosinone",
+      "exterieur": "Lazio",
+      "codeD": "FRO",
+      "codeE": "LAZ",
+      "couleurD": "#FACF08",
+      "couleurE": "#74bde7",
+      "quand": "Terminé",
+      "scoreD": 2,
+      "scoreE": 6
+    },
+    {
+      "type": "trio",
+      "voix": "Six buts marqués par la Lazio, c'est une démonstration offensive rare. Ce résultat assoit leur domination totale sur le championnat italien.",
+      "source": "ESPN",
+      "etiquette": "3 chiffres",
+      "elements": [
+        {
+          "valeur": 6,
+          "texte": "buts de la lazio"
+        },
+        {
+          "valeur": 42,
+          "texte": "points du leader"
+        },
+        {
+          "valeur": 5,
+          "texte": "points d'avance"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "L'Espérance de Tunis brille en Ligue des champions africaine avec un Youcef Belaïli en grande forme qui égale la légende Aboutrika.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "CAF",
+      "titre": [
+        "Belaïli",
+        "Record"
+      ],
+      "afrique": true,
+      "surtitre": "Ligue des champions"
+    },
+    {
+      "type": "question",
+      "voix": "La Lazio peut-elle tenir ce rythme jusqu'au bout de la saison à ton avis ?",
+      "etiquette": "Ton avis",
+      "question": "La Lazio championne ?",
+      "options": [
+        "Oui, ils sont trop forts",
+        "Non, l'Inter va revenir"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Abonne-toi pour ne rien rater du foot. Quel match tu attends le plus ce week-end ?",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Afrik-Foot"
+  ]
+}
