@@ -1,0 +1,58 @@
+{
+  "sujet": "Barcelone",
+  "etat": "en_cours",
+  "matchs": [
+    {
+      "genre": "affiche",
+      "competition": "Liga",
+      "quand": "2026-12-19T20:00Z",
+      "quandTexte": "Samedi · 20h00 GMT",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "stade": "Spotify Camp Nou",
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 48,
+          "joues": 17
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 40,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 35,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 7,
+          "equipe": "Real Sociedad",
+          "points": 25,
+          "joues": 17
+        }
+      ]
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (EN COURS, score provisoire) : Liga, Samedi · 20h00 GMT, Barcelona 2-0 Real Sociedad, stade Spotify Camp Nou\n\nBUTS ET FAITS DU MATCH :\n- 1' Goal! Barcelona 1, Real Sociedad 0. Raphinha (Barcelona) left footed shot from very close range to the centre of the goal. Assisted by Rodri.\n- 5' Goal! Barcelona 2, Real Sociedad 0. Raphinha (Barcelona) from a free kick with a left footed shot to the bottom left corner.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Raphinha (Barcelona) : 2 buts\n- Rodri (Barcelona) : 1 passe décisive\n\nSTATISTIQUES :\n- Barcelona : fautes 4, cartons jaunes 0, cartons rouges 0, hors-jeu 0, corners 1, arrêts du gardien 1, possession (%) 63, tirs 6, tirs cadrés 3, passes réussies 214\n- Real Sociedad : fautes 3, cartons jaunes 0, cartons rouges 0, hors-jeu 1, corners 0, arrêts du gardien 1, possession (%) 37, tirs 4, tirs cadrés 1, passes réussies 117\n\nCOMPOSITIONS DE DÉPART :\n- Barcelona (4-3-3) : Joan García, Eric García, Pau Cubarsí, Gerard Martín, Jules Koundé, Rodri, Dani Olmo, Fermín López, Raphinha, Anthony Gordon, Karim Adeyemi\n- Real Sociedad (4-4-2) : Álex Remiro, Mamadou Sarr, Jon Martín, Sergio Gómez, Héctor Fort, Beñat Turrientes, Jon Gorrotxategi, Gonçalo Guedes, Takefusa Kubo, Mikel Oyarzabal, Luka Sucic\n\nFORME (5 derniers matchs, V/N/D) : Barcelona VVVVV ; Real Sociedad VVVDD\n\nDERNIERS RÉSULTATS :\n- Barcelona : W 2-1 vs Atlético Madrid ; W 4-1 vs Celta Vigo ; W 2-1 vs Manchester City ; W 6-0 @ Málaga ; W 3-0 @ Real Zaragoza\n- Real Sociedad : L 4-0 vs Real Madrid ; L 3-1 @ Villarreal ; W 3-2 vs Torreense ; W 2-0 vs Getafe ; W 2-1 @ Reus FC Reddis\n\nCLASSEMENT Liga :\n- 1. Barcelona 48 pts (17 matchs, différence +50)\n- 2. Real Madrid 40 pts (17 matchs, différence +30)\n- 3. Atlético Madrid 35 pts (17 matchs, différence +15)\n- 4. Real Betis 31 pts (16 matchs, différence +5)\n- 5. Sevilla 29 pts (17 matchs, différence +9)\n- 7. Real Sociedad 25 pts (17 matchs, différence -6)"
+}

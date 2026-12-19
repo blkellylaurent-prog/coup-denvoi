@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-19",
+  "edition": "flash-2036",
+  "format": "flash-avant",
+  "theme": "braise",
+  "statut": "a_valider",
+  "angle": "Le Barça valide sa domination en Liga en étouffant la Real Sociedad dès les premières minutes grâce à un Raphinha en état de grâce.",
+  "titreYoutube": "Barça : Raphinha met le feu au Camp Nou ! | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Barça peut-il finir l'année en beauté ? Raphinha a déjà donné la réponse en cinq minutes.",
+      "titre": [
+        "Barça",
+        "2-0",
+        "Raphinha"
+      ],
+      "surligne": 2,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "BAR",
+        "vs",
+        "RSO"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#990000",
+        "#3366CC"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "C'est le dernier match de l'année au Spotify Camp Nou. Barcelone reçoit la Real Sociedad pour cette affiche de Liga, ce samedi à vingt heures GMT.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "quand": "Samedi · 20h00 GMT",
+      "competition": "Liga"
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça est sur une dynamique parfaite avec cinq victoires sur ses cinq derniers matchs. La Real Sociedad, elle, alterne le bon et le moins bon avec deux défaites récentes.",
+      "source": "ESPN",
+      "etiquette": "La forme",
+      "titre": [
+        "Cinq succès",
+        "de suite"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "classement",
+      "voix": "Leader incontesté avec quarante-huit points, le Barça creuse l'écart. Chaque victoire permet de mettre la pression sur le Real Madrid.",
+      "source": "ESPN",
+      "etiquette": "Ce qui se joue",
+      "equipe": "Barcelona",
+      "club": "Barcelona",
+      "competition": "Liga",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 48,
+          "joues": 17
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 40,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 35,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 7,
+          "equipe": "Real Sociedad",
+          "points": 25,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "La Real Sociedad pointe à la septième place. Avec une différence de buts négative, ils doivent impérativement réagir pour rester au contact du haut de tableau.",
+      "source": "ESPN",
+      "etiquette": "L'adversaire",
+      "titre": [
+        "Septième",
+        "au classement"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau : Pedri et Xavi Espart sont de retour dans le groupe après leurs blessures. Ils débutent sur le banc ce soir selon Mundo Deportivo.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le groupe",
+      "titre": [
+        "Pedri et",
+        "Espart",
+        "de retour"
+      ],
+      "surligne": 2
+    },
+    {
+      "type": "joueur",
+      "voix": "Raphinha est l'homme à suivre. Il a marqué deux fois en cinq minutes pour lancer le Barça dans ce match.",
+      "source": "ESPN",
+      "etiquette": "L'homme à suivre",
+      "nom": "Raphinha",
+      "club": "Barcelona",
+      "couleur": "#990000"
+    },
+    {
+      "type": "info",
+      "voix": "La clé, c'est l'intensité. Le Barça a marqué dès la trente-quatrième seconde. Si la Real Sociedad ne resserre pas les lignes, le score peut vite devenir lourd.",
+      "source": "Foot Mercato",
+      "etiquette": "La clé du match",
+      "titre": [
+        "L'intensité",
+        "d'entrée"
+      ],
+      "surligne": 1
+    },
+    {
+      "type": "question",
+      "voix": "Le Barça va-t-il maintenir ce rythme jusqu'au coup de sifflet final ?",
+      "question": "Score final pour le Barça ?",
+      "options": [
+        "Plus de 3 buts",
+        "Victoire courte",
+        "Retour Sociedad"
+      ],
+      "valeur": 2,
+      "etiquette": "Ton avis"
+    },
+    {
+      "type": "fin",
+      "voix": "Le Barça peut-il finir l'année sans encaisser de but ? Abonne-toi pour ne rien rater.",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Barça)",
+    "Foot Mercato"
+  ]
+}
