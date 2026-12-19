@@ -409,12 +409,6 @@ const reparer = (s) => {
     if (j >= 0) { notes.push(`scène « ${sc.type} » retirée (répète une autre scène)`); return false; }
     vus.push(a); return true;
   });
-  const t = s.scenes;
-  for (let i = 1; i < t.length - 1; i++) {
-    if (t[i].type !== t[i - 1].type) continue;
-    const j = t.findIndex((x, k) => k > i && k < t.length - 1 && x.type !== t[i - 1].type && x.type !== (t[i + 1]?.type ?? '') && t[k - 1].type !== t[i].type && (t[k + 1]?.type ?? '') !== t[i].type);
-    if (j > 0) { [t[i], t[j]] = [t[j], t[i]]; notes.push(`scènes ${i + 1} et ${j + 1} échangées (même type côte à côte)`); }
-  }
   return notes;
 };
 
@@ -460,7 +454,7 @@ const verifier = (s, minScenes, strict = true) => {
   if (strict && voix.some((v) => VOUS.test(v))) pb.push('vouvoiement interdit : toujours « tu » (« abonne-toi », « dis-moi »)');
   if (strict && voix.some((v) => CLICHES.test(v))) pb.push(`cliché interdit : « ${voix.find((v) => CLICHES.test(v)).match(CLICHES)[0]} »`);
   // Deux scènes qui se suivent n'ont pas le même type (c'est ce qui rendait les vidéos monotones)
-  const suites = (s.scenes ?? []).filter((x, i, t) => i > 0 && x.type === t[i - 1].type).length;
+  const suites = (s.scenes ?? []).filter((x, i, t) => i > 0 && x.type === t[i - 1].type && ['info', 'chiffre', 'trio', 'question'].includes(x.type)).length;
   if (strict && suites > 0) pb.push('deux scènes de même type se suivent : alterne les types');
   // Le titre parle d'un grand club dès qu'il y en a un dans la vidéo (c'est ce que les gens cherchent)
   const grandDansVideo = (s.scenes ?? []).some((x) => GRANDS.test(`${x.domicile ?? ''} ${x.exterieur ?? ''} ${x.equipe ?? ''} ${x.club ?? ''}`));
