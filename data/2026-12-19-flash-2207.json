@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-19",
+  "edition": "flash-2207",
+  "format": "flash-apres",
+  "theme": "braise",
+  "statut": "a_valider",
+  "angle": "Le Barça gagne sans trembler contre la Real Sociedad, mais paie son succès au prix fort avec des blessures et un carton rouge.",
+  "titreYoutube": "Barça : Raphinha enflamme le Camp Nou, la Real Sociedad s'incline lourdement | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Trente- quatre secondes de jeu, un doublé express de Raphinha et une victoire tranquille : le Barça a bouclé son année en patron.",
+      "surtitre": "Spécial Barça",
+      "lignes": [
+        "Barça",
+        "3-0",
+        "Raphinha"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#990000",
+        "#3366CC"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "À la maison, au stade Spotify Camp Nou, le FC Barcelone s'est imposé trois buts à zéro face à la Real Sociedad en Liga.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "scoreD": 3,
+      "scoreE": 0,
+      "club": "Barcelona",
+      "competition": "Liga",
+      "stade": "Spotify Camp Nou",
+      "ville": "Barcelona",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Dès la première minute, Raphinha ouvre le score, puis récidive sur coup franc à la cinquième minute. En seconde période, João Cancelo scelle le score à la cinquante et unième minute, malgré l'expulsion de Gerard Martín avant la pause.",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "scoreD": 3,
+      "scoreE": 0,
+      "club": "Barcelona",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "competition": "Liga",
+      "source": "ESPN",
+      "evenements": [
+        {
+          "minute": 1,
+          "type": "but",
+          "joueur": "Raphinha",
+          "passeur": "Rodri",
+          "cote": "D"
+        },
+        {
+          "minute": 5,
+          "type": "but",
+          "joueur": "Raphinha",
+          "cote": "D"
+        },
+        {
+          "minute": 38,
+          "type": "rouge",
+          "joueur": "Gerard Martín",
+          "cote": "D"
+        },
+        {
+          "minute": 51,
+          "type": "but",
+          "joueur": "João Cancelo",
+          "passeur": "Raphinha",
+          "cote": "D"
+        }
+      ],
+      "etiquette": "Le film du match"
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant du match arrive à la trente-huitième minute avec le carton rouge direct reçu par Gerard Martín, obligeant les Catalans à jouer à dix pendant plus d'une mi-temps.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Le rouge de",
+        "Gerard Martín"
+      ],
+      "detail": "Expulsion de Gerard Martín à la 38e minute pour jeu dangereux."
+    },
+    {
+      "type": "duel",
+      "voix": "Soixante et un pour cent de possession et vingt tirs à onze : même à dix, le Barça a confisqué le ballon.",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "scoreD": 3,
+      "scoreE": 0,
+      "competition": "Liga",
+      "source": "ESPN",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 61,
+          "e": 39
+        },
+        {
+          "texte": "tirs",
+          "d": 20,
+          "e": 11
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 7,
+          "e": 4
+        },
+        {
+          "texte": "corners",
+          "d": 6,
+          "e": 4
+        }
+      ],
+      "etiquette": "Les stats"
+    },
+    {
+      "type": "compo",
+      "voix": "Aligné en quatre trois trois, Hansi Flick a vu son plan fonctionner à merveille, malgré les faits de jeu.",
+      "equipe": "Barcelona",
+      "couleur": "#990000",
+      "systeme": "4-3-3",
+      "lignesCompo": [
+        [
+          "Joan García"
+        ],
+        [
+          "Eric García",
+          "Gerard Martín",
+          "Pau Cubarsí",
+          "Jules Koundé"
+        ],
+        [
+          "Dani Olmo",
+          "Rodri",
+          "Fermín López"
+        ],
+        [
+          "Anthony Gordon",
+          "Raphinha",
+          "Karim Adeyemi"
+        ]
+      ],
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu"
+    },
+    {
+      "type": "classement",
+      "voix": "Avec cinquante et un points, le Barça conforte sa première place en tête du championnat espagnol.",
+      "equipe": "Barcelona",
+      "club": "Barcelona",
+      "competition": "Liga",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 51,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 40,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 35,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 7,
+          "equipe": "Real Sociedad",
+          "points": 25,
+          "joues": 18
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "joueur",
+      "voix": "Homme du match indiscutable, Raphinha s'offre deux buts et une passe décisive pour porter les siens.",
+      "nom": "Raphinha",
+      "club": "Barcelona",
+      "couleur": "#990000",
+      "source": "ESPN",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ],
+      "etiquette": "Le joueur"
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça s'impose avec la manière et conclut deux mille vingt-six en tête, mais la sortie sur blessure de Joan García laisse des traces.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Une victoire",
+        "et des soucis"
+      ],
+      "detail": "Joan García touché au nez, remplacé par Dominik Livakovic."
+    },
+    {
+      "type": "affiche",
+      "voix": "Prochain rendez-vous pour les Catalans en Liga le samedi deux janvier à vingt heures GMT.",
+      "source": "ESPN",
+      "domicile": "Barcelona",
+      "exterieur": "Espanyol",
+      "codeD": "BAR",
+      "codeE": "ESP",
+      "couleurD": "#990000",
+      "couleurE": "#000000",
+      "scoreD": 0,
+      "scoreE": 0,
+      "club": "Barcelona",
+      "quand": "Terminé",
+      "etiquette": "Le gros match",
+      "competition": "Football"
+    },
+    {
+      "type": "fin",
+      "voix": "Ton homme du match pour cette rencontre ? Abonne-toi pour ne rien rater.",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Mundo Deportivo (Barça)"
+  ]
+}

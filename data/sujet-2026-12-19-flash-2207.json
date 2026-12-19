@@ -1,0 +1,188 @@
+{
+  "sujet": "Barça",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Liga",
+      "quand": "2026-12-19T20:00Z",
+      "quandTexte": "Samedi · 20h00 GMT",
+      "domicile": "Barcelona",
+      "exterieur": "Real Sociedad",
+      "codeD": "BAR",
+      "codeE": "RSO",
+      "couleurD": "#990000",
+      "couleurE": "#3366CC",
+      "scoreD": 3,
+      "scoreE": 0,
+      "stade": "Spotify Camp Nou",
+      "ville": "Barcelona",
+      "evenements": [
+        {
+          "minute": 1,
+          "type": "but",
+          "joueur": "Raphinha",
+          "passeur": "Rodri",
+          "cote": "D"
+        },
+        {
+          "minute": 5,
+          "type": "but",
+          "joueur": "Raphinha",
+          "cote": "D"
+        },
+        {
+          "minute": 38,
+          "type": "rouge",
+          "joueur": "Gerard Martín",
+          "cote": "D"
+        },
+        {
+          "minute": 51,
+          "type": "but",
+          "joueur": "João Cancelo",
+          "passeur": "Raphinha",
+          "cote": "D"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "Raphinha",
+          "buts": 2,
+          "passes": 1,
+          "cote": "D"
+        },
+        {
+          "nom": "Rodri",
+          "buts": 0,
+          "passes": 1,
+          "cote": "D"
+        },
+        {
+          "nom": "João Cancelo",
+          "buts": 1,
+          "passes": 0,
+          "cote": "D"
+        }
+      ],
+      "decisifs": [
+        "Raphinha : 2 buts et 1 passe décisive",
+        "Rodri : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          61,
+          39
+        ],
+        "tirs": [
+          20,
+          11
+        ],
+        "cadres": [
+          7,
+          4
+        ],
+        "corners": [
+          6,
+          4
+        ],
+        "arrets": [
+          4,
+          4
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "4-3-3",
+          "lignes": [
+            [
+              "Joan García"
+            ],
+            [
+              "Eric García",
+              "Gerard Martín",
+              "Pau Cubarsí",
+              "Jules Koundé"
+            ],
+            [
+              "Dani Olmo",
+              "Rodri",
+              "Fermín López"
+            ],
+            [
+              "Anthony Gordon",
+              "Raphinha",
+              "Karim Adeyemi"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "4-4-2",
+          "lignes": [
+            [
+              "Álex Remiro"
+            ],
+            [
+              "Mamadou Sarr",
+              "Sergio Gómez",
+              "Jon Martín",
+              "Héctor Fort"
+            ],
+            [
+              "Beñat Turrientes",
+              "Gonçalo Guedes",
+              "Jon Gorrotxategi",
+              "Takefusa Kubo"
+            ],
+            [
+              "Mikel Oyarzabal",
+              "Luka Sucic"
+            ]
+          ]
+        }
+      },
+      "rouges": [
+        "38' Gerard Martín"
+      ],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 51,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 40,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 35,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 7,
+          "equipe": "Real Sociedad",
+          "points": 25,
+          "joues": 18
+        }
+      ]
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Liga, Samedi · 20h00 GMT, Barcelona 3-0 Real Sociedad, stade Spotify Camp Nou\n\nBUTS ET FAITS DU MATCH :\n- 1' Goal! Barcelona 1, Real Sociedad 0. Raphinha (Barcelona) left footed shot from very close range to the centre of the goal. Assisted by Rodri.\n- 5' Goal! Barcelona 2, Real Sociedad 0. Raphinha (Barcelona) from a free kick with a left footed shot to the bottom left corner.\n- 38' Gerard Martín (Barcelona) is shown the red card.\n- 51' Goal! Barcelona 3, Real Sociedad 0. João Cancelo (Barcelona) right footed shot from outside the box to the top right corner. Assisted by Raphinha following a fast break.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Raphinha (Barcelona) : 2 buts et 1 passe décisive\n- Rodri (Barcelona) : 1 passe décisive\n- João Cancelo (Barcelona) : 1 but\n\nSTATISTIQUES :\n- Barcelona : fautes 8, cartons jaunes 0, cartons rouges 1, hors-jeu 0, corners 6, arrêts du gardien 4, possession (%) 61, tirs 20, tirs cadrés 7, passes réussies 683\n- Real Sociedad : fautes 12, cartons jaunes 1, cartons rouges 0, hors-jeu 5, corners 4, arrêts du gardien 4, possession (%) 39, tirs 11, tirs cadrés 4, passes réussies 403\n\nCOMPOSITIONS DE DÉPART :\n- Barcelona (4-3-3) : Joan García, Eric García, Pau Cubarsí, Gerard Martín, Jules Koundé, Rodri, Dani Olmo, Fermín López, Raphinha, Anthony Gordon, Karim Adeyemi\n- Real Sociedad (4-4-2) : Álex Remiro, Mamadou Sarr, Jon Martín, Sergio Gómez, Héctor Fort, Beñat Turrientes, Jon Gorrotxategi, Gonçalo Guedes, Takefusa Kubo, Mikel Oyarzabal, Luka Sucic\n\nFORME (5 derniers matchs, V/N/D) : Barcelona VVVVV ; Real Sociedad DVVVD\n\nDERNIERS RÉSULTATS :\n- Barcelona : W 2-1 vs Atlético Madrid ; W 4-1 vs Celta Vigo ; W 2-1 vs Manchester City ; W 6-0 @ Málaga ; W 3-0 @ Real Zaragoza\n- Real Sociedad : L 4-0 vs Real Madrid ; L 3-1 @ Villarreal ; W 3-2 vs Torreense ; W 2-0 vs Getafe ; W 2-1 @ Reus FC Reddis\n\nCLASSEMENT Liga :\n- 1. Barcelona 51 pts (18 matchs, différence +53)\n- 2. Real Madrid 40 pts (17 matchs, différence +30)\n- 3. Atlético Madrid 35 pts (17 matchs, différence +15)\n- 4. Real Betis 31 pts (16 matchs, différence +5)\n- 5. Sevilla 29 pts (17 matchs, différence +9)\n- 7. Real Sociedad 25 pts (18 matchs, différence -9)"
+}
