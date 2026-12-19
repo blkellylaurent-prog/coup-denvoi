@@ -121,12 +121,12 @@ export const sujetsScenes = (script) => {
   const clubs = [...new Set(affiches.flatMap((a) => [a.domicile, a.exterieur]).filter(Boolean))];
   let nInfo = 0;
   return script.scenes.map((s) => {
-    if (s.type === 'intro' && principal?.ville) return {genre: 'ville', texte: principal.ville};
     if (s.type === 'affiche' && s.stade) return {genre: 'stade', texte: s.stade};
     if (s.type === 'affiche' && s.ville) return {genre: 'ville', texte: s.ville};
     if (s.type === 'joueur' && s.nom) return {genre: 'joueur', texte: s.nom};
     if (s.type === 'classement' && s.competition) return {genre: 'competition', texte: NOMS_COMPETITIONS[s.competition] ?? s.competition};
-    if (s.type === 'info' && clubs.length) { const c = clubs[nInfo++ % clubs.length]; return nInfo % 2 ? {genre: 'club', texte: c} : {genre: 'supporters', texte: c}; }
+    if (s.type === 'info' && nInfo === 0 && principal?.ville) { nInfo++; return {genre: 'ville', texte: principal.ville}; }
+    if (s.type === 'info' && clubs.length) { const c = clubs[nInfo++ % clubs.length]; return nInfo % 2 ? {genre: 'supporters', texte: c} : {genre: 'club', texte: c}; }
     if (s.type === 'question' && clubs.length) return {genre: 'supporters', texte: clubs[0]};
     return null;
   });

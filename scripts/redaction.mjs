@@ -546,11 +546,19 @@ for (const sc of script.scenes) { // nettoyage : champs vides
     if (intro.lignes?.some((l) => /coup|envoi/i.test(l)) && aff) intro.lignes = [aff.codeD || aff.domicile.split(' ')[0], aff.scoreD != null ? `${aff.scoreD}-${aff.scoreE}` : 'vs', aff.codeE || aff.exterieur.split(' ')[0]];
     const minute = Number(id.match(/flash-(\d{4})/)?.[1] ?? 0);
     intro.variante = (numJour * 3 + numEd + minute) % 4;
+    // Une SURPRISE dans la vidéo : intro façon une de journal, avec le tampon « SURPRISE »
+    if (script.scenes.some((x) => /surprise|exploit|sensation/i.test(`${x.etiquette ?? ''} ${x.voix ?? ''}`))) intro.variante = 4;
     if (aff?.couleurD && aff?.couleurE) intro.couleurs = [aff.couleurD, aff.couleurE];
   }
+}
+let theme = THEME;
+{
+  const comp = (script.scenes.find((x) => ['affiche', 'frise', 'duel'].includes(x.type))?.competition ?? '').toLowerCase();
+  if (/champions|europa|conf[ée]rence/.test(comp)) theme = 'europe';
+  else if (/coupe|cup|pokal|coppa|copa/.test(comp)) theme = 'coupe';
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
 const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
-fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme: THEME, statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
+fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme, statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
 console.log(`→ ${sortie}`);

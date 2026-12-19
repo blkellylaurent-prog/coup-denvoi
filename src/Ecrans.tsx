@@ -3,6 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, Easing} from 'remotion';
 import {SceneSport} from './timing';
+import {PhotoFond, Credit, Ballon} from './Vivant';
 
 type Outils = {
   K: Record<string, string>; T: string; S: string; B: string;
@@ -51,15 +52,20 @@ export const Frise: React.FC<P & {s: Extract<SceneSport, {type: 'frise'}>}> = ({
       const a = rs(f, 16 + i * pas, 170);
       const gauche = e.cote === 'D';
       const coul = o.sombre(gauche ? s.couleurD : s.couleurE);
+      // à l'apparition d'un but, un ballon part du centre et file vers le côté de l'équipe qui marque
+      const t0 = 16 + i * pas;
+      const vol = interpolate(f, [t0 - 10, t0], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+      const ballon = e.type !== 'rouge' && f >= t0 - 10 && f < t0 + 4 ? <div style={{position: 'absolute', left: 540 - 35 + (gauche ? -1 : 1) * vol * 300, top: pos[i] - 35 - Math.sin(vol * Math.PI) * 120}}><Ballon taille={70} angle={vol * 720} /></div> : null;
+      const eclair = e.type !== 'rouge' ? <div style={{position: 'absolute', left: gauche ? 30 : 530, top: pos[i] - 90, width: 520, height: 180, background: `radial-gradient(ellipse, ${o.K.lime}66, transparent 70%)`, opacity: interpolate(f, [t0, t0 + 4, t0 + 16], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} /> : null;
       const icone = e.type === 'rouge' ? <div style={{width: 34, height: 46, background: o.K.rouge, borderRadius: 4}} /> : <div style={{width: 44, height: 44, borderRadius: 22, background: '#fff', border: `6px solid ${coul}`}} />;
-      return (<div key={i} style={{position: 'absolute', top: pos[i] - 50, left: gauche ? 60 : 560, width: 460, display: 'flex', flexDirection: gauche ? 'row-reverse' : 'row', alignItems: 'center', gap: 18, opacity: a, transform: `translateX(${(1 - a) * (gauche ? -200 : 200)}px)`}}>
+      return (<React.Fragment key={i}>{eclair}{ballon}<div style={{position: 'absolute', top: pos[i] - 50, left: gauche ? 60 : 560, width: 460, display: 'flex', flexDirection: gauche ? 'row-reverse' : 'row', alignItems: 'center', gap: 18, opacity: a, transform: `translateX(${(1 - a) * (gauche ? -200 : 200)}px)`}}>
         {icone}
         <div style={{textAlign: gauche ? 'right' : 'left'}}>
           <div style={{fontFamily: o.T, fontSize: 54, color: e.type === 'rouge' ? o.K.rouge : o.K.lime, lineHeight: 1}}>{e.minute != null ? `${Math.floor(e.minute)}'` : ''}{e.type === 'penalty' ? ' PEN.' : e.type === 'csc' ? ' CSC' : ''}</div>
           <div style={{fontFamily: o.S, fontWeight: 800, fontSize: 46, color: '#fff', lineHeight: 1.05}}>{plafond(nomCourt(e.joueur).toUpperCase(), 16)}</div>
           {e.passeur ? <div style={{fontFamily: o.B, fontWeight: 500, fontSize: 32, color: o.K.gris}}>passe de {plafond(nomCourt(e.passeur), 18)}</div> : null}
         </div>
-      </div>);
+      </div></React.Fragment>);
     })}
     {piste ? <o.SousTitres piste={piste} f={f} /> : null}
     <o.Pied source={s.source} compte={compte} />
@@ -137,7 +143,8 @@ export const Classement: React.FC<P & {s: Extract<SceneSport, {type: 'classement
   const rangs = s.rangs.slice(0, 8);
   return (<AbsoluteFill>
     <AbsoluteFill style={{background: o.K.noir}} />
-    <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${o.K.gazon} 0 4px, transparent 4px 120px)`, opacity: 0.25}} />
+    {s.photo ? <AbsoluteFill style={{opacity: 0.45}}><PhotoFond photo={s.photo} f={f} sombre={0.5} /></AbsoluteFill> : <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${o.K.gazon} 0 4px, transparent 4px 120px)`, opacity: 0.25}} />}
+    <Credit photo={s.photo} f={f} />
     <o.Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
     <div style={{position: 'absolute', top: 250, left: 70, fontFamily: o.T, fontSize: 96, color: o.K.lime, opacity: pr(f, 2, 12)}}>{s.competition.toUpperCase()}</div>
     <div style={{position: 'absolute', top: 400, left: 70, right: 70}}>
@@ -174,7 +181,8 @@ export const Joueur: React.FC<P & {s: Extract<SceneSport, {type: 'joueur'}>}> = 
   const a = rs(f, 0), b = rs(f, 10);
   return (<AbsoluteFill>
     <AbsoluteFill style={{background: coul}} />
-    <AbsoluteFill style={{background: `repeating-linear-gradient(-60deg, rgba(255,255,255,.07) 0 60px, transparent 60px 120px)`, transform: `translateX(${(f * 1.2) % 138}px)`}} />
+    {s.photo ? <AbsoluteFill style={{opacity: 0.9}}><PhotoFond photo={s.photo} f={f} sombre={0.25} teinte={coul} /></AbsoluteFill> : <AbsoluteFill style={{background: `repeating-linear-gradient(-60deg, rgba(255,255,255,.07) 0 60px, transparent 60px 120px)`, transform: `translateX(${(f * 1.2) % 138}px)`}} />}
+    <Credit photo={s.photo} f={f} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.65) 100%)'}} />
     <o.Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
     <div style={{position: 'absolute', top: 330, left: 70, right: 70}}>

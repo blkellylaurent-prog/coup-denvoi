@@ -284,6 +284,39 @@ const trouverModeleTts = async (cle) => {
   modeleTts = noms[0];
   return modeleTts;
 };
+// Retire le silence et le souffle au début et à la fin (mesure sur des fenêtres de 20 ms, pas sur un seul échantillon)
+const rognerRms = (ech, seuil = 450) => {
+  const w = Math.round(TAUX * 0.02);
+  const fort = (i) => { let s = 0; for (let j = i; j < Math.min(ech.length, i + w); j++) s += ech[j] * ech[j]; return Math.sqrt(s / w) > seuil; };
+  let a = 0, b = ech.length - w;
+  while (a < b && !fort(a)) a += w;
+  while (b > a && !fort(b)) b -= w;
+  const marge = Math.round(TAUX * 0.06);
+  return ech.subarray(Math.max(0, a - marge), Math.min(ech.length, b + w + marge));
+};
+const fondu = (ech, ms = 40) => {
+  const n = Math.min(ech.length >> 1, Math.round((TAUX * ms) / 1000));
+  const out = Int16Array.from(ech);
+  for (let i = 0; i < n; i++) { const g = i / n; out[i] = Math.round(out[i] * g); out[out.length - 1 - i] = Math.round(out[out.length - 1 - i] * g); }
+  return out;
+};
+const appelTts = async (modele, voix, texte, apiCle) => {
+  // Seul le texte à dire est envoyé : une consigne de ton serait lue à voix haute
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+    method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiCle},
+    body: JSON.stringify({contents: [{parts: [{text: texte}]}], generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voix}}}}}),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
+  const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+  if (!part) throw new Error('pas d’audio dans la réponse');
+  const taux = Number(/rate=(\d+)/.exec(part.inlineData.mimeType ?? '')?.[1] ?? TAUX);
+  if (taux !== TAUX) throw new Error(`fréquence inattendue ${taux}`);
+  const buf = Buffer.from(part.inlineData.data, 'base64');
+  return rognerRms(new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1));
+};
+// Les longues lectures se dégradent vers la fin (grésillements) : on découpe la vidéo en 2 ou 3 lectures de 40 s au plus
+const MAX_LECTURE = 650;
 export const genererScenesGemini = async (moteur, scenes, dossierPublic, cle, edition) => {
   const apiCle = process.env.GEMINI_API_KEY;
   if (!apiCle || process.env.VOIX_EDGE) return null;
@@ -292,44 +325,41 @@ export const genererScenesGemini = async (moteur, scenes, dossierPublic, cle, ed
     if (!modele) throw new Error('aucun modèle de voix Gemini');
     const voix = VOIX_GEMINI[edition] ?? 'Orus';
     const idx = scenes.map((s, i) => (s.voix?.trim() ? i : -1)).filter((i) => i >= 0);
-    const textes = idx.map((i) => moteur.prononcer(scenes[i].voix.trim()));
-    const consigne = `Lis ce texte en français comme un journaliste sportif à la radio : voix vivante et chaleureuse, rythme soutenu mais naturel, un peu plus d'énergie sur les scores et les buts, sans exagérer. Marque une vraie pause entre chaque paragraphe. Ne dis rien d'autre que le texte.\n\n${textes.join('\n\n')}`;
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
-      method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiCle},
-      body: JSON.stringify({contents: [{parts: [{text: consigne}]}], generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: voix}}}}}),
-    });
-    const j = await r.json();
-    if (!r.ok) throw new Error(`${modele} ${r.status} : ${j.error?.message?.slice(0, 160) ?? ''}`);
-    const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-    if (!part) throw new Error('pas d’audio dans la réponse');
-    const taux = Number(/rate=(\d+)/.exec(part.inlineData.mimeType ?? '')?.[1] ?? TAUX);
-    if (taux !== TAUX) throw new Error(`fréquence inattendue ${taux}`);
-    const buf = Buffer.from(part.inlineData.data, 'base64');
-    const tout = rogner(new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1));
-    const car = textes.reduce((n, t) => n + t.length, 0);
-    const dureeTot = tout.length / TAUX;
-    // Débit plausible : entre 10 et 26 caractères par seconde, sinon la voix a sauté ou répété du texte
-    if (car / dureeTot < 10 || car / dureeTot > 26) throw new Error(`débit incohérent (${(car / dureeTot).toFixed(1)} car/s)`);
-    const sil = silences(tout);
-    const coupes = couper(sil, 0, tout.length, textes.map((t) => t.length + 25), 0.12);
-    if (!coupes) throw new Error('découpage en scènes impossible');
-    const res = scenes.map(() => null);
-    for (let k = 0; k < idx.length; k++) {
-      const morceau = adoucir(rogner(tout.subarray(coupes[k], coupes[k + 1])));
-      const rel = `voix/${cle}/scene-${String(idx[k] + 1).padStart(2, '0')}.wav`;
-      ecrireWav(path.join(dossierPublic, rel), morceau);
-      // sous-titres : phrases calées sur les silences de la scène, sinon au prorata des caractères
-      const ph = phrases(scenes[idx[k]].voix.trim());
-      const silS = silences(morceau, 0.12);
-      const c2 = couper(silS, 0, morceau.length, ph.map((p) => p.length + 8), 0.2)
-        ?? ph.reduce((acc, p, i) => (acc.push(acc[i] + (morceau.length * (p.length + 8)) / ph.reduce((n, q) => n + q.length + 8, 0)), acc), [0]);
-      const segments = ph.map((p, i) => ({texte: p, debut: c2[i] / TAUX, fin: c2[i + 1] / TAUX}));
-      const duree = morceau.length / TAUX;
-      const attendu = (dureeTot * (textes[k].length + 25)) / (car + 25 * idx.length);
-      if (duree < attendu * 0.3 || duree > attendu * 3) throw new Error(`scène ${idx[k] + 1} incohérente`);
-      res[idx[k]] = {src: rel, duree, segments};
+    const groupes = [];
+    for (const i of idx) {
+      const g = groupes.at(-1);
+      const n = moteur.prononcer(scenes[i].voix.trim()).length;
+      if (g && g.car + n <= MAX_LECTURE) { g.scenes.push(i); g.car += n; } else groupes.push({scenes: [i], car: n});
     }
-    console.log(`🎙 Voix Gemini (${modele}, ${voix}) : ${dureeTot.toFixed(1)} s`);
+    const res = scenes.map(() => null);
+    let total = 0;
+    for (const g of groupes) {
+      const textes = g.scenes.map((i) => moteur.prononcer(scenes[i].voix.trim()));
+      const tout = await appelTts(modele, voix, textes.join('\n\n'), apiCle);
+      const dureeTot = tout.length / TAUX;
+      total += dureeTot;
+      // Débit plausible : sinon la voix a sauté, répété ou ajouté du texte
+      const debit = g.car / dureeTot;
+      if (debit < 11 || debit > 24) throw new Error(`débit incohérent (${debit.toFixed(1)} car/s)`);
+      const coupes = g.scenes.length === 1 ? [0, tout.length] : couper(silences(tout), 0, tout.length, textes.map((t) => t.length + 25), 0.12);
+      if (!coupes) throw new Error('découpage en scènes impossible');
+      for (let k = 0; k < g.scenes.length; k++) {
+        const i = g.scenes[k];
+        const morceau = fondu(rognerRms(tout.subarray(coupes[k], coupes[k + 1])));
+        const duree = morceau.length / TAUX;
+        const attendu = (dureeTot * (textes[k].length + 25)) / (g.car + 25 * g.scenes.length);
+        if (duree < attendu * 0.4 || duree > attendu * 2.5) throw new Error(`scène ${i + 1} incohérente`);
+        const rel = `voix/${cle}/scene-${String(i + 1).padStart(2, '0')}.wav`;
+        ecrireWav(path.join(dossierPublic, rel), morceau);
+        // sous-titres : phrases calées sur les silences de la scène, sinon au prorata des caractères
+        const ph = phrases(scenes[i].voix.trim());
+        const poids = ph.map((p) => p.length + 8);
+        const c2 = couper(silences(morceau, 0.12), 0, morceau.length, poids, 0.2)
+          ?? poids.reduce((acc, p, n) => (acc.push(acc[n] + (morceau.length * p) / poids.reduce((x, y) => x + y, 0)), acc), [0]);
+        res[i] = {src: rel, duree, segments: ph.map((p, n) => ({texte: p, debut: c2[n] / TAUX, fin: c2[n + 1] / TAUX}))};
+      }
+    }
+    console.log(`🎙 Voix Gemini (${modele}, ${voix}) : ${total.toFixed(1)} s en ${groupes.length} lectures`);
     return res;
   } catch (e) {
     console.warn(`⚠ Voix Gemini indisponible, voix Edge à la place : ${e.message}`);

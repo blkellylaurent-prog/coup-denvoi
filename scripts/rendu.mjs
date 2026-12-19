@@ -4,6 +4,7 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 import {creerMoteur, genererScenes, genererScenesGemini} from './voix.mjs';
+import {ajouterPhotos} from './images.mjs';
 import {genererMusique} from './musique.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
@@ -34,6 +35,13 @@ if (!args.includes('--sans-voix')) {
     console.log(`🎙  Voix prête (${moteur.nom()} ${nomVoix})`);
   }
 }
+// Photos réelles libres de droits (Wikimedia Commons), créditées à l'écran et dans la description
+let creditsPhotos = [];
+if (!args.includes('--sans-photos')) {
+  fs.rmSync(path.join(racine, 'public', 'photos', cle), {recursive: true, force: true});
+  try { creditsPhotos = await ajouterPhotos(script, cle, path.join(racine, 'public')); console.log(`🖼  ${creditsPhotos.length} photos libres`); }
+  catch (e) { console.warn(`⚠ photos : ${e.message}`); }
+}
 const total = voix ? voix.reduce((a, p) => a + (p ? p.duree + 1.2 : 3), 0) + 3 : 30;
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
 genererMusique(config.musique ?? 'pulse', total, `${cle}-sport`, path.join(racine, 'public', 'musique', `${cle}.wav`));
@@ -56,7 +64,7 @@ if (args.includes('--apercu')) {
   const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie),
-    description: `${script.scenes.map((s) => s.voix).slice(1, -1).join(' ')}\n\n💬 Ton avis en commentaire : on lit tout et on en parle dans les prochaines vidéos.\n\nSources : ${sources.join(', ')}\n\n${config.hashtags}`,
+    description: `${script.scenes.map((s) => s.voix).slice(1, -1).join(' ')}\n\n💬 Ton avis en commentaire : on lit tout et on en parle dans les prochaines vidéos.\n\nSources : ${sources.join(', ')}${creditsPhotos.length ? `\n\nPhotos (licences libres) :\n${creditsPhotos.join('\n')}` : ''}\n\n${config.hashtags}`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps).toFixed(1)} s)`);
 }
