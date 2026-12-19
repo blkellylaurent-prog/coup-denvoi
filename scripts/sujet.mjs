@@ -34,10 +34,10 @@ const jourEspn = (n) => { const d = new Date(`${date}T12:00:00Z`); d.setUTCDate(
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const texteQuand = (iso) => { const d = new Date(iso); return `${JOURS[d.getUTCDay()]} · ${d.getUTCHours()}h${String(d.getUTCMinutes()).padStart(2, '0')} GMT`; };
 
-// 1. Tous les matchs du club, de J-3 à J+7
+// 1. Tous les matchs du club, de J-3 à J+16 (le prochain match peut tomber après la trêve)
 const trouves = [];
 for (const [code, nom] of COMPETITIONS) {
-  const jours = await Promise.all([-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7].map((n) => lire(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${jourEspn(n)}`)));
+  const jours = await Promise.all([-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((n) => lire(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${jourEspn(n)}`)));
   for (const j of jours) for (const e of j?.events ?? []) {
     const [a, b] = e.competitions?.[0]?.competitors ?? [];
     if (a && b && (vise(a.team.displayName) || vise(b.team.displayName)) && !trouves.some((x) => x.e.id === e.id)) trouves.push({code, nom, e});

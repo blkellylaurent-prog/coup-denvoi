@@ -350,7 +350,8 @@ const reparer = (s) => {
         if (m.genre === 'resultat') { sc.quand = 'Terminé'; sc.scoreD = m.scoreD; sc.scoreE = m.scoreE; } else sc.quand = m.quandTexte;
         sc.source = 'ESPN';
       }
-      if (!sc.quand && sc.scoreD != null) sc.quand = 'Terminé';
+      // Match absent des données : jamais de score ni de « Terminé » inventés (un match à venir affichait 0-0 Terminé)
+      if (!m) { delete sc.scoreD; delete sc.scoreE; if (sc.quand === 'Terminé') delete sc.quand; }
       sc.etiquette ||= 'Le gros match'; sc.competition ||= 'Football';
       for (const [nom, code, coul] of [['domicile', 'codeD', 'couleurD'], ['exterieur', 'codeE', 'couleurE']]) {
         if (sc[nom]) { sc[code] ||= sc[nom].replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 3).toUpperCase(); sc[coul] ||= '#2a6f4a'; }
@@ -396,7 +397,7 @@ const reparer = (s) => {
       if (l) lignes.push(l); sc.titre = lignes.slice(0, 3); sc.titre[sc.titre.length - 1] = sc.titre.at(-1).replace(/\s+(l'|d'|de|du|des|la|le|les|en|à|au|aux|et|un|une)$/i, '').replace(/\s+\S+'$/, '');
     }
     if (sc.type === 'info' && !(sc.titre?.length >= 1)) { notes.push(`scène ${n} retirée (titre manquant)`); return; }
-    if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) { notes.push(`scène ${n} retirée (affiche incomplète)`); return; }
+    if (sc.type === 'affiche' && !(sc.domicile && sc.exterieur && sc.quand)) { notes.push(`scène ${n} retirée (affiche incomplète ou match absent des données)`); return; }
     if (['info', 'chiffre', 'affiche', 'trio'].includes(sc.type) && sc.voix && repete(sc.voix)) { notes.push(`scène ${n} retirée (sujet déjà traité)`); return; }
     if (sc.type !== 'intro' && sc.type !== 'fin' && (!sc.voix || sc.voix.length > 260)) { notes.push(`scène ${n} retirée (voix absente ou trop longue)`); return; }
     garde.push(sc);
