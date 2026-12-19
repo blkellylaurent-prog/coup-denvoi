@@ -307,6 +307,31 @@ const appelTts = async (modele, voix, texte, apiCle) => {
     catch (e) { if (essai >= 3 || !/ (503|429|500) /.test(e.message)) throw e; await new Promise((r) => setTimeout(r, 20000 * (essai + 1))); }
   }
 };
+// La voix Gemini glisse parfois de courtes bouffées de bruit très fortes (souvent en fin de lecture, donc au raccord
+// entre deux scènes) : un son fort ET très aigu sur 10 ms n'est pas de la parole. On l'efface, avec de petits fondus.
+export const nettoyerBruit = (ech) => {
+  const w = Math.round(TAUX * 0.01);
+  const n = Math.floor(ech.length / w);
+  const mauvais = new Uint8Array(n);
+  for (let k = 0; k < n; k++) {
+    let s = 0, d = 0;
+    for (let j = k * w + 1; j < (k + 1) * w; j++) { s += ech[j] * ech[j]; d += Math.abs(ech[j] - ech[j - 1]); }
+    const rms = Math.sqrt(s / w), md = d / w;
+    if (rms > 4000 && md > 0.3 * rms) mauvais[k] = 1;
+  }
+  const out = Int16Array.from(ech);
+  let efface = 0;
+  for (let k = 0; k < n; k++) {
+    if (!(mauvais[k] || mauvais[k - 1] || mauvais[k + 1])) continue; // une fenêtre de marge de chaque côté
+    efface++;
+    for (let j = k * w; j < (k + 1) * w; j++) {
+      const avant = !(mauvais[k - 1] || mauvais[k - 2]) && !mauvais[k] ? 1 - (j - k * w) / w : 0; // fondu de sortie vers le silence
+      const apres = !(mauvais[k + 1] || mauvais[k + 2]) && !mauvais[k] ? (j - k * w) / w : 0; // fondu de retour
+      out[j] = Math.round(out[j] * Math.max(avant, apres));
+    }
+  }
+  return {ech: out, efface: efface * 10};
+};
 const appelTts1 = async (modele, voix, texte, apiCle) => {
   // Seul le texte à dire est envoyé : une consigne de ton serait lue à voix haute
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
@@ -320,7 +345,9 @@ const appelTts1 = async (modele, voix, texte, apiCle) => {
   const taux = Number(/rate=(\d+)/.exec(part.inlineData.mimeType ?? '')?.[1] ?? TAUX);
   if (taux !== TAUX) throw new Error(`fréquence inattendue ${taux}`);
   const buf = Buffer.from(part.inlineData.data, 'base64');
-  return rognerRms(new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1));
+  const {ech, efface} = nettoyerBruit(new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1));
+  if (efface) console.log(`  bruit effacé dans la voix : ${efface} ms`);
+  return rognerRms(ech);
 };
 // Les longues lectures se dégradent vers la fin (grésillements) : on découpe la vidéo en 2 ou 3 lectures de 40 s au plus
 const MAX_LECTURE = 650;
