@@ -246,7 +246,7 @@ Règles de forme :
 - Chaque scène affiche, chiffre, info, trio a le champ « source » : « ESPN » pour les données de match, sinon le nom EXACT d'une source des TEXTES. Les scènes frise, duel, compo, classement, joueur : source « ESPN ».
 - Respecte le nombre de scènes demandé. Deux scènes ne parlent jamais du même sujet.
 - « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, aucun pari ni cote.
-- titreYoutube : accrocheur et VRAI, max 90 caractères, termine par « | ${SUFFIXE} ».
+- titreYoutube : ACCROCHEUR et VRAI, max 90 caractères, termine par « | ${SUFFIXE} ». Il COMMENCE par le nom d'un GRAND club présent dans la vidéo (Barça, Real, PSG, Bayern, Liverpool, City, Arsenal, Chelsea, United, Inter, Milan, Juve, Atlético, Dortmund, OM, Naples…) et donne le fait le plus fort : score, buteur, exploit ou chute (ex. « Barça : Raphinha s'offre un doublé, la Real Sociedad coule »). Un seul mot en MAJUSCULES au plus. Pas de question vague, pas de « choc » ni « festival » sans fait.
 - Pas de contenu sur les décès, drames ou accusations graves. JAMAIS de tiret cadratin (« — » ou « – »).
 - Textes en espagnol (Marca, AS, Mundo Deportivo) : traduis, cite la source telle quelle.
 ${edition !== 'matin' && !SUJET ? '- PÉRIMÈTRE : respecte STRICTEMENT le périmètre de l’édition donné plus haut.' + String.fromCharCode(10) : ''}Réponds uniquement en JSON.
@@ -439,6 +439,7 @@ const chiffresFaux = (s) => {
   return faux;
 };
 
+const GRANDS = /bar[cç]a|barcelon|real|psg|paris|bayern|liverpool|city|arsenal|chelsea|united|tottenham|inter\b|milan|juve|atl[ée]tico|dortmund|\bom\b|marseille|naples|napoli|leverkusen|roma|lyon|monaco|newcastle/i;
 const CLICHES = /démonstration|\bmachine\b|inarrêtable|impressionnant|en beauté|\bvéritable\b|confirme (sa|son|leur) (puissance|domination|statut)|une victoire qui|de main de maître|sans appel/i;
 const VOUS = /\b(vous|votre|vos|abonnez|dites-moi|dites)\b/i;
 const verifier = (s, minScenes, strict = true) => {
@@ -461,6 +462,9 @@ const verifier = (s, minScenes, strict = true) => {
   // Deux scènes qui se suivent n'ont pas le même type (c'est ce qui rendait les vidéos monotones)
   const suites = (s.scenes ?? []).filter((x, i, t) => i > 0 && x.type === t[i - 1].type).length;
   if (strict && suites > 0) pb.push('deux scènes de même type se suivent : alterne les types');
+  // Le titre parle d'un grand club dès qu'il y en a un dans la vidéo (c'est ce que les gens cherchent)
+  const grandDansVideo = (s.scenes ?? []).some((x) => GRANDS.test(`${x.domicile ?? ''} ${x.exterieur ?? ''} ${x.equipe ?? ''} ${x.club ?? ''}`));
+  if (strict && grandDansVideo && !GRANDS.test(String(s.titreYoutube ?? '').split('|')[0])) pb.push('titre : nomme le grand club de la vidéo au début');
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
