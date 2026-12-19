@@ -300,7 +300,14 @@ const fondu = (ech, ms = 40) => {
   for (let i = 0; i < n; i++) { const g = i / n; out[i] = Math.round(out[i] * g); out[out.length - 1 - i] = Math.round(out[out.length - 1 - i] * g); }
   return out;
 };
+// Serveur saturé (503) ou quota par minute (429) : on patiente et on réessaie avant d'abandonner pour Edge
 const appelTts = async (modele, voix, texte, apiCle) => {
+  for (let essai = 0; ; essai++) {
+    try { return await appelTts1(modele, voix, texte, apiCle); }
+    catch (e) { if (essai >= 3 || !/ (503|429|500) /.test(e.message)) throw e; await new Promise((r) => setTimeout(r, 20000 * (essai + 1))); }
+  }
+};
+const appelTts1 = async (modele, voix, texte, apiCle) => {
   // Seul le texte à dire est envoyé : une consigne de ton serait lue à voix haute
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiCle},

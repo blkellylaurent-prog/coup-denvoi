@@ -76,7 +76,7 @@ const imageRecherche = async (requete, portrait = false) => {
     const titre = r.title.replace(/^File:/, '');
     if (/\b(vs?|versus|match|game|derby|final|goal|tackle)\b|\d+[-–]\d+/i.test(titre)) continue;
     const tn = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (mots.length && !mots.some((m) => tn.includes(m))) continue;
+    if (mots.length && !mots.every((m) => tn.includes(m))) continue; // tous les mots du sujet (« Inter Milan » ne doit pas ramener le musée de l'AC Milan)
     const info = await infosFichier(titre);
     if (info && info.largeur >= info.hauteur * 0.6) return info;
   }
@@ -88,7 +88,7 @@ const imageRecherche = async (requete, portrait = false) => {
 const ALIAS = {Internazionale: 'Inter Milan', 'Bayern Munich': 'FC Bayern', Barcelona: 'FC Barcelona', 'Paris Saint-Germain': 'PSG', 'AC Milan': 'AC Milan', 'Atletico Madrid': 'Atlético Madrid', Juventus: 'Juventus', 'Olympique de Marseille': 'Olympique de Marseille', 'Olympique Lyonnais': 'Olympique Lyonnais'};
 const RECHERCHES = {
   supporters: (t) => [`${t} supporters`, `${t} fans`, `${t} tifosi`, `${t} ultras`],
-  club: (t) => [`${t} supporters`, `${t} fans`, `${t} museum`],
+  club: (t) => [`${t} supporters`, `${t} fans`, `${t} choreography`],
   stade: (t) => [t, `${t} stadium`],
   competition: (t) => [t, `${t} trophy`],
   ville: (t) => [`${t} skyline`, `${t} panorama`],
