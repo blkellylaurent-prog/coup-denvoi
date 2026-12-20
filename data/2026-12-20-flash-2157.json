@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-20",
+  "edition": "flash-2157",
+  "format": "flash-apres",
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Real Madrid assure l'essentiel à Riazor grâce à l'efficacité de Kylian Mbappé, malgré une opposition coriace du Deportivo.",
+  "titreYoutube": "Real Madrid : doublé de Mbappé à Riazor, le Real termine l'année à huit points du Barça | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Kylian Mbappé s'offre un doublé pour ses vingt-huit ans et le Real Madrid s'impose trois à zéro à La Corogne.",
+      "surtitre": "Spécial Real",
+      "lignes": [
+        "Real",
+        "3-0",
+        "Mbappé"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#3366CC",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Real Madrid s'est imposé trois buts à zéro sur la pelouse du Deportivo La Corogne en Liga.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "competition": "Liga",
+      "domicile": "Deportivo",
+      "exterieur": "Real Madrid",
+      "codeD": "DEP",
+      "codeE": "RMA",
+      "couleurD": "#3366CC",
+      "couleurE": "#ffffff",
+      "scoreD": 0,
+      "scoreE": 3,
+      "club": "Real Madrid",
+      "stade": "Riazor",
+      "ville": "La Coruña",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "À la vingtième minute, Kylian Mbappé ouvre le score sur penalty. À la soixante-cinquième, il récidive du droit sur un service d'Arda Güler. Enfin, à la soixante-dix-huitième, Jude Bellingham enfonce le clou sur un nouveau ballon décisif du Français.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Deportivo",
+      "exterieur": "Real Madrid",
+      "codeD": "DEP",
+      "codeE": "RMA",
+      "couleurD": "#3366CC",
+      "couleurE": "#ffffff",
+      "scoreD": 0,
+      "scoreE": 3,
+      "competition": "Liga",
+      "evenements": [
+        {
+          "minute": 20,
+          "type": "penalty",
+          "joueur": "Kylian Mbappé",
+          "cote": "E"
+        },
+        {
+          "minute": 65,
+          "type": "but",
+          "joueur": "Kylian Mbappé",
+          "passeur": "Arda Güler",
+          "cote": "E"
+        },
+        {
+          "minute": 78,
+          "type": "but",
+          "joueur": "Jude Bellingham",
+          "passeur": "Kylian Mbappé",
+          "cote": "E"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant du match intervient dès la vingtième minute avec ce penalty transformé par Kylian Mbappé après une main de Mella dans la surface.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Le penalty",
+        "de Mbappé",
+        "à la 20e"
+      ],
+      "detail": "Ouverture du score sur penalty par Kylian Mbappé."
+    },
+    {
+      "type": "duel",
+      "voix": "Quatorze tirs partout, cinquante-six pour cent de possession pour le Real et sept arrêts décisifs pour Courtois.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Deportivo",
+      "exterieur": "Real Madrid",
+      "codeD": "DEP",
+      "codeE": "RMA",
+      "couleurD": "#3366CC",
+      "couleurE": "#ffffff",
+      "scoreD": 0,
+      "scoreE": 3,
+      "competition": "Liga",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 44,
+          "e": 56
+        },
+        {
+          "texte": "tirs",
+          "d": 14,
+          "e": 14
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 7,
+          "e": 6
+        },
+        {
+          "texte": "corners",
+          "d": 4,
+          "e": 6
+        }
+      ]
+    },
+    {
+      "type": "compo",
+      "voix": "José Mourinho a aligné un quatre-deux-trois-un classique avec Yan Diomande titularisé sur l'aile gauche à la place de Vinicius.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "equipe": "Real Madrid",
+      "couleur": "#ffffff",
+      "systeme": "4-2-3-1",
+      "lignesCompo": [
+        [
+          "Thibaut Courtois"
+        ],
+        [
+          "Antonio Rüdiger",
+          "Marc Cucurella",
+          "Ibrahima Konaté",
+          "Federico Valverde"
+        ],
+        [
+          "Aurélien Tchouaméni",
+          "Eduardo Camavinga"
+        ],
+        [
+          "Yan Diomande",
+          "Jude Bellingham",
+          "Arda Güler"
+        ],
+        [
+          "Kylian Mbappé"
+        ]
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Avec ce succès, le Real Madrid compte quarante-trois points et passe les fêtes à huit longueurs du leader barcelonais.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Real Madrid",
+      "club": "Real Madrid",
+      "competition": "Liga",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 51,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 43,
+          "joues": 18
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 38,
+          "joues": 18
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 13,
+          "equipe": "Deportivo",
+          "points": 19,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Auteur de deux buts et d'une passe décisive pour ses vingt-huit ans, Kylian Mbappé a pesé sur toute la rencontre.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "nom": "Kylian Mbappé",
+      "club": "Real Madrid",
+      "couleur": "#ffffff",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le Real prend les trois points et fait le travail, mais l'animation offensive a parfois manqué de fluidité face à une équipe bien en place.",
+      "source": "AS (Liga)",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Victoire",
+        "nette mais",
+        " perfectible"
+      ],
+      "detail": "Le Real gagne mais doit encore progresser dans le jeu."
+    },
+    {
+      "type": "affiche",
+      "voix": "Prochain rendez-vous dès dimanche prochain à quinze heures quinze pour la réception de Getafe en Liga.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "competition": "Liga",
+      "domicile": "Real Madrid",
+      "exterieur": "Getafe",
+      "codeD": "RMA",
+      "codeE": "GET",
+      "couleurD": "#ffffff",
+      "couleurE": "#0000ff",
+      "quand": "Dimanche · 15h15 GMT",
+      "stade": "Santiago Bernabéu",
+      "ville": "Madrid"
+    },
+    {
+      "type": "fin",
+      "voix": "Kylian Mbappé finira-t-il meilleur buteur de la saison en Liga ? Abonne-toi pour ne rien rater.",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "AS (Liga)"
+  ]
+}

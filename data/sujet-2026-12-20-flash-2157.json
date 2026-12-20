@@ -1,0 +1,212 @@
+{
+  "sujet": "Réal de ce soir",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Liga",
+      "quand": "2026-12-20T20:00Z",
+      "quandTexte": "Dimanche · 20h00 GMT",
+      "domicile": "Deportivo",
+      "exterieur": "Real Madrid",
+      "codeD": "DEP",
+      "codeE": "RMA",
+      "couleurD": "#3366CC",
+      "couleurE": "#ffffff",
+      "scoreD": 0,
+      "scoreE": 3,
+      "stade": "Riazor",
+      "ville": "La Coruña",
+      "evenements": [
+        {
+          "minute": 20,
+          "type": "penalty",
+          "joueur": "Kylian Mbappé",
+          "cote": "E"
+        },
+        {
+          "minute": 65,
+          "type": "but",
+          "joueur": "Kylian Mbappé",
+          "passeur": "Arda Güler",
+          "cote": "E"
+        },
+        {
+          "minute": 78,
+          "type": "but",
+          "joueur": "Jude Bellingham",
+          "passeur": "Kylian Mbappé",
+          "cote": "E"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "Kylian Mbappé",
+          "buts": 2,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Arda Güler",
+          "buts": 0,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Jude Bellingham",
+          "buts": 1,
+          "passes": 0,
+          "cote": "E"
+        }
+      ],
+      "decisifs": [
+        "Kylian Mbappé : 2 buts et 1 passe décisive",
+        "Arda Güler : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          44,
+          56
+        ],
+        "tirs": [
+          14,
+          14
+        ],
+        "cadres": [
+          7,
+          6
+        ],
+        "corners": [
+          4,
+          6
+        ],
+        "arrets": [
+          3,
+          7
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "4-4-2",
+          "lignes": [
+            [
+              "Leo Román"
+            ],
+            [
+              "Miguel Loureiro",
+              "Giacomo Quagliata",
+              "Lucas Noubi",
+              "Adrià Altimira"
+            ],
+            [
+              "Lorenzo Amatucci",
+              "Diego Villares",
+              "Mario Soriano Carreno",
+              "David Mella"
+            ],
+            [
+              "Bil Nsongo",
+              "Pierre-Emerick Aubameyang"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "4-2-3-1",
+          "lignes": [
+            [
+              "Thibaut Courtois"
+            ],
+            [
+              "Antonio Rüdiger",
+              "Marc Cucurella",
+              "Ibrahima Konaté",
+              "Federico Valverde"
+            ],
+            [
+              "Aurélien Tchouaméni",
+              "Eduardo Camavinga"
+            ],
+            [
+              "Yan Diomande",
+              "Jude Bellingham",
+              "Arda Güler"
+            ],
+            [
+              "Kylian Mbappé"
+            ]
+          ]
+        }
+      },
+      "rouges": [],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 51,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 43,
+          "joues": 18
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 38,
+          "joues": 18
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 13,
+          "equipe": "Deportivo",
+          "points": 19,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "genre": "affiche",
+      "competition": "Liga",
+      "quand": "2027-01-03T15:15Z",
+      "quandTexte": "Dimanche · 15h15 GMT",
+      "domicile": "Real Madrid",
+      "exterieur": "Getafe",
+      "codeD": "RMA",
+      "codeE": "GET",
+      "couleurD": "#ffffff",
+      "couleurE": "#0000ff",
+      "stade": "Santiago Bernabéu",
+      "ville": "Madrid"
+    },
+    {
+      "genre": "resultat",
+      "competition": "Coupe du Roi",
+      "quand": "2026-12-17T20:00Z",
+      "quandTexte": "Jeudi · 20h00 GMT",
+      "domicile": "Real Ávila",
+      "exterieur": "Real Madrid",
+      "codeD": "AVI",
+      "codeE": "RMA",
+      "couleurD": "#000000",
+      "couleurE": "#ffffff",
+      "scoreD": 1,
+      "scoreE": 3,
+      "stade": "Municipal Adolfo Suárez",
+      "ville": "Ávila"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Liga, Dimanche · 20h00 GMT, Deportivo 0-3 Real Madrid, stade Riazor\n\nBUTS ET FAITS DU MATCH :\n- 20' Goal! Deportivo de A Coruña 0, Real Madrid 1. Kylian Mbappé (Real Madrid) converts the penalty with a right footed shot to the top right corner.\n- 65' Goal! Deportivo de A Coruña 0, Real Madrid 2. Kylian Mbappé (Real Madrid) right footed shot from the centre of the box to the bottom left corner. Assisted by Arda Güler.\n- 78' Goal! Deportivo de A Coruña 0, Real Madrid 3. Jude Bellingham (Real Madrid) right footed shot from the centre of the box to the bottom left corner. Assisted by Kylian Mbappé.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Kylian Mbappé (Real Madrid) : 2 buts et 1 passe décisive\n- Arda Güler (Real Madrid) : 1 passe décisive\n- Jude Bellingham (Real Madrid) : 1 but\n\nSTATISTIQUES :\n- Deportivo : fautes 17, cartons jaunes 3, cartons rouges 0, hors-jeu 1, corners 4, arrêts du gardien 3, possession (%) 44, tirs 14, tirs cadrés 7, passes réussies 422\n- Real Madrid : fautes 10, cartons jaunes 2, cartons rouges 0, hors-jeu 2, corners 6, arrêts du gardien 7, possession (%) 56, tirs 14, tirs cadrés 6, passes réussies 553\n\nCOMPOSITIONS DE DÉPART :\n- Deportivo (4-4-2) : Leo Román, Miguel Loureiro, Lucas Noubi, Giacomo Quagliata, Adrià Altimira, Lorenzo Amatucci, Mario Soriano Carreno, Diego Villares, David Mella, Bil Nsongo, Pierre-Emerick Aubameyang\n- Real Madrid (4-2-3-1) : Thibaut Courtois, Antonio Rüdiger, Ibrahima Konaté, Marc Cucurella, Federico Valverde, Jude Bellingham, Aurélien Tchouaméni, Eduardo Camavinga, Kylian Mbappé, Yan Diomande, Arda Güler\n\nFORME (5 derniers matchs, V/N/D) : Deportivo DVNVV ; Real Madrid VVVVN\n\nDERNIERS RÉSULTATS :\n- Deportivo : L 5-1 vs Barcelona ; W 3-2 @ Portugalete ; W 2-1 @ Racing Santander ; D 1-1 vs Athletic Club ; W 2-1 @ Mirandés\n- Real Madrid : W 4-0 @ Real Sociedad ; D 1-1 @ Athletic Club ; W 4-2 @ Arsenal ; W 5-0 vs Osasuna ; W 3-1 @ Real Ávila\n\nCLASSEMENT Liga :\n- 1. Barcelona 51 pts (18 matchs, différence +53)\n- 2. Real Madrid 43 pts (18 matchs, différence +33)\n- 3. Atlético Madrid 38 pts (18 matchs, différence +17)\n- 4. Real Betis 31 pts (16 matchs, différence +5)\n- 5. Sevilla 29 pts (17 matchs, différence +9)\n- 13. Deportivo 19 pts (17 matchs, différence -7)\n\nPROCHAIN MATCH DU CLUB : Liga, Dimanche · 15h15 GMT, Real Madrid contre Getafe"
+}
