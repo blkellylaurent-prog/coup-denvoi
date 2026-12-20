@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-20",
+  "edition": "matin",
+  "format": "agenda",
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Real Madrid doit s'imposer au Riazor face au Deportivo pour ne pas laisser Barcelone s'échapper en Liga.",
+  "titreYoutube": "Real Madrid : les Merengues jouent gros au Riazor | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Real Madrid peut-il éviter le piège tendu par le Deportivo ce soir au Riazor ?",
+      "surtitre": "L'agenda foot",
+      "lignes": [
+        "Real",
+        "interdit",
+        "d'erreur"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#1157bf",
+        "#0677d2"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Deuxième du classement, Madrid compte onze points de retard sur Barcelone et n'a pas le droit de flancher.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Victoire",
+        "capitale"
+      ],
+      "surligne": 0,
+      "detail": "Le Real Madrid compte 11 points de retard sur le leader"
+    },
+    {
+      "type": "trio",
+      "voix": "Avec quarante points et quatre victoires lors de ses cinq dernières sorties, le Real arrive solide mais méfiant.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 40,
+          "texte": "points pour madrid"
+        },
+        {
+          "valeur": 4,
+          "texte": "succès récents du real"
+        },
+        {
+          "valeur": 12,
+          "texte": "rang du deportivo"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Serie A, l'Atalanta reçoit Naples ce dimanche à dix-neuf heures quarante-cinq GMT pour un duel équilibré.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "competition": "Serie A",
+      "domicile": "Atalanta",
+      "exterieur": "Napoli",
+      "codeD": "ATA",
+      "codeE": "NAP",
+      "couleurD": "#1157bf",
+      "couleurE": "#0677d2",
+      "quand": "Dimanche · 19h45 GMT",
+      "stade": "New Balance Arena",
+      "ville": "Bergamo"
+    },
+    {
+      "type": "info",
+      "voix": "Coup dur possible pour le Deportivo : Aubameyang ressent des gênes physiques avant d'affronter le Real Madrid.",
+      "source": "AS (Liga)",
+      "etiquette": "À la une",
+      "afrique": false,
+      "nom": "Pierre-Emerick Aubameyang",
+      "club": "Deportivo Coruna",
+      "titre": [
+        "Coup dur",
+        "possible pour",
+        "le Deportivo"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Deportivo ou Real Madrid, qui va l'emporter ce soir ? Abonne-toi pour ne rien rater.",
+      "titre": "Bonne journée !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "AS (Liga)"
+  ]
+}
