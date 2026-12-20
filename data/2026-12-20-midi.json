@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-20",
+  "edition": "midi",
+  "format": "classique",
+  "theme": "braise",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Real Madrid doit l'emporter au Riazor face au Deportivo pour revenir à huit points du Barça avant la trêve.",
+  "titreYoutube": "Real Madrid : mission victoire au Riazor pour réduire l'écart | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, le Real Madrid se déplace ce soir au Riazor avec l'obligation de s'imposer pour garder le contact avec le Barça.",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Real",
+        "doit",
+        "gagner"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#3366CC",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce dimanche à vingt heures GMT, le Real Madrid défie le Deportivo La Coruña en Liga.",
+      "domicile": "Deportivo",
+      "exterieur": "Real Madrid",
+      "codeD": "DEP",
+      "codeE": "RMA",
+      "couleurD": "#3366CC",
+      "couleurE": "#ffffff",
+      "quand": "Dimanche · 20h00 GMT",
+      "contexte": "Liga",
+      "equipe": "Real Madrid",
+      "nom": "Deportivo vs Real Madrid",
+      "club": "Real Madrid",
+      "competition": "Liga",
+      "stade": "Riazor",
+      "ville": "La Coruña",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "classement",
+      "voix": "Deuxième avec quarante points, le Real accuse onze points de retard sur Barcelone et ne peut pas se louper.",
+      "equipe": "Real Madrid",
+      "nom": "Real Madrid",
+      "club": "Real Madrid",
+      "competition": "Liga",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Barcelona",
+          "points": 51,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Real Madrid",
+          "points": 40,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Atlético Madrid",
+          "points": 35,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Real Betis",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Sevilla",
+          "points": 29,
+          "joues": 17
+        },
+        {
+          "rang": 12,
+          "equipe": "Deportivo",
+          "points": 19,
+          "joues": 16
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "info",
+      "voix": "Le problème, c'est la tension autour d'Endrick qui souhaite quitter le club selon la presse.",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Endrick veut",
+        "partir"
+      ],
+      "surligne": 0,
+      "detail": "L'attaquant brésilien demande du temps de jeu.",
+      "afrique": false,
+      "surtitre": "Real Madrid",
+      "source": "Foot Mercato"
+    },
+    {
+      "type": "affiche",
+      "voix": "À suivre aussi ce dimanche à treize heures quarante-cinq GMT en Coupe de France, Marseille se déplace à Castanet.",
+      "domicile": "Castanet",
+      "exterieur": "Marseille",
+      "codeD": "CAS",
+      "codeE": "OLM",
+      "couleurD": "#000000",
+      "couleurE": "#ffffff",
+      "quand": "Dimanche · 13h45 GMT",
+      "contexte": "Coupe de France",
+      "equipe": "Marseille",
+      "nom": "Castanet vs Marseille",
+      "club": "Marseille",
+      "competition": "Coupe de France",
+      "stade": "Stadium Municipal de Toulouse",
+      "ville": "Toulouse",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "Côté Afrique, Christian Kofane anime le mercato. Leverkusen aurait refusé soixante millions d'euros venus d'Angleterre.",
+      "etiquette": "Côté Afrique",
+      "titre": [
+        "Offre pour",
+        "Kofane"
+      ],
+      "surligne": 0,
+      "detail": "Bayer Leverkusen a repoussé 60 millions d'euros.",
+      "afrique": true,
+      "surtitre": "Mercato",
+      "source": "Afrik-Foot"
+    },
+    {
+      "type": "fin",
+      "voix": "Quel est ton pronostic pour ce Deportivo contre Real Madrid ? Abonne-toi pour ne rien rater.",
+      "etiquette": "À ce soir !",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato",
+    "Afrik-Foot"
+  ]
+}
