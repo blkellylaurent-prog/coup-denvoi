@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-20",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "coupe",
+  "relu": false,
+  "statut": "a_valider",
+  "angle": "Manchester United s'enfonce à la dernière place en Angleterre pendant que Sochaux signe la surprise du jour en Coupe de France.",
+  "titreYoutube": "Arsenal enfonce Manchester United, Sochaux surprend le Paris FC | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Paris FC prend la porte face à Sochaux trois buts à deux. En Premier League, Arsenal enfonce Manchester United trois à deux à l'Emirates.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "Paris FC",
+        "sort par",
+        "Sochaux"
+      ],
+      "variante": 4,
+      "couleurs": [
+        "#000000",
+        "#ffff00"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Victoire trois buts à deux de Sochaux sur le terrain du Paris FC en Coupe de France. Les Sochaliens créent la sensation du jour en éliminant un club de l'élite.",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "Paris FC",
+      "exterieur": "Sochaux",
+      "codeD": "PAR",
+      "codeE": "SOC",
+      "couleurD": "#000000",
+      "couleurE": "#ffff00",
+      "scoreD": 2,
+      "scoreE": 3,
+      "club": "Sochaux",
+      "competition": "Coupe de France",
+      "stade": "Stade Jean Bouin",
+      "ville": "Paris",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Sinayoko ouvre la marque dès la onzième minute. Gomel égalise à la cinquante-deuxième, puis Djoco met un doublé aux soixante-quatrième et soixante-neuvième minutes.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Paris FC",
+      "exterieur": "Sochaux",
+      "codeD": "PAR",
+      "codeE": "SOC",
+      "couleurD": "#000000",
+      "couleurE": "#ffff00",
+      "scoreD": 2,
+      "scoreE": 3,
+      "competition": "Coupe de France",
+      "evenements": [
+        {
+          "minute": 11,
+          "type": "but",
+          "joueur": "Lassine Sinayoko",
+          "cote": "D"
+        },
+        {
+          "minute": 52,
+          "type": "but",
+          "joueur": "Benjamin Gomel",
+          "cote": "E"
+        },
+        {
+          "minute": 64,
+          "type": "but",
+          "joueur": "Kapitbafan Djoco",
+          "cote": "E"
+        },
+        {
+          "minute": 69,
+          "type": "but",
+          "joueur": "Kapitbafan Djoco",
+          "cote": "E"
+        },
+        {
+          "minute": 78,
+          "type": "but",
+          "joueur": "Jean-Phillipe Krasso",
+          "cote": "D"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Arsenal bat Manchester United trois buts à deux en Premier League. Tzolis, Hincapié et Havertz ont marqué pour les Gunners à domicile.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Arsenal",
+      "exterieur": "Manchester United",
+      "codeD": "ARS",
+      "codeE": "MAN",
+      "couleurD": "#e20520",
+      "couleurE": "#da020e",
+      "scoreD": 3,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "stade": "Emirates Stadium",
+      "ville": "London",
+      "quand": "Terminé"
+    },
+    {
+      "type": "duel",
+      "voix": "Seize tirs à onze pour United et cinquante et un pour cent de possession. Mais la défense des Red Devils prend trois buts sur six tirs cadrés encaissés.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Arsenal",
+      "exterieur": "Manchester United",
+      "codeD": "ARS",
+      "codeE": "MAN",
+      "couleurD": "#e20520",
+      "couleurE": "#da020e",
+      "scoreD": 3,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 49,
+          "e": 51
+        },
+        {
+          "texte": "tirs",
+          "d": 11,
+          "e": 16
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 6,
+          "e": 6
+        },
+        {
+          "texte": "corners",
+          "d": 4,
+          "e": 6
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Arsenal s'impose mais concède seize tirs sur sa pelouse. Le problème pour Manchester United, c'est cette vingtième place au classement malgré seize tentatives.",
+      "source": "ESPN",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Arsenal gagne",
+        "United sombre"
+      ],
+      "surligne": 0,
+      "detail": "Analyse du choc"
+    },
+    {
+      "type": "affiche",
+      "voix": "Le Real Madrid gagne trois buts à zéro sur la pelouse du Deportivo La Corogne en Liga. Un succès dessiné par Mbappé et Bellingham.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Deportivo",
+      "exterieur": "Real Madrid",
+      "codeD": "DEP",
+      "codeE": "RMA",
+      "couleurD": "#3366CC",
+      "couleurE": "#ffffff",
+      "scoreD": 0,
+      "scoreE": 3,
+      "competition": "Liga",
+      "stade": "Riazor",
+      "ville": "La Coruña",
+      "quand": "Terminé"
+    },
+    {
+      "type": "classement",
+      "voix": "Arsenal garde la tête de la Premier League avec trente-sept points en seize matchs, soit six points d'avance sur Manchester City.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Arsenal",
+      "club": "Arsenal",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 30,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 29,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 27,
+          "joues": 16
+        },
+        {
+          "rang": 20,
+          "equipe": "Manchester United",
+          "points": 11,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Pour ses vingt-huit ans, Kylian Mbappé s'offre deux buts et une passe décisive. Le Français est le grand bonhomme de la victoire madrilène.",
+      "source": "ESPN",
+      "etiquette": "Le détail qui tue",
+      "nom": "Kylian Mbappé",
+      "club": "Real Madrid",
+      "couleur": "#ffffff",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Quel joueur t'a le plus marqué aujourd'hui ? Abonne-toi pour ne rien rater.",
+      "lignes": [
+        "À demain !"
+      ],
+      "titre": "À bientôt !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
