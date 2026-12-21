@@ -71,7 +71,7 @@ const SCENE = {
 const SCHEMA = {type: 'object', properties: {angle: {type: 'string'}, titreYoutube: {type: 'string'}, scenes: {type: 'array', items: SCENE}}, required: ['angle', 'titreYoutube', 'scenes']};
 
 // Briques réutilisées dans les structures
-const TITRE_INTRO = `lignes = LE TITRE CHOC en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré de l'ANGLE (ex. ["Barça","3-0","Jesus x2"], ["Lazio","seule","en tête"]). JAMAIS « Coup d'envoi » ; voix : entre DIRECTEMENT dans le vif avec ce fait, 1 phrase, pas de « Salut »`;
+const TITRE_INTRO = `lignes = LE TITRE CHOC en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré de l'ANGLE (ex. ["Barça","3-0","Jesus x2"], ["Lazio","seule","en tête"]). JAMAIS « Coup d'envoi » ; voix : L'ACCROCHE, qui doit saisir en DEUX SECONDES : une première phrase de 3 à 7 mots chargée d'émotion (colère, choc, joie, tension, mystère) qui donne envie de savoir la suite, SANS tout dire (ex. « Mourinho a tranché. Vinicius sur le banc. », « Personne n'avait vu ça venir. », « Mbappé, encore lui. »), puis au plus une phrase courte. Pas de « Salut ». La scène 2 REPREND ce sujet et le DÉVELOPPE (le score, le pourquoi, le contexte) SANS RÉPÉTER les mots de l'accroche : l'accroche pose la question, la scène 2 répond.`;
 const AFF_VENIR = `recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; quand = quandTexte tel quel (contient « GMT ») ; source « ESPN » ; la voix dit le JOUR, l'HEURE GMT et la COMPÉTITION`;
 const AFF_FINI = `recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE de la liste MATCHS ; quand = « Terminé » ; source « ESPN »`;
 const FIN = (titre) => `fin : titre « ${titre} » ; voix : UNE QUESTION DE DÉBAT sur LE sujet principal de la vidéo (celui de l'intro et du titre), qui NOMME le club, le joueur ou l'entraîneur concerné et où les gens ne seront PAS d'accord entre eux : un choix tranché, une décision discutable, une polémique du moment (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? », « Mbappé ou Raphinha, qui pèse le plus en Liga ? », « Dortmund doit-il changer d'entraîneur ? »). Au « tu », sans affirmation dedans, puis « Dis-le en commentaire. Abonne-toi pour ne rien rater. ». JAMAIS de question vague ou générale (« Quel joueur brille le plus ? », « Ton avis ? »).`;
@@ -482,6 +482,18 @@ const verifier = (s, minScenes, strict = true) => {
   const nomme = (s.scenes ?? []).filter((x) => x.type !== 'fin').flatMap((x) => [x.domicile, x.exterieur, x.equipe, x.club, x.nom, ...String(x.voix ?? '').match(/\b[A-ZÉ][a-zéèïë]{3,}\b/g) ?? []]).filter(Boolean).map((n) => norm(n)).filter((n) => n.length >= 4 && !['abonne', 'prochain', 'toujours', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'avec', 'dans', 'pour', 'mais', 'enfin', 'quel', 'quelle'].includes(n));
   if (strict && finV && (!finV.includes('?') || !nomme.some((n) => norm(question).includes(n)) || /quel joueur brille|ton avis \?|qu'en penses-tu \?/i.test(question)))
     pb.push('question de fin trop vague : une question de DÉBAT sur le sujet principal, qui nomme le club ou le joueur (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? »)');
+  // L'accroche et la scène 2 : continuité (même sujet) sans répétition (« Le Real s'impose 3-0 » dit deux fois de suite)
+  const [sIntro, s2] = s.scenes ?? [];
+  if (strict && sIntro?.type === 'intro' && s2) {
+    const vi = String(sIntro.voix ?? ''), v2 = String(s2.voix ?? '');
+    const motsSens = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5));
+    const a = motsSens(vi), b = motsSens(v2), communs = [...a].filter((w) => b.has(w));
+    if (a.size && communs.length / a.size > 0.45) pb.push(`la scène 2 répète l'accroche (${communs.slice(0, 5).join(', ')}) : l'accroche intrigue, la scène 2 développe avec d'autres mots`);
+    const noms2 = [s2.domicile, s2.exterieur, s2.equipe, s2.club, s2.nom, ...(v2.match(/\b[A-ZÉ][a-zéèïë]{3,}\b/g) ?? [])].filter(Boolean).map(norm).filter((n) => n.length >= 4);
+    if (noms2.length && !noms2.some((n) => norm(vi).includes(n))) pb.push("l'accroche et la scène 2 parlent de sujets différents : la scène 2 doit reprendre le sujet de l'accroche");
+    const premiere = vi.split(/[.!?…]/)[0].trim().split(/\s+/).length;
+    if (premiere > 9) pb.push(`accroche trop longue (${premiere} mots avant le premier point) : 3 à 7 mots qui saisissent en deux secondes`);
+  }
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
@@ -569,7 +581,7 @@ for (const sc of script.scenes) { // nettoyage : champs vides
     const minute = Number(id.match(/flash-(\d{4})/)?.[1] ?? 0);
     intro.variante = (numJour * 3 + numEd + minute) % 4;
     // Une SURPRISE dans la vidéo : intro façon une de journal, avec le tampon « SURPRISE »
-    if (script.scenes.some((x) => /surprise|exploit|sensation/i.test(`${x.etiquette ?? ''} ${x.voix ?? ''}`))) intro.variante = 4;
+    if (script.scenes.some((x) => /surprise|exploit|sensation/i.test(x.etiquette ?? '')) && (numJour + numEd) % 2 === 0) intro.variante = 4;
     if (aff?.couleurD && aff?.couleurE) intro.couleurs = [aff.couleurD, aff.couleurE];
   }
 }

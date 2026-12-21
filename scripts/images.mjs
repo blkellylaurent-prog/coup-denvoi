@@ -120,7 +120,16 @@ export const sujetsScenes = (script) => {
   const principal = affiches[0];
   const clubs = [...new Set(affiches.flatMap((a) => [a.domicile, a.exterieur]).filter(Boolean))];
   let nInfo = 0;
-  return script.scenes.map((s) => {
+  const joueurs = script.scenes.filter((s) => s.type === 'joueur' && s.nom).map((s) => s.nom);
+  return script.scenes.map((s, i) => {
+    if (s.type === 'intro') {
+      // L'image qui saisit : le joueur ou l'entraîneur nommé dans l'accroche, sinon les supporters du club de la scène 2
+      const v = String(s.voix ?? '');
+      const noms = [...joueurs.filter((j) => v.includes(j.split(' ').at(-1))), ...(v.match(/[A-ZÉ][a-zéèëïç]+ [A-ZÉ][a-zéèëïç]+/gu) ?? []), ...(v.match(/\b(Mbappé|Vinicius|Raphinha|Yamal|Mourinho|Haaland|Salah|Kane|Dembélé|Bellingham|Lewandowski|Guardiola|Flick|Slot|Arteta)(?![a-zé])/g) ?? [])];
+      const suite = script.scenes[i + 1];
+      const club = suite?.domicile ?? suite?.equipe ?? suite?.club;
+      return [...new Set(noms)].map((n) => ({genre: 'joueur', texte: n})).concat(club ? [{genre: 'supporters', texte: club}] : []);
+    }
     if (s.type === 'affiche' && s.stade) return {genre: 'stade', texte: s.stade};
     if (s.type === 'affiche' && s.ville) return {genre: 'ville', texte: s.ville};
     if (s.type === 'joueur' && s.nom) return {genre: 'joueur', texte: s.nom};
@@ -140,9 +149,10 @@ export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
   let n = 0;
   for (let i = 0; i < script.scenes.length && n < max; i++) {
     if (!sujets[i]) continue;
-    const p = await trouverPhoto(sujets[i]);
+    let p = null;
+    for (const su of [].concat(sujets[i])) { p = await trouverPhoto(su); if (p) break; }
     if (!p || vues.has(p.url)) continue;
-    vues.add(p.url);
+    if (script.scenes[i].type !== 'intro') vues.add(p.url); // la photo de l'accroche peut revenir sur l'écran du joueur
     const r = await fetch(p.url, {headers: UA});
     if (!r.ok) continue;
     const rel = `photos/${cle}/${String(i + 1).padStart(2, '0')}.jpg`;
@@ -161,6 +171,6 @@ if (process.argv[1]?.endsWith('images.mjs')) {
   const script = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const sujets = sujetsScenes(script);
   const res = [];
-  for (const [i, s] of sujets.entries()) if (s) res.push({scene: i + 1, type: script.scenes[i].type, ...s, photo: await trouverPhoto(s)});
+  for (const [i, s] of sujets.entries()) if (s) { let photo = null, su = null; for (su of [].concat(s)) { photo = await trouverPhoto(su); if (photo) break; } res.push({scene: i + 1, type: script.scenes[i].type, ...su, photo}); }
   console.log(JSON.stringify(res, null, 2));
 }

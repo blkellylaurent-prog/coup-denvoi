@@ -83,16 +83,17 @@ const Marque: React.FC<{f: number; couleur?: string}> = ({f, couleur = K.blanc})
   <div style={{position: 'absolute', top: 90, left: 0, right: 0, textAlign: 'center', fontFamily: T, fontSize: 44, letterSpacing: 10, color: couleur, opacity: pr(f, 4, 14)}}>COUP D'ENVOI</div>
 );
 const Intro: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = (props) => {
-  const v = props.s.variante ?? 0;
+  let v = props.s.variante ?? 0;
   if (v === 4) return <IntroJournal {...props} />;
+  if (props.s.photo && (v === 0 || v === 2)) v = v === 0 ? 1 : 3; // avec une photo : intros qui la laissent voir
   return v === 1 ? <IntroChute {...props} /> : v === 2 ? <IntroDuel {...props} /> : v === 3 ? <IntroZoom {...props} /> : <IntroBiseau {...props} />;
 };
 // 1. Les mots tombent un par un, une barre de couleur souligne
 const IntroChute: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
   const fs = tailleTitre(s.lignes);
   return (<AbsoluteFill>
-    <Pelouse f={f} />
-    <AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} />
+    {s.photo ? <><PhotoFond photo={s.photo} f={f} sombre={0.5} /><AbsoluteFill style={{background: K.blanc, opacity: interpolate(f, [0, 6], [0.8, 0], {extrapolateRight: 'clamp'})}} /></> : <><Pelouse f={f} /><AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} /></>}
+    <Credit photo={s.photo} f={f} />
     <Marque f={f} couleur={K.lime} />
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60}}>
       <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 8, opacity: pr(f, 0, 8), marginBottom: 20}}>{s.surtitre.toUpperCase()}</div>
@@ -127,7 +128,8 @@ const IntroDuel: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, 
 const IntroZoom: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, s, compte, piste}) => {
   const z = rs(f, 2, 90), fs = tailleTitre(s.lignes);
   return (<AbsoluteFill>
-    <Pelouse f={f} />
+    {s.photo ? <PhotoFond photo={s.photo} f={f} sombre={0.55} /> : <Pelouse f={f} />}
+    <Credit photo={s.photo} f={f} />
     <svg width="1080" height="1920" style={{position: 'absolute'}}>
       <circle cx="540" cy="900" r={420 + Math.sin(f / 10) * 12} stroke={K.lime} strokeWidth="14" fill="none" strokeDasharray="60 40" transform={`rotate(${f * 2} 540 900)`} opacity={pr(f, 6, 18)} />
     </svg>
