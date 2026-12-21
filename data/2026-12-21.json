@@ -5,29 +5,48 @@
   "theme": "nuit",
   "relu": false,
   "statut": "a_valider",
-  "angle": "Mourinho protège Vinicius mais le Brésilien perd sa place au Real Madrid au profit de Diomande.",
-  "titreYoutube": "Real Madrid : Vinicius poussé sur le banc par Diomande, Mourinho s'explique | Le programme",
+  "angle": "Mourinho s'en prend à nouveau à l'arbitrage pendant que le Real gagne, la polémique enfle en Espagne",
+  "titreYoutube": "Real Madrid : Mourinho dénonce une main noire, la polémique enfle | Le programme",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Vinicius sur le banc. Pourquoi Mourinho a-t-il tranché ?",
-      "source": "ESPN",
-      "surtitre": "Le programme",
+      "voix": "Mourinho lâche une nouvelle polémique. De quoi replonger le Real dans le chaos ?",
+      "source": "AS",
       "lignes": [
-        "Vinicius",
-        "sur le",
-        "banc"
+        "Mourinho",
+        "frappe",
+        "encore"
       ],
-      "variante": 0
+      "surtitre": "Coup d'Envoi",
+      "variante": 0,
+      "couleurs": [
+        "#144992",
+        "#660e36"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Lundi à vingt heures GMT, Chelsea accueille Aston Villa en Premier League à Stamford Bridge.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "Stamford Bridge",
+      "ville": "London"
     },
     {
       "type": "classement",
-      "voix": "Neuvième, Chelsea compte vingt-trois points et cherche à se rapprocher du podium.",
+      "voix": "Neuvième, Chelsea vise un rebond face à des Villans solidement installés un rang plus bas.",
       "source": "ESPN",
       "etiquette": "L'enjeu",
       "equipe": "Chelsea",
-      "nom": "Chelsea",
-      "club": "Chelsea",
+      "club": "Chelsea FC",
       "competition": "Premier League",
       "rangs": [
         {
@@ -75,43 +94,74 @@
       ]
     },
     {
-      "type": "info",
-      "voix": "Du nouveau au Real Madrid : Yan Diomande s'impose dans le onze et pousse Vinicius sur le banc, selon Mundo Deportivo.",
-      "source": "Mundo Deportivo (Barça)",
-      "etiquette": "Du nouveau",
-      "badge": "Real Madrid",
-      "titre": [
-        "Vinicius",
-        "remplacé",
-        "par Diomande"
-      ],
-      "surligne": 1,
-      "detail": "Diomande titulaire à La Corogne"
+      "type": "affiche",
+      "voix": "À suivre aussi lundi à vingt heures GMT, l'Athletic Club reçoit le Real Betis en Liga.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Athletic Club",
+      "exterieur": "Real Betis",
+      "codeD": "ATH",
+      "codeE": "BET",
+      "couleurD": "#C8142F",
+      "couleurE": "#288A00",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Liga",
+      "stade": "San Mamés",
+      "ville": "Bilbao"
     },
     {
       "type": "info",
-      "voix": "Côté Afrique, Anis Hadj Moussa exprime son agacement face à la crise sportive que traverse Feyenoord.",
-      "source": "Afrik-Foot",
-      "etiquette": "Afrique",
-      "badge": "Feyenoord",
+      "voix": "Manchester United s'enfonce au fond du classement à Noël pour la première fois depuis 1936.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "badge": "Premier League",
       "titre": [
-        "Hadj Moussa",
-        "agacé",
-        "à Feyenoord"
+        "Manchester",
+        "en crise"
+      ],
+      "surligne": 1,
+      "detail": "Dernier du championnat à Noël, le club traverse une période historiquement sombre."
+    },
+    {
+      "type": "info",
+      "voix": "Yassir Zabiri brille avec le Racing Santander et pointe du doigt son ancien passage à Rennes.",
+      "source": "Foot Mercato",
+      "etiquette": "À la une",
+      "badge": "Liga",
+      "titre": [
+        "Zabiri",
+        "en forme"
       ],
       "surligne": 0,
-      "detail": "Tension grandissante aux Pays-Bas"
+      "detail": "Treize réalisations toutes compétitions confondues pour le Lion de l'Atlas.",
+      "afrique": false
+    },
+    {
+      "type": "affiche",
+      "voix": "Retrouve les affiches et la suite du programme sur tes écrans.",
+      "source": "ESPN",
+      "etiquette": "Ce week-end",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "Stamford Bridge",
+      "ville": "London"
     },
     {
       "type": "fin",
-      "voix": "Mourinho a-t-il raison de laisser Vinicius sur le banc ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
-      "source": "ESPN",
+      "voix": "José Mourinho a-t-il raison de relancer la polémique de la main noire ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !"
     }
   ],
   "sourcesUtilisees": [
+    "AS",
     "ESPN",
-    "Mundo Deportivo (Barça)",
-    "Afrik-Foot"
+    "RMC Sport",
+    "Foot Mercato"
   ]
 }
