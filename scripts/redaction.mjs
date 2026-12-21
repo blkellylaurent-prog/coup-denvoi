@@ -248,7 +248,11 @@ Règles de forme :
 - Chaque scène affiche, chiffre, info, trio a le champ « source » : « ESPN » pour les données de match, sinon le nom EXACT d'une source des TEXTES. Les scènes frise, duel, compo, classement, joueur : source « ESPN ».
 - Respecte le nombre de scènes demandé. Deux scènes ne parlent jamais du même sujet.
 - « voix » : 1 à 2 phrases courtes (max 200 caractères), nombres en toutes lettres (« dix-sept heures quinze »), sigles lisibles (PSG, CAN), pas d'emoji, aucun pari ni cote.
-- titreYoutube : ACCROCHEUR et VRAI, max 90 caractères, termine par « | ${SUFFIXE} ». Il COMMENCE par le nom d'un GRAND club présent dans la vidéo (Barça, Real, PSG, Bayern, Liverpool, City, Arsenal, Chelsea, United, Inter, Milan, Juve, Atlético, Dortmund, OM, Naples…) et donne le fait le plus fort : score, buteur, exploit ou chute (ex. « Barça : Raphinha s'offre un doublé, la Real Sociedad coule »). Un seul mot en MAJUSCULES au plus. Pas de question vague, pas de « choc » ni « festival » sans fait.
+- titreYoutube : UN TITRE QUI DONNE ENVIE DE CLIQUER, max 90 caractères, termine par « | ${SUFFIXE} ».
+  · SEO : il COMMENCE par le nom d'un GRAND club présent dans la vidéo (Barça, Real, PSG, Bayern, Liverpool, City, Arsenal, Chelsea, United, Inter, Milan, Juve, Atlético, Dortmund, OM, Naples…), puis le nom du joueur ou de l'entraîneur star s'il y en a un : ce sont les mots que les gens tapent.
+  · CURIOSITÉ : il promet un fait fort et laisse UN élément à découvrir dans la vidéo (le pourquoi, le comment, le détail), avec de l'émotion. Exemples : « Real : pourquoi Mourinho a sorti Vinicius du onze », « Barça : Raphinha a tué le match en cinq minutes », « Dortmund : la soirée où tout s'est écroulé à Leipzig », « PSG : le détail qui inquiète avant Monaco ».
+  · VRAI : la vidéo répond EXACTEMENT à ce que le titre promet (YouTube sanctionne les titres trompeurs). Aucun fait absent des données, aucun pari.
+  · Un seul mot en MAJUSCULES au plus. Pas de « choc », « incroyable », « festival », « hallucinant » sans fait, pas de question vague (« Qui va gagner ? »).
 - Pas de contenu sur les décès, drames ou accusations graves. JAMAIS de tiret cadratin (« — » ou « – »).
 - Textes en espagnol (Marca, AS, Mundo Deportivo) : traduis, cite la source telle quelle.
 ${edition !== 'matin' && !SUJET ? '- PÉRIMÈTRE : respecte STRICTEMENT le périmètre de l’édition donné plus haut.' + String.fromCharCode(10) : ''}Réponds uniquement en JSON.
