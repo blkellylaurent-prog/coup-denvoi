@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-21",
+  "edition": "midi",
+  "format": "enjeu",
+  "theme": "aube",
+  "relu": false,
+  "statut": "a_valider",
+  "angle": "Mourinho continue de cristalliser les tensions au Real Madrid, rendant la gestion de Vinicius Jr de plus en plus illisible malgré les résultats.",
+  "titreYoutube": "Real Madrid : Mourinho et le cas Vinicius, la polémique qui enfle | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, Mourinho a encore frappé. Le technicien portugais vient de relancer la polémique sur l'arbitrage après avoir écarté Vinicius Jr.",
+      "titre": [
+        "Mourinho",
+        "et le",
+        "Real"
+      ],
+      "surligne": 0,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Coup",
+        "d'envoi"
+      ],
+      "variante": 1
+    },
+    {
+      "type": "info",
+      "voix": "Après la victoire à La Corogne, le coach madrilène a dénoncé une main noire contre son club. Parallèlement, il laisse Vinicius sur le banc, justifiant ses choix par une gestion de groupe difficile.",
+      "titre": [
+        "Mourinho",
+        "critique",
+        "l'arbitre"
+      ],
+      "surligne": 0,
+      "detail": "Le Real Madrid pointe à huit points du Barça et le climat interne se dégrade autour du Brésilien.",
+      "etiquette": "À la une",
+      "source": "Foot Mercato"
+    },
+    {
+      "type": "trio",
+      "voix": "Pour ce choc, voici les chiffres à surveiller pour ces deux formations.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 3,
+          "texte": "victoires sur les cinq derniers matchs"
+        },
+        {
+          "valeur": 12,
+          "texte": "buts encaissés cette saison"
+        },
+        {
+          "valeur": 5,
+          "texte": "points d'écart au classement"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "La clé de ce match sera la capacité de Chelsea à verrouiller son milieu. Si les Blues laissent trop d'espaces, Villa punira chaque erreur technique.",
+      "etiquette": "La clé du match",
+      "titre": [
+        "Chelsea",
+        "sous",
+        "pression"
+      ],
+      "surligne": 0,
+      "detail": "La solidité défensive est la priorité pour éviter une nouvelle désillusion à Stamford Bridge.",
+      "source": "ESPN"
+    },
+    {
+      "type": "fin",
+      "voix": "José Mourinho a-t-il raison de mettre Vinicius Jr à l'écart malgré son talent ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "ESPN"
+  ]
+}
