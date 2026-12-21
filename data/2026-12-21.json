@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-21",
+  "edition": "matin",
+  "format": "programme",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Real gagne mais tangue, l'heure est au programme de fin d'année",
+  "titreYoutube": "Chelsea : Aston Villa débarque à Stamford Bridge pour renverser Londres | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Real s'impose, mais la tension monte avec la sortie de piste de Vinicius. Quel programme nous attend ?",
+      "source": "RMC Sport",
+      "lignes": [
+        "Real",
+        "Victoire",
+        "Tension"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "variante": 4,
+      "couleurs": [
+        "#144992",
+        "#660e36"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Lundi à vingt heures GMT, Chelsea reçoit Aston Villa en Premier League à Stamford Bridge.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "Stamford Bridge",
+      "ville": "London"
+    },
+    {
+      "type": "classement",
+      "voix": "Neuvième, Chelsea vise le podium face à des Villans solidement installés à la onzième place.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "equipe": "Chelsea",
+      "club": "Chelsea FC",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 30,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 29,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 27,
+          "joues": 16
+        },
+        {
+          "rang": 9,
+          "equipe": "Chelsea",
+          "points": 23,
+          "joues": 15
+        },
+        {
+          "rang": 11,
+          "equipe": "Aston Villa",
+          "points": 22,
+          "joues": 15
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Toujours lundi à vingt heures GMT, l'Athletic Club accueille le Real Betis en Liga.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Athletic Club",
+      "exterieur": "Real Betis",
+      "codeD": "ATH",
+      "codeE": "BET",
+      "couleurD": "#C8142F",
+      "couleurE": "#288A00",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Liga",
+      "stade": "San Mamés",
+      "ville": "Bilbao"
+    },
+    {
+      "type": "info",
+      "voix": "José Mourinho s'explique sur la mise à l'écart de Vinicius au Real Madrid.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "detail": "Le technicien écarte le Brésilien pour la seconde partie de saison.",
+      "surtitre": "Real Madrid",
+      "titre": [
+        "José Mourinho",
+        "s'explique sur",
+        "la mise"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Walid Regragui réussit ses débuts avec le Stade Rennais grâce à un carton en Coupe de France.",
+      "source": "Afrik-Foot",
+      "etiquette": "À la une",
+      "badge": "Stade Rennais",
+      "titre": [
+        "Regragui",
+        "cartonne",
+        "à Rennes"
+      ],
+      "detail": "Victoire six buts à zéro face à Sablé pour la première du technicien.",
+      "afrique": false
+    },
+    {
+      "type": "affiche",
+      "voix": "Et attention aux surprises de fin d'année qui s'annoncent passionnantes dans les championnats européens.",
+      "source": "ESPN",
+      "etiquette": "Ce week-end",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "quand": "Lundi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "Stamford Bridge",
+      "ville": "London"
+    },
+    {
+      "type": "fin",
+      "voix": "Quel joueur brille le plus en ce moment ? Abonne-toi pour ne rien rater.",
+      "source": "ESPN",
+      "titre": "Bonne journée !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "RMC Sport",
+    "ESPN",
+    "Afrik-Foot"
+  ]
+}
