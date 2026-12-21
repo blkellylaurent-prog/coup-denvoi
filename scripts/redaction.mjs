@@ -494,6 +494,10 @@ const verifier = (s, minScenes, strict = true) => {
     const premiere = vi.split(/[.!?…]/)[0].trim().split(/\s+/).length;
     if (premiere > 9) pb.push(`accroche trop longue (${premiere} mots avant le premier point) : 3 à 7 mots qui saisissent en deux secondes`);
   }
+  // Le matin, c'est le programme : au moins deux matchs à venir présentés, même quand les contrôles de style sont levés
+  const aVenir = tousMatchs.filter((m) => m.genre !== 'resultat').length;
+  const affichesAVenir = (s.scenes ?? []).filter((x) => x.type === 'affiche' && x.quand && x.quand !== 'Terminé').length;
+  if (edition === 'matin' && !SUJET && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
