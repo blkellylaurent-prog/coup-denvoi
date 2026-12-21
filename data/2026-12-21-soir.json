@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-21",
+  "edition": "soir",
+  "format": "classique",
+  "theme": "braise",
+  "relu": false,
+  "statut": "a_valider",
+  "angle": "Chelsea coule à domicile face à Aston Villa malgré la domination dans le jeu.",
+  "titreYoutube": "Chelsea : pourquoi les Blues ont sombré face à Aston Villa | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Chelsea s'écroule à Stamford Bridge. Vingt-six tirs pour dix-neuf, mais Villa punit.",
+      "surtitre": "Les résultats",
+      "lignes": [
+        "Chelsea",
+        "0-2",
+        "Villa"
+      ],
+      "variante": 4,
+      "couleurs": [
+        "#144992",
+        "#660e36"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Aston Villa frappe fort et s'impose zéro à deux sur la pelouse des Blues.",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "scoreD": 0,
+      "scoreE": 2,
+      "club": "Aston Villa",
+      "competition": "Premier League",
+      "stade": "Stamford Bridge",
+      "ville": "London",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Alysson ouvre le score à la neuvième minute, puis récidive à la trente-septième.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "scoreD": 0,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "evenements": [
+        {
+          "minute": 9,
+          "type": "but",
+          "joueur": "Alysson",
+          "passeur": "Johan Manzambi",
+          "cote": "E"
+        },
+        {
+          "minute": 37,
+          "type": "but",
+          "joueur": "Alysson",
+          "passeur": "Johan Manzambi",
+          "cote": "E"
+        },
+        {
+          "minute": 55,
+          "type": "rouge",
+          "joueur": "João Gomes",
+          "cote": "E"
+        }
+      ]
+    },
+    {
+      "type": "duel",
+      "voix": "Soixante-huit pour cent de possession pour Chelsea, mais aucune efficacité offensive.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Chelsea",
+      "exterieur": "Aston Villa",
+      "codeD": "CHE",
+      "codeE": "AVL",
+      "couleurD": "#144992",
+      "couleurE": "#660e36",
+      "scoreD": 0,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 68,
+          "e": 32
+        },
+        {
+          "texte": "tirs",
+          "d": 19,
+          "e": 8
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 5,
+          "e": 3
+        },
+        {
+          "texte": "corners",
+          "d": 8,
+          "e": 0
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Aston Villa gagne grâce au réalisme d'Alysson, malgré l'expulsion de João Gomes en seconde période.",
+      "source": "Foot Mercato",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Villa",
+        "surclasse",
+        "Chelsea"
+      ],
+      "detail": "Réduit à dix, Aston Villa s'impose."
+    },
+    {
+      "type": "joueur",
+      "voix": "Alysson porte Aston Villa avec deux buts décisifs inscrits en première période.",
+      "source": "ESPN",
+      "etiquette": "Le détail qui tue",
+      "nom": "Alysson",
+      "club": "Aston Villa",
+      "couleur": "#660e36",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        }
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Chelsea a-t-il totalement raté son mercato pour se retrouver aussi bas ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
