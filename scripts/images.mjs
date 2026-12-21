@@ -128,7 +128,7 @@ export const sujetsScenes = (script) => {
       const noms = [...joueurs.filter((j) => v.includes(j.split(' ').at(-1))), ...(v.match(/[A-ZÉ][a-zéèëïç]+ [A-ZÉ][a-zéèëïç]+/gu) ?? []), ...(v.match(/\b(Mbappé|Vinicius|Raphinha|Yamal|Mourinho|Haaland|Salah|Kane|Dembélé|Bellingham|Lewandowski|Guardiola|Flick|Slot|Arteta)(?![a-zé])/g) ?? [])];
       const suite = script.scenes[i + 1];
       const club = suite?.domicile ?? suite?.equipe ?? suite?.club;
-      return [...new Set(noms)].map((n) => ({genre: 'joueur', texte: n})).concat(club ? [{genre: 'supporters', texte: club}] : []);
+      return [...new Set(noms)].map((n) => ({genre: 'joueur', texte: n})).concat(club ? [{genre: 'supporters', texte: club}, {genre: 'club', texte: club}] : [], suite?.stade ? [{genre: 'stade', texte: suite.stade}] : [], joueurs.map((n) => ({genre: 'joueur', texte: n})));
     }
     if (s.type === 'affiche' && s.stade) return {genre: 'stade', texte: s.stade};
     if (s.type === 'affiche' && s.ville) return {genre: 'ville', texte: s.ville};
