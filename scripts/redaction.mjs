@@ -74,7 +74,7 @@ const SCHEMA = {type: 'object', properties: {angle: {type: 'string'}, titreYoutu
 const TITRE_INTRO = `lignes = LE TITRE CHOC en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré de l'ANGLE (ex. ["Barça","3-0","Jesus x2"], ["Lazio","seule","en tête"]). JAMAIS « Coup d'envoi » ; voix : entre DIRECTEMENT dans le vif avec ce fait, 1 phrase, pas de « Salut »`;
 const AFF_VENIR = `recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; quand = quandTexte tel quel (contient « GMT ») ; source « ESPN » ; la voix dit le JOUR, l'HEURE GMT et la COMPÉTITION`;
 const AFF_FINI = `recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE de la liste MATCHS ; quand = « Terminé » ; source « ESPN »`;
-const FIN = (titre) => `fin : titre « ${titre} » ; voix : une QUESTION courte au public, au « tu », SANS AUCUNE AFFIRMATION dedans (ex. « Ton homme du match ? », « Barça ou Real Sociedad, qui gagne ce soir ? »), puis « Abonne-toi pour ne rien rater. »`;
+const FIN = (titre) => `fin : titre « ${titre} » ; voix : UNE QUESTION DE DÉBAT sur LE sujet principal de la vidéo (celui de l'intro et du titre), qui NOMME le club, le joueur ou l'entraîneur concerné et où les gens ne seront PAS d'accord entre eux : un choix tranché, une décision discutable, une polémique du moment (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? », « Mbappé ou Raphinha, qui pèse le plus en Liga ? », « Dortmund doit-il changer d'entraîneur ? »). Au « tu », sans affirmation dedans, puis « Dis-le en commentaire. Abonne-toi pour ne rien rater. ». JAMAIS de question vague ou générale (« Quel joueur brille le plus ? », « Ton avis ? »).`;
 
 const STRUCTURES = {
   // Le matin : LE PROGRAMME. Les résultats d'hier ont déjà été racontés la veille au soir : on n'y revient pas.
@@ -222,6 +222,8 @@ ${STRUCTURE}
 - LA NUANCE : dans l'analyse, un point fort ET une limite (« Le Real passe, mais vingt-six tirs pour trois buts, c'est léger »). Jamais de louange vide.
 - L'ANALYSE se dit comme un consultant à la télé qui affirme ce qu'il voit, sans formule d'opinion (jamais « pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens »).
 - L'ORAL : phrases courtes ; au plus deux relances parlées dans la vidéo (« Et là… », « Attention… », « Le problème, c'est que… »). Toujours « tu », JAMAIS « vous » ni « abonnez-vous ».
+- LE POURQUOI, TOUJOURS : une décision, une sanction, une mise à l'écart, un départ, une blessure, une colère, une polémique s'annonce AVEC SA CAUSE tirée des TEXTES (« Vinicius écarté par Mourinho, après son geste de colère à sa sortie samedi »). Le spectateur doit comprendre ce qui s'est passé, pas seulement le titre. Si les TEXTES ne donnent pas la raison, ne prends pas ce sujet.
+- PAS DE REMPLISSAGE : chaque scène apporte un fait précis. Jamais de phrase creuse (« attention aux surprises qui s'annoncent passionnantes »).
 - L'HUMILITÉ : sur l'avenir, pas de certitude (« c'est toute la question », « réponse samedi »).
 - LA MÉMOIRE : si un fait nouveau répond à quelque chose de DÉJÀ DIT, tu peux faire UN rappel (« Mardi, on se demandait si la Juve allait réagir. Réponse : non. »).
 - MOTS INTERDITS (clichés de texte automatique) : « démonstration », « machine », « inarrêtable », « impressionnant », « en beauté », « véritable », « confirme sa puissance », « une victoire qui… », trois adjectifs à la suite.
@@ -466,6 +468,20 @@ const verifier = (s, minScenes, strict = true) => {
     if (strict && ['frise', 'duel'].includes(x.type) && dernier && !(memeEquipe(x.domicile, dernier.domicile) && memeEquipe(x.exterieur, dernier.exterieur)))
       pb.push(`scène ${x.type} sur ${x.domicile}-${x.exterieur} : elle doit suivre l'affiche de CE match (présente le match avant d'en montrer le film ou les stats)`);
   }
+  // Une décision ou une polémique annoncée sans sa raison : le spectateur ne comprend rien (Vinicius « mis à l'écart », sans dire pourquoi)
+  const EVENEMENT = /mise à l'écart|mis à l'écart|écarté|s'explique|explications|sanction|suspendu|exclu du groupe|privé de|limogé|viré|clash|polémique|recadr|tension/i;
+  const CAUSE = /parce qu|\bcar\b|après (son|sa|ses|un|une|le|la|les|avoir)|à cause|en raison|pour avoir|suite à|depuis (son|sa|ses)|:/i;
+  for (const x of s.scenes ?? []) {
+    if (!strict || !['info', 'intro'].includes(x.type)) continue;
+    const v = String(x.voix ?? '');
+    if (x.type === 'info' && EVENEMENT.test(v) && !CAUSE.test(v)) pb.push(`scène info « ${v.slice(0, 60)}… » : dis POURQUOI (la cause tirée des TEXTES), sinon prends un autre sujet`);
+  }
+  // La question de fin porte sur le sujet de la vidéo et nomme quelqu'un : pas de question vague
+  const finV = String((s.scenes ?? []).find((x) => x.type === 'fin')?.voix ?? '');
+  const question = finV.split('?')[0];
+  const nomme = (s.scenes ?? []).filter((x) => x.type !== 'fin').flatMap((x) => [x.domicile, x.exterieur, x.equipe, x.club, x.nom, ...String(x.voix ?? '').match(/\b[A-ZÉ][a-zéèïë]{3,}\b/g) ?? []]).filter(Boolean).map((n) => norm(n)).filter((n) => n.length >= 4 && !['abonne', 'prochain', 'toujours', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'avec', 'dans', 'pour', 'mais', 'enfin', 'quel', 'quelle'].includes(n));
+  if (strict && finV && (!finV.includes('?') || !nomme.some((n) => norm(question).includes(n)) || /quel joueur brille|ton avis \?|qu'en penses-tu \?/i.test(question)))
+    pb.push('question de fin trop vague : une question de DÉBAT sur le sujet principal, qui nomme le club ou le joueur (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? »)');
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
@@ -520,7 +536,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
         if (!sc) continue;
         if (p.correction?.trim() && !VOUS.test(p.correction) && p.correction.length <= 260) sc.voix = p.correction.trim();
         else if (!['intro', 'fin', 'affiche'].includes(sc.type)) aRetirer.add(p.scene - 1);
-        else if (sc.type === 'fin') sc.voix = 'Ton avis en commentaire ? Abonne-toi pour ne rien rater.';
+        else if (sc.type === 'fin') sc.voix = 'Dis-le en commentaire. Abonne-toi pour ne rien rater.';
         else { derniere = s; aRetirer.add(-1); }
         // un titre d'écran qui reprend le fait faux : on le retire, le titre de secours sera tiré de la voix corrigée
         if (sc.type === 'info' && p.phrase && [].concat(sc.titre ?? []).some((l) => p.phrase.toLowerCase().includes(String(l).toLowerCase()))) delete sc.titre;
