@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-21",
+  "titre": "Le Real Madrid est-il de retour ? | Le débat",
+  "question": "Le Real peut-il rattraper le Barça ?",
+  "statut": "a_valider",
+  "type": "resultat",
+  "sujet": {
+    "haut": "Liga · dimanche",
+    "dom": "Deportivo",
+    "ext": "Real Madrid",
+    "codeD": "DEP",
+    "codeE": "RMA",
+    "couleurD": "#3366CC",
+    "couleurE": "#ffffff",
+    "bas": "0 - 3"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Le Real Madrid a frappé fort avec ce 3-0 contre le Deportivo. Mbappé est inarrêtable, le titre est déjà pour eux !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Calme-toi Kodjo. C'est une belle victoire, certes, mais le Barça domine toujours avec 51 points au compteur.",
+      "emotion": "sceptique",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "A",
+      "texte": "Le Barça a joué 18 matchs, le Real aussi. Ils reviennent en force, la remontada est en marche, tu verras !",
+      "emotion": "pensif",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "Huit points d'écart, c'est pas rien. Le Real n'a que 43 points. Ils ont encore trois défaites cette saison.",
+      "emotion": "neutre",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Mais Mbappé a marqué deux fois là-bas ! Avec Bellingham, ils sont bien trop dangereux pour être ignorés.",
+      "emotion": "surprise",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "B",
+      "texte": "Ils sont talentueux, je te l'accorde, mais la régularité du Barça reste le facteur clé cette année.",
+      "emotion": "pensif",
+      "reaction": "rire"
+    },
+    {
+      "qui": "A",
+      "texte": "On verra bien qui rira le dernier. Et vous, le Real peut-il vraiment rattraper le Barça ?",
+      "emotion": "rire",
+      "reaction": "neutre"
+    }
+  ]
+}
