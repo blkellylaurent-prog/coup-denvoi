@@ -80,7 +80,7 @@ const STRUCTURES = {
   // Le matin : LE PROGRAMME. Les résultats d'hier ont déjà été racontés la veille au soir : on n'y revient pas.
   matin: [
     ['programme', `Durée visée : 45 à 55 secondes, 8 scènes. ÉDITION DU MATIN « Le programme » : les matchs qui arrivent et les vraies nouveautés. AUCUN résultat d'hier (déjà raconté hier soir). Structure (dans cet ordre) :
-1. intro : surtitre « Le programme », ${TITRE_INTRO}.
+1. intro : surtitre « Le programme », ${TITRE_INTRO} L'accroche porte sur LE GROS MATCH de la scène 2 (son enjeu, sa tension), pas sur une autre info.
 2. affiche = LE GROS MATCH du jour (sinon le plus proche) : ${AFF_VENIR} ; etiquette « Le gros match ».
 3. classement : equipe = une des deux équipes de ce match, competition = son championnat ; la voix explique ce qui se joue au classement (places, points, écart). etiquette « L'enjeu ». (Seulement si ce match est en championnat ; sinon une info sur l'enjeu tirée des TEXTES.)
 4. affiche n°2 = un autre match important aujourd'hui ou demain, autre compétition si possible : ${AFF_VENIR} ; etiquette « À suivre ».
@@ -89,7 +89,7 @@ const STRUCTURES = {
 7. affiche n°3 = un troisième match à venir (autre championnat) : ${AFF_VENIR} ; etiquette « Ce week-end » ou « À suivre ».
 8. ${FIN(jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`],
     ['agenda', `Durée visée : 45 à 55 secondes, 7 scènes. ÉDITION DU MATIN « L'agenda » : les matchs à venir, du plus proche au plus lointain. AUCUN résultat d'hier. Structure (dans cet ordre) :
-1. intro : surtitre « L'agenda foot », ${TITRE_INTRO}.
+1. intro : surtitre « L'agenda foot », ${TITRE_INTRO} L'accroche porte sur LE match de la scène 2 (son enjeu, sa tension), pas sur une autre info.
 2. affiche = LE match le plus attendu du jour : ${AFF_VENIR} ; etiquette « Aujourd'hui ».
 3. info : L'ENJEU de ce match (forme, absents, série) UNIQUEMENT avec les détails des MATCHS ou les TEXTES. etiquette « L'enjeu ».
 4. trio : etiquette « Avant le match », EXACTEMENT 3 objets {valeur entière, texte court en minuscules} tirés des détails des MATCHS (points, rang, victoires sur les cinq derniers matchs) ; source « ESPN ».
@@ -353,7 +353,7 @@ const reparer = (s) => {
         sc.source = 'ESPN';
       }
       // Match absent des données : jamais de score ni de « Terminé » inventés (un match à venir affichait 0-0 Terminé)
-      if (!m) { delete sc.scoreD; delete sc.scoreE; if (sc.quand === 'Terminé') delete sc.quand; }
+      if (!m) { delete sc.scoreD; delete sc.scoreE; delete sc.quand; }
       sc.etiquette ||= 'Le gros match'; sc.competition ||= 'Football';
       for (const [nom, code, coul] of [['domicile', 'codeD', 'couleurD'], ['exterieur', 'codeE', 'couleurE']]) {
         if (sc[nom]) { sc[code] ||= sc[nom].replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 3).toUpperCase(); sc[coul] ||= '#2a6f4a'; }
