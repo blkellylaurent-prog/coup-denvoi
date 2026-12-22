@@ -1,0 +1,184 @@
+{
+  "sujet": "Inter milan contre lazio",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Serie A",
+      "quand": "2026-12-19T17:00Z",
+      "quandTexte": "Samedi · 17h00 GMT",
+      "domicile": "AC Milan",
+      "exterieur": "Como",
+      "codeD": "MIL",
+      "codeE": "COMO",
+      "couleurD": "#e4002b",
+      "couleurE": "#4169E1",
+      "scoreD": 1,
+      "scoreE": 1,
+      "stade": "San Siro",
+      "ville": "Milano",
+      "evenements": [
+        {
+          "minute": 40,
+          "type": "but",
+          "joueur": "Christian Pulisic",
+          "passeur": "Fikayo Tomori",
+          "cote": "D"
+        },
+        {
+          "minute": 62,
+          "type": "but",
+          "joueur": "Nico Paz",
+          "cote": "E"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "Christian Pulisic",
+          "buts": 1,
+          "passes": 0,
+          "cote": "D"
+        },
+        {
+          "nom": "Fikayo Tomori",
+          "buts": 0,
+          "passes": 1,
+          "cote": "D"
+        },
+        {
+          "nom": "Nico Paz",
+          "buts": 1,
+          "passes": 0,
+          "cote": "E"
+        }
+      ],
+      "decisifs": [
+        "Fikayo Tomori : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          51,
+          49
+        ],
+        "tirs": [
+          17,
+          13
+        ],
+        "cadres": [
+          4,
+          3
+        ],
+        "corners": [
+          7,
+          5
+        ],
+        "arrets": [
+          2,
+          3
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "3-4-2-1",
+          "lignes": [
+            [
+              "Mike Maignan"
+            ],
+            [
+              "Strahinja Pavlovic",
+              "Koni De Winter",
+              "Mario Gila"
+            ],
+            [
+              "Luka Modric",
+              "Davide Bartesaghi",
+              "Yunus Musah",
+              "Diego Moreira"
+            ],
+            [
+              "Alphadjo Cissè",
+              "Gonçalo Ramos"
+            ],
+            [
+              "Christian Pulisic"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "4-2-3-1",
+          "lignes": [
+            [
+              "Jean Butez"
+            ],
+            [
+              "Marc-Oliver Kempf",
+              "Álex Valle",
+              "Jacobo Ramón",
+              "Trevoh Chalobah"
+            ],
+            [
+              "Lucas Da Cunha",
+              "Máximo Perrone"
+            ],
+            [
+              "Maxence Caqueret",
+              "Nico Paz",
+              "Assane Diao"
+            ],
+            [
+              "Tasos Douvikas"
+            ]
+          ]
+        }
+      },
+      "rouges": [],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Lazio",
+          "points": 42,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Internazionale",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "AC Milan",
+          "points": 35,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "AS Roma",
+          "points": 33,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Como",
+          "points": 33,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "genre": "affiche",
+      "competition": "Serie A",
+      "quand": "2027-01-02T19:45Z",
+      "quandTexte": "Samedi · 19h45 GMT",
+      "domicile": "Monza",
+      "exterieur": "AC Milan",
+      "codeD": "MON",
+      "codeE": "MIL",
+      "couleurD": "#C8142F",
+      "couleurE": "#e4002b",
+      "stade": "U-Power Stadium",
+      "ville": "Monza"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Serie A, Samedi · 17h00 GMT, AC Milan 1-1 Como, stade San Siro\n\nBUTS ET FAITS DU MATCH :\n- 40' Goal! AC Milan 1, Como 0. Christian Pulisic (AC Milan) left footed shot from the centre of the box to the bottom right corner. Assisted by Fikayo Tomori.\n- 62' Goal! AC Milan 1, Como 1. Nico Paz (Como) left footed shot from very close range to the bottom left corner.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Christian Pulisic (AC Milan) : 1 but\n- Fikayo Tomori (AC Milan) : 1 passe décisive\n- Nico Paz (Como) : 1 but\n\nSTATISTIQUES :\n- AC Milan : fautes 16, cartons jaunes 0, cartons rouges 0, hors-jeu 1, corners 7, arrêts du gardien 2, possession (%) 51, tirs 17, tirs cadrés 4, passes réussies 402\n- Como : fautes 11, cartons jaunes 0, cartons rouges 0, hors-jeu 0, corners 5, arrêts du gardien 3, possession (%) 49, tirs 13, tirs cadrés 3, passes réussies 398\n\nCOMPOSITIONS DE DÉPART :\n- AC Milan (3-4-2-1) : Mike Maignan, Koni De Winter, Strahinja Pavlovic, Mario Gila, Luka Modric, Yunus Musah, Davide Bartesaghi, Diego Moreira, Gonçalo Ramos, Alphadjo Cissè, Christian Pulisic\n- Como (4-2-3-1) : Jean Butez, Marc-Oliver Kempf, Jacobo Ramón, Álex Valle, Trevoh Chalobah, Nico Paz, Lucas Da Cunha, Máximo Perrone, Tasos Douvikas, Maxence Caqueret, Assane Diao\n\nFORME (5 derniers matchs, V/N/D) : AC Milan NNVVV ; Como NVNDD\n\nDERNIERS RÉSULTATS :\n- AC Milan : W 4-2 @ Olympiacos ; W 1-0 @ Cagliari ; W 1-0 vs Parma ; W 3-0 vs Sunderland ; D 1-1 @ Napoli\n- Como : W 3-0 vs Juventus ; L 2-0 vs Cremonese ; L 2-0 @ Monza ; D 0-0 @ Real Betis ; W 2-1 vs Bologna\n\nCLASSEMENT Serie A :\n- 1. Lazio 42 pts (16 matchs, différence +25)\n- 2. Internazionale 37 pts (16 matchs, différence +23)\n- 3. AC Milan 35 pts (16 matchs, différence +16)\n- 4. AS Roma 33 pts (16 matchs, différence +24)\n- 5. Como 33 pts (16 matchs, différence +12)\n\nPROCHAIN MATCH DU CLUB : Serie A, Samedi · 19h45 GMT, Monza contre AC Milan"
+}

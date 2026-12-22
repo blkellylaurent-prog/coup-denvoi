@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-22",
+  "edition": "flash-1503",
+  "format": "flash-apres",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Milan ralentit et laisse filer de précieux points dans la course au podium.",
+  "titreYoutube": "AC Milan : pourquoi le nul contre Como pèse lourd au classement | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Milan a encore calé. Comment expliquer ce nouveau faux pas ?",
+      "surtitre": "Spécial Milan",
+      "lignes": [
+        "Milan",
+        "piégé",
+        "par Como"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#e4002b",
+        "#4169E1"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Match nul un partout entre l'AC Milan et Como en Serie A au stade San Siro.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "AC Milan",
+      "exterieur": "Como",
+      "codeD": "MIL",
+      "codeE": "COMO",
+      "couleurD": "#e4002b",
+      "couleurE": "#4169E1",
+      "scoreD": 1,
+      "scoreE": 1,
+      "equipe": "AC Milan",
+      "club": "AC Milan",
+      "competition": "Serie A",
+      "stade": "San Siro",
+      "ville": "Milano",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Quarantième minute, ouverture du score de Christian Pulisic sur un service de Fikayo Tomori. Soixante-deuxième minute, égalisation de Nico Paz pour Como.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "AC Milan",
+      "exterieur": "Como",
+      "codeD": "MIL",
+      "codeE": "COMO",
+      "couleurD": "#e4002b",
+      "couleurE": "#4169E1",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Serie A",
+      "evenements": [
+        {
+          "minute": 40,
+          "type": "but",
+          "joueur": "Christian Pulisic",
+          "passeur": "Fikayo Tomori",
+          "cote": "D"
+        },
+        {
+          "minute": 62,
+          "type": "but",
+          "joueur": "Nico Paz",
+          "cote": "E"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant du match intervient à la soixante-deuxième minute avec l'égalisation de Nico Paz, qui douche les espoirs milanais.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Le tournant",
+        "du match"
+      ],
+      "surligne": 1,
+      "detail": "L'égalisation de Como change la dynamique."
+    },
+    {
+      "type": "duel",
+      "voix": "Dix-sept tirs à treize pour Milan, mais une possession parfaitement équilibrée à cinquante et un pour cent.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "AC Milan",
+      "exterieur": "Como",
+      "codeD": "MIL",
+      "codeE": "COMO",
+      "couleurD": "#e4002b",
+      "couleurE": "#4169E1",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Serie A",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 51,
+          "e": 49
+        },
+        {
+          "texte": "tirs",
+          "d": 17,
+          "e": 13
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 4,
+          "e": 3
+        },
+        {
+          "texte": "corners",
+          "d": 7,
+          "e": 5
+        }
+      ]
+    },
+    {
+      "type": "compo",
+      "voix": "Un système en trois quatre deux un qui n'a pas suffi pour faire la différence.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "equipe": "AC Milan",
+      "couleur": "#e4002b",
+      "systeme": "3-4-2-1",
+      "lignesCompo": [
+        [
+          "Mike Maignan"
+        ],
+        [
+          "Strahinja Pavlovic",
+          "Koni De Winter",
+          "Mario Gila"
+        ],
+        [
+          "Luka Modric",
+          "Davide Bartesaghi",
+          "Yunus Musah",
+          "Diego Moreira"
+        ],
+        [
+          "Alphadjo Cissè",
+          "Gonçalo Ramos"
+        ],
+        [
+          "Christian Pulisic"
+        ]
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Avec ce résultat, l'AC Milan reste troisième avec trente-cinq points, à sept longueurs de la Lazio, le leader.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "AC Milan",
+      "nom": "AC Milan",
+      "club": "AC Milan",
+      "competition": "Serie A",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Lazio",
+          "points": 42,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Internazionale",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "AC Milan",
+          "points": 35,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "AS Roma",
+          "points": 33,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Como",
+          "points": 33,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Christian Pulisic a inscrit le seul but de son équipe, confirmant son importance offensive.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "nom": "Christian Pulisic",
+      "club": "AC Milan",
+      "couleur": "#e4002b",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "but"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Milan domine dans le jeu mais manque cruellement d'efficacité pour plier les rencontres.",
+      "source": "ESPN",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Manque",
+        "d'efficacité"
+      ],
+      "surligne": 1,
+      "detail": "Dix-sept tirs pour un seul but."
+    },
+    {
+      "type": "affiche",
+      "voix": "Prochain rendez-vous samedi à dix-neuf heures quarante-cinq GMT face à Monza en Serie A.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Monza",
+      "exterieur": "AC Milan",
+      "codeD": "MON",
+      "codeE": "MIL",
+      "couleurD": "#C8142F",
+      "couleurE": "#e4002b",
+      "quand": "Samedi · 19h45 GMT",
+      "competition": "Serie A",
+      "stade": "U-Power Stadium",
+      "ville": "Monza"
+    },
+    {
+      "type": "fin",
+      "voix": "L'AC Milan a-t-il les épaules pour aller chercher le titre cette saison ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À très vite !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
