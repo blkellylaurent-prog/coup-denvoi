@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-22",
+  "edition": "matin",
+  "format": "agenda",
+  "theme": "tribune",
+  "relu": false,
+  "statut": "a_valider",
+  "angle": "Barça : le club catalan prépare déjà l'avenir avec de nouveaux talents surveillés de près.",
+  "titreYoutube": "Barça : pourquoi la piste Kvaratskhelia s'accélère cet hiver | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Barça piste un nouveau prodige. Regarde ce qui se prépare.",
+      "lignes": [
+        "Barça",
+        "Le",
+        "futur"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "variante": 3
+    },
+    {
+      "type": "info",
+      "voix": "En cas de victoire, le club catalan se consolide à la deuxième place du tournoi.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Victoire",
+        "obligée"
+      ],
+      "surligne": 0,
+      "detail": "Le Barça dispute un match capital pour conforter sa place au classement."
+    },
+    {
+      "type": "trio",
+      "voix": "Voici les chiffres clés avant cette rencontre de championnat.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "deuxième place visée"
+        },
+        {
+          "valeur": 4,
+          "texte": "match en retard"
+        },
+        {
+          "valeur": 20,
+          "texte": "heures quarante-cinq GMT"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le club suit de très près le petit frère de Kvaratskhelia pour renforcer son effectif.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "badge": "Mercato",
+      "titre": [
+        "Cible",
+        "jeunesse"
+      ],
+      "surligne": 0,
+      "detail": "Le jeune Tornike Kvaratskhelia est suivi de très près par les dirigeants barcelonais."
+    },
+    {
+      "type": "fin",
+      "voix": "Le Barça a-t-il raison de miser si tôt sur de si jeunes talents ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "Bonne journée !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Mundo Deportivo (Barça)",
+    "ESPN",
+    "RMC Sport"
+  ]
+}
