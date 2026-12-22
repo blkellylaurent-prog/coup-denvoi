@@ -1,0 +1,93 @@
+name: Instagram à l'heure prévue
+# Instagram ne sait pas programmer une vidéo : cette tâche attend l'heure de sortie, puis publie le Reel.
+# Lancée toute seule par la publication quand la vidéo est programmée.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Clé de la vidéo (ex. AAAA-MM-JJ-midi)'
+        required: true
+
+run-name: Instagram · ${{ inputs.date }}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: instagram-${{ inputs.date }}
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      DATE: ${{ inputs.date }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Attente de l'heure de sortie
+        id: attente
+        run: |
+          [[ "$DATE" =~ ^(debat-)?[0-9]{4}-[0-9]{2}-[0-9]{2}(-midi|-soir|-flash-[0-9]{4})?$ ]] || { echo "Date invalide"; exit 1; }
+          git fetch -q origin videos --depth=1
+          A=$(git show "origin/videos:$DATE.json" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).enLigneA || ''")
+          if [ -n "$A" ]; then
+            RESTE=$(( $(date -u -d "$A" +%s) - $(date -u +%s) ))
+            echo "Sortie prévue : $A (dans $((RESTE / 60)) min)"
+            # une tâche GitHub dure 6 h au plus : au-delà de 5 h, elle passe le relais à une nouvelle
+            if [ $RESTE -gt 18000 ]; then sleep 17400; echo "relais=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ $RESTE -gt 0 ]; then sleep $((RESTE + 5)); fi
+          fi
+          echo "relais=non" >> "$GITHUB_OUTPUT"
+      - name: Relais
+        if: steps.attente.outputs.relais == 'oui'
+        run: |
+          # lancée après la fin de celle-ci (même groupe : elle attend son tour)
+          gh workflow run instagram.yml -f date="$DATE"
+      - name: Récupération de la vidéo
+        if: steps.attente.outputs.relais == 'non'
+        run: |
+          # fiche relue maintenant : elle a pu changer pendant l'attente
+          git fetch -q origin videos --depth=1
+          mkdir -p out
+          for ext in json mp4 jpg; do git --work-tree=out checkout origin/videos -- "$DATE.$ext" 2>/dev/null || true; done
+          git reset -q
+          test -f "out/$DATE.json"
+      - uses: actions/setup-node@v7
+        if: steps.attente.outputs.relais == 'non'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+        if: steps.attente.outputs.relais == 'non'
+      - name: Publication Instagram (Reel)
+        if: steps.attente.outputs.relais == 'non'
+        run: node scripts/publier-instagram.mjs "out/$DATE.json"
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      - name: Mise à jour de la fiche (lien Instagram)
+        if: steps.attente.outputs.relais == 'non'
+        run: |
+          depot="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          racine=$(pwd)
+          for essai in 1 2 3 4 5; do
+            cd "$racine"; dossier=$(mktemp -d)
+            git fetch -q origin videos
+            avant=$(git rev-parse origin/videos)
+            git --work-tree="$dossier" checkout origin/videos -- .
+            git reset -q
+            # seulement les champs Instagram : le reste de la fiche garde sa version la plus récente
+            node -e "const fs=require('fs');const [n,f]=process.argv.slice(1);const N=JSON.parse(fs.readFileSync(n)),F=JSON.parse(fs.readFileSync(f));for(const k of Object.keys(N))if(/^instagram/.test(k))F[k]=N[k];fs.writeFileSync(f,JSON.stringify(F,null,2))" "out/$DATE.json" "$dossier/$DATE.json"
+            cd "$dossier"
+            rm -rf .git && git init -q -b videos
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "Instagram : $DATE"
+            git push -q --force-with-lease="videos:${avant}" "$depot" videos && exit 0
+            echo "La branche videos a bougé : nouvel essai ($essai)"; sleep $((essai * 7))
+          done
+          exit 1

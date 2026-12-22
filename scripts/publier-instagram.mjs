@@ -1,7 +1,8 @@
 // Publie la vidéo en Reel sur le compte Instagram professionnel relié à la page Facebook de la chaîne.
 // Secrets : IG_USER_ID et FB_PAGE_TOKEN (rangés par studio-videos/outils/connecter-meta.mjs). Sans eux : rien n'est fait.
 // Usage : node scripts/publier-instagram.mjs <fichier.json de la vidéo dans out/>   (sinon : tous les out/*.json)
-// Instagram ne permet pas de programmer par l'API : le Reel part dès que la vidéo est fabriquée.
+// Instagram ne permet pas de programmer par l'API : si la vidéo est prévue plus tard (enLigneA), rien ne part ici,
+// et le workflow instagram.yml publie le Reel à l'heure prévue.
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -24,6 +25,7 @@ const graph = async (chemin, corps = null) => {
 for (const fichierMeta of cibles) {
   const meta = JSON.parse(fs.readFileSync(fichierMeta, 'utf8'));
   if (!meta.fichier || meta.instagram) continue;
+  if (meta.enLigneA && new Date(meta.enLigneA) - Date.now() > 60_000) { console.log(`Instagram : ${path.basename(fichierMeta)} partira à son heure (${meta.enLigneA}).`); continue; }
   const video = path.join(path.dirname(fichierMeta), meta.fichier);
   if (!fs.existsSync(video)) continue;
   if (meta.format === 'image') {

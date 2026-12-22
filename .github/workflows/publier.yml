@@ -15,6 +15,7 @@ run-name: Publication du ${{ inputs.date }}
 
 permissions:
   contents: write
+  actions: write # pour lancer Instagram à l'heure prévue
 
 concurrency:
   group: publier-${{ inputs.date }}
@@ -92,3 +93,11 @@ jobs:
             echo "La branche videos a bougé : nouvel essai ($essai)"; sleep $((essai * 7))
           done
           exit 1
+      - name: Instagram à l'heure prévue (vidéo programmée)
+        if: ${{ success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          A=$(node -p "const m=require('./out/$DATE.json'); m.enLigneA && !m.instagram && new Date(m.enLigneA) > new Date() ? m.enLigneA : ''")
+          if [ -n "$A" ]; then gh workflow run instagram.yml -f date="$DATE"; echo "Instagram partira à $A."; fi
