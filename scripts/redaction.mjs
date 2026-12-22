@@ -50,7 +50,14 @@ const repete = (voix) => {
 };
 const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
-const angle = SUJET ? "" : edition === 'midi' ? `PÉRIMÈTRE STRICT : on ne parle QUE des matchs qui se jouent aujourd'hui (${jour}), ceux de la liste MATCHS. Aucun résultat d'hier ni match des jours suivants.`
+// ESPN a refusé nos requêtes, ou aucun match utile à cette édition (trêve) : la vidéo parle de l'actualité des TEXTES.
+// Sans match, les formats « programme », « gros match » et « résultats » sont impossibles à écrire et tout était refusé.
+const etatEspn = (() => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', `espn-etat-${id}.json`), 'utf8')); } catch { return null; } })();
+const ESPN_BLOQUE = !SUJET && !!etatEspn?.bloque;
+const utiles = matchs.filter((m) => edition === 'soir' ? m.genre === 'resultat' && m.quand.slice(0, 10) === date : m.genre !== 'resultat' && (edition !== 'midi' || m.quand.slice(0, 10) === date));
+const ACTU_SEULE = !SUJET && (ESPN_BLOQUE || !utiles.length);
+if (ACTU_SEULE) matchs = [];
+const angle = SUJET ? "" : ACTU_SEULE ? "PÉRIMÈTRE : L'ACTUALITÉ FOOT des TEXTES récents (mercato, blessures, retours, décisions, déclarations). Aucun programme de matchs." : edition === 'midi' ? `PÉRIMÈTRE STRICT : on ne parle QUE des matchs qui se jouent aujourd'hui (${jour}), ceux de la liste MATCHS. Aucun résultat d'hier ni match des jours suivants.`
   : edition === 'soir' ? `PÉRIMÈTRE STRICT : c'est le RÉCAP des matchs joués AUJOURD'HUI (${jour}), ceux de la liste MATCHS : scores, buteurs, passeurs, cartons rouges, joueurs décisifs, faits et records du jour. Aucun match d'hier ou d'avant, aucun match à venir. Si la liste MATCHS est vide, parle des grandes infos foot de la journée.`
   : `PÉRIMÈTRE : LE PROGRAMME, les matchs à venir (aujourd'hui d'abord, puis${jourSemaine === 5 ? ' le week-end' : ' les jours suivants'}) et les vraies nouveautés récentes. AUCUN résultat d'hier : il a déjà été raconté hier soir.`;
 
@@ -199,26 +206,23 @@ ${COMMUN_FLASH}`
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
 let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
-// ESPN a refusé nos requêtes : pas de données de matchs. La vidéo parle de l'actualité des TEXTES, sans jamais prétendre qu'il n'y a pas de match
-const etatEspn = (() => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', `espn-etat-${id}.json`), 'utf8')); } catch { return null; } })();
-const ESPN_BLOQUE = !SUJET && !!etatEspn?.bloque;
-if (ESPN_BLOQUE) {
-  console.warn('⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs');
+if (ACTU_SEULE) {
+  console.warn(ESPN_BLOQUE ? '⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs' : 'Aucun match utile à cette édition : vidéo d\'actualité');
   format = 'actualite';
-  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : les DONNÉES DE MATCHS SONT INDISPONIBLES aujourd'hui. Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement qui ne soit écrit dans les TEXTES. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
+  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : tu n'as PAS de liste de matchs : aucune scène « affiche », « frise », « duel », « compo », « classement », « joueur ». Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement qui ne soit écrit dans les TEXTES. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
 1. intro : surtitre « L'actu foot », ${TITRE_INTRO}
 2. info : LA nouvelle la plus forte des TEXTES, avec son POURQUOI. etiquette « L'info du jour ».
 3. chiffre : un chiffre écrit dans ce même texte ou un autre texte (valeur entière, texte court), source = ce texte. etiquette « Le chiffre ».
 4. info : une deuxième nouveauté, d'un autre club. etiquette « Du nouveau ».
 5. question : un sondage sur le sujet de l'info du jour (question courte, 2 options). etiquette « Ton avis ».
 6. info Afrique : afrique=true, etiquette « Afrique », badge.
-7. ${FIN(jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
+7. ${FIN(edition === 'soir' ? 'À demain !' : edition === 'midi' ? 'À ce soir !' : jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
 }
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
 const OUVERTURES = ["pose une question qui accroche", "part du chiffre le plus fort", "commence par « Alors… » comme si tu parlais à un ami", "part directement du fait qui fait le plus de bruit", "commence par le nom du club au cœur de l'ANGLE"];
 const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
 console.log(`Format du jour : ${format} · thème : ${THEME}`);
-const SUFFIXE = SUJET ? "Coup d'Envoi" : {matin: 'Le programme', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Coup d\'Envoi';
+const SUFFIXE = SUJET ? "Coup d'Envoi" : ACTU_SEULE ? "L'actu foot" : {matin: 'Le programme', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Coup d\'Envoi';
 
 // Ce que la chaîne a déjà dit, avec sa date : sert à ne pas se répéter ET à faire un rappel (« Mardi, on se demandait… »)
 const memoire = dejaDit.slice(-40).map((v) => `- ${v}`).join(String.fromCharCode(10));
@@ -572,7 +576,7 @@ const verifier = (s, minScenes, strict = true) => {
   // Le matin, c'est le programme : au moins deux matchs à venir présentés, même quand les contrôles de style sont levés
   const aVenir = tousMatchs.filter((m) => m.genre !== 'resultat').length;
   const affichesAVenir = (s.scenes ?? []).filter((x) => x.type === 'affiche' && x.quand && x.quand !== 'Terminé').length;
-  if (edition === 'matin' && !SUJET && !ESPN_BLOQUE && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
+  if (edition === 'matin' && !SUJET && !ACTU_SEULE && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
