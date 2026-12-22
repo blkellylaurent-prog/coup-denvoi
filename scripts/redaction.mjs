@@ -198,7 +198,22 @@ ${COMMUN_FLASH}`
 10. ${FIN('À ce soir !')}
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
-const [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
+let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
+// ESPN a refusé nos requêtes : pas de données de matchs. La vidéo parle de l'actualité des TEXTES, sans jamais prétendre qu'il n'y a pas de match
+const etatEspn = (() => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', `espn-etat-${id}.json`), 'utf8')); } catch { return null; } })();
+const ESPN_BLOQUE = !SUJET && !!etatEspn?.bloque;
+if (ESPN_BLOQUE) {
+  console.warn('⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs');
+  format = 'actualite';
+  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : les DONNÉES DE MATCHS SONT INDISPONIBLES aujourd'hui. Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement qui ne soit écrit dans les TEXTES. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
+1. intro : surtitre « L'actu foot », ${TITRE_INTRO}
+2. info : LA nouvelle la plus forte des TEXTES, avec son POURQUOI. etiquette « L'info du jour ».
+3. chiffre : un chiffre écrit dans ce même texte ou un autre texte (valeur entière, texte court), source = ce texte. etiquette « Le chiffre ».
+4. info : une deuxième nouveauté, d'un autre club. etiquette « Du nouveau ».
+5. question : un sondage sur le sujet de l'info du jour (question courte, 2 options). etiquette « Ton avis ».
+6. info Afrique : afrique=true, etiquette « Afrique », badge.
+7. ${FIN(jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
+}
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
 const OUVERTURES = ["pose une question qui accroche", "part du chiffre le plus fort", "commence par « Alors… » comme si tu parlais à un ami", "part directement du fait qui fait le plus de bruit", "commence par le nom du club au cœur de l'ANGLE"];
 const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
@@ -557,7 +572,7 @@ const verifier = (s, minScenes, strict = true) => {
   // Le matin, c'est le programme : au moins deux matchs à venir présentés, même quand les contrôles de style sont levés
   const aVenir = tousMatchs.filter((m) => m.genre !== 'resultat').length;
   const affichesAVenir = (s.scenes ?? []).filter((x) => x.type === 'affiche' && x.quand && x.quand !== 'Terminé').length;
-  if (edition === 'matin' && !SUJET && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
+  if (edition === 'matin' && !SUJET && !ESPN_BLOQUE && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
@@ -671,5 +686,5 @@ let theme = THEME;
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
 const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
-fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme, relu, statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
+fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme, relu, ...(ESPN_BLOQUE ? {alerte: 'ESPN indisponible : vidéo faite sur les articles seulement, sans données de matchs'} : etatEspn?.partiel ? {alerte: `ESPN a refusé ${etatEspn.refusesFinal} demande(s) : données de matchs incomplètes`} : {}), statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
 console.log(`→ ${sortie}`);

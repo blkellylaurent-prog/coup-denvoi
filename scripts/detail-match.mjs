@@ -1,12 +1,9 @@
 // Détail d'un match terminé (ESPN, sans clé) : buts et cartons rouges minute par minute, joueurs décisifs,
 // statistiques chiffrées et compositions rangées par ligne. Sert aux scènes « frise », « duel », « compo » et « joueur »
 // (remplies par le code à partir de ces données, jamais inventées par le modèle).
-const lire = async (url) => {
-  try {
-    const r = await fetch(url, {signal: AbortSignal.timeout(20000)});
-    return r.ok ? await r.json() : null;
-  } catch { return null; }
-};
+import {lireEspn} from './espn.mjs';
+// Même accès poli que matchs.mjs (file d'attente, refus comptés)
+const lire = async (url) => (await lireEspn(url)).json;
 const minute = (txt) => { const m = String(txt ?? '').match(/(\d+)'(?:\+(\d+))?/); return m ? Number(m[1]) + (m[2] ? Number(m[2]) / 10 : 0) : null; };
 // Ordre des postes sur le terrain : gardien, défense, milieu défensif, milieu, milieu offensif, attaque ; de gauche à droite
 const rangPoste = (p = '') => (p === 'G' ? 0 : /B$|^CD|WB/.test(p) ? 1 : /^DM/.test(p) ? 2 : /^(CM|LM|RM)/.test(p) ? 3 : /^AM/.test(p) ? 4 : 5);
