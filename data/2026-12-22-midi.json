@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-22",
+  "edition": "midi",
+  "format": "actualite",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "La gestion de l'effectif au Real Madrid entre Yan Diomandé et Vinicius Junior devient le débat central de la saison madrilène.",
+  "titreYoutube": "Real Madrid : Pourquoi Yan Diomandé fait de l'ombre à Vinicius | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, le Real Madrid se pose une question brûlante. Yan Diomandé et Vinicius Junior peuvent-ils vraiment cohabiter ?",
+      "titre": [
+        "Real",
+        "Madrid",
+        "Le débat"
+      ],
+      "surligne": 3,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Real",
+        "Madrid",
+        "Le débat"
+      ],
+      "variante": 0
+    },
+    {
+      "type": "info",
+      "voix": "La presse espagnole s'interroge. Le jeune Ivoirien Yan Diomandé enchaîne les louanges, au point que certains se demandent si son émergence ne freine pas Vinicius.",
+      "source": "Afrik-Foot",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Diomandé",
+        "vs",
+        "Vinicius"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "Treize, c'est le nombre de buts marqués par Julian Alvarez en cette année deux mille vingt-six, un bilan bien maigre pour l'attaquant de l'Atlético.",
+      "source": "AS (Liga)",
+      "etiquette": "Le chiffre",
+      "valeur": 13,
+      "texte": "Buts marqués par Julian Alvarez en 2026"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau en Angleterre : Ollie Watkins a officiellement fermé la porte à un retour en Premier League, malgré l'intérêt pressant de Manchester United.",
+      "source": "BBC Sport Football",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Watkins",
+        "dit non",
+        "à United"
+      ]
+    },
+    {
+      "type": "question",
+      "voix": "Le Real Madrid doit-il privilégier Yan Diomandé ou Vinicius Junior dans son onze de départ ?",
+      "etiquette": "Ton avis",
+      "question": "Quel ailier doit être titulaire ?",
+      "options": [
+        "Yan Diomandé",
+        "Vinicius Junior"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Côté Afrique, le gardien Kilian Belazzoug termine l'année sur une note encourageante avec le Stade Rennais, se positionnant comme un candidat sérieux pour les Verts.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "afrique": true,
+      "surtitre": "Algérie",
+      "lignes": [
+        "Belazzoug",
+        "progresse"
+      ],
+      "titre": [
+        "Côté Afrique"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Alors, selon toi, faut-il mettre en concurrence Yan Diomandé et Vinicius au Real Madrid ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Afrik-Foot",
+    "AS (Liga)",
+    "BBC Sport Football"
+  ]
+}
