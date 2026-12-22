@@ -3,76 +3,88 @@
   "edition": "matin",
   "format": "agenda",
   "theme": "tribune",
-  "relu": false,
+  "relu": true,
   "statut": "a_valider",
-  "angle": "Barça : le club catalan prépare déjà l'avenir avec de nouveaux talents surveillés de près.",
-  "titreYoutube": "Barça : pourquoi la piste Kvaratskhelia s'accélère cet hiver | Le programme",
+  "angle": "Nkunku porte Leipzig pendant que les grands s'agitent sur le mercato et en coulisses.",
+  "titreYoutube": "Leipzig : Nkunku inarrêtable, City dans l'attente | Le programme",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Le Barça piste un nouveau prodige. Regarde ce qui se prépare.",
+      "voix": "Leipzig s'enflamme pour Nkunku. Manchester City retient son souffle avant le verdict.",
+      "surtitre": "L'agenda foot",
       "lignes": [
-        "Barça",
-        "Le",
-        "futur"
+        "Nkunku",
+        "Leipzig",
+        "Brille"
       ],
-      "surtitre": "Coup d'Envoi",
       "variante": 3
     },
     {
       "type": "info",
-      "voix": "En cas de victoire, le club catalan se consolide à la deuxième place du tournoi.",
-      "source": "Mundo Deportivo (Barça)",
-      "etiquette": "L'enjeu",
+      "voix": "Christopher Nkunku enchaîne un doublé face au Borussia Dortmund ce week-end et porte son total à huit buts cette saison.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "detail": "Christopher Nkunku s'impose comme le meilleur buteur du RB Leipzig en Bundesliga.",
       "titre": [
-        "Victoire",
-        "obligée"
-      ],
-      "surligne": 0,
-      "detail": "Le Barça dispute un match capital pour conforter sa place au classement."
-    },
-    {
-      "type": "trio",
-      "voix": "Voici les chiffres clés avant cette rencontre de championnat.",
-      "source": "ESPN",
-      "etiquette": "Avant le match",
-      "elements": [
-        {
-          "valeur": 2,
-          "texte": "deuxième place visée"
-        },
-        {
-          "valeur": 4,
-          "texte": "match en retard"
-        },
-        {
-          "valeur": 20,
-          "texte": "heures quarante-cinq GMT"
-        }
+        "Christopher",
+        "Nkunku",
+        "enchaîne"
       ]
     },
     {
       "type": "info",
-      "voix": "Le club suit de très près le petit frère de Kvaratskhelia pour renforcer son effectif.",
+      "voix": "Manchester City attend son verdict en appel d'ici un mois après cent quatorze infractions financières reprochées par la Premier League.",
       "source": "RMC Sport",
       "etiquette": "Du nouveau",
-      "badge": "Mercato",
+      "detail": "L'audience d'appel s'est achevée à Londres, avec une décision attendue d'ici trente jours.",
       "titre": [
-        "Cible",
-        "jeunesse"
-      ],
-      "surligne": 0,
-      "detail": "Le jeune Tornike Kvaratskhelia est suivi de très près par les dirigeants barcelonais."
+        "Manchester",
+        "City attend",
+        "son verdict"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le Barça suit de très près Tornike Kvaratskhelia, le petit frère de la star du Paris Saint-Germain, déjà apparu en équipe première du Dinamo Tbilissi.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "detail": "Âgé de seize ans, il est déjà apparu en équipe première du Dinamo Tbilissi.",
+      "titre": [
+        "Le Barça suit",
+        "de très près"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Santos prolonge le contrat de Neymar jusqu'à la fin de l'année deux mille vingt-sept pour maintenir sa légende au club.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "detail": "L'attaquant de trente-quatre ans poursuit l'aventure dans son club formateur.",
+      "titre": [
+        "Santos",
+        "prolonge le",
+        "contrat"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "En Espagne, le syndicat des arbitres choisit de ne pas dénoncer José Mourinho pour le moment après ses propos en conférence de presse.",
+      "source": "AS (Liga)",
+      "etiquette": "Du nouveau",
+      "detail": "L'AESAF continue d'analyser les déclarations du technicien portugais formulées à Riazor.",
+      "titre": [
+        "En Espagne"
+      ]
     },
     {
       "type": "fin",
-      "voix": "Le Barça a-t-il raison de miser si tôt sur de si jeunes talents ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Christopher Nkunku doit-il quitter Leipzig dès cet hiver pour viser plus haut ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !"
     }
   ],
   "sourcesUtilisees": [
-    "Mundo Deportivo (Barça)",
-    "ESPN",
-    "RMC Sport"
+    "Foot Mercato",
+    "RMC Sport",
+    "AS (Liga)"
   ]
 }
