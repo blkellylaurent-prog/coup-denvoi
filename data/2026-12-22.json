@@ -1,90 +1,73 @@
 {
   "date": "2026-12-22",
   "edition": "matin",
-  "format": "agenda",
+  "format": "actualite",
   "theme": "tribune",
   "relu": true,
   "statut": "a_valider",
-  "angle": "Nkunku porte Leipzig pendant que les grands s'agitent sur le mercato et en coulisses.",
-  "titreYoutube": "Leipzig : Nkunku inarrêtable, City dans l'attente | Le programme",
+  "angle": "Le Real Madrid a huit points de retard sur le Barça, et la presse catalane s'en prend à Mourinho.",
+  "titreYoutube": "Real Madrid : à huit points du Barça, Mourinho critiqué par la presse catalane | L'actu foot",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Leipzig s'enflamme pour Nkunku. Manchester City retient son souffle avant le verdict.",
-      "surtitre": "L'agenda foot",
+      "voix": "Mourinho prend cher. Et ça vient de la presse catalane.",
+      "surtitre": "L'actu foot",
       "lignes": [
-        "Nkunku",
-        "Leipzig",
-        "Brille"
+        "Mourinho",
+        "sous",
+        "le feu"
       ],
       "variante": 3
     },
     {
       "type": "info",
-      "voix": "Christopher Nkunku enchaîne un doublé face au Borussia Dortmund ce week-end et porte son total à huit buts cette saison.",
-      "source": "Foot Mercato",
-      "etiquette": "Du nouveau",
-      "detail": "Christopher Nkunku s'impose comme le meilleur buteur du RB Leipzig en Bundesliga.",
+      "voix": "Selon Mundo Deportivo, journal proche du Barça, José Mourinho expliquerait le retard du Real Madrid par un complot. Le journal, lui, n'y croit pas.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'info du jour",
       "titre": [
-        "Christopher",
-        "Nkunku",
-        "enchaîne"
-      ]
+        "Mourinho",
+        "critiqué",
+        "à Barcelone"
+      ],
+      "detail": "Un avis publié par un journal catalan."
+    },
+    {
+      "type": "chiffre",
+      "voix": "Huit points, c'est l'écart entre le Real Madrid et le Barça en Liga. En Ligue des champions, en revanche, le Real a gagné tous ses matchs.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le chiffre",
+      "valeur": 8,
+      "texte": "points de retard sur le Barça"
     },
     {
       "type": "info",
-      "voix": "Manchester City attend son verdict en appel d'ici un mois après cent quatorze infractions financières reprochées par la Premier League.",
+      "voix": "Neymar reste à Santos. À trente-quatre ans, il a prolongé son contrat jusqu'à fin deux mille vingt-sept dans son club formateur.",
       "source": "RMC Sport",
       "etiquette": "Du nouveau",
-      "detail": "L'audience d'appel s'est achevée à Londres, avec une décision attendue d'ici trente jours.",
       "titre": [
-        "Manchester",
-        "City attend",
-        "son verdict"
+        "Neymar",
+        "reste",
+        "à Santos"
       ]
     },
     {
-      "type": "info",
-      "voix": "Le Barça suit de très près Tornike Kvaratskhelia, le petit frère de la star du Paris Saint-Germain, déjà apparu en équipe première du Dinamo Tbilissi.",
-      "source": "RMC Sport",
-      "etiquette": "Du nouveau",
-      "detail": "Âgé de seize ans, il est déjà apparu en équipe première du Dinamo Tbilissi.",
-      "titre": [
-        "Le Barça suit",
-        "de très près"
-      ]
-    },
-    {
-      "type": "info",
-      "voix": "Santos prolonge le contrat de Neymar jusqu'à la fin de l'année deux mille vingt-sept pour maintenir sa légende au club.",
-      "source": "RMC Sport",
-      "etiquette": "Du nouveau",
-      "detail": "L'attaquant de trente-quatre ans poursuit l'aventure dans son club formateur.",
-      "titre": [
-        "Santos",
-        "prolonge le",
-        "contrat"
-      ]
-    },
-    {
-      "type": "info",
-      "voix": "En Espagne, le syndicat des arbitres choisit de ne pas dénoncer José Mourinho pour le moment après ses propos en conférence de presse.",
-      "source": "AS (Liga)",
-      "etiquette": "Du nouveau",
-      "detail": "L'AESAF continue d'analyser les déclarations du technicien portugais formulées à Riazor.",
-      "titre": [
-        "En Espagne"
-      ]
+      "type": "question",
+      "voix": "Et toi, tu aurais aimé revoir Neymar en Europe ?",
+      "question": "Neymar de retour en Europe ?",
+      "options": [
+        "Oui, j'en rêvais",
+        "Non, Santos lui va bien"
+      ],
+      "etiquette": "Ton avis"
     },
     {
       "type": "fin",
-      "voix": "Christopher Nkunku doit-il quitter Leipzig dès cet hiver pour viser plus haut ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Mourinho peut-il encore rattraper le Barça avec le Real Madrid ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !"
     }
   ],
   "sourcesUtilisees": [
-    "Foot Mercato",
-    "RMC Sport",
-    "AS (Liga)"
+    "Mundo Deportivo (Barça)",
+    "RMC Sport"
   ]
 }

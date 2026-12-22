@@ -50,7 +50,14 @@ const repete = (voix) => {
 };
 const jour = new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
 const jourSemaine = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 dimanche … 6 samedi
-const angle = SUJET ? "" : edition === 'midi' ? `PÉRIMÈTRE STRICT : on ne parle QUE des matchs qui se jouent aujourd'hui (${jour}), ceux de la liste MATCHS. Aucun résultat d'hier ni match des jours suivants.`
+// ESPN a refusé nos requêtes, ou aucun match utile à cette édition (trêve) : la vidéo parle de l'actualité des TEXTES.
+// Sans match, les formats « programme », « gros match » et « résultats » sont impossibles à écrire et tout était refusé.
+const etatEspn = (() => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', `espn-etat-${id}.json`), 'utf8')); } catch { return null; } })();
+const ESPN_BLOQUE = !SUJET && !!etatEspn?.bloque;
+const utiles = matchs.filter((m) => edition === 'soir' ? m.genre === 'resultat' && m.quand.slice(0, 10) === date : m.genre !== 'resultat' && (edition !== 'midi' || m.quand.slice(0, 10) === date));
+const ACTU_SEULE = !SUJET && (ESPN_BLOQUE || !utiles.length);
+if (ACTU_SEULE) matchs = [];
+const angle = SUJET ? "" : ACTU_SEULE ? "PÉRIMÈTRE : L'ACTUALITÉ FOOT des TEXTES récents (mercato, blessures, retours, décisions, déclarations). Aucun programme de matchs." : edition === 'midi' ? `PÉRIMÈTRE STRICT : on ne parle QUE des matchs qui se jouent aujourd'hui (${jour}), ceux de la liste MATCHS. Aucun résultat d'hier ni match des jours suivants.`
   : edition === 'soir' ? `PÉRIMÈTRE STRICT : c'est le RÉCAP des matchs joués AUJOURD'HUI (${jour}), ceux de la liste MATCHS : scores, buteurs, passeurs, cartons rouges, joueurs décisifs, faits et records du jour. Aucun match d'hier ou d'avant, aucun match à venir. Si la liste MATCHS est vide, parle des grandes infos foot de la journée.`
   : `PÉRIMÈTRE : LE PROGRAMME, les matchs à venir (aujourd'hui d'abord, puis${jourSemaine === 5 ? ' le week-end' : ' les jours suivants'}) et les vraies nouveautés récentes. AUCUN résultat d'hier : il a déjà été raconté hier soir.`;
 
@@ -199,26 +206,23 @@ ${COMMUN_FLASH}`
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
 let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
-// ESPN a refusé nos requêtes : pas de données de matchs. La vidéo parle de l'actualité des TEXTES, sans jamais prétendre qu'il n'y a pas de match
-const etatEspn = (() => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', `espn-etat-${id}.json`), 'utf8')); } catch { return null; } })();
-const ESPN_BLOQUE = !SUJET && !!etatEspn?.bloque;
-if (ESPN_BLOQUE) {
-  console.warn('⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs');
+if (ACTU_SEULE) {
+  console.warn(ESPN_BLOQUE ? '⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs' : 'Aucun match utile à cette édition : vidéo d\'actualité');
   format = 'actualite';
-  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : les DONNÉES DE MATCHS SONT INDISPONIBLES aujourd'hui. Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement qui ne soit écrit dans les TEXTES. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
+  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : tu n'as PAS de liste de matchs : aucune scène « affiche », « frise », « duel », « compo », « classement », « joueur ». Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement (jamais « leader », « premier », « troisième »), AUCUN écart de points. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
 1. intro : surtitre « L'actu foot », ${TITRE_INTRO}
-2. info : LA nouvelle la plus forte des TEXTES, avec son POURQUOI. etiquette « L'info du jour ».
+2. info : LA nouvelle la plus forte des TEXTES, celle du titre et de l'accroche, avec son POURQUOI ; source = la source EXACTE du texte qui contient ce fait. etiquette « L'info du jour ».
 3. chiffre : un chiffre écrit dans ce même texte ou un autre texte (valeur entière, texte court), source = ce texte. etiquette « Le chiffre ».
 4. info : une deuxième nouveauté, d'un autre club. etiquette « Du nouveau ».
 5. question : un sondage sur le sujet de l'info du jour (question courte, 2 options). etiquette « Ton avis ».
 6. info Afrique : afrique=true, etiquette « Afrique », badge.
-7. ${FIN(jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
+7. ${FIN(edition === 'soir' ? 'À demain !' : edition === 'midi' ? 'À ce soir !' : jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
 }
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
 const OUVERTURES = ["pose une question qui accroche", "part du chiffre le plus fort", "commence par « Alors… » comme si tu parlais à un ami", "part directement du fait qui fait le plus de bruit", "commence par le nom du club au cœur de l'ANGLE"];
 const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
 console.log(`Format du jour : ${format} · thème : ${THEME}`);
-const SUFFIXE = SUJET ? "Coup d'Envoi" : {matin: 'Le programme', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Coup d\'Envoi';
+const SUFFIXE = SUJET ? "Coup d'Envoi" : ACTU_SEULE ? "L'actu foot" : {matin: 'Le programme', midi: 'Le gros match', soir: 'Les résultats'}[edition] ?? 'Coup d\'Envoi';
 
 // Ce que la chaîne a déjà dit, avec sa date : sert à ne pas se répéter ET à faire un rappel (« Mardi, on se demandait… »)
 const memoire = dejaDit.slice(-40).map((v) => `- ${v}`).join(String.fromCharCode(10));
@@ -251,6 +255,7 @@ JUSTESSE (règle absolue) :
 - CHAQUE fait, nom, score, minute et chiffre vient des MATCHS, du DOSSIER ou des TEXTES. Rien d'autre. Pas de chiffre de saison, de série, de record, de blessure ou de qualification qui n'y est pas écrit. En cas de doute, n'en parle pas.
 - La question de fin et les questions ne contiennent AUCUNE affirmation (pas « le Barça va-t-il finir l'année sans encaisser de but ? »).
 - Dans les 5 derniers matchs (V/N/D), compte seulement les victoires ou les défaites (« quatre victoires sur les cinq derniers matchs ») : ne parle pas d'ordre ni de série.
+- CHRONIQUE D'OPINION : un texte qui juge ou se moque (surtout Mundo Deportivo, Marca, AS, journaux proches d'un club) n'est PAS un fait. Tu peux dire « selon Mundo Deportivo, … » au conditionnel, jamais reprendre le jugement à ton compte. Aucun jugement sur l'état mental ou le caractère d'une personne.
 - Rumeur de transfert : au conditionnel, « selon la presse ». Évite-les si possible.
 - Un match marqué SURPRISE : explique pourquoi c'est une surprise, avec les chiffres fournis.
 
@@ -362,7 +367,7 @@ const reparer = (s) => {
   for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') for (const [re, t] of TU) sc[k] = sc[k].replace(re, t);
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
-    if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
+    if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = Array.isArray(sc.titre) && sc.titre.length ? sc.titre.slice(0, 3) : ['Coup', "d'envoi"]; }
     if (['frise', 'duel', 'compo', 'classement', 'joueur'].includes(sc.type)) {
       const pb = remplirDonnees(sc);
       if (pb) { notes.push(`scène ${n} (${sc.type}) retirée : ${pb}`); return; }
@@ -514,8 +519,29 @@ const controleFaits = (s) => {
 const GRANDS = /bar[cç]a|barcelon|real|psg|paris|bayern|liverpool|city|arsenal|chelsea|united|tottenham|inter\b|milan|juve|atl[ée]tico|dortmund|\bom\b|marseille|naples|napoli|leverkusen|roma|lyon|monaco|newcastle/i;
 const CLICHES = /démonstration|\bmachine\b|inarrêtable|impressionnant|en beauté|\bvéritable\b|confirme (sa|son|leur) (puissance|domination|statut)|une victoire qui|de main de maître|sans appel/i;
 const VOUS = /\b(vous|votre|vos|abonnez|dites-moi|dites)\b/i;
-const verifier = (s, minScenes, strict = true) => {
+// Le sujet du titre et de l'accroche doit être raconté dans une vraie scène (la relecture a pu retirer celle qui en parlait :
+// « pourquoi Mourinho perd pied » sans une seule scène sur Mourinho, le 22/12)
+const ALIAS_CLUB = {barca: 'barcelon', psg: 'parissaintgermain', om: 'marseille', inter: 'internazionale', naples: 'napoli', bayern: 'bayern', atletico: 'atletico', juve: 'juventus'};
+const FAITS = ['info', 'chiffre', 'trio', 'affiche', 'frise', 'duel', 'compo', 'classement', 'joueur'];
+const sujetPerdu = (s) => {
+  const faits = norm((s.scenes ?? []).filter((x) => FAITS.includes(x.type)).map((x) => [x.voix, x.detail, x.titre, x.domicile, x.exterieur, x.equipe, x.club, x.nom].flat().filter(Boolean).join(' ')).join(' '));
+  const noms = (t) => (String(t ?? '').match(/(?<![\p{L}])\p{Lu}[\p{L}]+/gu) ?? []).map(norm).filter((n) => (n.length >= 4 || ALIAS_CLUB[n]) && !/^(avec|dans|pour|pourquoi|comment|mais|cette|quel|quelle|quand|encore|personne|enfin|alors|apres|avant|attention|coup|envoi|premier|premiere|ligue|league|serie|liga|coupe|bundesliga|sensation|surprise|choc)$/.test(n));
+  const manque = (t) => { const n = noms(t); return n.length > 0 && !n.some((x) => faits.includes(x) || (ALIAS_CLUB[x] && faits.includes(ALIAS_CLUB[x]))); };
   const pb = [];
+  if (manque(String(s.titreYoutube ?? '').split('|')[0])) pb.push('le titre promet un sujet qu’aucune scène ne raconte : le sujet du titre doit être développé dans une scène info');
+  if (ACTU_SEULE && manque((s.scenes ?? []).find((x) => x.type === 'intro')?.voix)) pb.push('l’accroche parle d’un sujet qu’aucune scène ne raconte');
+  return pb;
+};
+// Un jugement sur l'état d'esprit d'une vraie personne n'est pas un fait (« s'enfonce dans la paranoïa », tiré d'une chronique d'opinion)
+const JUGEMENT = /parano|d[ée]rap(e|ait|erait|age)|perd(rait|ait|re)? pied|pathologi|\bridicules?\b|d[ée]lir|\bfolle?\b|devenu fou|obs[ée]d[ée]/i;
+const verifier = (s, minScenes, strict = true) => {
+  const pb = sujetPerdu(s);
+  for (const t of [String(s.titreYoutube ?? ''), ...(s.scenes ?? []).map((x) => [x.voix, x.detail, x.question, x.titre, x.lignes, x.options].flat().filter(Boolean).join(' '))]) {
+    const j = t.match(JUGEMENT); if (j) pb.push(`jugement sur une personne (« ${j[0]} ») : dis ce qu'elle a fait ou dit, pas ce que tu penses d'elle`);
+  }
+  if (ACTU_SEULE && (s.scenes ?? []).filter((x) => FAITS.includes(x.type)).length < 3) pb.push('trop peu d’infos : au moins trois scènes info ou chiffre');
+  const introV = (s.scenes ?? []).find((x) => x.type === 'intro');
+  if (introV?.lignes?.some((l) => /\bcoup\b|envoi/i.test(l)) && !(s.scenes ?? []).some((x) => x.type === 'affiche')) pb.push('intro : lignes = le titre choc (club, joueur), jamais « Coup d’envoi »');
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
   if ((s.scenes?.length ?? 0) < minScenes) pb.push(`trop court (${s.scenes?.length ?? 0} scènes, il en faut ${minScenes})`);
   if (s.scenes?.some((x) => x.type === 'fin' && !x.titre)) s.scenes.find((x) => x.type === 'fin').titre = 'À bientôt !';
@@ -562,8 +588,9 @@ const verifier = (s, minScenes, strict = true) => {
   if (strict && sIntro?.type === 'intro' && s2) {
     const vi = String(sIntro.voix ?? ''), v2 = String(s2.voix ?? '');
     const motsSens = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5));
-    const a = motsSens(vi), b = motsSens(v2), communs = [...a].filter((w) => b.has(w));
-    if (a.size && communs.length / a.size > 0.45) pb.push(`la scène 2 répète l'accroche (${communs.slice(0, 5).join(', ')}) : l'accroche intrigue, la scène 2 développe avec d'autres mots`);
+    // les noms propres doivent revenir (même sujet) : seuls les autres mots comptent comme une répétition
+    const a = motsSens(vi.replace(/(?<![\p{L}])\p{Lu}[\p{L}]+/gu, ' ')), b = motsSens(v2), communs = [...a].filter((w) => b.has(w));
+    if (a.size > 1 && communs.length / a.size > 0.45) pb.push(`la scène 2 répète l'accroche (${communs.slice(0, 5).join(', ')}) : l'accroche intrigue, la scène 2 développe avec d'autres mots`);
     const noms2 = [s2.domicile, s2.exterieur, s2.equipe, s2.club, s2.nom, ...(v2.match(/\b[A-ZÉ][a-zéèïë]{3,}\b/g) ?? [])].filter(Boolean).map(norm).filter((n) => n.length >= 4);
     if (noms2.length && !noms2.some((n) => norm(vi).includes(n))) pb.push("l'accroche et la scène 2 parlent de sujets différents : la scène 2 doit reprendre le sujet de l'accroche");
     const premiere = vi.split(/[.!?…]/)[0].trim().split(/\s+/).length;
@@ -572,7 +599,7 @@ const verifier = (s, minScenes, strict = true) => {
   // Le matin, c'est le programme : au moins deux matchs à venir présentés, même quand les contrôles de style sont levés
   const aVenir = tousMatchs.filter((m) => m.genre !== 'resultat').length;
   const affichesAVenir = (s.scenes ?? []).filter((x) => x.type === 'affiche' && x.quand && x.quand !== 'Terminé').length;
-  if (edition === 'matin' && !SUJET && !ESPN_BLOQUE && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
+  if (edition === 'matin' && !SUJET && !ACTU_SEULE && aVenir >= 2 && affichesAVenir < 2) pb.push(`programme manquant : présente au moins deux matchs à venir de la liste MATCHS en scènes « affiche » (noms d'équipes recopiés exactement), il y en a ${affichesAVenir}`);
   const faux = chiffresFaux(s);
   if (strict && faux.length) pb.push(`chiffres affichés introuvables dans les données : ${faux.join(', ')}`);
   for (const x of s.scenes ?? []) if (strict && /record/i.test(x.voix ?? '') && (!x.source || x.source === 'ESPN')) pb.push('« record » sans article qui le confirme : retire-le ou cite l’article');
@@ -590,9 +617,10 @@ const relire = async (s, auteur) => {
   const lignes = `0. [titre YouTube] « ${s.titreYoutube ?? ''} » | angle : ${s.angle ?? ''}` + String.fromCharCode(10) + s.scenes.map((x, i) => `${i + 1}. [${x.type}] voix : « ${x.voix ?? ''} »${x.titre ? ` | écran : ${[].concat(x.titre).join(' / ')}` : ''}${x.question ? ` | question : ${x.question} (${(x.options ?? []).join(' / ')})` : ''}${x.elements ? ` | chiffres : ${x.elements.map((e) => `${e.valeur} ${e.texte}`).join(', ')}` : ''}${x.type === 'chiffre' ? ` | chiffre : ${x.valeur} ${x.texte}` : ''}${x.detail ? ` | détail à l'écran : ${x.detail}` : ''}${x.source ? ` | source : ${x.source}` : ''}`).join(String.fromCharCode(10));
   const texte = `Tu es le vérificateur des faits d'une chaîne de foot. Date : ${jour}. Voici les DONNÉES (seule vérité) puis le SCRIPT d'une vidéo.
 Pour CHAQUE scène, vérifie chaque fait : score, minute, buteur, passeur, nombre (points, buts, victoires, tirs), classement, série, record, blessure, qualification, jour et heure, et toute affirmation cachée dans une question (« sans encaisser de but » alors que l'équipe a encaissé des buts, etc.).
-Vérifie aussi : que chaque fait parle bien du FOOT À ONZE MASCULIN du club (un texte sur le futsal, le basket, les jeunes, la réserve ou les féminines ne compte pas) ; que la source indiquée contient bien le fait (« ESPN » seulement pour ce qui vient des MATCHS) ; qu'une place au classement correspond aux MATCHS et nomme la compétition ; qu'une rumeur de transfert est au conditionnel ou attribuée (« selon RMC ») ; que le titre YouTube (scène 0) est vrai, ne promet rien que la vidéo ne dit pas et met la rumeur au conditionnel.
+Vérifie aussi : que chaque fait parle bien du FOOT À ONZE MASCULIN du club (un texte sur le futsal, le basket, les jeunes, la réserve ou les féminines ne compte pas) ; que la source indiquée contient bien le fait (« ESPN » seulement pour ce qui vient des MATCHS) ; qu'une place au classement correspond aux MATCHS et nomme la compétition ; qu'une rumeur de transfert est au conditionnel ou attribuée (« selon RMC ») ; qu'un avis tiré d'une chronique d'opinion est attribué au journal (« selon Mundo Deportivo ») et jamais présenté comme un fait ; que le titre YouTube (scène 0) est vrai, ne promet rien que la vidéo ne dit pas et met la rumeur au conditionnel.
 Un fait est FAUX s'il contredit les DONNÉES, et NON APPUYÉ s'il n'y figure pas (même s'il est vraisemblable). Les opinions et analyses qui découlent des faits fournis sont acceptées. Les nombres écrits en lettres valent leurs chiffres. Un écart ou une somme calculé juste à partir des DONNÉES est accepté.
 Pour chaque problème : scene = numéro, phrase = la phrase en cause, raison courte, correction = pour la scène 0, le titre YouTube entier corrigé ; sinon la VOIX ENTIÈRE de la scène réécrite au même ton (« tu », phrases courtes, nombres en lettres, max 200 caractères) sans le fait faux, ou "" si la scène doit être retirée.
+Tu juges les FAITS, pas le style : un titre exact mais vague, long ou peu accrocheur n'est PAS un problème ; un titre faux, trompeur ou qui promet ce que la vidéo ne dit pas en est un.
 Si tout est juste, renvoie une liste vide. Réponds en JSON.
 
 ${DONNEES}
@@ -614,6 +642,17 @@ if (TEST) { // rejoue les contrôles du code sur un script existant, sans appele
   console.log(notes.length ? 'réparé : ' + notes.join(' ; ') : 'réparé : rien');
   console.log(pb.length ? 'REFUSÉ :' + String.fromCharCode(10) + pb.map((x) => ' - ' + x).join(String.fromCharCode(10)) : 'accepté');
   process.exit(0);
+}
+// Script corrigé à la main (option « garder ») : mêmes contrôles et même relecture des faits, mais on ne le réécrit pas
+if (process.env.GARDER) {
+  const s = JSON.parse(fs.readFileSync(sortie, 'utf8'));
+  const pb = [...verifier(s, 5, false), ...controleFaits(s)];
+  const problemes = pb.length ? [] : await relire(s, '');
+  if (pb.length || !problemes || problemes.length) {
+    console.error('Script corrigé refusé : ' + (pb.length ? pb.join(' ; ') : problemes ? problemes.map((p) => `scène ${p.scene} « ${p.phrase} » : ${p.raison}`).join(' ; ') : 'relecture des faits impossible'));
+    process.exit(1);
+  }
+  fs.writeFileSync(sortie, JSON.stringify({...s, relu: true}, null, 2)); console.log('✔ Script corrigé à la main : contrôlé et relu, gardé tel quel'); process.exit(0);
 }
 let script, derniere, relu = false, relectureImpossible = false;
 for (let essai = 0; essai < 14 && !script; essai++) {
