@@ -600,7 +600,7 @@ if (TEST) { // rejoue les contrôles du code sur un script existant, sans appele
   console.log(pb.length ? 'REFUSÉ :' + String.fromCharCode(10) + pb.map((x) => ' - ' + x).join(String.fromCharCode(10)) : 'accepté');
   process.exit(0);
 }
-let script, derniere, relu = false;
+let script, derniere, relu = false, relectureImpossible = false;
 for (let essai = 0; essai < 14 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
   try {
@@ -614,7 +614,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
     const problemes = await relire(s, modele);
     relu = problemes !== null;
     // Sans relecture des faits, pas de vidéo présentée comme prête
-    if (!relu) { derniere = s; console.warn('⚠ relecture des faits impossible : pas de vidéo non vérifiée'); break; }
+    if (!relu) { relectureImpossible = true; derniere = s; console.warn('⚠ relecture des faits impossible : pas de vidéo non vérifiée'); break; }
     if (problemes?.length) {
       console.log(`  relecture : ${problemes.length} problème(s) : ${problemes.map((p) => `scène ${p.scene} « ${p.phrase.slice(0, 60)} » (${p.raison.slice(0, 60)})`).join(' ; ')}`);
       if (problemes.length > 4 && strict) { derniere = s; console.warn('⚠ trop d’erreurs de faits : on réécrit'); continue; }
@@ -639,7 +639,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
     script = s; console.log(`✔ Script écrit par ${modele}`);
   } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 10000 + essai * 4000)); }
 }
-if (!script) { console.error(relu === false && derniere ? 'Relecture des faits impossible (quota Gemini) : pas de vidéo aujourd\'hui pour cette édition, plutôt qu\'une vidéo non vérifiée.' : 'Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
+if (!script) { console.error(relectureImpossible ? 'Relecture des faits impossible (quota Gemini) : pas de vidéo aujourd\'hui pour cette édition, plutôt qu\'une vidéo non vérifiée.' : 'Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
 for (const sc of script.scenes) { // nettoyage : champs vides
   for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
   if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
