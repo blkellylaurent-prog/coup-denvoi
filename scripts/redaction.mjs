@@ -209,9 +209,9 @@ let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
 if (ACTU_SEULE) {
   console.warn(ESPN_BLOQUE ? '⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs' : 'Aucun match utile à cette édition : vidéo d\'actualité');
   format = 'actualite';
-  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : tu n'as PAS de liste de matchs : aucune scène « affiche », « frise », « duel », « compo », « classement », « joueur ». Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement qui ne soit écrit dans les TEXTES. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
+  STRUCTURE = `Durée visée : 40 à 50 secondes, 7 scènes. ÉDITION « L'actu foot » : tu n'as PAS de liste de matchs : aucune scène « affiche », « frise », « duel », « compo », « classement », « joueur ». Tu ne dis JAMAIS qu'il n'y a pas de match, pas de programme ou pas de résultat ; tu ne cites AUCUN score, AUCUNE heure de match, AUCUNE place au classement (jamais « leader », « premier », « troisième »), AUCUN écart de points. Uniquement l'actualité des TEXTES récents. Structure (dans cet ordre) :
 1. intro : surtitre « L'actu foot », ${TITRE_INTRO}
-2. info : LA nouvelle la plus forte des TEXTES, avec son POURQUOI. etiquette « L'info du jour ».
+2. info : LA nouvelle la plus forte des TEXTES, celle du titre et de l'accroche, avec son POURQUOI ; source = la source EXACTE du texte qui contient ce fait. etiquette « L'info du jour ».
 3. chiffre : un chiffre écrit dans ce même texte ou un autre texte (valeur entière, texte court), source = ce texte. etiquette « Le chiffre ».
 4. info : une deuxième nouveauté, d'un autre club. etiquette « Du nouveau ».
 5. question : un sondage sur le sujet de l'info du jour (question courte, 2 options). etiquette « Ton avis ».
@@ -366,7 +366,7 @@ const reparer = (s) => {
   for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') for (const [re, t] of TU) sc[k] = sc[k].replace(re, t);
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
-    if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = ['Coup', "d'envoi"]; }
+    if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = Array.isArray(sc.titre) && sc.titre.length ? sc.titre.slice(0, 3) : ['Coup', "d'envoi"]; }
     if (['frise', 'duel', 'compo', 'classement', 'joueur'].includes(sc.type)) {
       const pb = remplirDonnees(sc);
       if (pb) { notes.push(`scène ${n} (${sc.type}) retirée : ${pb}`); return; }
@@ -518,8 +518,24 @@ const controleFaits = (s) => {
 const GRANDS = /bar[cç]a|barcelon|real|psg|paris|bayern|liverpool|city|arsenal|chelsea|united|tottenham|inter\b|milan|juve|atl[ée]tico|dortmund|\bom\b|marseille|naples|napoli|leverkusen|roma|lyon|monaco|newcastle/i;
 const CLICHES = /démonstration|\bmachine\b|inarrêtable|impressionnant|en beauté|\bvéritable\b|confirme (sa|son|leur) (puissance|domination|statut)|une victoire qui|de main de maître|sans appel/i;
 const VOUS = /\b(vous|votre|vos|abonnez|dites-moi|dites)\b/i;
-const verifier = (s, minScenes, strict = true) => {
+// Le sujet du titre et de l'accroche doit être raconté dans une vraie scène (la relecture a pu retirer celle qui en parlait :
+// « pourquoi Mourinho perd pied » sans une seule scène sur Mourinho, le 22/12)
+const ALIAS_CLUB = {barca: 'barcelon', psg: 'parissaintgermain', om: 'marseille', inter: 'internazionale', naples: 'napoli', bayern: 'bayern', atletico: 'atletico', juve: 'juventus'};
+const FAITS = ['info', 'chiffre', 'trio', 'affiche', 'frise', 'duel', 'compo', 'classement', 'joueur'];
+const sujetPerdu = (s) => {
+  const faits = norm((s.scenes ?? []).filter((x) => FAITS.includes(x.type)).map((x) => [x.voix, x.detail, x.titre, x.domicile, x.exterieur, x.equipe, x.club, x.nom].flat().filter(Boolean).join(' ')).join(' '));
+  const noms = (t) => (String(t ?? '').match(/(?<![\p{L}])\p{Lu}[\p{L}]+/gu) ?? []).map(norm).filter((n) => (n.length >= 4 || ALIAS_CLUB[n]) && !/^(avec|dans|pour|pourquoi|comment|mais|cette|quel|quelle|quand|encore|personne|enfin|alors|apres|avant|attention|coup|envoi|premier|premiere|ligue|league|serie|liga|coupe|bundesliga|sensation|surprise|choc)$/.test(n));
+  const manque = (t) => { const n = noms(t); return n.length > 0 && !n.some((x) => faits.includes(x) || (ALIAS_CLUB[x] && faits.includes(ALIAS_CLUB[x]))); };
   const pb = [];
+  if (manque(String(s.titreYoutube ?? '').split('|')[0])) pb.push('le titre promet un sujet qu’aucune scène ne raconte : le sujet du titre doit être développé dans une scène info');
+  if (ACTU_SEULE && manque((s.scenes ?? []).find((x) => x.type === 'intro')?.voix)) pb.push('l’accroche parle d’un sujet qu’aucune scène ne raconte');
+  return pb;
+};
+const verifier = (s, minScenes, strict = true) => {
+  const pb = sujetPerdu(s);
+  if (ACTU_SEULE && (s.scenes ?? []).filter((x) => FAITS.includes(x.type)).length < 3) pb.push('trop peu d’infos : au moins trois scènes info ou chiffre');
+  const introV = (s.scenes ?? []).find((x) => x.type === 'intro');
+  if (introV?.lignes?.some((l) => /\bcoup\b|envoi/i.test(l)) && !(s.scenes ?? []).some((x) => x.type === 'affiche')) pb.push('intro : lignes = le titre choc (club, joueur), jamais « Coup d’envoi »');
   if (!s.scenes?.length || s.scenes[0].type !== 'intro' || s.scenes.at(-1).type !== 'fin') pb.push('début ou fin manquants');
   if ((s.scenes?.length ?? 0) < minScenes) pb.push(`trop court (${s.scenes?.length ?? 0} scènes, il en faut ${minScenes})`);
   if (s.scenes?.some((x) => x.type === 'fin' && !x.titre)) s.scenes.find((x) => x.type === 'fin').titre = 'À bientôt !';
@@ -566,8 +582,9 @@ const verifier = (s, minScenes, strict = true) => {
   if (strict && sIntro?.type === 'intro' && s2) {
     const vi = String(sIntro.voix ?? ''), v2 = String(s2.voix ?? '');
     const motsSens = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5));
-    const a = motsSens(vi), b = motsSens(v2), communs = [...a].filter((w) => b.has(w));
-    if (a.size && communs.length / a.size > 0.45) pb.push(`la scène 2 répète l'accroche (${communs.slice(0, 5).join(', ')}) : l'accroche intrigue, la scène 2 développe avec d'autres mots`);
+    // les noms propres doivent revenir (même sujet) : seuls les autres mots comptent comme une répétition
+    const a = motsSens(vi.replace(/(?<![\p{L}])\p{Lu}[\p{L}]+/gu, ' ')), b = motsSens(v2), communs = [...a].filter((w) => b.has(w));
+    if (a.size > 1 && communs.length / a.size > 0.45) pb.push(`la scène 2 répète l'accroche (${communs.slice(0, 5).join(', ')}) : l'accroche intrigue, la scène 2 développe avec d'autres mots`);
     const noms2 = [s2.domicile, s2.exterieur, s2.equipe, s2.club, s2.nom, ...(v2.match(/\b[A-ZÉ][a-zéèïë]{3,}\b/g) ?? [])].filter(Boolean).map(norm).filter((n) => n.length >= 4);
     if (noms2.length && !noms2.some((n) => norm(vi).includes(n))) pb.push("l'accroche et la scène 2 parlent de sujets différents : la scène 2 doit reprendre le sujet de l'accroche");
     const premiere = vi.split(/[.!?…]/)[0].trim().split(/\s+/).length;
