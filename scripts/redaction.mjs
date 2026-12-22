@@ -255,6 +255,7 @@ JUSTESSE (règle absolue) :
 - CHAQUE fait, nom, score, minute et chiffre vient des MATCHS, du DOSSIER ou des TEXTES. Rien d'autre. Pas de chiffre de saison, de série, de record, de blessure ou de qualification qui n'y est pas écrit. En cas de doute, n'en parle pas.
 - La question de fin et les questions ne contiennent AUCUNE affirmation (pas « le Barça va-t-il finir l'année sans encaisser de but ? »).
 - Dans les 5 derniers matchs (V/N/D), compte seulement les victoires ou les défaites (« quatre victoires sur les cinq derniers matchs ») : ne parle pas d'ordre ni de série.
+- CHRONIQUE D'OPINION : un texte qui juge ou se moque (surtout Mundo Deportivo, Marca, AS, journaux proches d'un club) n'est PAS un fait. Tu peux dire « selon Mundo Deportivo, … » au conditionnel, jamais reprendre le jugement à ton compte. Aucun jugement sur l'état mental ou le caractère d'une personne.
 - Rumeur de transfert : au conditionnel, « selon la presse ». Évite-les si possible.
 - Un match marqué SURPRISE : explique pourquoi c'est une surprise, avec les chiffres fournis.
 
@@ -531,8 +532,13 @@ const sujetPerdu = (s) => {
   if (ACTU_SEULE && manque((s.scenes ?? []).find((x) => x.type === 'intro')?.voix)) pb.push('l’accroche parle d’un sujet qu’aucune scène ne raconte');
   return pb;
 };
+// Un jugement sur l'état d'esprit d'une vraie personne n'est pas un fait (« s'enfonce dans la paranoïa », tiré d'une chronique d'opinion)
+const JUGEMENT = /parano|d[ée]rap(e|ait|erait|age)|perd(rait|ait|re)? pied|pathologi|\bridicules?\b|d[ée]lir|\bfolle?\b|devenu fou|obs[ée]d[ée]/i;
 const verifier = (s, minScenes, strict = true) => {
   const pb = sujetPerdu(s);
+  for (const t of [String(s.titreYoutube ?? ''), ...(s.scenes ?? []).map((x) => [x.voix, x.detail, x.question, x.titre, x.lignes, x.options].flat().filter(Boolean).join(' '))]) {
+    const j = t.match(JUGEMENT); if (j) pb.push(`jugement sur une personne (« ${j[0]} ») : dis ce qu'elle a fait ou dit, pas ce que tu penses d'elle`);
+  }
   if (ACTU_SEULE && (s.scenes ?? []).filter((x) => FAITS.includes(x.type)).length < 3) pb.push('trop peu d’infos : au moins trois scènes info ou chiffre');
   const introV = (s.scenes ?? []).find((x) => x.type === 'intro');
   if (introV?.lignes?.some((l) => /\bcoup\b|envoi/i.test(l)) && !(s.scenes ?? []).some((x) => x.type === 'affiche')) pb.push('intro : lignes = le titre choc (club, joueur), jamais « Coup d’envoi »');
@@ -611,7 +617,7 @@ const relire = async (s, auteur) => {
   const lignes = `0. [titre YouTube] « ${s.titreYoutube ?? ''} » | angle : ${s.angle ?? ''}` + String.fromCharCode(10) + s.scenes.map((x, i) => `${i + 1}. [${x.type}] voix : « ${x.voix ?? ''} »${x.titre ? ` | écran : ${[].concat(x.titre).join(' / ')}` : ''}${x.question ? ` | question : ${x.question} (${(x.options ?? []).join(' / ')})` : ''}${x.elements ? ` | chiffres : ${x.elements.map((e) => `${e.valeur} ${e.texte}`).join(', ')}` : ''}${x.type === 'chiffre' ? ` | chiffre : ${x.valeur} ${x.texte}` : ''}${x.detail ? ` | détail à l'écran : ${x.detail}` : ''}${x.source ? ` | source : ${x.source}` : ''}`).join(String.fromCharCode(10));
   const texte = `Tu es le vérificateur des faits d'une chaîne de foot. Date : ${jour}. Voici les DONNÉES (seule vérité) puis le SCRIPT d'une vidéo.
 Pour CHAQUE scène, vérifie chaque fait : score, minute, buteur, passeur, nombre (points, buts, victoires, tirs), classement, série, record, blessure, qualification, jour et heure, et toute affirmation cachée dans une question (« sans encaisser de but » alors que l'équipe a encaissé des buts, etc.).
-Vérifie aussi : que chaque fait parle bien du FOOT À ONZE MASCULIN du club (un texte sur le futsal, le basket, les jeunes, la réserve ou les féminines ne compte pas) ; que la source indiquée contient bien le fait (« ESPN » seulement pour ce qui vient des MATCHS) ; qu'une place au classement correspond aux MATCHS et nomme la compétition ; qu'une rumeur de transfert est au conditionnel ou attribuée (« selon RMC ») ; que le titre YouTube (scène 0) est vrai, ne promet rien que la vidéo ne dit pas et met la rumeur au conditionnel.
+Vérifie aussi : que chaque fait parle bien du FOOT À ONZE MASCULIN du club (un texte sur le futsal, le basket, les jeunes, la réserve ou les féminines ne compte pas) ; que la source indiquée contient bien le fait (« ESPN » seulement pour ce qui vient des MATCHS) ; qu'une place au classement correspond aux MATCHS et nomme la compétition ; qu'une rumeur de transfert est au conditionnel ou attribuée (« selon RMC ») ; qu'un avis tiré d'une chronique d'opinion est attribué au journal (« selon Mundo Deportivo ») et jamais présenté comme un fait ; que le titre YouTube (scène 0) est vrai, ne promet rien que la vidéo ne dit pas et met la rumeur au conditionnel.
 Un fait est FAUX s'il contredit les DONNÉES, et NON APPUYÉ s'il n'y figure pas (même s'il est vraisemblable). Les opinions et analyses qui découlent des faits fournis sont acceptées. Les nombres écrits en lettres valent leurs chiffres. Un écart ou une somme calculé juste à partir des DONNÉES est accepté.
 Pour chaque problème : scene = numéro, phrase = la phrase en cause, raison courte, correction = pour la scène 0, le titre YouTube entier corrigé ; sinon la VOIX ENTIÈRE de la scène réécrite au même ton (« tu », phrases courtes, nombres en lettres, max 200 caractères) sans le fait faux, ou "" si la scène doit être retirée.
 Si tout est juste, renvoie une liste vide. Réponds en JSON.
@@ -635,6 +641,17 @@ if (TEST) { // rejoue les contrôles du code sur un script existant, sans appele
   console.log(notes.length ? 'réparé : ' + notes.join(' ; ') : 'réparé : rien');
   console.log(pb.length ? 'REFUSÉ :' + String.fromCharCode(10) + pb.map((x) => ' - ' + x).join(String.fromCharCode(10)) : 'accepté');
   process.exit(0);
+}
+// Script corrigé à la main (option « garder ») : mêmes contrôles et même relecture des faits, mais on ne le réécrit pas
+if (process.env.GARDER) {
+  const s = JSON.parse(fs.readFileSync(sortie, 'utf8'));
+  const pb = [...verifier(s, 5, false), ...controleFaits(s)];
+  const problemes = pb.length ? [] : await relire(s, '');
+  if (pb.length || !problemes || problemes.length) {
+    console.error('Script corrigé refusé : ' + (pb.length ? pb.join(' ; ') : problemes ? problemes.map((p) => `scène ${p.scene} « ${p.phrase} » : ${p.raison}`).join(' ; ') : 'relecture des faits impossible'));
+    process.exit(1);
+  }
+  fs.writeFileSync(sortie, JSON.stringify({...s, relu: true}, null, 2)); console.log('✔ Script corrigé à la main : contrôlé et relu, gardé tel quel'); process.exit(0);
 }
 let script, derniere, relu = false, relectureImpossible = false;
 for (let essai = 0; essai < 14 && !script; essai++) {

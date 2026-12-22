@@ -20,6 +20,10 @@ on:
         description: 'Réécrire le script même s''il existe (sauf s''il est validé)'
         type: boolean
         default: false
+      garder:
+        description: 'Avec « refaire » : garder le script du dépôt (corrigé à la main), refaire seulement la vidéo'
+        type: boolean
+        default: false
       essai:
         description: 'Essai : vidéo téléchargeable seulement (rien de publié ni rangé)'
         type: boolean
@@ -89,6 +93,7 @@ jobs:
         if: steps.deja.outputs.fait == 'non'
         env:
           REFAIRE: ${{ (inputs.essai || inputs.refaire) && '1' || '' }}
+          GARDER: ${{ inputs.garder && '1' || '' }}
         run: node scripts/redaction.mjs "$DATE"
       - name: Voix + animation
         if: steps.deja.outputs.fait == 'non'

@@ -3,78 +3,71 @@
   "edition": "matin",
   "format": "actualite",
   "theme": "tribune",
-  "relu": true,
+  "relu": false,
   "statut": "a_valider",
-  "angle": "Mourinho perd pied au Real Madrid en se focalisant sur des théories de complot plutôt que sur le terrain.",
-  "titreYoutube": "Real Madrid : pourquoi Mourinho déraperait totalement | L'actu foot",
+  "angle": "Le Real Madrid a huit points de retard sur le Barça, et la presse catalane s'en prend à Mourinho.",
+  "titreYoutube": "Real Madrid : à huit points du Barça, Mourinho sous le feu de la presse catalane | L'actu foot",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Mourinho perd pied. Le Real Madrid s'enfonce dans la paranoïa.",
-      "titre": [
-        "Real",
-        "Mourinho",
-        "dérapage"
-      ],
-      "surligne": 2,
-      "surtitre": "Coup d'Envoi",
+      "voix": "Mourinho prend cher. Et ça vient de la presse catalane.",
+      "surtitre": "L'actu foot",
       "lignes": [
-        "Real",
         "Mourinho",
-        "dérapage"
+        "sous",
+        "le feu"
       ],
       "variante": 3
     },
     {
       "type": "info",
-      "voix": "José Mourinho dénonce désormais une main noire contre son club. Il justifie les huit points de retard sur le Barça par des forces occultes plutôt que par le jeu.",
-      "source": "Mundo Deportivo (Real Madrid)",
+      "voix": "Selon Mundo Deportivo, journal proche du Barça, José Mourinho expliquerait le retard du Real Madrid par un complot. Le journal, lui, n'y croit pas.",
+      "source": "Mundo Deportivo (Barça)",
       "etiquette": "L'info du jour",
       "titre": [
-        "José Mourinho",
-        "dénonce",
-        "désormais"
-      ]
+        "Mourinho",
+        "critiqué",
+        "à Barcelone"
+      ],
+      "detail": "Un avis publié par un journal catalan."
     },
     {
       "type": "chiffre",
-      "voix": "Huit points, c'est l'écart qui sépare le Real Madrid du Barça en Liga. Une distance qui semble peser lourd sur le moral du technicien portugais.",
-      "source": "Mundo Deportivo (Real Madrid)",
+      "voix": "Huit points, c'est l'écart entre le Real Madrid et le Barça en Liga. En Ligue des champions, en revanche, le Real a gagné tous ses matchs.",
+      "source": "Mundo Deportivo (Barça)",
       "etiquette": "Le chiffre",
       "valeur": 8,
       "texte": "points de retard sur le Barça"
     },
     {
       "type": "info",
-      "voix": "Du nouveau pour Neymar. Le Brésilien a officiellement prolongé son contrat avec Santos jusqu'en décembre deux mille vingt-sept.",
+      "voix": "Neymar reste à Santos. Le Brésilien de trente-quatre ans a prolongé son contrat jusqu'en décembre deux mille vingt-sept.",
       "source": "BBC Sport Football",
       "etiquette": "Du nouveau",
       "titre": [
-        "Du nouveau",
-        "pour Neymar"
+        "Neymar",
+        "reste",
+        "à Santos"
       ]
     },
     {
       "type": "question",
-      "voix": "Mourinho doit-il changer de discours pour sauver sa saison ?",
-      "question": "Mourinho doit-il changer de discours ?",
+      "voix": "Et toi, tu aurais aimé revoir Neymar en Europe ?",
+      "question": "Neymar de retour en Europe ?",
       "options": [
-        "Oui, il s'isole",
-        "Non, il protège son groupe"
+        "Oui, j'en rêvais",
+        "Non, Santos lui va bien"
       ],
-      "equipe": "Real Madrid",
-      "nom": "José Mourinho",
-      "club": "Real Madrid",
       "etiquette": "Ton avis"
     },
     {
       "type": "fin",
-      "voix": "Mourinho a-t-il raison de blâmer l'arbitrage pour les résultats du Real Madrid ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Mourinho peut-il encore rattraper le Barça avec le Real Madrid ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !"
     }
   ],
   "sourcesUtilisees": [
-    "Mundo Deportivo (Real Madrid)",
+    "Mundo Deportivo (Barça)",
     "BBC Sport Football"
   ]
 }
