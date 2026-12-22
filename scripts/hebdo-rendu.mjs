@@ -32,9 +32,9 @@ console.log(`Durée estimée : ${(secondes / 60).toFixed(1)} min`);
 if (voix && script.partie !== 'avant' && secondes < 490) console.warn(`⚠ Moins de 8 min (${(secondes / 60).toFixed(1)} min) : pas de publicité en milieu de vidéo pour cette édition.`);
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
 genererMusique(config.musique ?? 'pulse', secondes + 5, `${script.date}-hebdo`, path.join(racine, 'public', 'musique', `${cle}.wav`));
-// Photos d'ambiance libres en fond (Openverse sans clé, ou Pixabay / Pexels si une clé existe)
+// Photos libres (Wikimedia Commons) en fond : plusieurs par chapitre, qui défilent (joueurs, supporters, trophées)
 const images = !args.includes('--sans-images') ? await imagesDeFond(script.chapitres, path.join(racine, 'public'), cle) : {fonds: script.chapitres.map(() => null), credits: []};
-script.chapitres.forEach((c, i) => { if (images.fonds[i]) c.fond = images.fonds[i]; });
+script.chapitres.forEach((c, i) => { if (images.fonds[i]) c.photos = images.fonds[i]; });
 const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
 
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
@@ -66,7 +66,7 @@ if (args.includes('--apercu')) {
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie), format: 'paysage',
     description: `${script.partie === 'avant' ? 'La semaine qui arrive dans le football européen : prochaines rencontres des grands clubs (PSG, Real Madrid, Barça, Bayern, clubs anglais et italiens), grosses affiches des championnats et des coupes, ce qui se joue au classement et l’histoire du moment. Le grand tour des résultats sort chaque dimanche soir.' : 'Le tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga, Ligue des champions et coupes) : grands matchs, résultats, classements, chiffres et buteurs. La semaine qui arrive sort lundi matin.'}
 
-${script.partie === 'avant' ? '💬 Ton pronostic pour les grosses affiches ? Écris-le en commentaire : on regarde qui avait vu juste dans le grand tour de dimanche.' : '💬 Le match de la semaine pour toi ? Dis-le en commentaire, on lit tout et on en parle dans les prochaines vidéos.'}\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN. Aucune image de match.\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
+${script.partie === 'avant' ? '💬 Ton avis sur les grosses affiches de la semaine ? Écris-le en commentaire : on en parle dans le grand tour de dimanche.' : '💬 Le match de la semaine pour toi ? Dis-le en commentaire, on lit tout et on en parle dans les prochaines vidéos.'}\n\n${lignes.join('\n')}\n\nSources : ${sources.join(', ')}. Données : ESPN.${images.credits.length ? `\n\nPhotos (licences libres) :\n${images.credits.join('\n')}` : ''}\n\n#foot #football #liga #premierleague #realmadrid #barca #resume`,
   }, null, 2));
   console.log(`✔ ${sortie} (${(composition.durationInFrames / composition.fps / 60).toFixed(1)} min)`);
 }
