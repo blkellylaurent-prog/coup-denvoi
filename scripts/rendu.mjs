@@ -67,6 +67,7 @@ if (args.includes('--apercu')) {
   fs.writeFileSync(sortie.replace('.mp4', '.json'), JSON.stringify({
     // Mots-clés YouTube : les clubs, joueurs et compétitions de la vidéo (ce que les gens cherchent)
     tags: [...new Set([...script.scenes.flatMap((s) => [s.domicile, s.exterieur, s.equipe, s.club, s.nom, s.competition]), 'football', 'foot', 'actu foot', 'résultats foot', 'Coup d\'Envoi'].filter((t) => t && t.length <= 30))].reduce((a, t) => (a.join(',').length + t.length < 450 ? [...a, t] : a), []),
+    ...(script.alerte ? {alerte: script.alerte} : {}),
     titre: script.titreYoutube, statut: script.statut ?? 'brouillon', fichier: path.basename(sortie),
     description: `${script.scenes.map((s) => s.voix).slice(1, -1).join(' ')}\n\n💬 ${String(script.scenes.at(-1)?.voix ?? '').split('?')[0].trim() ? String(script.scenes.at(-1).voix).split('?')[0].trim() + ' ? ' : ''}Ton avis en commentaire : on lit tout et on en parle dans les prochaines vidéos.\n\nSources : ${sources.join(', ')}${creditsPhotos.length ? `\n\nPhotos (licences libres) :\n${creditsPhotos.join('\n')}` : ''}\n\n${config.hashtags}`,
   }, null, 2));

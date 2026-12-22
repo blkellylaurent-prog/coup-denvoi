@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {detailMatch} from './detail-match.mjs';
 import {COMPETITIONS, GROS} from './competitions.mjs';
+import {lireAvecCache, bilan, menageCache} from './espn.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
@@ -14,24 +15,28 @@ const ajouter = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDa
 // Heure de référence : maintenant si on fabrique la vidéo du jour, sinon l'heure de l'édition demandée
 const HEURE_ED = {matin: 6, midi: 12, soir: 22}[id.slice(11)] ?? 6;
 const maintenant = date === new Date().toISOString().slice(0, 10) ? Date.now() : new Date(`${date}T${String(HEURE_ED).padStart(2, '0')}:00:00Z`).getTime();
-const JOURS_LUS = [-2, -1, 0, 1, 2, 3];
+// Seulement les jours utiles à l'édition (avant : 6 jours x 14 compétitions = 84 requêtes d'un coup, ESPN finissait par refuser)
+const EDITION = id.slice(11) || 'matin';
+const JOURS_LUS = EDITION === 'soir' ? [0] : [0, 1, 2];
+const AUJOURDHUI = new Date().toISOString().slice(0, 10).replaceAll('-', '');
 
+// Un jour passé dont tous les matchs sont terminés ne changera plus : il est gardé dans data/cache-espn/
 const lire = async (code, jour) => {
-  try {
-    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${jour}`, {signal: AbortSignal.timeout(20000)});
-    return r.ok ? (await r.json()).events ?? [] : [];
-  } catch { return []; }
+  const r = await lireAvecCache(`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${jour}`, `sb-${code}-${jour}`,
+    (j) => jour < AUJOURDHUI && (j.events ?? []).every((e) => e.status?.type?.completed === true || e.status?.type?.state === 'post'));
+  return r.json?.events ?? [];
 };
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const texteQuand = (iso) => { const d = new Date(iso); return `${JOURS[d.getUTCDay()]} · ${String(d.getUTCHours())}h${String(d.getUTCMinutes()).padStart(2, '0')} GMT`; };
 const FORME = {W: 'V', D: 'N', L: 'D'}; // victoire, nul, défaite
+// Classement : gardé pour la journée le matin et à midi ; le soir il est relu (les matchs du jour l'ont changé)
 const classement = async (code) => {
-  try {
-    const r = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`, {signal: AbortSignal.timeout(20000)});
+  {
+    const r = await lireAvecCache(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`, `st-${code}-${date.replaceAll('-', '')}`, (j) => EDITION !== 'soir' && (j.children?.[0]?.standings?.entries?.length ?? 0) > 0);
     if (!r.ok) return [];
     const st = (e, n) => Number(e.stats.find((x) => x.name === n)?.value ?? 0);
-    return ((await r.json()).children?.[0]?.standings?.entries ?? []).map((e) => ({equipe: e.team.displayName, rang: st(e, 'rank'), points: st(e, 'points'), joues: st(e, 'gamesPlayed')})).sort((a, b) => a.rang - b.rang);
-  } catch { return []; }
+    return (r.json.children?.[0]?.standings?.entries ?? []).map((e) => ({equipe: e.team.displayName, rang: st(e, 'rank'), points: st(e, 'points'), joues: st(e, 'gamesPlayed')})).sort((a, b) => a.rang - b.rang);
+  }
 };
 // Contexte d'une équipe : place, points, écart avec le leader (ou avance sur le 2e), forme sur 5 matchs, bilan V-N-D
 const contexte = (t, table) => {
@@ -139,4 +144,11 @@ for (const m of garde) {
 }
 for (const m of garde) { delete m._code; delete m._id; }
 fs.writeFileSync(path.join(racine, 'data', `matchs-${id}.json`), JSON.stringify(garde, null, 2));
+// État de l'accès à ESPN : un refus n'est pas « aucun match » (lu par la rédaction et affiché dans le journal)
+const b = bilan();
+fs.writeFileSync(path.join(racine, 'data', `espn-etat-${id}.json`), JSON.stringify({...b, quand: new Date().toISOString()}, null, 2));
+menageCache(date);
+console.log(`ESPN : ${b.requetes} requêtes, ${b.cache} lues en mémoire, ${b.refus} refus (${JSON.stringify(b.codes)})${b.bloque ? ' : BLOQUÉ, données de matchs indisponibles' : b.partiel ? ' : données INCOMPLÈTES' : ''}`);
+if (b.partiel && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ⚠ ESPN a refusé ${b.refusesFinal} demande(s) sur ${b.demandes}${b.bloque ? ' : vidéo faite sur les articles seulement' : ''}\n`);
+if (b.partiel) console.log(`::warning::ESPN a refusé ${b.refusesFinal} demande(s) sur ${b.demandes}`);
 console.log(`${garde.filter((m) => m.genre === 'resultat').length} résultats (${garde.filter((m) => m.surprise).length} surprises), ${garde.filter((m) => m.genre === 'affiche').length} affiches → data/matchs-${id}.json`);
