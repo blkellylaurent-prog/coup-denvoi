@@ -2,6 +2,7 @@
 // Usage : node scripts/selection.mjs [AAAA-MM-JJ]
 import fs from 'node:fs';
 import path from 'node:path';
+import {horsFoot} from './horsfoot.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
@@ -28,6 +29,7 @@ for (const f of flux) {
       if (process.env.DEBUG) console.log(f.nom, titre.slice(0, 30), lien.slice(0, 20), resume.length, quand, limite);
       if (!titre || !lien || !(quand >= limite)) continue;
       if (/^(pronostic|direct\.?|live)\b/i.test(titre) || resume.length < 40) continue; // pronostics, directs, fiches joueurs sans info
+      if (horsFoot({titre, resume, lien})) { if (process.env.DEBUG) console.log(`  écarté (${horsFoot({titre, resume, lien})}) : ${titre.slice(0, 60)}`); continue; }
       tous.push({source: f.nom, langue: f.langue, afrique: !!f.afrique, rumeurs: !!f.rumeurs, titre, resume, lien, date: new Date(quand).toISOString()});
     }
     console.log(`✔ ${f.nom}`);
