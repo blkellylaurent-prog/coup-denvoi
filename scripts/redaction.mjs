@@ -483,11 +483,15 @@ const controleFaits = (s) => {
       else if (!COMPETITIONS_CONNUES.test(t)) pb.push(`scène ${sc.type} : match annoncé sans compétition nommée`);
     }
     // 4. Rumeur de transfert : conditionnel ou source citée
-    if (sc.badge && /mercato|transfert|rumeur/i.test(sc.badge) && !/(rait|raient|selon|d'apr[eè]s)\b/i.test(sc.voix ?? '')) pb.push(`scène ${sc.type} mercato : mets la rumeur au conditionnel ou cite la source (« selon RMC »)`);
+    const rumeur = (sc.badge && /mercato|transfert|rumeur/i.test(sc.badge)) || /\b(suit de pr[eè]s|suit de tr[eè]s pr[eè]s|piste|cible|s'int[ée]resse|int[ée]resse|courtise|veut recruter|veut s'offrir|sur les traces|dans le viseur|pense [àa])\b/i.test(sc.voix ?? '');
+    if (rumeur && !/(rait|raient|selon|d'apr[eè]s)\b/i.test(sc.voix ?? '')) pb.push(`scène ${sc.type} mercato : mets la rumeur au conditionnel ou cite la source (« selon RMC »)`);
   }
+  // Trois scènes du même type à la suite : vidéo monotone (même quand les contrôles de style sont levés)
+  if ((s.scenes ?? []).some((x, i, t) => i >= 2 && x.type === t[i - 1].type && x.type === t[i - 2].type)) pb.push('trois scènes du même type à la suite : alterne les types');
+  if (CLICHES.test(String(s.titreYoutube ?? ''))) pb.push(`titre : cliché « ${String(s.titreYoutube).match(CLICHES)[0]} », donne un fait`);
   // 5. Titre : une rumeur n'est jamais présentée comme un fait
   const titre = String(s.titreYoutube ?? '').split('|')[0];
-  if (/piste|cible|recrue|transfert|mercato|s'acc[ée]l[eè]re|vise|r[eê]ve de|veut|signer|accord|offre/i.test(titre) && !/(rait|raient)\b|selon|\?/i.test(titre)) pb.push('titre : rumeur présentée comme un fait, mets-la au conditionnel (« le Barça suivrait… ») ou change de sujet');
+  if (/piste|cible|recrue|transfert|mercato|s'acc[ée]l[eè]re|vise|r[eê]ve de|veut|signer|accord|offre|s'activent?|en coulisses/i.test(titre) && !/(rait|raient)\b|selon|\?/i.test(titre)) pb.push('titre : rumeur présentée comme un fait, mets-la au conditionnel (« le Barça suivrait… ») ou change de sujet');
   // 6. Petits chiffres du trio et des écrans chiffre : aussi vérifiés (chiffresFaux ignore ceux de 5 ou moins)
   for (const sc of s.scenes ?? []) for (const v of sc.type === 'trio' ? (sc.elements ?? []).map((e) => e.valeur) : sc.type === 'chiffre' ? [sc.valeur] : []) if (typeof v === 'number' && v >= 2 && v <= 5 && !nombresDonnees.has(Math.round(v))) pb.push(`chiffre ${v} (${sc.type}) introuvable dans les données`);
   return [...new Set(pb)];
@@ -596,7 +600,7 @@ if (TEST) { // rejoue les contrôles du code sur un script existant, sans appele
   console.log(pb.length ? 'REFUSÉ :' + String.fromCharCode(10) + pb.map((x) => ' - ' + x).join(String.fromCharCode(10)) : 'accepté');
   process.exit(0);
 }
-let script, derniere, relu = false;
+let script, derniere, relu = false, relectureImpossible = false;
 for (let essai = 0; essai < 14 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
   try {
@@ -610,7 +614,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
     const problemes = await relire(s, modele);
     relu = problemes !== null;
     // Sans relecture des faits, pas de vidéo présentée comme prête
-    if (!relu) { derniere = s; console.warn('⚠ relecture des faits impossible : pas de vidéo non vérifiée'); break; }
+    if (!relu) { relectureImpossible = true; derniere = s; console.warn('⚠ relecture des faits impossible : pas de vidéo non vérifiée'); break; }
     if (problemes?.length) {
       console.log(`  relecture : ${problemes.length} problème(s) : ${problemes.map((p) => `scène ${p.scene} « ${p.phrase.slice(0, 60)} » (${p.raison.slice(0, 60)})`).join(' ; ')}`);
       if (problemes.length > 4 && strict) { derniere = s; console.warn('⚠ trop d’erreurs de faits : on réécrit'); continue; }
@@ -635,7 +639,7 @@ for (let essai = 0; essai < 14 && !script; essai++) {
     script = s; console.log(`✔ Script écrit par ${modele}`);
   } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 10000 + essai * 4000)); }
 }
-if (!script) { console.error(relu === false && derniere ? 'Relecture des faits impossible (quota Gemini) : pas de vidéo aujourd\'hui pour cette édition, plutôt qu\'une vidéo non vérifiée.' : 'Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
+if (!script) { console.error(relectureImpossible ? 'Relecture des faits impossible (quota Gemini) : pas de vidéo aujourd\'hui pour cette édition, plutôt qu\'une vidéo non vérifiée.' : 'Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
 for (const sc of script.scenes) { // nettoyage : champs vides
   for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
   if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
