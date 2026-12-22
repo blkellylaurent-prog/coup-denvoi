@@ -3,7 +3,7 @@
   "edition": "matin",
   "format": "actualite",
   "theme": "tribune",
-  "relu": false,
+  "relu": true,
   "statut": "a_valider",
   "angle": "Le Real Madrid a huit points de retard sur le Barça, et la presse catalane s'en prend à Mourinho.",
   "titreYoutube": "Real Madrid : à huit points du Barça, Mourinho critiqué par la presse catalane | L'actu foot",
