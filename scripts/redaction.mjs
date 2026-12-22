@@ -483,11 +483,15 @@ const controleFaits = (s) => {
       else if (!COMPETITIONS_CONNUES.test(t)) pb.push(`scène ${sc.type} : match annoncé sans compétition nommée`);
     }
     // 4. Rumeur de transfert : conditionnel ou source citée
-    if (sc.badge && /mercato|transfert|rumeur/i.test(sc.badge) && !/(rait|raient|selon|d'apr[eè]s)\b/i.test(sc.voix ?? '')) pb.push(`scène ${sc.type} mercato : mets la rumeur au conditionnel ou cite la source (« selon RMC »)`);
+    const rumeur = (sc.badge && /mercato|transfert|rumeur/i.test(sc.badge)) || /\b(suit de pr[eè]s|suit de tr[eè]s pr[eè]s|piste|cible|s'int[ée]resse|int[ée]resse|courtise|veut recruter|veut s'offrir|sur les traces|dans le viseur|pense [àa])\b/i.test(sc.voix ?? '');
+    if (rumeur && !/(rait|raient|selon|d'apr[eè]s)\b/i.test(sc.voix ?? '')) pb.push(`scène ${sc.type} mercato : mets la rumeur au conditionnel ou cite la source (« selon RMC »)`);
   }
+  // Trois scènes du même type à la suite : vidéo monotone (même quand les contrôles de style sont levés)
+  if ((s.scenes ?? []).some((x, i, t) => i >= 2 && x.type === t[i - 1].type && x.type === t[i - 2].type)) pb.push('trois scènes du même type à la suite : alterne les types');
+  if (CLICHES.test(String(s.titreYoutube ?? ''))) pb.push(`titre : cliché « ${String(s.titreYoutube).match(CLICHES)[0]} », donne un fait`);
   // 5. Titre : une rumeur n'est jamais présentée comme un fait
   const titre = String(s.titreYoutube ?? '').split('|')[0];
-  if (/piste|cible|recrue|transfert|mercato|s'acc[ée]l[eè]re|vise|r[eê]ve de|veut|signer|accord|offre/i.test(titre) && !/(rait|raient)\b|selon|\?/i.test(titre)) pb.push('titre : rumeur présentée comme un fait, mets-la au conditionnel (« le Barça suivrait… ») ou change de sujet');
+  if (/piste|cible|recrue|transfert|mercato|s'acc[ée]l[eè]re|vise|r[eê]ve de|veut|signer|accord|offre|s'activent?|en coulisses/i.test(titre) && !/(rait|raient)\b|selon|\?/i.test(titre)) pb.push('titre : rumeur présentée comme un fait, mets-la au conditionnel (« le Barça suivrait… ») ou change de sujet');
   // 6. Petits chiffres du trio et des écrans chiffre : aussi vérifiés (chiffresFaux ignore ceux de 5 ou moins)
   for (const sc of s.scenes ?? []) for (const v of sc.type === 'trio' ? (sc.elements ?? []).map((e) => e.valeur) : sc.type === 'chiffre' ? [sc.valeur] : []) if (typeof v === 'number' && v >= 2 && v <= 5 && !nombresDonnees.has(Math.round(v))) pb.push(`chiffre ${v} (${sc.type}) introuvable dans les données`);
   return [...new Set(pb)];
