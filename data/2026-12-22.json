@@ -41,8 +41,8 @@
     },
     {
       "type": "info",
-      "voix": "Neymar reste à Santos. Le Brésilien de trente-quatre ans a prolongé son contrat jusqu'en décembre deux mille vingt-sept.",
-      "source": "BBC Sport Football",
+      "voix": "Neymar reste à Santos. À trente-quatre ans, il a prolongé son contrat jusqu'à fin deux mille vingt-sept dans son club formateur.",
+      "source": "RMC Sport",
       "etiquette": "Du nouveau",
       "titre": [
         "Neymar",
@@ -68,6 +68,6 @@
   ],
   "sourcesUtilisees": [
     "Mundo Deportivo (Barça)",
-    "BBC Sport Football"
+    "RMC Sport"
   ]
 }
