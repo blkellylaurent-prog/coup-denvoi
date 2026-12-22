@@ -13,6 +13,7 @@ const COMPETITIONS = [
   ['esp.1', 'Liga'], ['uefa.champions', 'Ligue des champions'], ['fra.1', 'Ligue 1'], ['eng.1', 'Premier League'], ['ita.1', 'Serie A'],
   ['ger.1', 'Bundesliga'], ['uefa.europa', 'Ligue Europa'], ['uefa.europa.conf', 'Ligue Europa Conférence'], ['esp.copa_del_rey', 'Coupe du Roi'],
   ['fra.coupe_de_france', 'Coupe de France'], ['eng.fa', 'FA Cup'], ['eng.league_cup', 'Coupe de la Ligue anglaise'], ['ita.coppa_italia', 'Coupe d\'Italie'], ['ger.dfb_pokal', 'Coupe d\'Allemagne'],
+  ['ita.super_cup', 'Supercoupe d\'Italie'], ['esp.super_cup', 'Supercoupe d\'Espagne'], ['fra.super_cup', 'Trophée des champions'], ['ger.super_cup', 'Supercoupe d\'Allemagne'], ['eng.charity', 'Community Shield'],
 ];
 // Surnoms courants → nom ESPN
 const ALIAS = {
@@ -22,12 +23,29 @@ const ALIAS = {
   'liverpool': 'Liverpool', 'arsenal': 'Arsenal', 'chelsea': 'Chelsea', 'tottenham': 'Tottenham Hotspur', 'spurs': 'Tottenham Hotspur', 'newcastle': 'Newcastle United',
   'bayern': 'Bayern Munich', 'dortmund': 'Borussia Dortmund', 'bvb': 'Borussia Dortmund', 'leverkusen': 'Bayer Leverkusen', 'inter': 'Internazionale',
   'milan': 'AC Milan', 'juve': 'Juventus', 'juventus': 'Juventus', 'naples': 'Napoli', 'napoli': 'Napoli', 'rome': 'AS Roma', 'roma': 'AS Roma',
+  'lazio': 'Lazio', 'atalanta': 'Atalanta', 'fiorentina': 'Fiorentina', 'bologne': 'Bologna', 'bologna': 'Bologna', 'turin': 'Torino', 'torino': 'Torino', 'como': 'Como',
+  'seville': 'Sevilla', 'sevilla': 'Sevilla', 'betis': 'Real Betis', 'villarreal': 'Villarreal', 'sociedad': 'Real Sociedad', 'bilbao': 'Athletic Club', 'athletic': 'Athletic Club', 'valence': 'Valencia', 'valencia': 'Valencia', 'girona': 'Girona',
+  'villa': 'Aston Villa', 'everton': 'Everton', 'brighton': 'Brighton & Hove Albion', 'leipzig': 'RB Leipzig', 'francfort': 'Eintracht Frankfurt', 'stuttgart': 'VfB Stuttgart',
+  'benfica': 'Benfica', 'porto': 'FC Porto', 'sporting': 'Sporting CP', 'ajax': 'Ajax', 'psv': 'PSV Eindhoven', 'brest': 'Brest', 'strasbourg': 'Strasbourg', 'toulouse': 'Toulouse', 'nantes': 'Nantes',
 };
+// Noms en deux mots, lus avant les mots seuls (« Inter Milan » n'est pas l'AC Milan, « Real Sociedad » n'est pas le Real)
+const DOUBLES = {'inter milan': 'Internazionale', 'milan ac': 'AC Milan', 'ac milan': 'AC Milan', 'real sociedad': 'Real Sociedad', 'real betis': 'Real Betis', 'atletico madrid': 'Atlético Madrid',
+  'manchester city': 'Manchester City', 'man city': 'Manchester City', 'manchester united': 'Manchester United', 'man united': 'Manchester United', 'paris fc': 'Paris FC', 'aston villa': 'Aston Villa', 'west ham': 'West Ham United', 'as roma': 'AS Roma', 'bayern munich': 'Bayern Munich'};
+// Mots de la demande qui ne désignent jamais une équipe
+const VIDES = new Set(['contre', 'face', 'match', 'soir', 'demain', 'hier', 'aujourd', 'video', 'resume', 'avant', 'apres', 'finale', 'supercoupe', 'coupe', 'ligue', 'champions', 'championnat', 'derby', 'choc', 'grand', 'avec', 'pour', 'dans', 'entre']);
 const plat = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const motsSujet = plat(sujet).split(' ').filter(Boolean);
-const cibles = new Set(motsSujet.map((w) => ALIAS[w]).filter(Boolean).map(plat));
-// Mention d'un nom complet (« Manchester City », « Real Sociedad »…) : on compare aussi au nom ESPN
-const vise = (nom) => cibles.has(plat(nom)) || (cibles.size === 0 && plat(nom).split(' ').some((w) => w.length > 3 && motsSujet.includes(w)));
+const cibles = new Set();
+const restes = []; // mots inconnus des alias : comparés aux noms ESPN (« Getafe », « Wolfsburg »…)
+for (let i = 0; i < motsSujet.length; i++) {
+  const deux = `${motsSujet[i]} ${motsSujet[i + 1] ?? ''}`;
+  if (DOUBLES[deux]) { cibles.add(plat(DOUBLES[deux])); i++; continue; }
+  if (ALIAS[motsSujet[i]]) cibles.add(plat(ALIAS[motsSujet[i]]));
+  else if (motsSujet[i].length > 3 && !VIDES.has(motsSujet[i])) restes.push(motsSujet[i]);
+}
+const vise = (nom) => cibles.has(plat(nom)) || plat(nom).split(' ').some((w) => w.length > 3 && restes.includes(w));
+// Équipes réellement visées (alias + noms trouvés), pour reconnaître une demande de match précis « A contre B »
+const equipesVisees = new Set();
 
 const lire = async (url) => { try { const r = await fetch(url, {signal: AbortSignal.timeout(20000)}); return r.ok ? await r.json() : null; } catch { return null; } };
 const jourEspn = (n) => { const d = new Date(`${date}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replaceAll('-', ''); };
@@ -43,6 +61,12 @@ for (const [code, nom] of COMPETITIONS) {
     if (a && b && (vise(a.team.displayName) || vise(b.team.displayName)) && !trouves.some((x) => x.e.id === e.id)) trouves.push({code, nom, e});
   }
 }
+for (const x of trouves) for (const t of x.e.competitions?.[0]?.competitors ?? []) if (vise(t.team.displayName)) equipesVisees.add(t.team.displayName);
+// Deux clubs demandés (« Inter contre Lazio ») : seulement leurs confrontations, jamais un autre match de l'un d'eux
+const duel = (x) => { const [a, b] = x.e.competitions[0].competitors; return vise(a.team.displayName) && vise(b.team.displayName); };
+const demandeDuel = cibles.size + restes.filter((w) => [...equipesVisees].some((n) => plat(n).split(' ').includes(w))).length >= 2 || /\b(contre|face|vs)\b/.test(plat(sujet));
+if (demandeDuel && trouves.some(duel)) trouves.splice(0, trouves.length, ...trouves.filter(duel));
+else if (demandeDuel && equipesVisees.size >= 2) { console.error(`Aucun match entre ${[...equipesVisees].join(' et ')} trouvé d'ici 16 jours : pas de vidéo plutôt qu'un autre match.`); process.exit(1); }
 if (!trouves.length) { console.error(`Aucun match trouvé pour « ${sujet} » (essaie le nom du club : Barça, Real, PSG, OM, City…).`); process.exit(1); }
 trouves.sort((x, y) => x.e.date.localeCompare(y.e.date));
 const etat = (e) => e.status?.type?.completed ? 'fini' : e.status?.type?.state === 'in' ? 'en_cours' : 'a_venir';
