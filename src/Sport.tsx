@@ -58,7 +58,11 @@ const SousTitres: React.FC<{piste: Piste; f: number; sombre?: boolean}> = ({pist
   if (!seg) return null;
   const mots = seg.texte.split(/\s+/).filter(Boolean);
   const total = mots.reduce((n, m) => n + m.length + 1, 0);
-  const avance = Math.max(0, Math.min(1, (t - seg.debut) / Math.max(0.3, seg.fin - seg.debut)));
+  // repères (voix Gemini) : position réelle morceau par morceau ; sinon au prorata de la phrase
+  const reps = (seg as any).reperes as {c: number; n: number; t0: number; t1: number}[] | undefined;
+  let car = 0;
+  if (reps) for (const r of reps) { if (t >= r.t1) car = r.c + r.n; else if (t >= r.t0) car = r.c + ((t - r.t0) / Math.max(0.05, r.t1 - r.t0)) * r.n; }
+  const avance = reps ? car / Math.max(1, total) : Math.max(0, Math.min(1, (t - seg.debut) / Math.max(0.3, seg.fin - seg.debut)));
   let cumul = 0;
   return (
     <div style={{position: 'absolute', left: 60, right: 60, bottom: 170, textAlign: 'center'}}>

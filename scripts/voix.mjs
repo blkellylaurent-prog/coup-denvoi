@@ -274,6 +274,66 @@ const couper = (sil, a, b, poids, tolerance) => {
   coupes.push(b);
   return coupes;
 };
+// Calage du texte sur une voix lue d'un seul tenant (Gemini) : on découpe le texte à CHAQUE ponctuation
+// (virgules comprises) et on cherche, par programmation dynamique, quelle pause de la voix correspond à quelle
+// ponctuation (ordre respecté, position proche de celle attendue, une longue pause laissée sans ponctuation coûte cher).
+// Chaque phrase reçoit le début et la fin réels de sa voix, plus des repères (morceau par morceau) pour le surlignage des mots.
+export const caler = (ech, texte) => {
+  const L = ech.length;
+  const morceaux = (texte.match(/[^,;:.!?…]+[,;:.!?…»"]*\s*/g) ?? [texte]).map((x) => x.trim()).filter((x) => /[\p{L}\d]/u.test(x));
+  const finPhrase = (m) => /[;:.!?…]["»]?$/.test(m);
+  const poids = morceaux.map((m) => m.replace(/[^\p{L}\d]/gu, '').length + (finPhrase(m) ? 9 : /,$/.test(m) ? 4 : 0));
+  const tot = poids.reduce((a, b) => a + b, 0);
+  const sil = silences(ech, 0.08).filter((x) => x.debut > 0 && x.fin < L);
+  const nb = morceaux.length - 1, m = sil.length;
+  let cumul = 0;
+  const attendu = poids.slice(0, nb).map((p) => (cumul += p, (L * cumul) / tot));
+  const duree = (k) => (sil[k].fin - sil[k].debut) / TAUX;
+  // coût d'une longue pause sautée (sans ponctuation en face)
+  const saut = (a, b) => { let c = 0; for (let k = a + 1; k < b; k++) c += duree(k) > 0.3 ? 1.5 : duree(k) > 0.18 ? 0.3 : 0; return c; };
+  // dp[j][p] : meilleur coût pour les j premières ponctuations, dernière pause utilisée p (-1 aucune)
+  let dp = new Map([[-1, {c: 0, choix: []}]]);
+  for (let j = 0; j < nb; j++) {
+    const suiv = new Map();
+    const garder = (p, c, choix) => { const v = suiv.get(p); if (!v || c < v.c) suiv.set(p, {c, choix}); };
+    const fin = finPhrase(morceaux[j]);
+    for (const [p, v] of dp) {
+      garder(p, v.c + (fin ? 2.5 : 0.6), [...v.choix, -1]); // ponctuation sans pause audible
+      for (let k = p + 1; k < m; k++) {
+        const ecart = (sil[k].debut + sil[k].fin) / 2 - attendu[j];
+        if (Math.abs(ecart) > 0.22 * L) continue;
+        const forme = fin ? (duree(k) < 0.15 ? 0.8 : 0) : (duree(k) > 0.45 ? 0.5 : 0);
+        garder(k, v.c + 60 * (ecart / L) ** 2 + forme + saut(p, k), [...v.choix, k]);
+      }
+    }
+    dp = suiv;
+  }
+  let best = null;
+  for (const [p, v] of dp) { const c = v.c + saut(p, m); if (!best || c < best.c) best = {c, choix: v.choix}; }
+  // bornes de chaque morceau : fin de voix / reprise de voix aux pauses choisies, interpolées ailleurs
+  const bornes = [{fin: 0, debut: 0}];
+  best.choix.forEach((k) => bornes.push(k >= 0 ? {fin: sil[k].debut, debut: sil[k].fin} : null));
+  bornes.push({fin: L, debut: L});
+  for (let j = 1; j < bornes.length - 1; j++) if (!bornes[j]) {
+    let a = j - 1, b = j + 1; while (!bornes[b]) b++;
+    const pa = poids.slice(0, a).reduce((x, y) => x + y, 0), pb = poids.slice(0, b).reduce((x, y) => x + y, 0), pj = poids.slice(0, j).reduce((x, y) => x + y, 0);
+    const t = bornes[a].debut + ((bornes[b].fin - bornes[a].debut) * (pj - pa)) / Math.max(1, pb - pa);
+    bornes[j] = {fin: t, debut: t};
+  }
+  const tm = morceaux.map((x, j) => ({texte: x, t0: bornes[j].debut / TAUX, t1: bornes[j + 1].fin / TAUX}));
+  // regroupe les morceaux en phrases (coupe aux ; : . ! ?, comme phrases())
+  const segments = [];
+  let cur = null;
+  for (const x of tm) {
+    if (!cur) cur = {texte: '', debut: x.t0, fin: x.t1, reperes: []};
+    cur.reperes.push({c: cur.texte ? cur.texte.length + 1 : 0, n: x.texte.length, t0: x.t0, t1: x.t1});
+    cur.texte = cur.texte ? `${cur.texte} ${x.texte}` : x.texte;
+    cur.fin = x.t1;
+    if (finPhrase(x.texte)) { segments.push(cur); cur = null; }
+  }
+  if (cur) segments.push(cur);
+  return segments;
+};
 let modeleTts;
 const trouverModeleTts = async (cle) => {
   if (modeleTts) return modeleTts;
@@ -385,12 +445,8 @@ export const genererScenesGemini = async (moteur, scenes, dossierPublic, cle, ed
         if (duree < attendu * 0.4 || duree > attendu * 2.5) throw new Error(`scène ${i + 1} incohérente`);
         const rel = `voix/${cle}/scene-${String(i + 1).padStart(2, '0')}.wav`;
         ecrireWav(path.join(dossierPublic, rel), morceau);
-        // sous-titres : phrases calées sur les silences de la scène, sinon au prorata des caractères
-        const ph = phrases(scenes[i].voix.trim());
-        const poids = ph.map((p) => p.length + 8);
-        const c2 = couper(silences(morceau, 0.12), 0, morceau.length, poids, 0.2)
-          ?? poids.reduce((acc, p, n) => (acc.push(acc[n] + (morceau.length * p) / poids.reduce((x, y) => x + y, 0)), acc), [0]);
-        res[i] = {src: rel, duree, segments: ph.map((p, n) => ({texte: p, debut: c2[n] / TAUX, fin: c2[n + 1] / TAUX}))};
+        // sous-titres : chaque ponctuation calée sur une pause de la voix (caler), mot surligné morceau par morceau
+        res[i] = {src: rel, duree, segments: caler(morceau, scenes[i].voix.trim())};
       }
     }
     console.log(`🎙 Voix Gemini (${modele}, ${voix}) : ${total.toFixed(1)} s en ${groupes.length} lectures`);
