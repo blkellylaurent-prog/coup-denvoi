@@ -24,7 +24,7 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       DATE: ${{ inputs.date }}
     steps:
@@ -52,6 +52,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Attente de l'heure de sortie (si elle est dans moins de 20 min)
+        run: |
+          S=$(node --input-type=module -e "import {attente} from './scripts/heures.mjs'; console.log(attente(process.env.DATE))")
+          if [ "$S" -gt 0 ]; then echo "Sortie dans $((S / 60)) min : on attend l'heure."; sleep "$S"; fi
       - name: Publication YouTube Shorts
         run: node scripts/publier-youtube.mjs "$DATE"
         env:
