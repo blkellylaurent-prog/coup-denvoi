@@ -1,90 +1,75 @@
 {
   "date": "2026-12-22",
   "edition": "matin",
-  "format": "agenda",
+  "format": "actualite",
   "theme": "tribune",
   "relu": true,
   "statut": "a_valider",
-  "angle": "Nkunku porte Leipzig pendant que les grands s'agitent sur le mercato et en coulisses.",
-  "titreYoutube": "Leipzig : Nkunku inarrêtable, City dans l'attente | Le programme",
+  "angle": "La gestion de Mourinho au Real Madrid devient une obsession qui occulte les résultats sportifs.",
+  "titreYoutube": "Real Madrid : pourquoi Mourinho est en train de perdre pied | L'actu foot",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Leipzig s'enflamme pour Nkunku. Manchester City retient son souffle avant le verdict.",
-      "surtitre": "L'agenda foot",
+      "voix": "José Mourinho a encore frappé. Le Real Madrid gagne, mais son coach ne parle que de complots.",
+      "titre": [
+        "Real",
+        "Mourinho",
+        "La crise"
+      ],
+      "surtitre": "Coup d'Envoi",
       "lignes": [
-        "Nkunku",
-        "Leipzig",
-        "Brille"
+        "Coup",
+        "d'envoi"
       ],
       "variante": 3
     },
     {
       "type": "info",
-      "voix": "Christopher Nkunku enchaîne un doublé face au Borussia Dortmund ce week-end et porte son total à huit buts cette saison.",
-      "source": "Foot Mercato",
+      "voix": "À Manchester United, c'est Patrice Evra qui monte au créneau. Il pointe du doigt le rôle de capitaine de Bruno Fernandes, jugeant son attitude inadaptée pour redresser le club.",
       "etiquette": "Du nouveau",
-      "detail": "Christopher Nkunku s'impose comme le meilleur buteur du RB Leipzig en Bundesliga.",
       "titre": [
-        "Christopher",
-        "Nkunku",
-        "enchaîne"
+        "United",
+        "Evra",
+        "allume"
+      ],
+      "detail": "L'ancien latéral critique ouvertement le leadership du Portugais chez les Red Devils.",
+      "source": "RMC Sport"
+    },
+    {
+      "type": "question",
+      "voix": "Selon toi, le discours de Mourinho est-il une stratégie pour protéger ses joueurs ou une preuve de faiblesse ?",
+      "etiquette": "Ton avis",
+      "question": "Mourinho est-il dépassé ?",
+      "options": [
+        "Stratégie de défense",
+        "Signe de panique"
       ]
     },
     {
       "type": "info",
-      "voix": "Manchester City attend son verdict en appel d'ici un mois après cent quatorze infractions financières reprochées par la Premier League.",
-      "source": "RMC Sport",
-      "etiquette": "Du nouveau",
-      "detail": "L'audience d'appel s'est achevée à Londres, avec une décision attendue d'ici trente jours.",
+      "voix": "En République Démocratique du Congo, Gianni Infantino a affiché un optimisme total. Le président de la FIFA voit le pays comme une future puissance mondiale du football.",
+      "etiquette": "Afrique",
+      "afrique": true,
+      "surtitre": "RDC",
+      "lignes": [
+        "Infantino",
+        "voit grand"
+      ],
+      "source": "Afrik-Foot",
       "titre": [
-        "Manchester",
-        "City attend",
-        "son verdict"
-      ]
-    },
-    {
-      "type": "info",
-      "voix": "Le Barça suit de très près Tornike Kvaratskhelia, le petit frère de la star du Paris Saint-Germain, déjà apparu en équipe première du Dinamo Tbilissi.",
-      "source": "RMC Sport",
-      "etiquette": "Du nouveau",
-      "detail": "Âgé de seize ans, il est déjà apparu en équipe première du Dinamo Tbilissi.",
-      "titre": [
-        "Le Barça suit",
-        "de très près"
-      ]
-    },
-    {
-      "type": "info",
-      "voix": "Santos prolonge le contrat de Neymar jusqu'à la fin de l'année deux mille vingt-sept pour maintenir sa légende au club.",
-      "source": "RMC Sport",
-      "etiquette": "Du nouveau",
-      "detail": "L'attaquant de trente-quatre ans poursuit l'aventure dans son club formateur.",
-      "titre": [
-        "Santos",
-        "prolonge le",
-        "contrat"
-      ]
-    },
-    {
-      "type": "info",
-      "voix": "En Espagne, le syndicat des arbitres choisit de ne pas dénoncer José Mourinho pour le moment après ses propos en conférence de presse.",
-      "source": "AS (Liga)",
-      "etiquette": "Du nouveau",
-      "detail": "L'AESAF continue d'analyser les déclarations du technicien portugais formulées à Riazor.",
-      "titre": [
-        "En Espagne"
+        "En République",
+        "Démocratique",
+        "du Congo"
       ]
     },
     {
       "type": "fin",
-      "voix": "Christopher Nkunku doit-il quitter Leipzig dès cet hiver pour viser plus haut ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Mourinho a-t-il raison de se focaliser sur ces polémiques au lieu de son équipe ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !"
     }
   ],
   "sourcesUtilisees": [
-    "Foot Mercato",
     "RMC Sport",
-    "AS (Liga)"
+    "Afrik-Foot"
   ]
 }
