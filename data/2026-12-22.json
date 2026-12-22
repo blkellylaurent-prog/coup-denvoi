@@ -5,71 +5,76 @@
   "theme": "tribune",
   "relu": true,
   "statut": "a_valider",
-  "angle": "La gestion de Mourinho au Real Madrid devient une obsession qui occulte les résultats sportifs.",
-  "titreYoutube": "Real Madrid : pourquoi Mourinho est en train de perdre pied | L'actu foot",
+  "angle": "Mourinho perd pied au Real Madrid en se focalisant sur des théories de complot plutôt que sur le terrain.",
+  "titreYoutube": "Real Madrid : pourquoi Mourinho déraperait totalement | L'actu foot",
   "scenes": [
     {
       "type": "intro",
-      "voix": "José Mourinho a encore frappé. Le Real Madrid gagne, mais son coach ne parle que de complots.",
+      "voix": "Mourinho perd pied. Le Real Madrid s'enfonce dans la paranoïa.",
       "titre": [
         "Real",
         "Mourinho",
-        "La crise"
+        "dérapage"
       ],
+      "surligne": 2,
       "surtitre": "Coup d'Envoi",
       "lignes": [
-        "Coup",
-        "d'envoi"
+        "Real",
+        "Mourinho",
+        "dérapage"
       ],
       "variante": 3
     },
     {
       "type": "info",
-      "voix": "À Manchester United, c'est Patrice Evra qui monte au créneau. Il pointe du doigt le rôle de capitaine de Bruno Fernandes, jugeant son attitude inadaptée pour redresser le club.",
-      "etiquette": "Du nouveau",
+      "voix": "José Mourinho dénonce désormais une main noire contre son club. Il justifie les huit points de retard sur le Barça par des forces occultes plutôt que par le jeu.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "L'info du jour",
       "titre": [
-        "United",
-        "Evra",
-        "allume"
-      ],
-      "detail": "L'ancien latéral critique ouvertement le leadership du Portugais chez les Red Devils.",
-      "source": "RMC Sport"
+        "José Mourinho",
+        "dénonce",
+        "désormais"
+      ]
     },
     {
-      "type": "question",
-      "voix": "Selon toi, le discours de Mourinho est-il une stratégie pour protéger ses joueurs ou une preuve de faiblesse ?",
-      "etiquette": "Ton avis",
-      "question": "Mourinho est-il dépassé ?",
-      "options": [
-        "Stratégie de défense",
-        "Signe de panique"
-      ]
+      "type": "chiffre",
+      "voix": "Huit points, c'est l'écart qui sépare le Real Madrid du Barça en Liga. Une distance qui semble peser lourd sur le moral du technicien portugais.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "Le chiffre",
+      "valeur": 8,
+      "texte": "points de retard sur le Barça"
     },
     {
       "type": "info",
-      "voix": "En République Démocratique du Congo, Gianni Infantino a affiché un optimisme total. Le président de la FIFA voit le pays comme une future puissance mondiale du football.",
-      "etiquette": "Afrique",
-      "afrique": true,
-      "surtitre": "RDC",
-      "lignes": [
-        "Infantino",
-        "voit grand"
-      ],
-      "source": "Afrik-Foot",
+      "voix": "Du nouveau pour Neymar. Le Brésilien a officiellement prolongé son contrat avec Santos jusqu'en décembre deux mille vingt-sept.",
+      "source": "BBC Sport Football",
+      "etiquette": "Du nouveau",
       "titre": [
-        "En République",
-        "Démocratique",
-        "du Congo"
+        "Du nouveau",
+        "pour Neymar"
       ]
     },
     {
+      "type": "question",
+      "voix": "Mourinho doit-il changer de discours pour sauver sa saison ?",
+      "question": "Mourinho doit-il changer de discours ?",
+      "options": [
+        "Oui, il s'isole",
+        "Non, il protège son groupe"
+      ],
+      "equipe": "Real Madrid",
+      "nom": "José Mourinho",
+      "club": "Real Madrid",
+      "etiquette": "Ton avis"
+    },
+    {
       "type": "fin",
-      "voix": "Mourinho a-t-il raison de se focaliser sur ces polémiques au lieu de son équipe ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Mourinho a-t-il raison de blâmer l'arbitrage pour les résultats du Real Madrid ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !"
     }
   ],
   "sourcesUtilisees": [
-    "RMC Sport",
-    "Afrik-Foot"
+    "Mundo Deportivo (Real Madrid)",
+    "BBC Sport Football"
   ]
 }
