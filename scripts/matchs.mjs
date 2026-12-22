@@ -4,18 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {detailMatch} from './detail-match.mjs';
+import {COMPETITIONS, GROS} from './competitions.mjs';
 
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
 const date = id.slice(0, 10);
-const COMPETITIONS = [
-  ['uefa.champions', 'Ligue des champions', 10], ['fra.1', 'Ligue 1', 8], ['eng.1', 'Premier League', 9], ['esp.1', 'Liga', 9],
-  ['ita.1', 'Serie A', 7], ['ger.1', 'Bundesliga', 7], ['uefa.europa', 'Ligue Europa', 5], ['uefa.europa.conf', 'Ligue Europa Conférence', 3],
-  ['esp.copa_del_rey', 'Coupe du Roi', 6], ['fra.coupe_de_france', 'Coupe de France', 6], ['eng.fa', 'FA Cup', 6], ['eng.league_cup', 'Coupe de la Ligue anglaise', 5],
-  ['ita.coppa_italia', "Coupe d'Italie", 5], ['ger.dfb_pokal', "Coupe d'Allemagne", 5],
-];
-const GROS = ['Paris Saint-Germain', 'Marseille', 'Lyon', 'Monaco', 'Lille', 'Lens', 'Nice', 'Real Madrid', 'Barcelona', 'Atlético Madrid', 'Manchester City', 'Liverpool', 'Arsenal', 'Chelsea',
-  'Manchester United', 'Tottenham Hotspur', 'Tottenham', 'Newcastle United', 'Newcastle', 'Bayern Munich', 'Borussia Dortmund', 'Bayer Leverkusen', 'Internazionale', 'AC Milan', 'Juventus', 'Napoli', 'Roma'];
 const MYTHIQUES = ['Real Madrid', 'Barcelona', 'Paris Saint-Germain', 'Manchester City', 'Liverpool', 'Bayern Munich', 'Arsenal'];
 const ajouter = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replaceAll('-', ''); };
 // Heure de référence : maintenant si on fabrique la vidéo du jour, sinon l'heure de l'édition demandée

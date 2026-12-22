@@ -1,0 +1,46 @@
+name: Édition du soir (dès la fin des matchs)
+# Attend le dernier coup de sifflet, puis lance la fabrication. Démarre tôt et plusieurs fois, car GitHub retarde ses tâches programmées.
+# En secours, quotidien.yml passe encore à 22 h 30 et 23 h 15 : il ne fait rien si la vidéo existe déjà.
+
+on:
+  schedule:
+    - cron: '37 19 * * *'
+    - cron: '7 20 * * *'
+    - cron: '37 20 * * *'
+    - cron: '7 21 * * *'
+    - cron: '37 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: soir
+  cancel-in-progress: false
+
+jobs:
+  attendre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vidéo du soir déjà faite ou en cours ?
+        id: deja
+        run: |
+          D=$(date -u +%F); echo "D=$D" >> "$GITHUB_ENV"
+          FAIT=non
+          if [ $((10#$(date -u +%H))) -lt 19 ]; then FAIT=oui; echo "Pas encore le soir."; fi
+          git fetch -q origin videos --depth=1
+          if git cat-file -e "origin/videos:$D-soir.mp4" 2>/dev/null; then FAIT=oui; echo "Vidéo du soir déjà prête."; fi
+          N=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow quotidien.yml --limit 10 --json displayTitle,status --jq "[.[]|select(.displayTitle==\"Vidéo Coup d'Envoi $D soir\" and .status!=\"completed\")]|length")
+          if [ "${N:-0}" -gt 0 ]; then FAIT=oui; echo "Fabrication du soir déjà en cours."; fi
+          echo "fait=$FAIT" >> "$GITHUB_OUTPUT"
+      - name: Attente de la fin des matchs
+        if: steps.deja.outputs.fait == 'non'
+        run: node scripts/fin-des-matchs.mjs
+      - name: Fabrication
+        if: steps.deja.outputs.fait == 'non'
+        run: gh workflow run quotidien.yml --repo "$GITHUB_REPOSITORY" --ref main -f date="$D" -f edition=soir
