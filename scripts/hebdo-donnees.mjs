@@ -16,7 +16,9 @@ const MYTHIQUES = ['Real Madrid', 'Barcelona', 'Paris Saint-Germain', 'Mancheste
 const importance = (poids, a, b) => poids + [a, b].filter((x) => GROS.includes(x)).length * 4 + [a, b].filter((x) => MYTHIQUES.includes(x)).length * 3;
 const decaler = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const compact = (iso) => iso.replaceAll('-', '');
-const get = async (url) => { try { const r = await fetch(url, {signal: AbortSignal.timeout(25000)}); return r.ok ? await r.json() : null; } catch { return null; } };
+import {lireEspn, bilan} from './espn.mjs';
+// Même accès poli que les Shorts : 2 requêtes à la fois avec pause, nouveaux essais après un refus, refus comptés
+const get = async (url) => (await lireEspn(url)).json;
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const stat = (e, n) => Number(e.stats.find((s) => s.name === n)?.value ?? 0);
 
@@ -71,5 +73,8 @@ for (const [code, nom, poids] of COMPETITIONS) {
   console.log(`${nom} : ${resultats.length} résultats, ${table.length} équipes au classement, ${affiches.length} affiches à venir`);
 }
 const fichier = path.join(racine, 'data', `hebdo-${fin}.json`);
+const b = bilan();
+if (b.partiel) { sortie.alerte = `ESPN a refusé ${b.refusesFinal} demande(s) sur ${b.demandes} : données incomplètes`; console.log(`::warning::${sortie.alerte}`); }
+if (b.bloque) { console.error('ESPN bloque nos requêtes : pas de vidéo paysage plutôt qu\'une vidéo sans les matchs.'); process.exit(1); }
 fs.writeFileSync(fichier, JSON.stringify(sortie, null, 2));
 console.log(`→ ${fichier}`);

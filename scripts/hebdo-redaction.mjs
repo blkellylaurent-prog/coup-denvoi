@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import {blocCommentaires} from './avis.mjs';
+import {horsFoot} from './horsfoot.mjs';
 const racine = path.resolve(import.meta.dirname, '..');
 const fin = (process.argv[2] ?? new Date().toISOString().slice(0, 10)).slice(0, 10);
 const cle = process.env.GEMINI_API_KEY;
@@ -15,7 +16,7 @@ if (!cle) { console.error('GEMINI_API_KEY manquante.'); process.exit(2); }
 const PARTIE = process.argv[3] === 'avant' ? 'avant' : 'resultats';
 const donnees = JSON.parse(fs.readFileSync(path.join(racine, 'data', `hebdo-${fin}.json`), 'utf8'));
 const fCand = path.join(racine, 'data', `candidats-${fin}.json`);
-const candidats = fs.existsSync(fCand) ? JSON.parse(fs.readFileSync(fCand, 'utf8')) : [];
+const candidats = (fs.existsSync(fCand) ? JSON.parse(fs.readFileSync(fCand, 'utf8')) : []).filter((c) => !horsFoot(c));
 const comp = (code) => donnees.competitions.find((c) => c.code === code);
 const L = comp('esp.1'), P = comp('eng.1'), F = comp('fra.1'), I = comp('ita.1'), G = comp('ger.1'), CL = comp('uefa.champions');
 const sortie = path.join(racine, 'data', PARTIE === 'avant' ? `hebdo-avant-${fin}.json` : `hebdo-script-${fin}.json`);
@@ -65,7 +66,7 @@ const sansButs = (r) => r.map(({jour, domicile, exterieur, scoreD, scoreE, buts,
 const CH = [];
 const ajout = (c) => CH.push(c);
 if (PARTIE === 'resultats') {
-ajout({id: 'intro', type: 'intro', mots: 55, consigne: "Ouverture COURTE et percutante (environ 20 secondes, l'écran montre les scores) : un salut de trois mots maximum, annonce le grand tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga et Ligue des champions quand il y a des matchs), OUVRE OBLIGATOIREMENT sur le fait le plus récent et le plus fort : le premier match de « aLaUne » (gros résultat d'aujourd'hui ou d'hier d'un grand club, avec le score), raconté avec énergie dès la première phrase après le salut ; puis cite rapidement un ou deux autres faits de « aLaUne » s'il y en a. Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, aLaUne: sansButs(aLaUne.length ? aLaUne : grandsMatchs.slice(0, 1)), grandsMatchs: sansButs(grandsMatchs.slice(0, 3)), leaders: leaders.map((l) => ({competition: l.competition, leader: l.top[0]}))})});
+ajout({id: 'intro', type: 'intro', mots: 55, consigne: "Ouverture COURTE et percutante (environ 20 secondes, l'écran montre les scores). PREMIÈRE PHRASE : 3 à 7 mots chargés d'émotion sur le fait le plus fort, qui donnent envie de rester (ex. « Dortmund s'est effondré à Leipzig. »), SANS salut avant. Puis annonce le grand tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga et Ligue des champions quand il y a des matchs), OUVRE OBLIGATOIREMENT sur le fait le plus récent et le plus fort : le premier match de « aLaUne » (gros résultat d'aujourd'hui ou d'hier d'un grand club, avec le score), raconté avec énergie dès la première phrase après le salut ; puis cite rapidement un ou deux autres faits de « aLaUne » s'il y en a. Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, aLaUne: sansButs(aLaUne.length ? aLaUne : grandsMatchs.slice(0, 1)), grandsMatchs: sansButs(grandsMatchs.slice(0, 3)), leaders: leaders.map((l) => ({competition: l.competition, leader: l.top[0]}))})});
 // Grands matchs : le cœur de l'émission. Chaque match arrive avec son contexte au classement (calculé, jamais inventé).
 const rangDe = (code, equipe) => { const c = comp(code); const t = c?.classement.find((x) => x.equipe === equipe); return t ? {rang: t.rang, points: t.points, ecartLeader: c.classement[0].points - t.points} : null; };
 const grands6 = grandsMatchs.slice(0, 6).map((m) => ({...m, contexte: {domicile: rangDe(m.code, m.domicile), exterieur: rangDe(m.code, m.exterieur)}}));
@@ -81,9 +82,9 @@ for (const [c, nomBadge, plus] of [[L, 'LIGA', ''], [P, 'PREMIER LEAGUE', ''], [
 ajout({id: 'leaders', type: 'tops', badge: 'LES LEADERS', mots: 80, consigne: "Fais le tour des leaders des 5 grands championnats : pour chacun, le leader, ses points, l'écart sur le deuxième. Termine par une phrase de comparaison (quel championnat est le plus serré, lequel est le plus déséquilibré, d'après les écarts fournis).", don: () => ({leaders})});
 ajout({id: 'chiffres', type: 'chiffres', badge: 'LES CHIFFRES', mots: 80, consigne: 'Présente les chiffres de la semaine dans les trois championnats donnés : plus gros écart, meilleure attaque, meilleure défense. Compare les championnats.', don: () => ({liga: chiffresDe(L), premierLeague: chiffresDe(P), ligue1: F && chiffresDe(F)}).valueOf()});
 ajout({id: 'buteurs', type: 'buteurs', badge: 'LES BUTEURS', mots: 75, consigne: 'Présente les meilleurs buteurs de la semaine, tous championnats confondus (nombre de buts de la semaine uniquement). Garde l\'ordre de la liste.', don: () => ({buteurs: buteursSemaine()})});
-ajout({id: 'fin', type: 'fin', mots: 70, consigne: "Conclusion : résume en une phrase les deux grands enseignements de la semaine, annonce que demain matin sort « La semaine qui arrive » (les prochaines rencontres des grands clubs et les grosses affiches), invite à s'abonner à Coup d'Envoi, puis pose UNE question aux spectateurs pour les commentaires (ex. « Selon vous, qui sera champion ? Dites-le en commentaire »), ludique, sans argent ni pari.", don: () => ({leaders: leaders.map((l) => `${l.competition} : ${l.top[0].equipe}`)})});
+ajout({id: 'fin', type: 'fin', mots: 70, consigne: "Conclusion : résume en une phrase les deux grands enseignements de la semaine, annonce que demain matin sort « La semaine qui arrive » (les prochaines rencontres des grands clubs et les grosses affiches), invite à s'abonner à Coup d'Envoi, puis pose UNE QUESTION DE DÉBAT sur le grand sujet de la semaine, qui NOMME le club, le joueur ou l'entraîneur et où les gens ne seront pas d'accord (ex. « Dortmund doit-il changer d'entraîneur ? Dis-le en commentaire. »), au « tu », sans argent ni pari. Jamais de question vague (« Ton avis ? »).", don: () => ({leaders: leaders.map((l) => `${l.competition} : ${l.top[0].equipe}`)})});
 } else {
-ajout({id: 'intro', type: 'intro', mots: 55, consigne: "Ouverture COURTE et percutante de « La semaine qui arrive » (environ 20 secondes, l'écran montre les matchs) : un salut de trois mots maximum, rappelle en UNE phrase le résultat le plus fort du week-end (premier match de « aLaUne », avec le score), puis annonce ce qui attend les grands clubs cette semaine (PSG, Real, Barça, Bayern, clubs anglais et italiens) : prochaines rencontres, grosses affiches, enjeux au classement. Termine par une phrase qui lance le premier chapitre.", don: () => ({aLaUne: sansButs(aLaUne.length ? aLaUne : grandsMatchs.slice(0, 1)), periode: `du ${dateFr(donnees.fin)} au ${dateFr(decalerJ(donnees.fin, 6))}`, affiches: affichesTop.slice(0, 3)})});
+ajout({id: 'intro', type: 'intro', mots: 55, consigne: "Ouverture COURTE et percutante de « La semaine qui arrive » (environ 20 secondes, l'écran montre les matchs). PREMIÈRE PHRASE : 3 à 7 mots chargés d'émotion sur l'enjeu le plus fort de la semaine (ex. « Semaine décisive pour le Real. »), SANS salut avant. Puis rappelle en UNE phrase le résultat le plus fort du week-end (premier match de « aLaUne », avec le score), puis annonce ce qui attend les grands clubs cette semaine (PSG, Real, Barça, Bayern, clubs anglais et italiens) : prochaines rencontres, grosses affiches, enjeux au classement. Termine par une phrase qui lance le premier chapitre.", don: () => ({aLaUne: sansButs(aLaUne.length ? aLaUne : grandsMatchs.slice(0, 1)), periode: `du ${dateFr(donnees.fin)} au ${dateFr(decalerJ(donnees.fin, 6))}`, affiches: affichesTop.slice(0, 3)})});
 if (prochaines.length) ajout({id: 'prochaines', type: 'prochaines', badge: 'PROCHAINES RENCONTRES', mots: 170, consigne: "Pour chaque grand club de la liste (déjà triée par date), annonce sa prochaine rencontre : adversaire, compétition (championnat ou coupe), jour et heure GMT, à domicile ou à l'extérieur. Si « aujourdhui » est vrai, dis que c'est aujourd'hui. Garde l'ordre de la liste : l'écran suit ta voix. Ne dis rien du match au-delà des données.", don: () => ({prochaines})});
 // Les autres affiches : sans les matchs des grands clubs déjà annoncés dans « prochaines rencontres »
 const dejaAnnonce = new Set(prochaines.map((x) => `${x.aDomicile ? x.club : x.adversaire}|${x.aDomicile ? x.adversaire : x.club}|${x.date}`));
@@ -91,7 +92,7 @@ const autresAffiches = affichesTop.filter((a) => !dejaAnnonce.has(`${a.domicile}
 if (autresAffiches.length) ajout({id: 'agenda', type: 'agenda', badge: 'AUSSI CETTE SEMAINE', mots: 110, consigne: "EN BREF : les autres affiches de la semaine (liste fournie, dans l'ordre chronologique), SANS revenir sur les matchs des grands clubs déjà annoncés juste avant. Ne détaille pas chaque match : regroupe par jour, cite les deux ou trois plus intéressants avec l'heure GMT, et dis UN enjeu au maximum, d'après les classements fournis. Garde l'ordre de la liste : l'écran suit ta voix, jour après jour.", don: () => ({affiches: autresAffiches})});
 ajout({id: 'enjeux', type: 'tops', badge: 'CE QUI SE JOUE', mots: 150, consigne: "Pour chacun des 5 grands championnats : qui est en tête, avec combien de points d'avance sur le deuxième, et ce que la semaine qui arrive peut changer (dis-le prudemment, sans pronostic ni pari). Termine par le championnat le plus serré d'après les écarts fournis.", don: () => ({leaders})});
 ajout({id: 'histoire', type: 'histoire', badge: "L'HISTOIRE DE LA SEMAINE", mots: 160, consigne: "Choisis UNE histoire marquante dans les TEXTES (priorité : Real Madrid, FC Barcelone, PSG, Bayern ou un grand club anglais ou italien), reformule-la avec tes mots (traduis de l'espagnol si besoin), cite la source dans la phrase (« selon Marca », « d'après Foot Mercato »…), puis relie-la aux chiffres. Les puces de l'écran sont 3 faits courts.", don: () => ({classementsLeaders: leaders}), textes: /real madrid|barça|barcelona|psg|paris|bayern|manchester|liverpool|arsenal|inter|juventus|milan|marca|mundo|bbc|foot mercato|rmc/i});
-ajout({id: 'fin', type: 'fin', mots: 70, consigne: "Conclusion : cite le match à ne pas manquer cette semaine (le plus gros de la liste d'affiches), invite à s'abonner à Coup d'Envoi, puis pose UNE question de pronostic pour les commentaires sur ce match (« Qui gagne selon vous ? Donnez votre score en commentaire »), ludique, sans argent ni pari. Donne rendez-vous dimanche soir pour « Le grand tour » des résultats, où on regardera qui avait vu juste. Souhaite une bonne semaine de foot.", don: () => ({affiches: affichesTop.slice(0, 3)})});
+ajout({id: 'fin', type: 'fin', mots: 70, consigne: "Conclusion : cite le match à ne pas manquer cette semaine (le plus gros de la liste d'affiches), invite à s'abonner à Coup d'Envoi, puis pose UNE QUESTION DE DÉBAT sur ce match, qui nomme les deux clubs ou un joueur et où les gens ne seront pas d'accord (ex. « Mbappé ou Raphinha, qui fera la différence samedi ? Dis-le en commentaire. »), au « tu », sans score à parier, sans argent. Donne rendez-vous dimanche soir pour « Le grand tour » des résultats, où on regardera qui avait vu juste. Souhaite une bonne semaine de foot.", don: () => ({affiches: affichesTop.slice(0, 3)})});
 }
 const CHAPITRES = CH;
 
@@ -119,6 +120,11 @@ RÈGLES STRICTES :
 - Explique le « pourquoi » (écarts, dynamique, séries) à partir des chiffres : c'est une analyse, pas une lecture de tableau.
 - ANALYSE : au moins deux fois dans le chapitre, une lecture du match dite NATURELLEMENT, comme un consultant à la télé qui affirme ce qu'il voit (ex. « Le Barça a gagné ce match dans les airs : trois buts de la tête sur centre. »). JAMAIS de formule d'opinion (« pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens », « ce que je retiens »), argumentée par les faits : ce qui fait la différence, le joueur clé, ce que ça annonce. Un vrai point de vue, respectueux, sans fait nouveau ni pronostic chiffré.
 - Ne recopie jamais une phrase d'un article : reformule avec tes mots et cite la source (« selon … »).
+- Toujours « tu », JAMAIS « vous », « votre », « abonnez-vous » (dis « abonne-toi »).
+- LE POURQUOI, TOUJOURS : une décision, une sanction, une mise à l'écart, un départ, une blessure, une polémique s'annonce AVEC SA CAUSE tirée des TEXTES. Si la raison n'y est pas, ne prends pas ce sujet.
+- RUMEUR de transfert : au conditionnel et attribuée (« le Barça suivrait…, selon RMC »). Jamais présentée comme un fait.
+- Uniquement le foot à onze masculin des clubs : pas de futsal, de jeunes, de réserve, de féminines, d'autre sport.
+- DU CONCRET, PAS DES ADJECTIFS. MOTS INTERDITS : « démonstration », « machine », « inarrêtable », « impressionnant », « en beauté », « véritable », « une victoire qui », « sans appel ». Pas de phrase creuse ni de remplissage.
 - Écris les nombres en chiffres, les heures en « heure GMT ». Les noms de clubs comme dans les données.
 - Les puces : 2 à 4 faits très courts (60 caractères maximum chacun) affichés à l'écran, tous issus des données. Le titre : 40 caractères maximum, sans point.
 - Réponds en JSON : {"voix": "...", "titre": "...", "puces": ["..."]}.`;
@@ -141,6 +147,22 @@ const verifier = (ch, rep, ctx, essai) => {
   if (n < ch.mots * bas) pb.push(`trop court (${n} mots, cible ${ch.mots})`);
   if (n > ch.mots * 1.4) pb.push(`trop long (${n} mots, cible ${ch.mots})`);
   if (MOTS_INTERDITS.test(rep.voix)) pb.push('mot interdit (paris/cotes)');
+  if (/\b(vous|votre|vos|abonnez|dites-moi|dites|donnez)\b/i.test(rep.voix)) pb.push('vouvoiement interdit : toujours « tu »');
+  if (/pour moi|à mon avis|selon moi|je pense|je trouve|je retiens|ce qui me frappe|je crois/i.test(rep.voix)) pb.push('formule d’opinion interdite : dis l’analyse directement');
+  const cliche = rep.voix.match(/démonstration|\bmachine\b|inarrêtable|impressionnant|en beauté|\bvéritable\b|une victoire qui|de main de maître|sans appel/i);
+  if (cliche && essai < 8) pb.push(`cliché interdit : « ${cliche[0]} »`);
+  // Une rumeur de transfert au conditionnel ; une décision ou une polémique avec sa raison
+  for (const phrase of rep.voix.split(/(?<=[.!?])\s+/)) {
+    if (/\b(suit de (tr[eè]s )?pr[eè]s|piste|cible|s'int[ée]resse|courtise|dans le viseur|sur les traces|veut recruter)\b/i.test(phrase) && !/(rait|raient)\b|selon|d'apr[eè]s/i.test(phrase)) pb.push(`rumeur sans conditionnel : « ${phrase.slice(0, 60)}… »`);
+    if (/mise à l'écart|mis à l'écart|écarté|sanction|suspendu|limogé|polémique|clash|recadr/i.test(phrase) && !/parce qu|\bcar\b|après (son|sa|ses|un|une|le|la|les|avoir)|à cause|en raison|pour avoir|suite à|:/i.test(phrase)) pb.push(`dis pourquoi : « ${phrase.slice(0, 60)}… »`);
+  }
+  // L'ouverture saisit en deux secondes : une première phrase courte
+  if (ch.id === 'intro' && essai < 8) { const premiere = rep.voix.trim().split(/[.!?…]/)[0].trim().split(/\s+/).length; if (premiere > 10) pb.push(`première phrase trop longue (${premiere} mots) : 3 à 7 mots qui saisissent`); }
+  // La question de fin est un débat qui nomme quelqu'un
+  if (ch.id === 'fin' && essai < 8) {
+    const q = rep.voix.split(/(?<=[.!])\s+/).find((x) => x.includes('?')) ?? '';
+    if (!q || !/[A-ZÉ][a-zéèëïç]{2,}/.test(q.replace(/^[^ ]+ /, '')) || /ton avis \?|qu'en penses-tu \?|qui sera champion \?/i.test(q)) pb.push('question de fin trop vague : un débat qui nomme le club ou le joueur');
+  }
   // L'ouverture doit parler du fait le plus récent : le premier match « à la une » (une équipe + son score) dans les 3 premières phrases
   if (ch.id === 'intro' && aLaUne.length && essai < 10) {
     const m = aLaUne[0]; const debut = rep.voix.split(/(?<=[.!?])\s+/).slice(0, 3).join(' ');
@@ -211,7 +233,16 @@ console.log(`Total : ${mots_total} mots (≈ ${(mots_total / 2.4 / 60).toFixed(1
 const noms = {'Paris Saint-Germain': 'PSG', 'Internazionale': 'Inter', 'Bayern Munich': 'Bayern', 'Barcelona': 'Barça', 'Marseille': 'OM', 'Manchester City': 'Man City', 'Manchester United': 'Man United'};
 const nc = (x) => noms[x] ?? x;
 const grosseAffiche = [...affichesTop].sort((a, b) => b.importance - a.importance).slice(0, 2);
-const hook = PARTIE === 'avant' && grosseAffiche.length ? grosseAffiche.map((m) => `${nc(m.domicile)} - ${nc(m.exterieur)}`).join(', ') : aLaUne.length ? aLaUne.slice(0, 2).map((m) => `${nc(m.domicile)} ${m.scoreD}-${m.scoreE} ${nc(m.exterieur)}`).join(', ') : resultat[0].titre;
+// Un résultat raconté du point de vue du grand club : « Barça gagne 3-0 contre la Real Sociedad », « Dortmund tombe 2-0 à Leipzig »
+const recit = (m) => {
+  const dGros = GRANDS_CLUBS.includes(m.domicile) || /Dortmund|Atlético|Chelsea|Tottenham|Napoli|Marseille|Leverkusen|Newcastle|United/.test(m.domicile);
+  const eGros = GRANDS_CLUBS.includes(m.exterieur) || /Dortmund|Atlético|Chelsea|Tottenham|Napoli|Marseille|Leverkusen|Newcastle|United/.test(m.exterieur);
+  const [club, autre, pour, contre, dom] = !dGros && eGros ? [m.exterieur, m.domicile, m.scoreE, m.scoreD, false] : [m.domicile, m.exterieur, m.scoreD, m.scoreE, true];
+  if (pour > contre) return `${nc(club)} gagne ${pour}-${contre} ${dom ? 'contre' : 'chez'} ${nc(autre)}`;
+  if (pour < contre) return `${nc(club)} tombe ${pour}-${contre} ${dom ? 'contre' : 'chez'} ${nc(autre)}`;
+  return `${nc(club)} accroché ${pour}-${contre} par ${nc(autre)}`;
+};
+const hook = PARTIE === 'avant' && grosseAffiche.length ? grosseAffiche.map((m) => `${nc(m.domicile)} - ${nc(m.exterieur)}`).join(', ') : aLaUne.length ? aLaUne.slice(0, 2).map(recit).join(', ') : resultat[0].titre;
 const script = PARTIE === 'avant'
   ? {date: fin, edition: 'hebdo-avant', partie: 'avant', statut: 'a_valider', debut: fin, fin: decalerJ(fin, 6),
     titreYoutube: `${hook} | La semaine qui arrive (${new Date(`${fin}T12:00:00Z`).getUTCDate()}-${dateFr(decalerJ(fin, 6))})`.slice(0, 100), chapitres: resultat}

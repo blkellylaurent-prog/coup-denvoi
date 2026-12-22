@@ -66,12 +66,25 @@ const focus = (piste: Piste | null, f: number, scores: (phrase: string) => numbe
 };
 
 // ---------- Décor animé ----------
-const Fond: React.FC<{f: number; teinte?: string; image?: string}> = ({f, teinte = K.gazon, image}) => (
-  <AbsoluteFill style={{background: teinte}}>
+// Photos libres qui défilent (une toutes les ~7 s, fondu enchaîné, zoom lent dans un sens puis l'autre)
+type PhotoH = {src: string; credit: string};
+const PAR_PHOTO = 210, FONDU = 24;
+const Fond: React.FC<{f: number; teinte?: string; photos?: PhotoH[]}> = ({f, teinte = K.gazon, photos}) => {
+  const image = photos?.length ? photos : null;
+  const k = image ? Math.floor(f / PAR_PHOTO) % image.length : 0;
+  return (
+  <AbsoluteFill style={{background: teinte, isolation: 'isolate', zIndex: 0}}>
     {image ? (<>
-      {/* photo d'ambiance libre (Pexels), lent zoom avant, assombrie pour garder le texte lisible */}
-      <Img src={staticFile(image)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + f * 0.0004}) translateX(${-f * 0.05}px)`}} />
-      <AbsoluteFill style={{background: `linear-gradient(180deg, ${teinte}b3 0%, rgba(5,10,8,.66) 55%, rgba(5,10,8,.86) 100%)`}} />
+      {image.map((p, j) => {
+        const debut = Math.floor(f / PAR_PHOTO) * PAR_PHOTO, local = f - debut;
+        const actif = j === k, precedent = j === (k - 1 + image.length) % image.length && image.length > 1 && f >= PAR_PHOTO;
+        if (!actif && !(precedent && local < FONDU)) return null;
+        const op = actif ? (f < PAR_PHOTO || image.length === 1 ? 1 : interpolate(local, [0, FONDU], [0, 1], {extrapolateRight: 'clamp'})) : 1;
+        const t = (actif ? local : local + PAR_PHOTO) / PAR_PHOTO, sens = (Math.floor(f / PAR_PHOTO) + (actif ? 0 : 1)) % 2 ? -1 : 1;
+        return <Img key={p.src} src={staticFile(p.src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 22%', opacity: op, zIndex: actif ? 2 : 1, transform: `scale(${1.06 + 0.08 * t}) translateX(${sens * (-1.5 + 3 * t)}%)`}} />;
+      })}
+      <AbsoluteFill style={{zIndex: 3, background: `linear-gradient(180deg, ${teinte}a6 0%, rgba(5,10,8,.6) 55%, rgba(5,10,8,.84) 100%)`}} />
+      <div style={{position: 'absolute', zIndex: 4, right: 24, top: 12, fontFamily: 'sans-serif', fontSize: 18, color: 'rgba(255,255,255,.7)', whiteSpace: 'nowrap'}}>{image[k].credit.length > 100 ? image[k].credit.slice(0, 99) + '…' : image[k].credit}</div>
     </>) : null}
     <AbsoluteFill style={{background: `repeating-linear-gradient(90deg, ${K.gazon2} 0 220px, ${teinte} 220px 440px)`, opacity: image ? 0.1 : 0.5, transform: `translateX(${(f * 0.9) % 440}px)`}} />
     <svg width={1920} height={1080} style={{position: 'absolute', opacity: 0.1}}>
@@ -86,7 +99,8 @@ const Fond: React.FC<{f: number; teinte?: string; image?: string}> = ({f, teinte
     })}
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, transparent 35%, rgba(0,0,0,.7) 100%)'}} />
   </AbsoluteFill>
-);
+  );
+};
 // Dessins au trait (icônes Tabler, licence MIT) : ils se dessinent trait par trait puis flottent doucement en décor
 const DESSINS_POS = [[1500, 640, 360, -8], [1720, 160, 190, 10], [120, 760, 230, 6]];
 const Dessins: React.FC<{f: number; type: string; graine: number}> = ({f, type, graine}) => {
@@ -492,7 +506,7 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125;
   return (
     <AbsoluteFill>
-      <Fond f={f} teinte={teinte} image={(ch as any).fond} />
+      <Fond f={f} teinte={teinte} photos={(ch as any).photos ?? ((ch as any).fond ? [{src: (ch as any).fond, credit: ''}] : undefined)} />
       <Dessins f={f} type={ch.id === 'enjeux' ? 'classement' : ch.type} graine={i} />
       <AbsoluteFill style={{transform: cam, transformOrigin: '50% 50%'}}>
         {ch.type === 'intro' ? <Intro f={f} p={p} ch={ch} piste={piste} />

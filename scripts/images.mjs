@@ -166,6 +166,62 @@ export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
   return credits;
 };
 
+// Vidéos paysage : plusieurs photos libres par chapitre (elles défilent pour que l'image change souvent)
+const COMPETITION_CODE = {'esp.1': 'La Liga', 'eng.1': 'Premier League', 'fra.1': 'Ligue 1', 'ita.1': 'Serie A', 'ger.1': 'Meisterschale', 'uefa.champions': 'UEFA Champions League trophy'};
+const sujetsChapitre = (ch) => {
+  const d = ch.donnees ?? {};
+  const club = (x) => ({genre: 'supporters', texte: x});
+  const joueur = (x) => ({genre: 'joueur', texte: x});
+  const comp = ch.comp && COMPETITION_CODE[ch.comp] ? [{genre: 'competition', texte: COMPETITION_CODE[ch.comp]}] : [];
+  const r = d.resultats ?? [];
+  switch (ch.type) {
+    case 'intro': return (d.aLaUne ?? r).slice(0, 3).flatMap((m) => [club(m.scoreE > m.scoreD ? m.exterieur : m.domicile)]);
+    case 'resultats': return r.slice(0, 4).flatMap((m) => [...(m.buts ?? []).filter((b) => !b.csc).slice(0, 1).map((b) => joueur(b.joueur)), club(m.scoreE > m.scoreD ? m.exterieur : m.domicile)]);
+    case 'bref': case 'classement': return [...comp, ...(d.haut ?? []).slice(0, 2).map((t) => club(t.equipe))];
+    case 'tops': return (d.leaders ?? []).map((l) => l.top?.[0]?.equipe ?? l.leader?.equipe).filter(Boolean).slice(0, 5).map(club);
+    case 'chiffres': return ['La Liga', 'Premier League', 'Ligue 1'].map((t) => ({genre: 'competition', texte: t}));
+    case 'buteurs': return (d.buteurs ?? []).slice(0, 3).map((b) => joueur(b.joueur));
+    case 'prochaines': return (d.prochaines ?? []).slice(0, 6).map((x) => club(x.club));
+    case 'agenda': return (d.affiches ?? []).slice(0, 4).map((a) => club(a.domicile));
+    case 'histoire': return [...new Set((ch.voix ?? '').match(/Real Madrid|Barça|Barcelone|PSG|Paris Saint-Germain|Bayern|Liverpool|Arsenal|Chelsea|Manchester City|Manchester United|Juventus|Inter|Milan|Dortmund|Marseille|Atlético/g) ?? [])].slice(0, 3).map((x) => club({'Barça': 'Barcelona', Barcelone: 'Barcelona', PSG: 'Paris Saint-Germain'}[x] ?? x));
+    case 'fin': return (d.affiches ?? []).slice(0, 2).map((a) => club(a.domicile)).concat((d.leaders ?? []).slice(0, 2).map((l) => club(String(l).split(' : ')[1] ?? l)));
+    default: return [];
+  }
+};
+// Seuls les grands clubs ont de bonnes photos libres de supporters : les autres coûtent des requêtes pour rien
+const GRANDS_PHOTO = /Real Madrid|Barcelona|Atl[ée]tico|Paris Saint-Germain|Marseille|Lyon|Monaco|Lille|Lens|Manchester|Liverpool|Arsenal|Chelsea|Tottenham|Newcastle|Bayern|Dortmund|Leverkusen|Internazionale|Inter|Milan|Juventus|Napoli|Roma|Lazio|Sevilla|Valencia|Benfica|Porto|Ajax/;
+export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 24) => {
+  let echecs = 0;
+  const trouvees = new Map(); // un même sujet n'est cherché qu'une fois
+  const vues = new Set();
+  const credits = [];
+  let n = 0;
+  const fonds = [];
+  for (const [i, ch] of chapitres.entries()) {
+    const liste = [];
+    for (const su of sujetsChapitre(ch).filter((x) => x.genre !== 'supporters' || GRANDS_PHOTO.test(x.texte))) {
+      if (n >= max || liste.length >= 4 || echecs >= 6) break; // 6 échecs de suite : Wikimedia nous freine, on s'arrête là
+      const k = `${su.genre}|${su.texte}`;
+      if (!trouvees.has(k)) { const t = await trouverPhoto(su); trouvees.set(k, t); echecs = t ? 0 : echecs + 1; }
+      const p = trouvees.get(k);
+      if (!p || vues.has(p.url)) continue;
+      vues.add(p.url);
+      const r = await fetch(p.url, {headers: UA}).catch(() => null);
+      if (!r?.ok) continue;
+      const rel = `photos/${cle}/${String(i + 1).padStart(2, '0')}-${liste.length + 1}.jpg`;
+      fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
+      fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await r.arrayBuffer()));
+      const credit = `Photo : ${p.auteur} · ${p.licence} · Wikimedia Commons`;
+      liste.push({src: rel, credit});
+      credits.push(`${credit} (${p.page})`);
+      n++;
+    }
+    fonds.push(liste.length ? liste : null);
+  }
+  console.log(`🖼  ${n} photos libres pour ${fonds.filter(Boolean).length} chapitres sur ${chapitres.length}`);
+  return {fonds, credits};
+};
+
 // Essai : node scripts/images.mjs data/AAAA-MM-JJ.json → liste les photos trouvées, sans rien télécharger
 if (process.argv[1]?.endsWith('images.mjs')) {
   const script = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
