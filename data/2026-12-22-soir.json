@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-22",
+  "edition": "soir",
+  "format": "actualite",
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Real Madrid sous tension après les révélations de Vinicius Junior sur son spleen et sa perte de place de titulaire.",
+  "titreYoutube": "Real Madrid : les aveux de Vinicius sur sa crise au club | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Real Madrid retient son souffle. Vinicius brise enfin le silence sur son spleen.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Real",
+        "Vinicius",
+        "parle"
+      ],
+      "variante": 1
+    },
+    {
+      "type": "info",
+      "voix": "Relégué sur le banc par José Mourinho au profit de Yan Diomande, l'attaquant brésilien s'est exprimé sur sa baisse de forme et promet de se battre pour revenir.",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Vinicius",
+        "se confie"
+      ],
+      "surligne": 1,
+      "detail": "Le Brésilien a reconnu traverser une période difficile au Real Madrid après avoir perdu sa place de titulaire.",
+      "afrique": false,
+      "club": "Real Madrid",
+      "source": "Mundo Deportivo (Real Madrid)"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Dix ans de prison, c'est la peine maximale prononcée contre Leopoldo Luque, le médecin personnel de Diego Maradona, pour négligence ayant entraîné sa mort.",
+      "etiquette": "Le chiffre",
+      "valeur": 10,
+      "texte": "ans de prison pour le médecin de Maradona",
+      "club": "Argentine",
+      "source": "Foot Mercato"
+    },
+    {
+      "type": "info",
+      "voix": "Coup de théâtre en Angleterre. Sam Kerr fait son grand retour à Chelsea six mois seulement après avoir quitté le club.",
+      "etiquette": "Du nouveau",
+      "surligne": 0,
+      "detail": "Six mois seulement après son départ pour Gotham FC, l'attaquante australienne s'engage pour trois ans et demi.",
+      "afrique": false,
+      "nom": "Sam Kerr",
+      "club": "Chelsea",
+      "source": "RMC Sport",
+      "titre": [
+        "Coup de",
+        "théâtre en",
+        "Angleterre"
+      ]
+    },
+    {
+      "type": "question",
+      "voix": "Mourinho prend-il la bonne décision en laissant Vinicius sur le banc madrilène ?",
+      "etiquette": "Ton avis",
+      "question": "Mourinho a-t-il raison d'écarter Vinicius du onze ?",
+      "options": [
+        "Oui, choix fort",
+        "Non, erreur"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "En Algérie, la fédération sort le grand jeu. Après le départ de Brahim Hemdani, la FAF prépare un gros chèque pour attirer Leonardo Jardim sur le banc des Fennecs.",
+      "etiquette": "Afrique",
+      "badge": "Algérie",
+      "titre": [
+        "Jardim",
+        "visé par la FAF"
+      ],
+      "surligne": 0,
+      "detail": "La Fédération algérienne tente le tout pour le tout avec une offre financière importante pour séduire le technicien portugais.",
+      "afrique": true,
+      "nom": "Leonardo Jardim",
+      "club": "Algérie",
+      "source": "Afrik-Foot"
+    },
+    {
+      "type": "fin",
+      "voix": "Mourinho doit-il redonner sa chance à Vinicius comme titulaire au Real Madrid ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À demain !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Mundo Deportivo (Real Madrid)",
+    "Foot Mercato",
+    "RMC Sport",
+    "Afrik-Foot"
+  ]
+}
