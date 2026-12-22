@@ -4,11 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import {blocCommentaires} from './avis.mjs';
+import {horsFoot} from './horsfoot.mjs';
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
 const date = id.slice(0, 10);
 const edition = id.slice(11) || 'matin'; // matin | midi | soir
-const cle = process.env.GEMINI_API_KEY;
+const TEST = process.env.REDACTION_TEST; // chemin d'un script à contrôler, sans appel à Gemini
+const cle = process.env.GEMINI_API_KEY || (TEST ? 'test' : undefined);
 if (!cle) { console.error('GEMINI_API_KEY manquante (secret du dépôt).'); process.exit(2); }
 const sortie = path.join(racine, 'data', `${id}.json`);
 if (fs.existsSync(sortie) && JSON.parse(fs.readFileSync(sortie, 'utf8')).statut === 'valide' && !process.env.REFAIRE) { console.log('Script déjà validé : rien à faire.'); process.exit(0); }
@@ -19,7 +21,9 @@ const detailsMatch = (m) => { const d = [m.stade ? `stade ${m.stade}` : null, ct
 let matchs = fs.existsSync(matchsFichier) ? JSON.parse(fs.readFileSync(matchsFichier, 'utf8')) : [];
 // Vidéo à la demande (« le Barça de ce soir ») : tout le Short porte sur ce sujet, avec le dossier ESPN complet
 const SUJET = process.env.SUJET ? JSON.parse(fs.readFileSync(path.join(racine, 'data', `sujet-${id}.json`), 'utf8')) : null;
-const candidats = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${id}.json`), 'utf8'));
+const candidatsBruts = JSON.parse(fs.readFileSync(path.join(racine, 'data', `candidats-${id}.json`), 'utf8'));
+// Futsal, autres sports, jeunes, réserves, féminines : écartés avant la rédaction (aussi pour les fichiers déjà récupérés)
+const candidats = candidatsBruts.filter((c) => { const r = horsFoot(c); if (r) console.log(`  article écarté (${r}) : ${String(c.titre).slice(0, 70)}`); return !r; });
 // Mémoire : ce qui a déjà été dit dans les vidéos des 3 derniers jours (éditions plus anciennes que celle-ci).
 // Une info passée ne revient que s'il y a du nouveau.
 const ordreEd = (x) => x.slice(0, 10) + ({matin: 0, midi: 1, soir: 2}[x.slice(11)] ?? (/^flash-(\d\d)/.test(x.slice(11)) ? (+x.slice(17, 19) < 9 ? 0.5 : +x.slice(17, 19) < 17 ? 1.5 : 2.5) : 0));
@@ -440,6 +444,54 @@ const chiffresFaux = (s) => {
   return faux;
 };
 
+const ORDINAUX = Object.fromEntries(['premier', 'deuxieme', 'troisieme', 'quatrieme', 'cinquieme', 'sixieme', 'septieme', 'huitieme', 'neuvieme', 'dixieme', 'onzieme', 'douzieme', 'treizieme', 'quatorzieme', 'quinzieme', 'seizieme', 'dix-septieme', 'dix-huitieme', 'dix-neuvieme', 'vingtieme'].map((w, i) => [w, i + 1]).concat([['premiere', 1], ['leader', 1], ['second', 2], ['seconde', 2]]));
+const sansAccent = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const COMPETITIONS_CONNUES = /liga\b|laliga|premier league|ligue 1|ligue 2|serie a|bundesliga|eredivisie|primeira|championnat|ligue des champions|champions league|ligue europa|europa league|conf[ée]rence league|coupe|copa|cup|pokal|coppa|supercoupe|can\b|coupe d'afrique|mondial|coupe du monde/i;
+const controleFaits = (s) => {
+  const pb = [];
+  // Rangs connus par ESPN : équipe → rang (contexte des matchs et extraits de classement)
+  const rangs = [];
+  for (const m of tousMatchs) {
+    if (m.contexteD?.rang) rangs.push([m.domicile, m.contexteD.rang]);
+    if (m.contexteE?.rang) rangs.push([m.exterieur, m.contexteE.rang]);
+    for (const l of m.classement ?? []) rangs.push([l.equipe, l.rang]);
+  }
+  const equipesMatchs = [...new Set(tousMatchs.flatMap((m) => [m.domicile, m.exterieur]))];
+  const nommees = (t) => equipesMatchs.filter((e) => norm(t).includes(norm(e)) || e.split(' ').filter((w) => w.length >= 5 && !/^(club|real|united|city|sporting|athletic|deportivo)$/i.test(w)).some((w) => new RegExp('\\b' + sansAccent(w) + '\\b', 'i').test(sansAccent(t))));
+  const ALIAS = {barca: 'barcelona', barça: 'barcelona', blaugranas: 'barcelona', catalans: 'barcelona', merengues: 'real madrid', madrilenes: 'real madrid', blues: 'chelsea', reds: 'liverpool', gunners: 'arsenal', citizens: 'manchester city', parisiens: 'paris saint-germain', psg: 'paris saint-germain'};
+  const clubDe = (sc, t) => { const n = nommees(t); for (const [a, c] of Object.entries(ALIAS)) if (new RegExp('\\b' + a + '\\b', 'i').test(t)) n.push(...equipesMatchs.filter((e) => norm(e).includes(norm(c)))); for (const k of ['domicile', 'exterieur', 'equipe', 'club']) if (sc[k]) n.push(sc[k]); return [...new Set(n)]; };
+  const textes = [[{type: 'titre'}, String(s.titreYoutube ?? '')], ...(s.scenes ?? []).map((sc) => [sc, [sc.voix, sc.detail, [].concat(sc.titre ?? []).join(' '), ...(sc.elements ?? []).map((e) => `${e.valeur} ${e.texte}`)].filter(Boolean).join(' ')])];
+  for (const [sc, t] of textes) {
+    if (sc.type === 'classement') continue; // écran dessiné depuis ESPN
+    // 1. Une place au classement : elle existe dans ESPN pour une équipe de la scène, et la compétition est nommée
+    const places = [...t.matchAll(/\b(premi[eè]re?|leader|deuxi[eè]me|second|seconde|troisi[eè]me|quatri[eè]me|cinqui[eè]me|sixi[eè]me|septi[eè]me|huiti[eè]me|neuvi[eè]me|dixi[eè]me|onzi[eè]me|douzi[eè]me|treizi[eè]me|quatorzi[eè]me|quinzi[eè]me|seizi[eè]me|dix-septi[eè]me|dix-huiti[eè]me|dix-neuvi[eè]me|vingti[eè]me|\d{1,2}e)\b(?=[^.?!]{0,40}(place|du classement|de (la )?liga|de premier league|de ligue|de serie|de bundesliga|du championnat|du tournoi|rang|au classement))|\b(leader)\b/gi)].map((x) => x[1] ?? x[4]);
+    for (const p of places) {
+      const r = /^\d+e$/i.test(p) ? parseInt(p, 10) : ORDINAUX[sansAccent(p).toLowerCase()];
+      const clubs = clubDe(sc, t);
+      const connus = rangs.filter(([e]) => clubs.some((c) => memeEquipe(c, e)));
+      if (!connus.length) pb.push(`« ${p} » (${sc.type}) : aucune équipe de la scène n'a de classement dans les données ESPN, place invérifiable`);
+      else if (r && !connus.some(([, k]) => k === r)) pb.push(`« ${p} » (${sc.type}) : faux, ESPN donne ${connus.map(([e, k]) => `${e} ${k}e`).join(', ')}`);
+      if (!COMPETITIONS_CONNUES.test(t)) pb.push(`place « ${p} » (${sc.type}) sans compétition nommée (dis « en Liga », « en Premier League »…)`);
+    }
+    if (sc.type === 'titre') continue;
+    // 2. Source « ESPN » : seulement pour un contenu tiré des MATCHS
+    if (sc.source === 'ESPN' && ['info', 'trio', 'chiffre', 'question'].includes(sc.type) && !clubDe({}, t).length) pb.push(`scène ${sc.type} attribuée à ESPN sans équipe des MATCHS : mets la vraie source ou retire-la`);
+    // 3. Un match annoncé (à venir) existe dans les MATCHS et nomme sa compétition
+    if (['info', 'trio', 'chiffre', 'question', 'intro'].includes(sc.type) && /\b(match|rencontre|affiche|choc|derby)\b/i.test(t) && /(\bheures?\b|\bgmt\b|ce soir|demain|aujourd'hui|cet apr[eè]s-midi|en retard|à venir|prochain)/i.test(t)) {
+      const clubs = clubDe(sc, t).filter((c) => tousMatchs.some((m) => m.genre !== 'resultat' && (memeEquipe(m.domicile, c) || memeEquipe(m.exterieur, c))));
+      if (!clubs.length) pb.push(`scène ${sc.type} : match annoncé absent des MATCHS ESPN (« ${t.slice(0, 60)} »)`);
+      else if (!COMPETITIONS_CONNUES.test(t)) pb.push(`scène ${sc.type} : match annoncé sans compétition nommée`);
+    }
+    // 4. Rumeur de transfert : conditionnel ou source citée
+    if (sc.badge && /mercato|transfert|rumeur/i.test(sc.badge) && !/(rait|raient|selon|d'apr[eè]s)\b/i.test(sc.voix ?? '')) pb.push(`scène ${sc.type} mercato : mets la rumeur au conditionnel ou cite la source (« selon RMC »)`);
+  }
+  // 5. Titre : une rumeur n'est jamais présentée comme un fait
+  const titre = String(s.titreYoutube ?? '').split('|')[0];
+  if (/piste|cible|recrue|transfert|mercato|s'acc[ée]l[eè]re|vise|r[eê]ve de|veut|signer|accord|offre/i.test(titre) && !/(rait|raient)\b|selon|\?/i.test(titre)) pb.push('titre : rumeur présentée comme un fait, mets-la au conditionnel (« le Barça suivrait… ») ou change de sujet');
+  // 6. Petits chiffres du trio et des écrans chiffre : aussi vérifiés (chiffresFaux ignore ceux de 5 ou moins)
+  for (const sc of s.scenes ?? []) for (const v of sc.type === 'trio' ? (sc.elements ?? []).map((e) => e.valeur) : sc.type === 'chiffre' ? [sc.valeur] : []) if (typeof v === 'number' && v >= 2 && v <= 5 && !nombresDonnees.has(Math.round(v))) pb.push(`chiffre ${v} (${sc.type}) introuvable dans les données`);
+  return [...new Set(pb)];
+};
 const GRANDS = /bar[cç]a|barcelon|real|psg|paris|bayern|liverpool|city|arsenal|chelsea|united|tottenham|inter\b|milan|juve|atl[ée]tico|dortmund|\bom\b|marseille|naples|napoli|leverkusen|roma|lyon|monaco|newcastle/i;
 const CLICHES = /démonstration|\bmachine\b|inarrêtable|impressionnant|en beauté|\bvéritable\b|confirme (sa|son|leur) (puissance|domination|statut)|une victoire qui|de main de maître|sans appel/i;
 const VOUS = /\b(vous|votre|vos|abonnez|dites-moi|dites)\b/i;
@@ -515,25 +567,35 @@ const verifier = (s, minScenes, strict = true) => {
 
 // RELECTURE DES FAITS : une deuxième lecture compare chaque phrase aux données et corrige ou retire ce qui n'est pas appuyé
 const SCHEMA_RELECTURE = {type: 'object', properties: {problemes: {type: 'array', items: {type: 'object', properties: {scene: {type: 'integer'}, phrase: {type: 'string'}, raison: {type: 'string'}, correction: {type: 'string'}}, required: ['scene', 'phrase', 'raison', 'correction']}}}, required: ['problemes']};
-const relire = async (s) => {
-  const lignes = s.scenes.map((x, i) => `${i + 1}. [${x.type}] voix : « ${x.voix ?? ''} »${x.titre ? ` | écran : ${[].concat(x.titre).join(' / ')}` : ''}${x.question ? ` | question : ${x.question} (${(x.options ?? []).join(' / ')})` : ''}${x.elements ? ` | chiffres : ${x.elements.map((e) => `${e.valeur} ${e.texte}`).join(', ')}` : ''}${x.type === 'chiffre' ? ` | chiffre : ${x.valeur} ${x.texte}` : ''}`).join(String.fromCharCode(10));
+const relire = async (s, auteur) => {
+  const lignes = `0. [titre YouTube] « ${s.titreYoutube ?? ''} » | angle : ${s.angle ?? ''}` + String.fromCharCode(10) + s.scenes.map((x, i) => `${i + 1}. [${x.type}] voix : « ${x.voix ?? ''} »${x.titre ? ` | écran : ${[].concat(x.titre).join(' / ')}` : ''}${x.question ? ` | question : ${x.question} (${(x.options ?? []).join(' / ')})` : ''}${x.elements ? ` | chiffres : ${x.elements.map((e) => `${e.valeur} ${e.texte}`).join(', ')}` : ''}${x.type === 'chiffre' ? ` | chiffre : ${x.valeur} ${x.texte}` : ''}${x.detail ? ` | détail à l'écran : ${x.detail}` : ''}${x.source ? ` | source : ${x.source}` : ''}`).join(String.fromCharCode(10));
   const texte = `Tu es le vérificateur des faits d'une chaîne de foot. Date : ${jour}. Voici les DONNÉES (seule vérité) puis le SCRIPT d'une vidéo.
 Pour CHAQUE scène, vérifie chaque fait : score, minute, buteur, passeur, nombre (points, buts, victoires, tirs), classement, série, record, blessure, qualification, jour et heure, et toute affirmation cachée dans une question (« sans encaisser de but » alors que l'équipe a encaissé des buts, etc.).
+Vérifie aussi : que chaque fait parle bien du FOOT À ONZE MASCULIN du club (un texte sur le futsal, le basket, les jeunes, la réserve ou les féminines ne compte pas) ; que la source indiquée contient bien le fait (« ESPN » seulement pour ce qui vient des MATCHS) ; qu'une place au classement correspond aux MATCHS et nomme la compétition ; qu'une rumeur de transfert est au conditionnel ou attribuée (« selon RMC ») ; que le titre YouTube (scène 0) est vrai, ne promet rien que la vidéo ne dit pas et met la rumeur au conditionnel.
 Un fait est FAUX s'il contredit les DONNÉES, et NON APPUYÉ s'il n'y figure pas (même s'il est vraisemblable). Les opinions et analyses qui découlent des faits fournis sont acceptées. Les nombres écrits en lettres valent leurs chiffres. Un écart ou une somme calculé juste à partir des DONNÉES est accepté.
-Pour chaque problème : scene = numéro, phrase = la phrase en cause, raison courte, correction = la VOIX ENTIÈRE de la scène réécrite au même ton (« tu », phrases courtes, nombres en lettres, max 200 caractères) sans le fait faux, ou "" si la scène doit être retirée.
+Pour chaque problème : scene = numéro, phrase = la phrase en cause, raison courte, correction = pour la scène 0, le titre YouTube entier corrigé ; sinon la VOIX ENTIÈRE de la scène réécrite au même ton (« tu », phrases courtes, nombres en lettres, max 200 caractères) sans le fait faux, ou "" si la scène doit être retirée.
 Si tout est juste, renvoie une liste vide. Réponds en JSON.
 
 ${DONNEES}
 
 SCRIPT :
 ${lignes}`;
-  for (const modele of ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash']) {
+  const ordre = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash'];
+  for (const modele of [...ordre.filter((m) => m !== auteur), ...ordre.filter((m) => m === auteur).slice(0, 1)]) {
     try { return (await appeler(modele, texte, SCHEMA_RELECTURE, 0)).problemes ?? []; }
     catch (e) { console.warn(`⚠ relecture : ${e.message}`); await new Promise((r) => setTimeout(r, 8000)); }
   }
   return null; // relecture impossible : on garde les contrôles automatiques seulement
 };
 
+if (TEST) { // rejoue les contrôles du code sur un script existant, sans appeler Gemini
+  const s = JSON.parse(fs.readFileSync(TEST, 'utf8'));
+  const notes = reparer(s);
+  const pb = [...verifier(s, 5, true), ...controleFaits(s)];
+  console.log(notes.length ? 'réparé : ' + notes.join(' ; ') : 'réparé : rien');
+  console.log(pb.length ? 'REFUSÉ :' + String.fromCharCode(10) + pb.map((x) => ' - ' + x).join(String.fromCharCode(10)) : 'accepté');
+  process.exit(0);
+}
 let script, derniere, relu = false;
 for (let essai = 0; essai < 14 && !script; essai++) {
   const modele = MODELES[essai % MODELES.length];
@@ -542,16 +604,19 @@ for (let essai = 0; essai < 14 && !script; essai++) {
     let notes = reparer(s);
     const min = SUJET || SOIR_RICHE ? (essai < 6 ? 9 : 7) : essai < 6 ? 6 : 5;
     const strict = essai < 11; // les 3 derniers essais : contrôles de style levés, pour ne jamais rester sans vidéo (la relecture des faits reste)
-    let pb = verifier(s, min, strict);
+    let pb = [...verifier(s, min, strict), ...controleFaits(s)];
     if (notes.length) console.log(`  réparé (${modele}) : ${notes.join(' ; ')}`);
     if (pb.length) { console.warn(`⚠ ${modele} : ${pb.join(' ; ')}`); derniere = s; continue; }
-    const problemes = await relire(s);
+    const problemes = await relire(s, modele);
     relu = problemes !== null;
+    // Sans relecture des faits, pas de vidéo présentée comme prête
+    if (!relu) { derniere = s; console.warn('⚠ relecture des faits impossible : pas de vidéo non vérifiée'); break; }
     if (problemes?.length) {
       console.log(`  relecture : ${problemes.length} problème(s) : ${problemes.map((p) => `scène ${p.scene} « ${p.phrase.slice(0, 60)} » (${p.raison.slice(0, 60)})`).join(' ; ')}`);
       if (problemes.length > 4 && strict) { derniere = s; console.warn('⚠ trop d’erreurs de faits : on réécrit'); continue; }
       const aRetirer = new Set();
       for (const p of problemes) {
+        if (p.scene === 0) { if (p.correction?.trim()) s.titreYoutube = p.correction.includes('|') ? p.correction.trim() : `${p.correction.trim()} | ${SUFFIXE}`; continue; }
         const sc = s.scenes[p.scene - 1];
         if (!sc) continue;
         if (p.correction?.trim() && !VOUS.test(p.correction) && p.correction.length <= 260) sc.voix = p.correction.trim();
@@ -564,13 +629,13 @@ for (let essai = 0; essai < 14 && !script; essai++) {
       if (aRetirer.has(-1) && strict) { console.warn('⚠ fait faux dans une scène essentielle : on réécrit'); continue; }
       s.scenes = s.scenes.filter((_, i) => !aRetirer.has(i));
       notes = reparer(s);
-      pb = verifier(s, min - 1, false).filter((x) => !/^trop long/.test(x) || true);
+      pb = [...verifier(s, min - 1, false), ...controleFaits(s)].filter((x) => !/^trop long/.test(x) || true);
       if (pb.length) { console.warn(`⚠ après relecture : ${pb.join(' ; ')}`); derniere = s; continue; }
     } else if (problemes) console.log('  relecture : aucun fait faux');
     script = s; console.log(`✔ Script écrit par ${modele}`);
   } catch (e) { console.warn(`⚠ ${e.message}`); await new Promise((r) => setTimeout(r, 10000 + essai * 4000)); }
 }
-if (!script) { console.error('Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
+if (!script) { console.error(relu === false && derniere ? 'Relecture des faits impossible (quota Gemini) : pas de vidéo aujourd\'hui pour cette édition, plutôt qu\'une vidéo non vérifiée.' : 'Impossible d\'obtenir un script correct.'); if (derniere) fs.writeFileSync(sortie.replace('.json', '-refuse.json'), JSON.stringify(derniere, null, 2)); process.exit(1); }
 for (const sc of script.scenes) { // nettoyage : champs vides
   for (const k of Object.keys(sc)) if (sc[k] === '' || sc[k] == null) delete sc[k];
   if (sc.type === 'chiffre') sc.valeur = Math.round(sc.valeur);
