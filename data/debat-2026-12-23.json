@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-23",
+  "titre": "Le Barça est-il intouchable en Liga ? | Le débat",
+  "question": "Le Barça va-t-il garder ses 8 points d'avance ?",
+  "statut": "a_valider",
+  "type": "classement",
+  "sujet": {
+    "haut": "Liga · dimanche",
+    "dom": "Celta Vigo",
+    "ext": "Atlético Madrid",
+    "codeD": "CEL",
+    "codeE": "ATM",
+    "couleurD": "#6cace4",
+    "couleurE": "#ca3624",
+    "bas": "0 - 2"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Le Barça est injouable cette saison ! Avec 51 points en 18 matchs, personne ne peut les arrêter.",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Calme-toi Kodjo. Ils ont 17 victoires, certes, mais le Real Madrid reste en embuscade avec 43 points.",
+      "emotion": "sceptique",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "A",
+      "texte": "Huit points d'avance, Léa ! Le Real vient de gagner 3-0, mais ils courent toujours après le leader.",
+      "emotion": "rire",
+      "reaction": "neutre"
+    },
+    {
+      "qui": "B",
+      "texte": "Leur seule défaite montre qu'ils ne sont pas invincibles. Une petite série négative et tout bascule.",
+      "emotion": "pensif",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "A",
+      "texte": "Tu cherches la petite bête ! Ils sont sur un nuage et le titre est déjà presque dans la poche.",
+      "emotion": "joie",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "La saison est longue, mon cher. On verra si cette avance tient après les prochains gros chocs.",
+      "emotion": "neutre",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Alors, les amis, le Barça va-t-il craquer ou est-ce déjà plié pour le Real ? Dites-nous tout !",
+      "emotion": "surprise",
+      "reaction": "joie"
+    }
+  ]
+}
