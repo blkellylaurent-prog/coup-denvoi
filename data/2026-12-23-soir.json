@@ -65,16 +65,16 @@
     },
     {
       "type": "info",
-      "voix": "En Algérie, les pourparlers pour installer le technicien portugais Sérgio Conceição sur le banc des Fennecs ont échoué suite aux exigences de son représentant Jorge Mendes.",
+      "voix": "En Algérie, la fédération cherche toujours son sélectionneur. Selon le journaliste Mohammed Nedjari, Jorge Mendes, l'ancien agent de Cristiano Ronaldo, aurait refroidi la piste Sérgio Conceição, l'ancien entraîneur de Porto.",
       "source": "Afrik-Foot",
       "etiquette": "Afrique",
       "badge": "Algérie",
       "afrique": true,
       "surtitre": "Fennecs",
       "lignes": [
-        "Piste Conceição",
-        "totalement",
-        "bloquée"
+        "Piste",
+        "Conceição",
+        "refroidie"
       ],
       "titre": [
         "En Algérie"
