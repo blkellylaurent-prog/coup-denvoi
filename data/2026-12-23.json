@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-23",
+  "edition": "matin",
+  "format": "actualite",
+  "theme": "stade",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "La Lazio de Gattuso, sous-estimée, prouve sa valeur en remportant la Supercoupe face à l'Inter.",
+  "titreYoutube": "Lazio : le trophée qui change tout pour Gattuso | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Gennaro Gattuso a enfin fait taire les critiques. La Lazio vient de s'offrir un titre majeur.",
+      "lignes": [
+        "Lazio",
+        "roi",
+        "d'Italie"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "variante": 2
+    },
+    {
+      "type": "info",
+      "voix": "Les Romains ont battu l'Inter deux buts à un en Supercoupe d'Italie. Gattuso, arrivé en juin, transforme une équipe qui restait sur sept ans sans trophée.",
+      "source": "RMC Sport",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Lazio",
+        "vainqueur"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "Sept ans. C'est le temps qu'il a fallu attendre pour voir la Lazio soulever à nouveau un trophée officiel.",
+      "source": "RMC Sport",
+      "etiquette": "Le chiffre",
+      "valeur": 7,
+      "texte": "ans d'attente pour la Lazio"
+    },
+    {
+      "type": "info",
+      "voix": "Triste fin pour Diego Maradona. La justice argentine a condamné six membres de son équipe médicale à des peines allant jusqu'à dix ans de prison pour négligence.",
+      "source": "Le Monde Sport",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Triste fin",
+        "pour Diego",
+        "Maradona"
+      ]
+    },
+    {
+      "type": "question",
+      "voix": "Gattuso est-il l'entraîneur le plus sous-estimé d'Europe actuellement ?",
+      "etiquette": "Ton avis",
+      "question": "Gattuso sous-estimé ?",
+      "options": [
+        "Oui, totalement",
+        "Non, il a de la chance"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "En Allemagne, l'Algérien Ibrahim Maza brille avec Leverkusen. Il a encore été décisif pour permettre à son club de finir l'année en tête de la Bundesliga.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "afrique": true,
+      "texte": "Ibrahim Maza porte Leverkusen",
+      "titre": [
+        "En Allemagne"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "La Lazio de Gattuso peut-elle vraiment tenir le rythme pour gagner le championnat ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "etiquette": "Bonne journée !",
+      "titre": "À bientôt !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "RMC Sport",
+    "Le Monde Sport",
+    "Afrik-Foot"
+  ]
+}
