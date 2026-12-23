@@ -55,17 +55,17 @@
     },
     {
       "type": "question",
-      "voix": "Cristiano Ronaldo ou Lionel Messi : pour toi, qui est le plus grand buteur de l'histoire ?",
+      "voix": "Cristiano Ronaldo, quarante et un ans : pour toi, a-t-il encore sa place dans l'équipe du Portugal ?",
       "etiquette": "Ton avis",
-      "question": "Le plus grand buteur de l'histoire ?",
+      "question": "Ronaldo a-t-il encore sa place au Portugal ?",
       "options": [
-        "Cristiano Ronaldo",
-        "Lionel Messi"
+        "Oui, toujours",
+        "Non, place aux jeunes"
       ]
     },
     {
       "type": "info",
-      "voix": "En Algérie, la fédération cherche toujours son sélectionneur. Selon le journaliste Mohammed Nedjari, Jorge Mendes, l'ancien agent de Cristiano Ronaldo, aurait refroidi la piste Sérgio Conceição, l'ancien entraîneur de Porto.",
+      "voix": "En Algérie, la fédération cherche toujours son sélectionneur. Selon le journaliste Mohammed Nedjari, Jorge Mendes, l'ancien agent de Cristiano Ronaldo, aurait refroidi la piste de l'entraîneur portugais Sérgio Conceição.",
       "source": "Afrik-Foot",
       "etiquette": "Afrique",
       "badge": "Algérie",
@@ -82,9 +82,9 @@
     },
     {
       "type": "fin",
-      "voix": "Selon toi, Cristiano Ronaldo a-t-il eu raison de rester en Arabie saoudite plutôt que de revenir en Europe ? Écris ta réponse en commentaire. Abonne-toi pour suivre la suite du dossier Cristiano Ronaldo.",
+      "voix": "Selon toi, les mille buts de Cristiano Ronaldo, ce sera un record historique ou un chiffre gonflé par le championnat saoudien ? Écris ta réponse en commentaire. Abonne-toi pour suivre la suite du dossier Cristiano Ronaldo.",
       "titre": "À demain !",
-      "question": "Selon toi, Cristiano Ronaldo a-t-il eu raison de rester en Arabie saoudite plutôt que de revenir en Europe ?"
+      "question": "Selon toi, les mille buts de Cristiano Ronaldo, ce sera un record historique ou un chiffre gonflé par le championnat saoudien ?"
     }
   ],
   "sourcesUtilisees": [
