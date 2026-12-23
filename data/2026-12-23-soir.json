@@ -55,12 +55,12 @@
     },
     {
       "type": "question",
-      "voix": "Cristiano Ronaldo peut-il vraiment inscrire huit buts de plus pour franchir la barre mythique des mille ?",
+      "voix": "Cristiano Ronaldo ou Lionel Messi : pour toi, qui est le plus grand buteur de l'histoire ?",
       "etiquette": "Ton avis",
-      "question": "Ronaldo atteindra-t-il les 1000 buts ?",
+      "question": "Le plus grand buteur de l'histoire ?",
       "options": [
-        "Oui, largement",
-        "Non, trop dur"
+        "Cristiano Ronaldo",
+        "Lionel Messi"
       ]
     },
     {
@@ -82,9 +82,9 @@
     },
     {
       "type": "fin",
-      "voix": "Selon toi, Cristiano Ronaldo va-t-il réussir à atteindre la barre des mille buts avant de prendre sa retraite ? Écris ta réponse en commentaire. Abonne-toi pour suivre la suite du dossier Cristiano Ronaldo.",
+      "voix": "Selon toi, Cristiano Ronaldo a-t-il eu raison de rester en Arabie saoudite plutôt que de revenir en Europe ? Écris ta réponse en commentaire. Abonne-toi pour suivre la suite du dossier Cristiano Ronaldo.",
       "titre": "À demain !",
-      "question": "Selon toi, Cristiano Ronaldo va-t-il réussir à atteindre la barre des mille buts avant de prendre sa retraite ?"
+      "question": "Selon toi, Cristiano Ronaldo a-t-il eu raison de rester en Arabie saoudite plutôt que de revenir en Europe ?"
     }
   ],
   "sourcesUtilisees": [
