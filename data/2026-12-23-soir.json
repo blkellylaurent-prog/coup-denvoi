@@ -55,12 +55,12 @@
     },
     {
       "type": "question",
-      "voix": "Cristiano Ronaldo, quarante et un ans : pour toi, a-t-il encore sa place dans l'équipe du Portugal ?",
+      "voix": "Plus que huit buts pour Cristiano Ronaldo. Pour toi, les mille, c'est avant la fin de la saison ?",
       "etiquette": "Ton avis",
-      "question": "Ronaldo a-t-il encore sa place au Portugal ?",
+      "question": "Mille buts avant la fin de la saison ?",
       "options": [
-        "Oui, toujours",
-        "Non, place aux jeunes"
+        "Oui, avant l'été",
+        "Non, plus tard"
       ]
     },
     {
