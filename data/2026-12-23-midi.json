@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-23",
+  "edition": "midi",
+  "format": "actualite",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Mourinho bouleverse le Real en cassant les statuts de ses cadres",
+  "titreYoutube": "Real Madrid : Vinicius remplaçant sous José Mourinho | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors… Vinicius sur le banc, Mourinho s'enflamme. Personne n'avait vu ça venir.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Real",
+        "Mou",
+        "Vini"
+      ],
+      "variante": 3
+    },
+    {
+      "type": "info",
+      "voix": "Selon Mundo Deportivo, l'entraîneur a placé Vinicius sur le banc tout en provoquant l'agitation médiatique.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Mourinho",
+        "tranche",
+        "pour Vini"
+      ],
+      "detail": "Le technicien portugais assume ses choix forts et secoue le vestiaire madrilène."
+    },
+    {
+      "type": "chiffre",
+      "voix": "Quarante-cinq, c'est le nombre exact de minutes jouées par Faye en Liga cette saison, avant une rupture de prêt annoncée dès le mois de janvier.",
+      "source": "AS (Liga)",
+      "etiquette": "Le chiffre",
+      "valeur": 45,
+      "texte": "minutes jouées en Liga"
+    },
+    {
+      "type": "info",
+      "voix": "Gennaro Gattuso savoure sa revanche sur le banc de la Lazio, loin des critiques reçues par le passé en Italie.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Gattuso",
+        "enfin",
+        "vengé"
+      ],
+      "detail": "Le technicien italien fait taire les critiques après des années de doutes."
+    },
+    {
+      "type": "question",
+      "voix": "José Mourinho a-t-il raison de bousculer Vinicius depuis son arrivée au Real Madrid ?",
+      "source": "Foot Mercato",
+      "etiquette": "Ton avis",
+      "question": "Mourinho a-t-il raison de laisser Vinicius sur le banc ?",
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "En Algérie, plusieurs anciens internationaux obtiennent leur diplôme CAF Pro, relançant le débat sur la nomination d'un sélectionneur local.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "Algérie",
+      "titre": [
+        "Diplôme",
+        "CAF Pro",
+        "pour tous"
+      ],
+      "afrique": true,
+      "surtitre": "Sélection"
+    },
+    {
+      "type": "fin",
+      "voix": "Mourinho a-t-il raison de sacrifier le statut de Vinicius ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À ce soir !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Mundo Deportivo (Barça)",
+    "AS (Liga)",
+    "Foot Mercato",
+    "Afrik-Foot"
+  ]
+}
