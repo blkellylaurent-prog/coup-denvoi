@@ -349,6 +349,34 @@ const Question: React.FC<P & {s: Extract<SceneSport, {type: 'question'}>}> = ({f
 
 const Fin: React.FC<P & {s: Extract<SceneSport, {type: 'fin'}>}> = ({f, s, nom, compte, piste}) => {
   const a = rs(f, 0);
+  const q = (s as any).question as string | undefined;
+  if (q) {
+    // Une vraie question posée : étiquette « LE DÉBAT », la question en grand, une bulle de commentaire qui pulse, puis le compte
+    const taille = q.length > 90 ? 64 : q.length > 60 ? 74 : 86;
+    const bulle = rs(f, 22);
+    return (<AbsoluteFill>
+      <Pelouse f={f} />
+      <AbsoluteFill style={{background: 'rgba(5,10,8,.55)'}} />
+      <div style={{position: 'absolute', top: 300, left: 70, right: 70}}>
+        <div style={{display: 'inline-block', background: K.lime, color: K.noir, fontFamily: T, fontSize: 64, padding: '6px 34px', letterSpacing: 3, transform: `translateX(${(1 - a) * -400}px)`, clipPath: 'polygon(0 0, 100% 0, 94% 100%, 0 100%)'}}>LE DÉBAT</div>
+        <div style={{marginTop: 50, position: 'relative', background: '#fff', color: K.noir, borderRadius: 34, padding: '44px 150px 50px 50px', fontFamily: S, fontWeight: 800, fontSize: taille, lineHeight: 1.12, opacity: pr(f, 4, 14), transform: `scale(${0.92 + 0.08 * rs(f, 4)})`, boxShadow: '0 20px 60px rgba(0,0,0,.45)'}}>
+          {q}
+          <div style={{position: 'absolute', left: 90, bottom: -46, width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderTop: '50px solid #fff'}} />
+          <div style={{position: 'absolute', right: -26, top: -60, fontFamily: T, fontSize: 210, color: K.lime, lineHeight: 1, transform: `rotate(${12 + 4 * Math.sin(f / 9)}deg)`, textShadow: '0 6px 0 rgba(0,0,0,.35)'}}>?</div>
+        </div>
+        <div style={{marginTop: 90, display: 'flex', alignItems: 'center', gap: 26, opacity: bulle, transform: `translateY(${(1 - bulle) * 40}px)`}}>
+          <svg width={110} height={100} viewBox="0 0 24 24" style={{transform: `scale(${1 + 0.06 * Math.sin(f / 6)})`}}><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill={K.lime} /><circle cx="8" cy="10.5" r="1.4" fill={K.noir} /><circle cx="12" cy="10.5" r="1.4" fill={K.noir} /><circle cx="16" cy="10.5" r="1.4" fill={K.noir} /></svg>
+          <div style={{fontFamily: T, fontSize: 60, color: K.blanc, letterSpacing: 2, whiteSpace: 'nowrap'}}>TA RÉPONSE EN COMMENTAIRE</div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', bottom: 330, left: 0, right: 0, textAlign: 'center', opacity: pr(f, 34, 46)}}>
+        <span style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 70, padding: '8px 44px'}}>{compte}</span>
+        <div style={{marginTop: 22, fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 5}}>{nom.toUpperCase()} · {(Array.isArray(s.titre) ? (s.titre as string[]).join(' ') : s.titre).toUpperCase()}</div>
+      </div>
+      {/* la question est déjà à l'écran : sous-titres seulement pour l'invitation qui suit */}
+      {piste ? <SousTitres piste={{...piste, segments: (piste.segments ?? []).filter((x) => !x.texte.includes('?'))}} f={f} /> : null}
+    </AbsoluteFill>);
+  }
   return (<AbsoluteFill>
     <Pelouse f={f} />
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>

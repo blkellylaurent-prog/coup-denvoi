@@ -85,7 +85,7 @@ const SCHEMA = {type: 'object', properties: {angle: {type: 'string'}, titreYoutu
 const TITRE_INTRO = `lignes = LE TITRE CHOC en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré de l'ANGLE (ex. ["Barça","3-0","Jesus x2"], ["Lazio","seule","en tête"]). JAMAIS « Coup d'envoi » ; voix : L'ACCROCHE, qui doit saisir en DEUX SECONDES : une première phrase de 3 à 7 mots chargée d'émotion (colère, choc, joie, tension, mystère) qui donne envie de savoir la suite, SANS tout dire (ex. « Mourinho a tranché. Vinicius sur le banc. », « Personne n'avait vu ça venir. », « Mbappé, encore lui. »), puis au plus une phrase courte. Pas de « Salut ». La scène 2 REPREND ce sujet et le DÉVELOPPE (le score, le pourquoi, le contexte) SANS RÉPÉTER les mots de l'accroche : l'accroche pose la question, la scène 2 répond.`;
 const AFF_VENIR = `recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; quand = quandTexte tel quel (contient « GMT ») ; source « ESPN » ; la voix dit le JOUR, l'HEURE GMT et la COMPÉTITION`;
 const AFF_FINI = `recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE de la liste MATCHS ; quand = « Terminé » ; source « ESPN »`;
-const FIN = (titre) => `fin : titre « ${titre} » ; voix : UNE QUESTION DE DÉBAT sur LE sujet principal de la vidéo (celui de l'intro et du titre), qui NOMME le club, le joueur ou l'entraîneur concerné et où les gens ne seront PAS d'accord entre eux : un choix tranché, une décision discutable, une polémique du moment (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? », « Mbappé ou Raphinha, qui pèse le plus en Liga ? », « Dortmund doit-il changer d'entraîneur ? »). Au « tu », sans affirmation dedans, puis « Dis-le en commentaire. Abonne-toi pour ne rien rater. ». JAMAIS de question vague ou générale (« Quel joueur brille le plus ? », « Ton avis ? »).`;
+const FIN = (titre) => `fin : titre « ${titre} » ; voix : UNE QUESTION DE DÉBAT sur LE sujet principal de la vidéo (celui de l'intro et du titre), qui NOMME le club, le joueur ou l'entraîneur concerné et où les gens ne seront PAS d'accord entre eux : un choix tranché, une décision discutable, une polémique du moment (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? », « Mbappé ou Raphinha, qui pèse le plus en Liga ? », « Dortmund doit-il changer d'entraîneur ? »). Au « tu », sans affirmation dedans, puis « Dis-le en commentaire. Abonne-toi pour ne rien rater. » (le code remplacera cette dernière phrase par une formule variée). JAMAIS de question vague ou générale (« Quel joueur brille le plus ? », « Ton avis ? »).`;
 
 const STRUCTURES = {
   // Le matin : LE PROGRAMME. Les résultats d'hier ont déjà été racontés la veille au soir : on n'y revient pas.
@@ -246,6 +246,7 @@ ${STRUCTURE}
 - L'ANALYSE se dit comme un consultant à la télé qui affirme ce qu'il voit, sans formule d'opinion (jamais « pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens »).
 - L'ORAL : phrases courtes ; au plus deux relances parlées dans la vidéo (« Et là… », « Attention… », « Le problème, c'est que… »). Toujours « tu », JAMAIS « vous » ni « abonnez-vous ».
 - LE POURQUOI, TOUJOURS : une décision, une sanction, une mise à l'écart, un départ, une blessure, une colère, une polémique s'annonce AVEC SA CAUSE tirée des TEXTES (« Vinicius écarté par Mourinho, après son geste de colère à sa sortie samedi »). Le spectateur doit comprendre ce qui s'est passé, pas seulement le titre. Si les TEXTES ne donnent pas la raison, ne prends pas ce sujet.
+- QUI EST-CE : la PREMIÈRE fois qu'un joueur, un entraîneur ou un dirigeant est nommé, dis en quelques mots qui il est, d'après les TEXTES ou les DONNÉES (son poste, son club actuel ou passé, sa sélection, ce qui l'a fait connaître) : « Quincy Promes, l'ancien ailier de l'Ajax et des Pays-Bas » ; « Ibrahim Maza, le jeune milieu du Bayer Leverkusen ». Seulement les grands noms que tout le monde connaît (Mbappé, Messi, Mourinho) s'en passent. N'invente rien : si les TEXTES ne disent pas qui il est, donne au moins son club.
 - PAS DE REMPLISSAGE : chaque scène apporte un fait précis. Jamais de phrase creuse (« attention aux surprises qui s'annoncent passionnantes »).
 - L'HUMILITÉ : sur l'avenir, pas de certitude (« c'est toute la question », « réponse samedi »).
 - LA MÉMOIRE : si un fait nouveau répond à quelque chose de DÉJÀ DIT, tu peux faire UN rappel (« Mardi, on se demandait si la Juve allait réagir. Réponse : non. »).
@@ -721,6 +722,24 @@ let theme = THEME;
   const comp = (script.scenes.find((x) => ['affiche', 'frise', 'duel'].includes(x.type))?.competition ?? '').toLowerCase();
   if (/champions|europa|conf[ée]rence/.test(comp)) theme = 'europe';
   else if (/coupe|cup|pokal|coppa|copa/.test(comp)) theme = 'coupe';
+}
+// La fin ne se répète pas d'une vidéo à l'autre : invitation à commenter et à s'abonner variée, souvent liée au sujet
+{
+  const fin = script.scenes.find((x) => x.type === 'fin');
+  const q = String(fin?.voix ?? '').match(/^[^?]*\?/)?.[0]?.trim();
+  if (fin && q) {
+    // le sujet : le premier nom propre de la question (« Quincy Promes », « le Real Madrid »)
+    const NON = /^(Dis|Abonne|Et|Est|Faut|Peut|Penses|Selon|Qui|Quel|Quelle|Pourquoi|Comment|Doit|Va|Le|La|Les|Un|Une|Ce|Cette|Mbapp)$/;
+    const noms = (q.match(/\b\p{Lu}[\p{L}'-]+(?:\s+(?:de\s+|d'|del\s+)?\p{Lu}[\p{L}'-]+)*/gu) ?? []).filter((n) => !NON.test(n.split(/\s+/)[0]) && n.length > 2);
+    const sujet = noms[0];
+    const g = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); // change à chaque vidéo
+    const COMMENTER = ['Dis-le en commentaire.', 'Réponds en commentaire.', 'Le débat est ouvert en commentaire.', 'Donne ton avis en commentaire.', 'Écris ta réponse en commentaire.'];
+    const ABONNER = ['Abonne-toi pour ne rien rater.', 'Abonne-toi, on se retrouve au prochain coup d\'envoi.', 'Prends ta place en tribune : abonne-toi.', 'Abonne-toi, le prochain épisode arrive vite.', 'Rejoins la tribune Coup d\'Envoi : abonne-toi.'];
+    const LIES = sujet ? [`Abonne-toi pour suivre la suite du dossier ${sujet}.`, `Abonne-toi pour ne rien rater de la suite pour ${sujet}.`] : [];
+    const abo = LIES.length && g % 3 !== 0 ? LIES[(g >> 4) % LIES.length] : ABONNER[(g >> 6) % ABONNER.length];
+    fin.voix = `${q} ${COMMENTER[(g >> 2) % COMMENTER.length]} ${abo}`;
+    fin.question = q; // affichée en grand sur l'écran de fin
+  }
 }
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
