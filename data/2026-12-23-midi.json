@@ -5,63 +5,62 @@
   "theme": "tribune",
   "relu": true,
   "statut": "a_valider",
-  "angle": "La condamnation de Quincy Promes à huit ans de prison marque un tournant brutal dans son parcours.",
-  "titreYoutube": "RMC Sport : Quincy Promes condamné à huit ans de prison ferme | L'actu foot",
+  "angle": "Quincy Promes condamné à huit ans de prison en appel pour trafic de drogue et agression.",
+  "titreYoutube": "Quincy Promes : la peine de huit ans de prison confirmée en appel | L'actu foot",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Alors… Huit ans derrière les barreaux pour l'ancien international. La chute est terrible.",
-      "surtitre": "L'actu foot",
+      "voix": "Alors... Huit ans de prison ferme. L'ancien international néerlandais vient d'être lourdement condamné en appel.",
       "lignes": [
         "Huit",
         "ans",
         "ferme"
       ],
+      "surtitre": "Coup d'Envoi",
       "variante": 3
     },
     {
       "type": "info",
-      "voix": "Quincy Promes a été condamné en appel à huit ans de prison ferme ce mercredi par la justice néerlandaise, pour trafic de drogue et pour avoir poignardé son cousin.",
+      "voix": "Quincy Promes, l'ancien attaquant, a vu sa peine de huit ans confirmée en appel ce mercredi par la justice pour trafic de drogue et une agression au couteau sur son cousin.",
       "source": "RMC Sport",
       "etiquette": "L'info du jour",
       "titre": [
-        "Quincy Promes",
-        "a été condamné",
-        "en"
+        "Quincy Promes"
       ]
     },
     {
       "type": "chiffre",
-      "voix": "Huit ans, c'est la lourde peine confirmée en appel pour l'attaquant, rattrapé par de graves affaires extra-sportives.",
-      "source": "RMC Sport",
+      "voix": "Huit ans, c'est la sanction définitive prononcée par la cour d'appel ce mercredi.",
       "valeur": 8,
-      "texte": "ans de prison ferme en appel pour Quincy Promes",
-      "etiquette": "Le chiffre"
+      "texte": "ans de prison en appel",
+      "equipe": "Quincy Promes",
+      "club": "Ancien international néerlandais",
+      "etiquette": "Le chiffre",
+      "source": "RMC Sport"
     },
     {
       "type": "info",
-      "voix": "Du nouveau en Allemagne : la révélation du Bayer Leverkusen, Ibrahim Maza, suscite l'intérêt de plusieurs grands clubs européens comme le PSG.",
+      "voix": "Manchester United cherche des renforts en défense et en attaque pour le mercato hivernal, mais le dossier Joshua Zirkzee connaît un coup d'arrêt.",
       "source": "Foot Mercato",
       "etiquette": "Du nouveau",
       "titre": [
         "Du nouveau en",
-        "Allemagne"
+        "Angleterre"
       ]
     },
     {
       "type": "question",
-      "voix": "Penses-tu que ce verdict met un terme définitif à sa carrière de footballeur ?",
-      "source": "RMC Sport",
-      "etiquette": "Ton avis",
-      "question": "Promes peut-il rejouer un jour ?",
+      "voix": "Ton avis sur cette décision de justice. La sanction est-elle justifiée ?",
+      "question": "Quincy Promes mérite-t-il cette lourde peine ?",
       "options": [
         "Oui",
         "Non"
-      ]
+      ],
+      "etiquette": "Ton avis"
     },
     {
       "type": "info",
-      "voix": "Côté Afrique, la situation se complique pour le Burkina Faso, fragilisé par les derniers éléments d'un contentieux avec la Mauritanie devant la CAF.",
+      "voix": "Côté Afrique, la FIFA fragilise la contre-attaque du Burkina Faso dans son contentieux avec la Mauritanie devant la CAF.",
       "source": "Afrik-Foot",
       "etiquette": "Afrique",
       "badge": "CAN 2027",
@@ -72,8 +71,9 @@
     },
     {
       "type": "fin",
-      "voix": "Quincy Promes mérite-t-il une telle peine de prison pour ses actes ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
-      "titre": "À ce soir !"
+      "voix": "La carrière de Quincy Promes est-elle définitivement terminée après cette condamnation à huit ans de prison ? Dis-le en commentaire. Abonne-toi pour suivre la suite du dossier Quincy Promes.",
+      "titre": "À ce soir !",
+      "question": "La carrière de Quincy Promes est-elle définitivement terminée après cette condamnation à huit ans de prison ?"
     }
   ],
   "sourcesUtilisees": [
