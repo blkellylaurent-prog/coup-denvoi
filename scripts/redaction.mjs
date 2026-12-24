@@ -85,7 +85,7 @@ const SCHEMA = {type: 'object', properties: {angle: {type: 'string'}, titreYoutu
 const TITRE_INTRO = `lignes = LE TITRE CHOC en 2 ou 3 lignes très courtes (max 9 caractères par ligne), tiré de l'ANGLE (ex. ["Barça","3-0","Jesus x2"], ["Lazio","seule","en tête"]). JAMAIS « Coup d'envoi » ; voix : L'ACCROCHE, qui doit saisir en DEUX SECONDES : une première phrase de 3 à 7 mots chargée d'émotion (colère, choc, joie, tension, mystère) qui donne envie de savoir la suite, SANS tout dire (ex. « Mourinho a tranché. Vinicius sur le banc. », « Personne n'avait vu ça venir. », « Mbappé, encore lui. »), puis au plus une phrase courte. Pas de « Salut ». La scène 2 REPREND ce sujet et le DÉVELOPPE (le score, le pourquoi, le contexte) SANS RÉPÉTER les mots de l'accroche : l'accroche pose la question, la scène 2 répond.`;
 const AFF_VENIR = `recopie EXACTEMENT noms, codes, couleurs de la liste MATCHS ; quand = quandTexte tel quel (contient « GMT ») ; source « ESPN » ; la voix dit le JOUR, l'HEURE GMT et la COMPÉTITION`;
 const AFF_FINI = `recopie EXACTEMENT noms, codes, couleurs, scoreD, scoreE de la liste MATCHS ; quand = « Terminé » ; source « ESPN »`;
-const FIN = (titre) => `fin : titre « ${titre} » ; voix : UNE QUESTION DE DÉBAT sur LE sujet principal de la vidéo (celui de l'intro et du titre), qui NOMME le club, le joueur ou l'entraîneur concerné et où les gens ne seront PAS d'accord entre eux : un choix tranché, une décision discutable, une polémique du moment (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? », « Mbappé ou Raphinha, qui pèse le plus en Liga ? », « Dortmund doit-il changer d'entraîneur ? »). Au « tu », sans affirmation dedans, puis « Dis-le en commentaire. Abonne-toi pour ne rien rater. » (le code remplacera cette dernière phrase par une formule variée). JAMAIS de question vague ou générale (« Quel joueur brille le plus ? », « Ton avis ? »).`;
+const FIN = (titre) => `fin : titre « ${titre} » ; voix : UNE QUESTION DE DÉBAT sur LE sujet principal de la vidéo (celui de l'intro et du titre), qui NOMME le club, le joueur ou l'entraîneur concerné et où les gens ne seront PAS d'accord entre eux : un choix tranché, une décision discutable, une polémique du moment (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? », « Mbappé ou Raphinha, qui pèse le plus en Liga ? », « Dortmund doit-il changer d'entraîneur ? »). Au « tu », sans affirmation dedans, puis « Dis-le en commentaire. Abonne-toi pour ne rien rater. » (le code remplacera cette dernière phrase par une formule variée). JAMAIS de question vague ou générale (« Quel joueur brille le plus ? », « Ton avis ? »). JAMAIS de question dont la réponse est presque sûre, comme un cap ou un record « à portée » (« Ronaldo atteindra-t-il les 1000 buts ? » : tout le monde dira oui) : il faut que les avis se partagent vraiment.`;
 
 const STRUCTURES = {
   // Le matin : LE PROGRAMME. Les résultats d'hier ont déjà été racontés la veille au soir : on n'y revient pas.
@@ -201,7 +201,7 @@ ${COMMUN_FLASH}`
 6. info : LE GROUPE, un absent ou un retour UNIQUEMENT si un ARTICLE le dit (avec sa source) ; sinon le dernier match du club raconté avec son score. etiquette « Le groupe ».
 7. joueur : nom = un joueur à suivre, cité dans un ARTICLE ou dans le DOSSIER, club = son club ; la voix dit pourquoi, SANS chiffre de saison inventé. etiquette « L'homme à suivre ».
 8. info : LA CLÉ DU MATCH, ce qui va décider, dit comme un consultant, avec nuance et humilité (personne ne connaît le score). etiquette « La clé du match ».
-9. question : question courte au « tu » sans affirmation (ex. « Barça ou Real Sociedad ? »), options = 2 ou 3 réponses courtes ; aucun pari. etiquette « Ton avis ».
+9. question : question courte au « tu » sans affirmation (ex. « Barça ou Real Sociedad ? »), options = 2 ou 3 réponses courtes ; aucun pari, et pas de réponse évidente. etiquette « Ton avis ».
 10. ${FIN('À ce soir !')}
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
@@ -214,7 +214,7 @@ if (ACTU_SEULE) {
 2. info : LA nouvelle la plus forte des TEXTES, celle du titre et de l'accroche, avec son POURQUOI ; source = la source EXACTE du texte qui contient ce fait. etiquette « L'info du jour ».
 3. chiffre : un chiffre écrit dans ce même texte ou un autre texte (valeur entière, texte court), source = ce texte. etiquette « Le chiffre ».
 4. info : une deuxième nouveauté, d'un autre club. etiquette « Du nouveau ».
-5. question : un sondage sur le sujet de l'info du jour (question courte, 2 options). etiquette « Ton avis ».
+5. question : un sondage sur le sujet de l'info du jour (question courte, 2 options) où les avis se partagent vraiment, jamais une réponse évidente (pas « atteindra-t-il les 1000 buts ? »). etiquette « Ton avis ».
 6. info Afrique : afrique=true, etiquette « Afrique », badge.
 7. ${FIN(edition === 'soir' ? 'À demain !' : edition === 'midi' ? 'À ce soir !' : jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
 }
@@ -584,6 +584,12 @@ const verifier = (s, minScenes, strict = true) => {
   const nomme = (s.scenes ?? []).filter((x) => x.type !== 'fin').flatMap((x) => [x.domicile, x.exterieur, x.equipe, x.club, x.nom, ...String(x.voix ?? '').match(/\b[A-ZÉ][a-zéèïë]{3,}\b/g) ?? []]).filter(Boolean).map((n) => norm(n)).filter((n) => n.length >= 4 && !['abonne', 'prochain', 'toujours', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'avec', 'dans', 'pour', 'mais', 'enfin', 'quel', 'quelle'].includes(n));
   if (strict && finV && (!finV.includes('?') || !nomme.some((n) => norm(question).includes(n)) || /quel joueur brille|ton avis \?|qu'en penses-tu \?/i.test(question)))
     pb.push('question de fin trop vague : une question de DÉBAT sur le sujet principal, qui nomme le club ou le joueur (ex. « Mourinho a-t-il raison de laisser Vinicius sur le banc ? »)');
+  // Questions à réponse évidente : un cap ou un record « à portée » (« Ronaldo atteindra-t-il les 1000 buts ? »)
+  const EVIDENTE = /\b(atteindra|franchira|d[ée]passera|battra|r[ée]ussira|parviendra|va-t-il (r[ée]ussir|atteindre|franchir|d[ée]passer|battre)|peut-il vraiment)\b[^?]*\b(cap|barre|record|mille|\d{2,4} buts?)\b/i;
+  for (const x of s.scenes ?? []) {
+    const q = [x.type === 'fin' ? String(x.voix ?? '').split('?')[0] : '', x.type === 'question' ? `${x.voix ?? ''} ${x.question ?? ''}` : ''].join(' ');
+    if (strict && EVIDENTE.test(q)) pb.push(`question « ${q.trim().slice(0, 70)}… » : la réponse est presque sûre, pose une vraie question de débat où les avis se partagent (un choix, une décision discutable, « X ou Y ? »)`);
+  }
   // L'accroche et la scène 2 : continuité (même sujet) sans répétition (« Le Real s'impose 3-0 » dit deux fois de suite)
   const [sIntro, s2] = s.scenes ?? [];
   if (strict && sIntro?.type === 'intro' && s2) {
