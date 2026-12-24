@@ -6,7 +6,7 @@
   "relu": true,
   "statut": "a_valider",
   "angle": "La Premier League s'apprête à vivre un Boxing Day sous haute tension avec des cadors en quête de points cruciaux pour sauver leur dynamique de fin d'année.",
-  "titreYoutube": "City se déplace à Newcastle avant le Boxing Day | Le programme",
+  "titreYoutube": "City se déplace à Newcastle pour le Boxing Day | Le programme",
   "scenes": [
     {
       "type": "intro",
@@ -94,7 +94,7 @@
     },
     {
       "type": "info",
-      "voix": "Du nouveau : le domicile de Lucas Digne, latéral gauche du PSG, a été cambriolé par trois individus encagoulés dans la nuit de mardi à mercredi.",
+      "voix": "Du nouveau : le domicile de Lucas Digne, latéral gauche du PSG, a été cambriolé. Un suspect a été interpellé.",
       "source": "Foot Mercato",
       "etiquette": "Du nouveau",
       "titre": [
@@ -106,9 +106,9 @@
     },
     {
       "type": "fin",
-      "voix": "Enzo Maresca doit-il changer son onze type pour relancer City avant la fin d'année ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "City doit-il changer son onze type pour se relancer avant la fin d'année ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !",
-      "question": "Enzo Maresca doit-il changer son onze type pour relancer City avant la fin d'année ?"
+      "question": "City doit-il changer son onze type pour se relancer avant la fin d'année ?"
     }
   ],
   "sourcesUtilisees": [
