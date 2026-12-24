@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-24",
+  "edition": "matin",
+  "format": "agenda",
+  "theme": "braise",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "La Premier League s'apprête à vivre un Boxing Day sous haute tension avec des cadors en quête de points cruciaux pour sauver leur dynamique de fin d'année.",
+  "titreYoutube": "City se déplace à Newcastle avant le Boxing Day | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Le Boxing Day approche et les places deviennent chères. La Premier League promet des étincelles ce week-end.",
+      "titre": [
+        "Boxing",
+        "Day",
+        "Choc"
+      ],
+      "surligne": 2,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Boxing",
+        "Day",
+        "Choc"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#000000",
+        "#99c5ea"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi, à vingt heures GMT, Manchester City se déplace à Newcastle pour un choc de Premier League.",
+      "source": "ESPN",
+      "etiquette": "Aujourd'hui",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "quand": "Samedi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "St. James' Park",
+      "ville": "Newcastle-upon-Tyne"
+    },
+    {
+      "type": "info",
+      "voix": "En Premier League, City est deuxième, à six points d'Arsenal. Newcastle, huitième, doit gagner pour rester au contact des places européennes.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "detail": "Manchester City compte trente et un points en seize matchs, tandis que Newcastle en affiche vingt-cinq.",
+      "titre": [
+        "En Premier",
+        "League"
+      ]
+    },
+    {
+      "type": "trio",
+      "voix": "Voici les dynamiques avant ce duel : City reste sur deux victoires sur ses cinq derniers matchs, Newcastle sur trois.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 31,
+          "texte": "points city"
+        },
+        {
+          "valeur": 25,
+          "texte": "points newcastle"
+        },
+        {
+          "valeur": 3,
+          "texte": "victoires newcastle"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "À suivre aussi samedi, à dix-sept heures trente GMT, Liverpool affronte Hull City en Premier League.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Hull City",
+      "exterieur": "Liverpool",
+      "codeD": "HUL",
+      "codeE": "LIV",
+      "couleurD": "#f28800",
+      "couleurE": "#d11317",
+      "quand": "Samedi · 17h30 GMT",
+      "competition": "Premier League",
+      "stade": "The MKM Stadium",
+      "ville": "Hull"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau : le domicile de Lucas Digne, latéral gauche du PSG, a été cambriolé par trois individus encagoulés dans la nuit de mardi à mercredi.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Digne",
+        "victime",
+        "d'un vol"
+      ],
+      "detail": "Un suspect a été interpellé après l'intrusion au domicile du joueur dans les Hauts-de-Seine."
+    },
+    {
+      "type": "fin",
+      "voix": "Guardiola doit-il changer son onze type pour relancer City avant la fin d'année ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "Bonne journée !",
+      "question": "Guardiola doit-il changer son onze type pour relancer City avant la fin d'année ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
