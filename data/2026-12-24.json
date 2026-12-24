@@ -33,7 +33,7 @@
       "type": "affiche",
       "voix": "Samedi, à vingt heures GMT, Manchester City se déplace à Newcastle pour un choc de Premier League.",
       "source": "ESPN",
-      "etiquette": "Aujourd'hui",
+      "etiquette": "Samedi",
       "domicile": "Newcastle United",
       "exterieur": "Manchester City",
       "codeD": "NEW",
@@ -106,9 +106,9 @@
     },
     {
       "type": "fin",
-      "voix": "Guardiola doit-il changer son onze type pour relancer City avant la fin d'année ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
+      "voix": "Enzo Maresca doit-il changer son onze type pour relancer City avant la fin d'année ? Dis-le en commentaire. Abonne-toi pour ne rien rater.",
       "titre": "Bonne journée !",
-      "question": "Guardiola doit-il changer son onze type pour relancer City avant la fin d'année ?"
+      "question": "Enzo Maresca doit-il changer son onze type pour relancer City avant la fin d'année ?"
     }
   ],
   "sourcesUtilisees": [
