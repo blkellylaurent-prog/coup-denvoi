@@ -46,8 +46,11 @@ const Bandeau: React.FC<{f: number; nom: string; label: string}> = ({f, nom, lab
     <div style={{color: K.blanc, fontFamily: S, fontWeight: 800, fontSize: 40, marginLeft: 22, letterSpacing: 3}}>{label}</div>
   </div>
 );
+// Bas de l'écran : sur mobile, YouTube, Facebook et Instagram y posent le titre, la chaîne et les boutons
+// (environ 380 px en bas, 150 px à droite). Sous-titres, source et textes restent au-dessus.
+const ZONE_BAS = 400;
 const Pied: React.FC<{source?: string; compte: string; sombre?: boolean}> = ({source, compte, sombre}) => (
-  <div style={{position: 'absolute', bottom: 70, left: 60, right: 60, display: 'flex', justifyContent: 'space-between', fontFamily: S, fontWeight: 600, fontSize: 34, color: sombre ? K.noir : K.gris, letterSpacing: 2}}>
+  <div style={{position: 'absolute', bottom: ZONE_BAS - 70, left: 60, right: 170, display: 'flex', justifyContent: 'space-between', fontFamily: S, fontWeight: 600, fontSize: 34, color: sombre ? K.noir : K.gris, letterSpacing: 2}}>
     <span>{source ? `SOURCE : ${source.toUpperCase()}` : ''}</span><span style={{color: sombre ? K.noir : K.lime}}>{compte}</span>
   </div>
 );
@@ -65,7 +68,7 @@ const SousTitres: React.FC<{piste: Piste; f: number; sombre?: boolean}> = ({pist
   const avance = reps ? car / Math.max(1, total) : Math.max(0, Math.min(1, (t - seg.debut) / Math.max(0.3, seg.fin - seg.debut)));
   let cumul = 0;
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, bottom: 170, textAlign: 'center'}}>
+    <div style={{position: 'absolute', left: 70, right: 170, bottom: ZONE_BAS, textAlign: 'center'}}>
       <span style={{display: 'inline-block', background: sombre ? 'rgba(10,13,11,.88)' : 'rgba(0,0,0,.62)', color: K.blanc, fontFamily: B, fontWeight: 500, fontSize: 46, lineHeight: 1.3, padding: '14px 26px', borderRadius: 12}}>
         {mots.map((m, i) => {
           const debut = cumul / total; cumul += m.length + 1; const fin = cumul / total;
@@ -99,7 +102,7 @@ const IntroChute: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f,
     {s.photo ? <><PhotoFond photo={s.photo} f={f} sombre={0.5} /><AbsoluteFill style={{background: K.blanc, opacity: interpolate(f, [0, 6], [0.8, 0], {extrapolateRight: 'clamp'})}} /></> : <><Pelouse f={f} /><AbsoluteFill style={{background: 'rgba(0,0,0,.45)'}} /></>}
     <Credit photo={s.photo} f={f} />
     <Marque f={f} couleur={K.lime} />
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: `60px 60px ${ZONE_BAS + 60}px`}}>
       <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 8, opacity: pr(f, 0, 8), marginBottom: 20}}>{s.surtitre.toUpperCase()}</div>
       {s.lignes.map((l, i) => { const t = rs(f, 4 + i * 7, 220); return (
         <div key={i} style={{fontFamily: T, fontSize: fs, lineHeight: 1.08, color: i === 1 ? K.lime : K.blanc, transform: `translateY(${(1 - t) * -700}px) rotate(${(1 - t) * (i % 2 ? 8 : -8)}deg)`, textShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{l.toUpperCase()}</div>); })}
@@ -118,7 +121,7 @@ const IntroDuel: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, 
     <div style={{position: 'absolute', inset: 0, background: c2, clipPath: 'polygon(100% 0, 100% 100%, 0 100%)', transform: `translate(${(1 - o) * 1100}px, ${(1 - o) * 600}px)`}} />
     <div style={{position: 'absolute', left: -100, right: -100, top: 955, height: 10, background: K.blanc, transform: `rotate(-60.6deg) scaleX(${o})`}} />
     <Marque f={f} />
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: `60px 60px ${ZONE_BAS + 60}px`}}>
       <div style={{background: K.noir, padding: '18px 40px 28px', transform: `scale(${t})`, boxShadow: '0 20px 50px rgba(0,0,0,.5)', textAlign: 'center'}}>
         <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 6}}>{s.surtitre.toUpperCase()}</div>
         {s.lignes.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: Math.min(fs, 190), lineHeight: 1.08, color: K.blanc}}>{l.toUpperCase()}</div>)}
@@ -139,7 +142,7 @@ const IntroZoom: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f, 
     </svg>
     <AbsoluteFill style={{background: K.blanc, opacity: interpolate(f, [0, 8], [1, 0], {extrapolateRight: 'clamp'})}} />
     <Marque f={f} />
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: 60, transform: `scale(${4 - 3 * z})`, filter: `blur(${(1 - z) * 12}px)`}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: `60px 60px ${ZONE_BAS + 60}px`, transform: `scale(${4 - 3 * z})`, filter: `blur(${(1 - z) * 12}px)`}}>
       {s.lignes.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: fs, lineHeight: 1.08, color: i === s.lignes.length - 1 ? K.lime : K.blanc, textShadow: '0 8px 30px rgba(0,0,0,.6)'}}>{l.toUpperCase()}</div>)}
       <div style={{fontFamily: S, fontWeight: 800, fontSize: 48, color: K.blanc, letterSpacing: 8, marginTop: 24, background: 'rgba(0,0,0,.5)', padding: '6px 24px'}}>{s.surtitre.toUpperCase()}</div>
     </AbsoluteFill>
@@ -159,7 +162,7 @@ const IntroJournal: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({
       {s.lignes.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: Math.min(250, tailleTitre(s.lignes) * 1.05), lineHeight: 0.95, color: encre}}>{l.toUpperCase()}</div>)}
     </div>
     <div style={{position: 'absolute', top: 1180, left: 60, right: 60, columnCount: 2, columnGap: 40, fontFamily: B, fontSize: 30, lineHeight: 1.35, color: '#444', opacity: pr(f, 10, 24) * 0.8}}>{(piste?.segments ?? []).map((x) => x.texte).join(' ')}</div>
-    <div style={{position: 'absolute', top: 1500, right: 70, transform: `rotate(-10deg) scale(${2.2 - 1.2 * t})`, opacity: t, border: `10px solid ${K.rouge}`, color: K.rouge, fontFamily: T, fontSize: 110, padding: '4px 30px', letterSpacing: 6, mixBlendMode: 'multiply'}}>SURPRISE</div>
+    <div style={{position: 'absolute', top: 1200, right: 190, transform: `rotate(-10deg) scale(${2.2 - 1.2 * t})`, opacity: t, border: `10px solid ${K.rouge}`, color: K.rouge, fontFamily: T, fontSize: 110, padding: '4px 30px', letterSpacing: 6, mixBlendMode: 'multiply'}}>SURPRISE</div>
     <Pied compte={compte} sombre />
   </AbsoluteFill>);
 };
@@ -169,7 +172,7 @@ const IntroBiseau: React.FC<P & {s: Extract<SceneSport, {type: 'intro'}>}> = ({f
   return (<AbsoluteFill>
     <Pelouse f={f} />
     <div style={{position: 'absolute', top: 0, bottom: 0, left: -200, width: 1050 * a, background: K.lime, transform: 'skewX(-14deg)'}} />
-    <AbsoluteFill style={{justifyContent: 'center', padding: 70}}>
+    <AbsoluteFill style={{justifyContent: 'center', padding: `70px 70px ${ZONE_BAS + 160}px`}}>
       <div style={{fontFamily: S, fontWeight: 800, fontSize: 54, color: K.noir, letterSpacing: 6, transform: `translateX(${(1 - a) * -300}px)`}}>{s.surtitre.toUpperCase()}</div>
       {s.lignes.map((l, i) => (
         <div key={i} style={{fontFamily: T, fontSize: tailleTitre(s.lignes), lineHeight: 1.05, color: K.noir, transform: `translateX(${(1 - [b, c, c][Math.min(i, 2)]) * -900}px)`}}>{l.toUpperCase()}</div>
@@ -239,7 +242,7 @@ const Chiffre: React.FC<P & {s: Extract<SceneSport, {type: 'chiffre'}>; dispo?: 
     <AbsoluteFill style={{background: K.lime}} />
     <AbsoluteFill style={{background: 'repeating-linear-gradient(-45deg, rgba(0,0,0,.06) 0 40px, transparent 40px 80px)'}} />
     <div style={{position: 'absolute', top: 90, left: 0, background: K.noir, color: K.lime, fontFamily: T, fontSize: 46, padding: '10px 56px', clipPath: 'polygon(0 0, 100% 0, 94% 100%, 0 100%)', letterSpacing: 2}}>{nom.toUpperCase()} · {s.etiquette.toUpperCase()}</div>
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 120}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 300}}>
       <div style={{fontFamily: T, fontSize: 620, lineHeight: 0.85, color: K.noir, transform: `scale(${0.8 + 0.2 * rs(f, 0)})`}}>{n}</div>
       <div style={{fontFamily: T, fontSize: 96, color: K.noir, textAlign: 'center', padding: '0 70px', lineHeight: 1.0, marginTop: 20}}>{s.texte.toUpperCase()}</div>
       {s.detail ? <div style={{fontFamily: B, fontWeight: 500, fontSize: 46, color: K.noir, opacity: pr(f, 30, 45), marginTop: 30, textAlign: 'center', padding: '0 90px'}}>{s.detail}</div> : null}
@@ -261,7 +264,7 @@ const Info: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>; dispo?: number
     <Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
     {s.afrique ? <div style={{position: 'absolute', top: 260, left: 60, display: 'flex', transform: `scaleX(${a})`, transformOrigin: 'left'}}>
       {[K.or, '#2E8B3A', K.rouge].map((c, i) => <div key={i} style={{width: 90, height: 18, background: c}} />)}</div> : null}
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: dispo === 3 ? 'flex-end' : 'flex-start', textAlign: dispo === 3 ? 'right' : 'left', padding: '0 70px 440px'}}>
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: dispo === 3 ? 'flex-end' : 'flex-start', textAlign: dispo === 3 ? 'right' : 'left', padding: `0 ${dispo === 3 ? 170 : 70}px ${ZONE_BAS + 380}px 70px`}}>
       {s.badge ? <div style={{fontFamily: S, fontWeight: 800, fontSize: 48, color: couleur, letterSpacing: 6, opacity: pr(f, 4, 12)}}>{s.badge.toUpperCase()}</div> : null}
       <div style={{fontFamily: T, fontSize: 138, lineHeight: 0.98, color: K.blanc, marginTop: 14, transform: dispo === 3 ? `translateX(${(1 - a) * 500}px)` : `translateY(${(1 - a) * 140}px)`, opacity: a}}>
         {s.titre.map((l, i) => <div key={i} style={{color: i === s.surligne ? couleur : K.blanc}}>{l.toUpperCase()}</div>)}
@@ -281,7 +284,7 @@ const InfoCentre: React.FC<P & {s: Extract<SceneSport, {type: 'info'}>; couleur:
     {s.photo ? <PhotoFond photo={s.photo} f={f} sombre={0.65} nb /> : <AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, ${K.gazon2} 0%, ${K.noir} 70%)`}} />}
     <Credit photo={s.photo} f={f} />
     <Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 200}}>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 380}}>
       {s.badge ? <div style={{fontFamily: S, fontWeight: 800, fontSize: 46, color: couleur, letterSpacing: 8, marginBottom: 26, opacity: pr(f, 4, 12)}}>{s.badge.toUpperCase()}</div> : null}
       <div style={{background: couleur, padding: '36px 56px', transform: `rotate(-3deg) scale(${0.6 + 0.4 * a})`, opacity: a, boxShadow: '0 20px 50px rgba(0,0,0,.5)', maxWidth: 960}}>
         {s.titre.map((l, i) => <div key={i} style={{fontFamily: T, fontSize: 124, lineHeight: 1.0, color: K.noir, textAlign: 'center', opacity: i === s.surligne ? 1 : 0.92, textDecoration: i === s.surligne ? 'underline' : 'none', textDecorationThickness: 8}}>{l.toUpperCase()}</div>)}
@@ -369,12 +372,12 @@ const Fin: React.FC<P & {s: Extract<SceneSport, {type: 'fin'}>}> = ({f, s, nom, 
           <div style={{fontFamily: T, fontSize: 60, color: K.blanc, letterSpacing: 2, whiteSpace: 'nowrap'}}>TA RÉPONSE EN COMMENTAIRE</div>
         </div>
       </div>
-      <div style={{position: 'absolute', bottom: 330, left: 0, right: 0, textAlign: 'center', opacity: pr(f, 34, 46)}}>
+      <div style={{position: 'absolute', bottom: ZONE_BAS + 240, left: 0, right: 0, textAlign: 'center', opacity: pr(f, 34, 46)}}>
         <span style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 70, padding: '8px 44px'}}>{compte}</span>
         <div style={{marginTop: 22, fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 5}}>{nom.toUpperCase()} · {(Array.isArray(s.titre) ? (s.titre as string[]).join(' ') : s.titre).toUpperCase()}</div>
       </div>
       {/* la question est déjà à l'écran : sous-titres seulement pour l'invitation qui suit */}
-      {piste ? <SousTitres piste={{...piste, segments: (piste.segments ?? []).filter((x) => !x.texte.includes('?'))}} f={f} /> : null}
+      {piste ? <SousTitres piste={{...piste, segments: (piste.segments ?? []).filter((x) => !x.texte.includes('?') && !q.includes(x.texte.trim()))}} f={f} /> : null}
     </AbsoluteFill>);
   }
   return (<AbsoluteFill>
