@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-24",
+  "edition": "midi",
+  "format": "actualite",
+  "theme": "stade",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Relégué sur le banc au Real Madrid, Vinicius Jr pourrait être prêté à Arsenal dès janvier.",
+  "titreYoutube": "Real Madrid : Vinicius vers Arsenal dès janvier ? | L'actu foot (rumeur)",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors… Vinicius débarque en Premier League ? C'est le coup de tonnerre du jour.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Vinicius",
+        "prêté en",
+        "janvier ?"
+      ],
+      "variante": 2
+    },
+    {
+      "type": "info",
+      "voix": "Le Real Madrid ouvrirait la porte à un prêt pour Vinicius Jr. Selon les rumeurs, Arsenal souhaiterait en profiter dès cet hiver pour relancer l'attaquant brésilien.",
+      "source": "Foot Mercato",
+      "etiquette": "L'info du jour",
+      "surligne": 1,
+      "detail": "Ayant perdu sa place de titulaire au profit de Yan Diomande, le Brésilien cherche du temps de jeu.",
+      "titre": [
+        "Le Real Madrid",
+        "ouvrirait la",
+        "porte"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "Vingt-quatre. C'est le nombre de buts inscrits par Raphinha en Liga cette saison, propulsant l'attaquant du Barça en tête de la course au Soulier d'Or.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Le chiffre",
+      "valeur": 24,
+      "texte": "buts marqués par Raphinha en Liga"
+    },
+    {
+      "type": "info",
+      "voix": "Alerte financière pour le groupe BlueCo, propriétaire de Chelsea et Strasbourg. Une dette colossale d'un milliard huit cents millions d'euros pèse sur la gestion des deux clubs.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Dette géante",
+        "chez BlueCo"
+      ],
+      "surligne": 0,
+      "detail": "Un accord de refinancement est en cours d'évaluation avec un investisseur américain."
+    },
+    {
+      "type": "question",
+      "voix": "Selon toi, Vinicius doit-il quitter le Real Madrid pour Arsenal cet hiver ?",
+      "question": "Vinicius doit-il signer à Arsenal cet hiver ?",
+      "options": [
+        "Partir à Arsenal",
+        "Rester au Real"
+      ],
+      "equipe": "Real Madrid",
+      "etiquette": "Ton avis"
+    },
+    {
+      "type": "info",
+      "voix": "Lassine Sinayoko, l'attaquant malien du Paris FC, annonce viser le titre à la CAN deux mille vingt-sept tout en chambrant déjà ses coéquipiers ivoiriens de club.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "CAN 2027",
+      "titre": [
+        "Sinayoko vise",
+        "le sacre"
+      ],
+      "surligne": 0,
+      "detail": "L'international malien affiche de grandes ambitions avant le tournoi continental.",
+      "afrique": true
+    },
+    {
+      "type": "fin",
+      "voix": "Le Real Madrid doit-il laisser partir Vinicius en prêt à Arsenal dès janvier ? Donne ton avis en commentaire. Rejoins la tribune Coup d'Envoi : abonne-toi.",
+      "titre": "À ce soir !",
+      "question": "Le Real Madrid doit-il laisser partir Vinicius en prêt à Arsenal dès janvier ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "Mundo Deportivo (Barça)",
+    "RMC Sport",
+    "Afrik-Foot"
+  ]
+}
