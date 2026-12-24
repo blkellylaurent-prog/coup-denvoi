@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-24",
+  "edition": "soir",
+  "format": "actualite",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Manchester United doit changer d'attitude : Mauricio Pochettino exige des guerriers pour sauver la saison.",
+  "titreYoutube": "United : pourquoi Pochettino réclame des guerriers | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Manchester United n'a plus le choix. Mauricio Pochettino hausse le ton avant l'ouverture du marché hivernal.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "United",
+        "veut des",
+        "guerriers"
+      ],
+      "variante": 3
+    },
+    {
+      "type": "info",
+      "voix": "Dans un entretien accordé à Sky Sports, l'entraîneur argentin Mauricio Pochettino réclame des guerriers pour renforcer son groupe dès janvier et sauver la seconde partie de saison.",
+      "source": "RMC Sport",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Pochettino",
+        "veut des",
+        "guerriers"
+      ],
+      "surligne": 0,
+      "detail": "L'Argentin réclame des recrues au profil combatif."
+    },
+    {
+      "type": "chiffre",
+      "voix": "Dix millions de livres, c'est le montant conclu par Tottenham pour transférer son attaquant brésilien Richarlison à Trabzonspor dès le premier janvier.",
+      "source": "BBC Sport Football",
+      "etiquette": "Le chiffre",
+      "valeur": 10,
+      "texte": "millions de livres pour Richarlison"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau en Coupe de France : le seizième de finale opposant Concarneau au Paris Saint-Germain est délocalisé au stade de Roudourou pour des raisons de sécurité.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Concarneau",
+        "délocalisé",
+        "à Guingamp"
+      ],
+      "surligne": 0,
+      "detail": "Le match face à Paris ne se jouera pas à Guy-Piriou."
+    },
+    {
+      "type": "question",
+      "voix": "Pochettino peut-il transformer Manchester United avec ce type de profil ? Donne ton vote.",
+      "etiquette": "Ton avis",
+      "question": "Pochettino peut-il relancer United avec ces profils ?",
+      "options": [
+        "Oui, ça va marcher",
+        "Non, mission impossible"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Selon toi, Mauricio Pochettino a-t-il raison d'exiger des guerriers plutôt que des recrues vedettes à Manchester United ? Le débat est ouvert en commentaire. Abonne-toi pour suivre la suite du dossier Mauricio Pochettino.",
+      "titre": "À demain !",
+      "question": "Selon toi, Mauricio Pochettino a-t-il raison d'exiger des guerriers plutôt que des recrues vedettes à Manchester United ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "RMC Sport",
+    "BBC Sport Football"
+  ]
+}
