@@ -58,7 +58,7 @@
     },
     {
       "type": "trio",
-      "voix": "Voici les dynamiques avant ce duel : City reste sur deux victoires sur ses cinq derniers matchs, Newcastle sur trois.",
+      "voix": "Sur leurs cinq derniers matchs, City a gagné deux fois et Newcastle trois fois.",
       "source": "ESPN",
       "etiquette": "Avant le match",
       "elements": [
