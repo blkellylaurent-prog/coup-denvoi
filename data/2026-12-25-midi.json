@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-25",
+  "edition": "midi",
+  "format": "actualite",
+  "theme": "braise",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Hansi Flick fait de la Ligue des champions la priorité absolue du FC Barcelone pour 2027.",
+  "titreYoutube": "Barça : le choix cash de Hansi Flick pour la Ligue des champions | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors… Flick vient de trancher fort. Le Barça a choisi son grand objectif.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Flick",
+        "tranche",
+        "pour 2027"
+      ],
+      "variante": 1
+    },
+    {
+      "type": "info",
+      "voix": "Hansi Flick a affirmé que s'il devait choisir entre conserver la Liga ou soulever la Ligue des champions en deux mille vingt-sept, sa priorité irait directement à la C1.",
+      "source": "Foot Mercato",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Flick vise",
+        "la C1 d'abord"
+      ],
+      "surligne": 1,
+      "detail": "L'entraîneur privilégie l'Europe pour la suite de la saison."
+    },
+    {
+      "type": "chiffre",
+      "voix": "Vingt et un. C'est le nombre de titularisations d'Ange-Yoan Bonny, l'attaquant de l'Inter Milan, en soixante-dix apparitions depuis son arrivée.",
+      "source": "Afrik-Foot",
+      "etiquette": "Le chiffre",
+      "valeur": 21,
+      "texte": "titularisations pour Bonny à l'Inter"
+    },
+    {
+      "type": "info",
+      "voix": "À Arsenal, Bukayo Saka se rapproche d'un retour sur les terrains après sa blessure au quadriceps en octobre, mais Mikel Arteta refuse de précipiter son ailier.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Saka encore",
+        "préservé"
+      ],
+      "surligne": 0,
+      "detail": "Arteta ne veut prendre aucun risque avec l'international anglais."
+    },
+    {
+      "type": "question",
+      "voix": "Selon toi, le Barça doit-il tout miser sur la C1 ?",
+      "etiquette": "Ton avis",
+      "question": "Flick a-t-il raison de viser la C1 avant la Liga ?",
+      "options": [
+        "Oui, priorité C1",
+        "Non, la Liga d'abord"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Dix jeunes talents binationaux, dont Ethan Mbappé, pourraient faire le choix de représenter une sélection africaine d'ici deux mille vingt-sept.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "Binationaux",
+      "afrique": true,
+      "texte": "Ethan Mbappé et d'autres espoirs ciblés",
+      "titre": [
+        "Dix jeunes",
+        "talents",
+        "binationaux"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Hansi Flick a-t-il raison de placer la Ligue des champions au-dessus du championnat pour le Barça ? Dis-le en commentaire. Abonne-toi pour suivre la suite du dossier Hansi Flick.",
+      "titre": "À ce soir !",
+      "question": "Hansi Flick a-t-il raison de placer la Ligue des champions au-dessus du championnat pour le Barça ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "Afrik-Foot"
+  ]
+}
