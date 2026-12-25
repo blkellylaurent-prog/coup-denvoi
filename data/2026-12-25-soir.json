@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-25",
+  "edition": "soir",
+  "format": "actualite",
+  "theme": "stade",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Alejandro Baldé veut quitter le Barça pour Liverpool à cause de son faible temps de jeu sous Hansi Flick.",
+  "titreYoutube": "Barça : pourquoi Alejandro Baldé réclame son départ immédiat | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Barça, coup de tonnerre en interne. Alejandro Baldé veut quitter le club immédiatement.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Barça",
+        "Baldé",
+        "s'en va ?"
+      ],
+      "variante": 2
+    },
+    {
+      "type": "info",
+      "voix": "Alejandro Baldé, le jeune latéral gauche du Barça, ne supporte plus son statut de remplaçant. Très peu utilisé par Hansi Flick, il demande son départ pour Liverpool dès le mois de janvier.",
+      "source": "Foot Mercato",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Baldé vers",
+        "Liverpool ?"
+      ],
+      "surligne": 0,
+      "detail": "Trop peu utilisé par Hansi Flick avec seulement 309 minutes au compteur, le latéral espagnol Alejandro Baldé réclame son transfert à Liverpool."
+    },
+    {
+      "type": "chiffre",
+      "voix": "Trois cent neuf minutes. C'est le faible temps de jeu accordé à Baldé depuis le début de la saison par Hansi Flick. Le joueur de vingt-trois ans veut partir.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "valeur": 309,
+      "texte": "Minutes jouées par Baldé cette saison"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau au Real Madrid. Les dirigeants sont en colère contre la Fiorentina. Franco Mastantuono, prêté en Italie, peine à convaincre et déçoit son club.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Real furieux",
+        "contre la Fio"
+      ],
+      "surligne": 0,
+      "detail": "Prêté à la Fiorentina, le jeune milieu Franco Mastantuono joue trop peu aux yeux du Real Madrid, qui souhaite rompre l'accord dès cet hiver."
+    },
+    {
+      "type": "question",
+      "voix": "Et là, la question se pose. Le Barça doit-il accepter de vendre son jeune latéral à Liverpool dès cet hiver ?",
+      "etiquette": "Ton avis",
+      "question": "Le Barça doit-il vendre Baldé ?",
+      "options": [
+        "Oui, dès janvier",
+        "Non, le garder"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Côté Afrique, Adam Ounas, l'attaquant international algérien, s'oppose au choix d'un sélectionneur étranger. Pour lui, les Fennecs doivent être coachés par un Algérien.",
+      "source": "Foot Mercato",
+      "etiquette": "Afrique",
+      "badge": "Algérie",
+      "afrique": true,
+      "texte": "Ounas tranche sur le coach",
+      "club": "Foot Mercato",
+      "titre": [
+        "Côté Afrique"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Hansi Flick a-t-il raison de laisser Alejandro Baldé sur le banc du Barça ? Écris ta réponse en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À demain !",
+      "question": "Hansi Flick a-t-il raison de laisser Alejandro Baldé sur le banc du Barça ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato"
+  ]
+}
