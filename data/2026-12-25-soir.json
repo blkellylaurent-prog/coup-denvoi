@@ -5,12 +5,12 @@
   "theme": "stade",
   "relu": true,
   "statut": "a_valider",
-  "angle": "Alejandro Baldé veut quitter le Barça pour Liverpool à cause de son faible temps de jeu sous Hansi Flick.",
-  "titreYoutube": "Barça : pourquoi Alejandro Baldé réclame son départ immédiat | L'actu foot",
+  "angle": "Selon Foot Mercato, Alejandro Baldé voudrait rejoindre Liverpool dès janvier, faute de temps de jeu sous Hansi Flick.",
+  "titreYoutube": "Barça : Alejandro Baldé voudrait rejoindre Liverpool dès janvier | L'actu foot",
   "scenes": [
     {
       "type": "intro",
-      "voix": "Barça, coup de tonnerre en interne. Alejandro Baldé veut quitter le club immédiatement.",
+      "voix": "Barça, un départ se prépare ? Alejandro Baldé aurait déjà la tête à Liverpool.",
       "surtitre": "L'actu foot",
       "lignes": [
         "Barça",
@@ -21,7 +21,7 @@
     },
     {
       "type": "info",
-      "voix": "Alejandro Baldé, le jeune latéral gauche du Barça, ne supporte plus son statut de remplaçant. Très peu utilisé par Hansi Flick, il demande son départ pour Liverpool dès le mois de janvier.",
+      "voix": "Selon Foot Mercato, Alejandro Baldé, le latéral gauche de vingt-trois ans, voudrait rejoindre Liverpool. Très peu utilisé par Hansi Flick, il serait un sérieux candidat au départ dès janvier.",
       "source": "Foot Mercato",
       "etiquette": "L'info du jour",
       "titre": [
@@ -29,11 +29,11 @@
         "Liverpool ?"
       ],
       "surligne": 0,
-      "detail": "Trop peu utilisé par Hansi Flick avec seulement 309 minutes au compteur, le latéral espagnol Alejandro Baldé réclame son transfert à Liverpool."
+      "detail": "Très peu utilisé par Hansi Flick, avec seulement 309 minutes jouées, le latéral gauche serait candidat à un départ dès janvier."
     },
     {
       "type": "chiffre",
-      "voix": "Trois cent neuf minutes. C'est le faible temps de jeu accordé à Baldé depuis le début de la saison par Hansi Flick. Le joueur de vingt-trois ans veut partir.",
+      "voix": "Trois cent neuf minutes. C'est le temps de jeu de Baldé cette saison avec Hansi Flick.",
       "source": "Foot Mercato",
       "etiquette": "Le chiffre",
       "valeur": 309,
