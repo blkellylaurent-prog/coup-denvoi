@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-25",
+  "edition": "matin",
+  "format": "programme",
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Manchester United est en crise profonde et Pochettino réclame des renforts immédiats pour éviter le naufrage.",
+  "titreYoutube": "Manchester United : Pochettino demande des guerriers pour sauver la saison | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Manchester United est au plus mal. Mauricio Pochettino, l'entraîneur des Red Devils, vient de lancer un ultimatum à sa direction.",
+      "titre": [
+        "United",
+        "en",
+        "crise"
+      ],
+      "surligne": 2,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "United",
+        "en",
+        "crise"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#ffffff",
+        "#f42727"
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Dernier du classement avec seulement onze points, United doit impérativement gagner pour espérer sortir de la zone rouge.",
+      "equipe": "Manchester United",
+      "nom": "Manchester United",
+      "club": "Manchester United",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 30,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 29,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 27,
+          "joues": 16
+        },
+        {
+          "rang": 13,
+          "equipe": "Nottingham Forest",
+          "points": 18,
+          "joues": 16
+        },
+        {
+          "rang": 20,
+          "equipe": "Manchester United",
+          "points": 11,
+          "joues": 16
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi à quinze heures GMT, Tottenham reçoit Bournemouth en Premier League.",
+      "source": "ESPN",
+      "domicile": "Tottenham Hotspur",
+      "exterieur": "AFC Bournemouth",
+      "codeD": "TOT",
+      "codeE": "BOU",
+      "couleurD": "#ffffff",
+      "couleurE": "#f42727",
+      "quand": "Samedi · 15h00 GMT",
+      "contexte": "Premier League",
+      "texte": "À suivre",
+      "competition": "Premier League",
+      "stade": "Tottenham Hotspur Stadium",
+      "ville": "London",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "Lassine Sinayoko, l'attaquant malien du Paris FC, impressionne en Ligue un et attire déjà les convoitises de clubs anglais.",
+      "source": "Afrik-Foot",
+      "etiquette": "À la une",
+      "badge": "Ligue 2",
+      "afrique": false,
+      "texte": "Lassine Sinayoko, l'international malien, est l'une des révélations de la saison en France.",
+      "titre": [
+        "Lassine",
+        "Sinayoko"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Dimanche à dix-neuf heures GMT, Arsenal se déplace sur la pelouse de Crystal Palace.",
+      "source": "ESPN",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "quand": "Dimanche · 19h00 GMT",
+      "contexte": "Premier League",
+      "texte": "Ce week-end",
+      "competition": "Premier League",
+      "stade": "Selhurst Park",
+      "ville": "London",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "fin",
+      "voix": "Mauricio Pochettino a-t-il raison de réclamer des recrues en urgence pour Manchester United ? Dis-le en commentaire. Abonne-toi pour suivre la suite du dossier Mauricio Pochettino.",
+      "titre": "Bon week-end !",
+      "question": "Mauricio Pochettino a-t-il raison de réclamer des recrues en urgence pour Manchester United ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Afrik-Foot"
+  ]
+}
