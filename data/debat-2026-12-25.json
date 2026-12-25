@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-25",
+  "titre": "Newcastle - City : choc en Premier League ! | Le débat",
+  "question": "City va-t-il s'imposer à Newcastle ?",
+  "statut": "a_valider",
+  "type": "affiche",
+  "sujet": {
+    "haut": "Premier League · samedi 26",
+    "dom": "Newcastle United",
+    "ext": "Manchester City",
+    "codeD": "NEW",
+    "codeE": "MNC",
+    "couleurD": "#000000",
+    "couleurE": "#99c5ea",
+    "bas": "20h00"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Ce samedi à 20h00 GMT, Manchester City va balayer Newcastle ! C'est le moment d'emballer la Premier League !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Doucement Kodjo ! City est 2e avec 31 points et compte déjà 3 défaites en 16 matchs cette saison.",
+      "emotion": "sceptique",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Mais ils ont 9 victoires au compteur ! Newcastle ne résistera pas face à l'armada de City !",
+      "emotion": "joie",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "B",
+      "texte": "Sauf qu'Arsenal est 1er avec 37 points. La pression est totalement sur Manchester City ce week-end.",
+      "emotion": "neutre",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "A",
+      "texte": "Justement ! 6 points de retard, c'est rien ! City va foncer pour revenir sur Arsenal !",
+      "emotion": "joie",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "Avec 4 nuls déjà concédés, un faux pas à Newcastle et la course au titre s'embrouille !",
+      "emotion": "pensif",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "A",
+      "texte": "Impossible ! Samedi soir, City gagne et moi je prépare le champagne !",
+      "emotion": "rire",
+      "reaction": "rire"
+    }
+  ]
+}
