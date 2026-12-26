@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-26",
+  "edition": "flash-2241",
+  "format": "flash-soiree",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "valide",
+  "angle": "Manchester City s'impose à Newcastle grâce à un Haaland décisif, mais la nouvelle boulette de Donnarumma inquiète pour la course au titre.",
+  "titreYoutube": "City : pourquoi Donnarumma inquiète malgré la victoire à Newcastle | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Donnarumma a encore craqué. Manchester City s'impose à Newcastle, mais le gardien italien a failli tout faire basculer ce samedi soir.",
+      "surtitre": "Spécial City",
+      "lignes": [
+        "City",
+        "vainqueur",
+        "fébrile"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#000000",
+        "#99c5ea"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Les Skyblues s'imposent deux buts à un à St. James' Park en Premier League, devant plus de cinquante-deux mille supporters survoltés.",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "club": "Manchester City",
+      "competition": "Premier League",
+      "stade": "St. James' Park",
+      "ville": "Newcastle-upon-Tyne",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "frise",
+      "voix": "Erling Haaland ouvre le score à la dix-septième minute. Jacob Murphy égalise à la quarante-et-unième, mais Jérémy Doku redonne l'avantage à City avant la pause.",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "quand": "Terminé",
+      "scoreD": 1,
+      "scoreE": 2,
+      "club": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "competition": "Premier League",
+      "source": "ESPN",
+      "evenements": [
+        {
+          "minute": 17,
+          "type": "but",
+          "joueur": "Erling Haaland",
+          "passeur": "Josko Gvardiol",
+          "cote": "E"
+        },
+        {
+          "minute": 41,
+          "type": "but",
+          "joueur": "Jacob Murphy",
+          "cote": "D"
+        },
+        {
+          "minute": 44,
+          "type": "but",
+          "joueur": "Jérémy Doku",
+          "passeur": "Erling Haaland",
+          "cote": "E"
+        }
+      ],
+      "etiquette": "Le film du match"
+    },
+    {
+      "type": "info",
+      "voix": "À la quarante-et-unième minute, Donnarumma encaisse un lob lointain sur une erreur d'appréciation. Sa quatrième boulette de la saison qui coûte un but.",
+      "titre": [
+        "Le lob",
+        "sur",
+        "Donnarumma"
+      ],
+      "surligne": 0,
+      "detail": "41e minute",
+      "club": "Manchester City",
+      "etiquette": "À la une",
+      "source": "RMC Sport"
+    },
+    {
+      "type": "duel",
+      "voix": "Cinquante pour cent de possession pour chaque camp, douze tirs partout et six tirs cadrés pour Manchester City : le match a été serré jusqu'au bout.",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "quand": "Terminé",
+      "scoreD": 1,
+      "scoreE": 2,
+      "club": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "competition": "Premier League",
+      "source": "ESPN",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 50,
+          "e": 50
+        },
+        {
+          "texte": "tirs",
+          "d": 12,
+          "e": 12
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 5,
+          "e": 6
+        },
+        {
+          "texte": "corners",
+          "d": 6,
+          "e": 4
+        }
+      ],
+      "etiquette": "Les stats"
+    },
+    {
+      "type": "joueur",
+      "voix": "L'attaquant norvégien Erling Haaland a régné sur l'attaque. Auteur de l'ouverture du score du gauche, il offre ensuite une passe décisive parfaite à Doku.",
+      "nom": "Erling Haaland",
+      "club": "Manchester City",
+      "couleur": "#99c5ea",
+      "source": "ESPN",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "but"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ],
+      "etiquette": "Le joueur"
+    },
+    {
+      "type": "classement",
+      "voix": "Manchester City récupère la deuxième place avec trente-quatre points en dix-sept journées, revenant provisoirement à trois points du leader Arsenal.",
+      "equipe": "Manchester City",
+      "club": "Manchester City",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 9,
+          "equipe": "Newcastle United",
+          "points": 25,
+          "joues": 17
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "info",
+      "voix": "City reste redoutable devant grâce à Haaland, mais la fébrilité permanente de Gianluigi Donnarumma dans ses cages fragilise toute la défense.",
+      "titre": [
+        "Attaque au top",
+        "Défense",
+        "en alerte"
+      ],
+      "surligne": 2,
+      "detail": "Premier League",
+      "club": "Manchester City",
+      "etiquette": "À la une",
+      "source": "Foot Mercato"
+    },
+    {
+      "type": "affiche",
+      "voix": "Pendant ce temps, Liverpool trébuche. Les Reds concèdent le nul un but partout sur la pelouse de Hull City lors de ce Boxing Day.",
+      "domicile": "Hull City",
+      "exterieur": "Liverpool",
+      "codeD": "HUL",
+      "codeE": "LIV",
+      "couleurD": "#f28800",
+      "couleurE": "#d11317",
+      "scoreD": 1,
+      "scoreE": 1,
+      "club": "Hull City",
+      "competition": "Premier League",
+      "stade": "The MKM Stadium",
+      "ville": "Hull",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "frise",
+      "voix": "Alexis Mac Allister a ouvert la marque pour Liverpool avant la pause, mais John Egan a arraché l'égalisation à l'heure de jeu pour Hull City.",
+      "domicile": "Hull City",
+      "exterieur": "Liverpool",
+      "quand": "Terminé",
+      "scoreD": 1,
+      "scoreE": 1,
+      "club": "Hull City",
+      "codeD": "HUL",
+      "codeE": "LIV",
+      "couleurD": "#f28800",
+      "couleurE": "#d11317",
+      "competition": "Premier League",
+      "source": "ESPN",
+      "evenements": [
+        {
+          "minute": 45.1,
+          "type": "but",
+          "joueur": "Alexis Mac Allister",
+          "passeur": "Dominik Szoboszlai",
+          "cote": "E"
+        },
+        {
+          "minute": 60,
+          "type": "but",
+          "joueur": "John Egan",
+          "passeur": "Sorba Thomas",
+          "cote": "D"
+        }
+      ],
+      "etiquette": "Le film du match"
+    },
+    {
+      "type": "affiche",
+      "voix": "La claque du jour est pour Fulham, lourdement battu quatre à zéro à domicile par Brighton sur la pelouse de Craven Cottage.",
+      "domicile": "Fulham",
+      "exterieur": "Brighton & Hove Albion",
+      "codeD": "FUL",
+      "codeE": "BHA",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "scoreD": 0,
+      "scoreE": 4,
+      "club": "Fulham",
+      "competition": "Premier League",
+      "stade": "Craven Cottage",
+      "ville": "London",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "duel",
+      "voix": "Vingt-et-un tirs tentés contre seulement quatre pour Fulham : Brighton s'impose nettement avec un doublé de Jack Hinshelwood et monte sur le podium.",
+      "domicile": "Fulham",
+      "exterieur": "Brighton & Hove Albion",
+      "quand": "Terminé",
+      "scoreD": 0,
+      "scoreE": 4,
+      "club": "Fulham",
+      "codeD": "FUL",
+      "codeE": "BHA",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "competition": "Premier League",
+      "source": "ESPN",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 50,
+          "e": 50
+        },
+        {
+          "texte": "tirs",
+          "d": 4,
+          "e": 21
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 3,
+          "e": 8
+        },
+        {
+          "texte": "corners",
+          "d": 4,
+          "e": 11
+        }
+      ],
+      "etiquette": "Les stats"
+    },
+    {
+      "type": "affiche",
+      "voix": "À domicile, Everton a également sombré en s'inclinant deux buts à zéro contre Sunderland au Hill Dickinson Stadium.",
+      "domicile": "Everton",
+      "exterieur": "Sunderland",
+      "codeD": "EVE",
+      "codeE": "SUN",
+      "couleurD": "#0606fa",
+      "couleurE": "#EB172B",
+      "scoreD": 0,
+      "scoreE": 2,
+      "club": "Everton",
+      "competition": "Premier League",
+      "stade": "Hill Dickinson Stadium",
+      "ville": "Liverpool",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "Dans les autres résultats du jour, Tottenham Hotspur domine l'AFC Bournemouth un à zéro, tandis qu'Ipswich Town et Brentford se quittent sur un zéro à zéro.",
+      "titre": [
+        "Les autres",
+        "scores du jour"
+      ],
+      "surligne": 0,
+      "detail": "Premier League",
+      "club": "Manchester City",
+      "etiquette": "À la une",
+      "source": "BBC Sport Football"
+    },
+    {
+      "type": "fin",
+      "voix": "Gianluigi Donnarumma doit-il perdre sa place de titulaire dans les buts de Manchester City ? Écris ta réponse en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À très vite !",
+      "question": "Gianluigi Donnarumma doit-il perdre sa place de titulaire dans les buts de Manchester City ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport",
+    "Foot Mercato",
+    "BBC Sport Football"
+  ]
+}

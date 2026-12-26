@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-26",
+  "edition": "flash-2211",
+  "format": "flash-apres",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Manchester City gagne à Newcastle mais les erreurs récurrentes de Donnarumma fragilisent leur solidité défensive.",
+  "titreYoutube": "Manchester City : Donnarumma encore coupable d'une boulette à Newcastle | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Manchester City a eu chaud. Une nouvelle erreur de Gianluigi Donnarumma a encore failli tout gâcher.",
+      "surtitre": "Spécial City",
+      "lignes": [
+        "City",
+        "gagne",
+        "malgré",
+        "Donnarumma"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#000000",
+        "#99c5ea"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Les Skyblues s'imposent deux buts à un sur la pelouse de Newcastle en Premier League au St. James' Park.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "nom": "Terminé",
+      "competition": "Premier League",
+      "stade": "St. James' Park",
+      "ville": "Newcastle-upon-Tyne",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Erling Haaland ouvre le score à la dix-septième minute. Jacob Murphy égalise avant que Jérémy Doku ne donne la victoire aux siens juste avant la pause.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "evenements": [
+        {
+          "minute": 17,
+          "type": "but",
+          "joueur": "Erling Haaland",
+          "passeur": "Josko Gvardiol",
+          "cote": "E"
+        },
+        {
+          "minute": 41,
+          "type": "but",
+          "joueur": "Jacob Murphy",
+          "cote": "D"
+        },
+        {
+          "minute": 44,
+          "type": "but",
+          "joueur": "Jérémy Doku",
+          "passeur": "Erling Haaland",
+          "cote": "E"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le tournant, c'est la quarante-quatrième minute. Juste après l'égalisation, Jérémy Doku redonne immédiatement l'avantage à City.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Réaction",
+        "immédiate"
+      ],
+      "detail": "Le but de Doku juste avant la mi-temps brise l'élan de Newcastle."
+    },
+    {
+      "type": "duel",
+      "voix": "C'est un match très équilibré. Les deux équipes ont terminé avec cinquante pour cent de possession et douze tirs chacune.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 50,
+          "e": 50
+        },
+        {
+          "texte": "tirs",
+          "d": 12,
+          "e": 12
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 5,
+          "e": 6
+        },
+        {
+          "texte": "corners",
+          "d": 6,
+          "e": 4
+        }
+      ]
+    },
+    {
+      "type": "compo",
+      "voix": "Pep Guardiola a aligné un quatre-deux-trois-un. Ce système a permis de contrôler le milieu, malgré les frayeurs derrière.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "equipe": "Manchester City",
+      "couleur": "#99c5ea",
+      "systeme": "4-2-3-1",
+      "lignesCompo": [
+        [
+          "Gianluigi Donnarumma"
+        ],
+        [
+          "Marc Guéhi",
+          "Josko Gvardiol",
+          "Rúben Dias",
+          "Abdukodir Khusanov"
+        ],
+        [
+          "Elliot Anderson",
+          "Ayyoub Bouaddi"
+        ],
+        [
+          "Jérémy Doku",
+          "Enzo Fernández",
+          "Antoine Semenyo"
+        ],
+        [
+          "Erling Haaland"
+        ]
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Avec ce succès en Premier League, Manchester City revient à trois points du leader, Arsenal, et reprend la deuxième place.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Manchester City",
+      "nom": "Premier League",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 9,
+          "equipe": "Newcastle United",
+          "points": 25,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Erling Haaland porte l'équipe. Il marque le premier but et délivre la passe décisive sur le but victorieux de Doku.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "nom": "Erling Haaland",
+      "club": "Manchester City",
+      "couleur": "#99c5ea",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "but"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "City gagne, mais Donnarumma inquiète. C'est sa quatrième erreur menant à un but cette saison, un record peu glorieux en Angleterre.",
+      "source": "RMC Sport",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Donnarumma",
+        "en plein doute"
+      ],
+      "detail": "Le gardien italien a encore encaissé un lob évitable."
+    },
+    {
+      "type": "affiche",
+      "voix": "Manchester City se déplacera mardi à vingt heures quinze GMT pour affronter Everton.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Everton",
+      "exterieur": "Manchester City",
+      "codeD": "EVE",
+      "codeE": "MNC",
+      "couleurD": "#0606fa",
+      "couleurE": "#99c5ea",
+      "quand": "Mardi · 20h15 GMT",
+      "competition": "Premier League",
+      "stade": "Hill Dickinson Stadium",
+      "ville": "Liverpool"
+    },
+    {
+      "type": "fin",
+      "voix": "Guardiola doit-il maintenir sa confiance à Donnarumma malgré ses erreurs à répétition ? undefined Abonne-toi pour ne rien rater.",
+      "titre": "À très vite !",
+      "question": "Guardiola doit-il maintenir sa confiance à Donnarumma malgré ses erreurs à répétition ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}

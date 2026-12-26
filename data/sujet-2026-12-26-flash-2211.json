@@ -1,0 +1,205 @@
+{
+  "sujet": "Manchester City",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Premier League",
+      "quand": "2026-12-26T20:00Z",
+      "quandTexte": "Samedi · 20h00 GMT",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "stade": "St. James' Park",
+      "ville": "Newcastle-upon-Tyne",
+      "evenements": [
+        {
+          "minute": 17,
+          "type": "but",
+          "joueur": "Erling Haaland",
+          "passeur": "Josko Gvardiol",
+          "cote": "E"
+        },
+        {
+          "minute": 41,
+          "type": "but",
+          "joueur": "Jacob Murphy",
+          "cote": "D"
+        },
+        {
+          "minute": 44,
+          "type": "but",
+          "joueur": "Jérémy Doku",
+          "passeur": "Erling Haaland",
+          "cote": "E"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "Erling Haaland",
+          "buts": 1,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Josko Gvardiol",
+          "buts": 0,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Jacob Murphy",
+          "buts": 1,
+          "passes": 0,
+          "cote": "D"
+        },
+        {
+          "nom": "Jérémy Doku",
+          "buts": 1,
+          "passes": 0,
+          "cote": "E"
+        }
+      ],
+      "decisifs": [
+        "Erling Haaland : 1 but et 1 passe décisive",
+        "Josko Gvardiol : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          50,
+          50
+        ],
+        "tirs": [
+          12,
+          12
+        ],
+        "cadres": [
+          5,
+          6
+        ],
+        "corners": [
+          6,
+          4
+        ],
+        "arrets": [
+          3,
+          4
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "4-1-4-1",
+          "lignes": [
+            [
+              "Lukás Hornícek"
+            ],
+            [
+              "Dan Burn",
+              "Lewis Hall",
+              "Malick Thiaw",
+              "Lewis Miley"
+            ],
+            [
+              "Nico González"
+            ],
+            [
+              "Jacob Ramsey",
+              "Harvey Barnes",
+              "Joelinton",
+              "Jacob Murphy"
+            ],
+            [
+              "Matias Fernandez-Pardo"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "4-2-3-1",
+          "lignes": [
+            [
+              "Gianluigi Donnarumma"
+            ],
+            [
+              "Marc Guéhi",
+              "Josko Gvardiol",
+              "Rúben Dias",
+              "Abdukodir Khusanov"
+            ],
+            [
+              "Elliot Anderson",
+              "Ayyoub Bouaddi"
+            ],
+            [
+              "Jérémy Doku",
+              "Enzo Fernández",
+              "Antoine Semenyo"
+            ],
+            [
+              "Erling Haaland"
+            ]
+          ]
+        }
+      },
+      "rouges": [],
+      "spectateurs": 52473,
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 9,
+          "equipe": "Newcastle United",
+          "points": 25,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "genre": "affiche",
+      "competition": "Premier League",
+      "quand": "2026-12-29T20:15Z",
+      "quandTexte": "Mardi · 20h15 GMT",
+      "domicile": "Everton",
+      "exterieur": "Manchester City",
+      "codeD": "EVE",
+      "codeE": "MNC",
+      "couleurD": "#0606fa",
+      "couleurE": "#99c5ea",
+      "stade": "Hill Dickinson Stadium",
+      "ville": "Liverpool"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Premier League, Samedi · 20h00 GMT, Newcastle United 1-2 Manchester City, stade St. James' Park, 52473 spectateurs\n\nBUTS ET FAITS DU MATCH :\n- 17' Goal! Newcastle United 0, Manchester City 1. Erling Haaland (Manchester City) left footed shot from the centre of the box to the centre of the goal. Assisted by Josko Gvardiol with a through ball.\n- 41' Goal! Newcastle United 1, Manchester City 1. Jacob Murphy (Newcastle United) right footed shot from outside the box to the centre of the goal.\n- 44' Goal! Newcastle United 1, Manchester City 2. Jérémy Doku (Manchester City) right footed shot from the left side of the box to the top right corner. Assisted by Erling Haaland.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Erling Haaland (Manchester City) : 1 but et 1 passe décisive\n- Josko Gvardiol (Manchester City) : 1 passe décisive\n- Jacob Murphy (Newcastle United) : 1 but\n- Jérémy Doku (Manchester City) : 1 but\n\nSTATISTIQUES :\n- Newcastle United : fautes 14, cartons jaunes 0, cartons rouges 0, hors-jeu 5, corners 6, arrêts du gardien 3, possession (%) 50, tirs 12, tirs cadrés 5, passes réussies 351\n- Manchester City : fautes 15, cartons jaunes 1, cartons rouges 0, hors-jeu 0, corners 4, arrêts du gardien 4, possession (%) 50, tirs 12, tirs cadrés 6, passes réussies 358\n\nCOMPOSITIONS DE DÉPART :\n- Newcastle United (4-1-4-1) : Lukás Hornícek, Dan Burn, Malick Thiaw, Nico González, Lewis Hall, Lewis Miley, Jacob Ramsey, Joelinton, Harvey Barnes, Jacob Murphy, Matias Fernandez-Pardo\n- Manchester City (4-2-3-1) : Gianluigi Donnarumma, Marc Guéhi, Rúben Dias, Josko Gvardiol, Abdukodir Khusanov, Enzo Fernández, Elliot Anderson, Ayyoub Bouaddi, Erling Haaland, Jérémy Doku, Antoine Semenyo\n\nFORME (5 derniers matchs, V/N/D) : Newcastle United DVVDV ; Manchester City VVVND\n\nDERNIERS RÉSULTATS :\n- Newcastle United : W 1-0 @ Brighton & Hove Albion ; W 2-1 vs Manchester United ; L 1-0 vs Sunderland ; W 3-0 @ Ipswich Town ; W 4-1 @ Brentford\n- Manchester City : D 1-1 @ Brentford ; L 2-1 @ Barcelona ; D 3-3 vs Chelsea ; W 5-0 vs Bradford City ; W 2-1 vs Hull City\n\nCLASSEMENT Premier League :\n- 1. Arsenal 37 pts (16 matchs, différence +14)\n- 2. Manchester City 34 pts (17 matchs, différence +12)\n- 3. Brighton & Hove Albion 33 pts (17 matchs, différence +25)\n- 4. Liverpool 30 pts (17 matchs, différence +7)\n- 5. Aston Villa 28 pts (17 matchs, différence +8)\n- 9. Newcastle United 25 pts (17 matchs, différence +3)\n\nPROCHAIN MATCH DU CLUB : Premier League, Mardi · 20h15 GMT, Everton contre Manchester City"
+}
