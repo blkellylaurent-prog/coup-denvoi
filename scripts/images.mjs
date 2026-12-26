@@ -1,4 +1,4 @@
-// Photos réelles LIBRES DE DROITS (Wikimedia Commons, via Wikidata) pour illustrer les scènes :
+// Photos réelles LIBRES DE DROITS (Wikimedia Commons via Wikidata, Openverse en secours) pour illustrer les scènes :
 // ville du match, stade, portrait du joueur, trophée de la compétition, supporters du club.
 // Seules les licences libres sont gardées (domaine public, CC0, CC BY, CC BY-SA), jamais NC ou ND,
 // et chaque photo garde son auteur et sa licence pour le crédit à l'écran et dans la description.
@@ -94,9 +94,50 @@ const RECHERCHES = {
   ville: (t) => [`${t} skyline`, `${t} panorama`],
   joueur: (t) => [t],
 };
+// Secours Openverse (photos libres de Flickr et d'autres banques) quand Wikimedia ne trouve rien ou refuse.
+// Seules les licences qui permettent un usage commercial et la modification : CC0, domaine public, CC BY, CC BY-SA.
+// Sans compte, Openverse n'accorde qu'une dizaine de recherches par jour : on garde ce peu pour les personnes,
+// et on s'arrête au premier refus. Avec OPENVERSE_CLIENT_ID et OPENVERSE_CLIENT_SECRET (inscription gratuite), la limite monte.
+const OV = 'https://api.openverse.org/v1';
+let ovCoupe = false, ovJeton = null, ovRecherches = 0;
+const ovMax = () => (process.env.OPENVERSE_CLIENT_ID ? 40 : 8);
+const jetonOpenverse = async () => {
+  const id = process.env.OPENVERSE_CLIENT_ID, secret = process.env.OPENVERSE_CLIENT_SECRET;
+  if (!id || !secret) return null;
+  if (ovJeton) return ovJeton;
+  const r = await fetch(`${OV}/auth_tokens/token/`, {method: 'POST', headers: {...UA, 'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({grant_type: 'client_credentials', client_id: id, client_secret: secret})});
+  if (!r.ok) return null;
+  ovJeton = (await r.json()).access_token ?? null;
+  return ovJeton;
+};
+const OV_LICENCES = {cc0: 'CC0', pdm: 'Domaine public', by: 'CC BY', 'by-sa': 'CC BY-SA'};
+const sansAccent = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export const imageOpenverse = async (requete, genre) => {
+  if (ovCoupe || ovRecherches >= ovMax()) return null;
+  ovRecherches++;
+  const jeton = await jetonOpenverse().catch(() => null);
+  const r = await fetch(`${OV}/images/?q=${encodeURIComponent(requete)}&license=cc0,pdm,by,by-sa&mature=false&page_size=20`, {headers: {...UA, ...(jeton ? {Authorization: `Bearer ${jeton}`} : {})}});
+  if (r.status === 429 || r.status === 401 || r.status === 403) { ovCoupe = true; console.warn(`⚠ Openverse limite atteinte (${r.status}), plus de recherche Openverse pour ce rendu`); return null; }
+  if (!r.ok) return null;
+  const mots = sansAccent(requete).split(' ').filter((m) => m.length > 3 && !/^(supporters|fans|stadium|trophy|skyline|panorama)$/.test(m));
+  for (const x of (await r.json()).results ?? []) {
+    const licence = OV_LICENCES[String(x.license).toLowerCase()];
+    if (!licence || !x.url) continue;
+    if (x.width && x.width < 600) continue;
+    if (x.width && x.height && x.width < x.height * 0.6) continue;
+    const titre = sansAccent(`${x.title ?? ''} ${(x.tags ?? []).map((t) => t.name).join(' ')}`);
+    // le sujet doit être nommé : pour une personne, au moins son nom de famille
+    if (genre === 'joueur' ? !titre.includes(mots.at(-1) ?? '') : mots.length && !mots.every((m) => titre.includes(m))) continue;
+    const version = x.license_version && licence.startsWith('CC BY') ? ` ${x.license_version}` : '';
+    const auteur = SANS_HTML(x.creator).slice(0, 60) || 'auteur inconnu';
+    return {url: x.url, page: x.foreign_landing_url ?? x.url, licence: licence + version, auteur, source: x.source && x.source !== 'openverse' ? `${x.source[0].toUpperCase()}${x.source.slice(1)} via Openverse` : 'Openverse', largeur: x.width, hauteur: x.height};
+  }
+  return null;
+};
+
 export const trouverPhoto = async (sujet) => {
+  const texte = ALIAS[sujet.texte] ?? sujet.texte;
   try {
-    const texte = ALIAS[sujet.texte] ?? sujet.texte;
     if (sujet.genre !== 'supporters') {
       const p = await imageEntite(texte, sujet.genre);
       if (p) return p;
@@ -105,9 +146,15 @@ export const trouverPhoto = async (sujet) => {
       const p = await imageRecherche(q, sujet.genre === 'joueur');
       if (p) return p;
     }
-    return null;
   } catch (e) {
-    console.warn(`⚠ photo « ${sujet.texte} » : ${e.message}`);
+    console.warn(`⚠ photo « ${sujet.texte} » sur Wikimedia : ${e.message}`);
+  }
+  // Wikimedia n'a rien donné : Openverse, d'abord pour les personnes (les photos qui comptent le plus)
+  if (!['joueur', 'supporters', 'club', 'stade'].includes(sujet.genre)) return null;
+  try {
+    return await imageOpenverse(RECHERCHES[sujet.genre](texte)[0], sujet.genre);
+  } catch (e) {
+    console.warn(`⚠ photo « ${sujet.texte} » sur Openverse : ${e.message}`);
     return null;
   }
 };
@@ -158,7 +205,7 @@ export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
     const rel = `photos/${cle}/${String(i + 1).padStart(2, '0')}.jpg`;
     fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
     fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await r.arrayBuffer()));
-    const credit = `Photo : ${p.auteur} · ${p.licence} · Wikimedia Commons`;
+    const credit = `Photo : ${p.auteur} · ${p.licence} · ${p.source ?? 'Wikimedia Commons'}`;
     script.scenes[i].photo = {src: rel, credit};
     credits.push(`${credit} (${p.page})`);
     n++;
@@ -214,7 +261,7 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 24) => {
       const rel = `photos/${cle}/${String(i + 1).padStart(2, '0')}-${liste.length + 1}.jpg`;
       fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
       fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await r.arrayBuffer()));
-      const credit = `Photo : ${p.auteur} · ${p.licence} · Wikimedia Commons`;
+      const credit = `Photo : ${p.auteur} · ${p.licence} · ${p.source ?? 'Wikimedia Commons'}`;
       liste.push({src: rel, credit});
       credits.push(`${credit} (${p.page})`);
       n++;
