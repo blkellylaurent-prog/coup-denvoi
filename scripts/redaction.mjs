@@ -763,8 +763,8 @@ let theme = THEME;
     const COMMENTER = ['Dis-le en commentaire.', 'Réponds en commentaire.', 'Le débat est ouvert en commentaire.', 'Donne ton avis en commentaire.', 'Écris ta réponse en commentaire.'];
     const ABONNER = ['Abonne-toi pour ne rien rater.', 'Abonne-toi, on se retrouve au prochain coup d\'envoi.', 'Prends ta place en tribune : abonne-toi.', 'Abonne-toi, le prochain épisode arrive vite.', 'Rejoins la tribune Coup d\'Envoi : abonne-toi.'];
     const LIES = sujet ? [`Abonne-toi pour suivre la suite du dossier ${sujet}.`, `Abonne-toi pour ne rien rater de la suite pour ${sujet}.`] : [];
-    const abo = LIES.length && g % 3 !== 0 ? LIES[(g >> 4) % LIES.length] : ABONNER[(g >> 6) % ABONNER.length];
-    fin.voix = `${q} ${COMMENTER[(g >> 2) % COMMENTER.length]} ${abo}`;
+    const abo = LIES.length && g % 3 !== 0 ? LIES[(g >>> 4) % LIES.length] : ABONNER[(g >>> 6) % ABONNER.length];
+    fin.voix = `${q} ${COMMENTER[(g >>> 2) % COMMENTER.length]} ${abo}`;
     fin.question = q; // affichée en grand sur l'écran de fin
   }
 }
