@@ -1,10 +1,10 @@
-// Planche d'aperçu des 50 modèles d'écran Shorts : node scripts/apercu-modeles.mjs [premier] [dernier] [image]
+// Planche d'aperçu des 100 modèles d'écran Shorts : node scripts/apercu-modeles.mjs [premier] [dernier] [image]
 import {bundle} from '@remotion/bundler';
 import {renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
 const racine = path.resolve(import.meta.dirname, '..');
-const [a = 0, b = 49, image = 75] = process.argv.slice(2).map(Number);
+const [a = 0, b = 99, image = 75] = process.argv.slice(2).map(Number);
 const photos = fs.readdirSync(path.join(racine, 'public', 'photos')).flatMap((d) => fs.statSync(path.join(racine, 'public', 'photos', d)).isDirectory() ? fs.readdirSync(path.join(racine, 'public', 'photos', d)).filter((f) => f.endsWith('.jpg')).map((f) => `photos/${d}/${f}`) : []);
 const serveUrl = await bundle({entryPoint: path.join(racine, 'src/index.ts')});
 fs.mkdirSync(path.join(racine, 'out', 'modeles'), {recursive: true});

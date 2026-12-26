@@ -8,7 +8,7 @@ import '@fontsource/playfair-display/800-italic.css';
 import {Photo} from './Vivant';
 
 export type Contenu = {etiquette: string; badge?: string; lignes: string[]; surligne: number; detail?: string; photo?: Photo; date?: string};
-type M = {f: number; c: Contenu; a: string; K: Record<string, string>};
+export type M = {f: number; c: Contenu; a: string; K: Record<string, string>};
 
 const T = '"Anton", sans-serif', S = '"Barlow Condensed", sans-serif', B = '"Barlow", sans-serif', SERIF = '"Playfair Display", serif';
 const rs = (f: number, d = 0, stiff = 140) => spring({frame: f - d, fps: 30, config: {damping: 14, stiffness: stiff, mass: 0.7}});
@@ -461,3 +461,6 @@ export const MODELES: React.FC<M>[] = [TableauStade, CarteJoueur, Billet, Tactiq
 export const CLAIRS = new Set([29, 30, 31, 37, 39, 40]); // Éditorial blanc, BD, Papier déchiré, Bloc suisse, Encre japonaise (index base 0)
 // Modèles qui mettent un chiffre en avant
 export const POUR_CHIFFRES = [7, 10, 39, 44, 49, 13];
+
+// Aides partagées avec la série 3 (src/Modeles2.tsx)
+export {T, S, B, SERIF, rs, pr, sin, alea, MAJ, taille, Ph, Lignes, Detail, Badge, Fond, chiffreDe};

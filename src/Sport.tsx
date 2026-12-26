@@ -7,7 +7,12 @@ import '@fontsource/barlow/500.css';
 import {calculer, MARGE_VOIX, Piste, SceneSport, Script} from './timing';
 import {Frise, Duel, Compo, Classement, Joueur} from './Ecrans';
 import {PhotoFond, Credit, Maillot, Tribunes, Ballon} from './Vivant';
-import {MODELES, CLAIRS, POUR_CHIFFRES, Contenu} from './Modeles';
+import {MODELES as SERIE12, CLAIRS as CLAIRS12, POUR_CHIFFRES as CHIFFRES12, Contenu} from './Modeles';
+import {MODELES2, CLAIRS2, POUR_CHIFFRES2} from './Modeles2';
+// 100 modèles d'écran : séries 1 et 2 (src/Modeles.tsx), puis série 3 (src/Modeles2.tsx)
+const MODELES = [...SERIE12, ...MODELES2];
+const CLAIRS = new Set([...CLAIRS12, ...[...CLAIRS2].map((i) => i + SERIE12.length)]);
+const POUR_CHIFFRES = [...CHIFFRES12, ...POUR_CHIFFRES2.map((i) => i + SERIE12.length)];
 
 export const K = {noir: '#0A0D0B', gazon: '#0E3B22', gazon2: '#12522D', lime: '#C6FF00', rouge: '#FF3D2E', blanc: '#FFFFFF', gris: '#9DB3A5', or: '#FFC400'};
 // Thèmes : chaque édition / format a sa palette et son décor (la vidéo ne se ressemble pas tous les jours)
@@ -414,7 +419,7 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
 };
 
 const OUTILS = {K, T: T_FONT, S, B, Pelouse, Bandeau, Pied, SousTitres, sombre};
-// Un des 50 modèles d'écran (src/Modeles.tsx), avec le bandeau, le crédit photo, les sous-titres et la source
+// Un des 100 modèles d'écran (src/Modeles.tsx et src/Modeles2.tsx), avec le bandeau, le crédit photo, les sous-titres et la source
 const coupe = (t: string, n = 20) => { const out: string[] = []; let l = ''; for (const m of t.split(' ')) { if ((l + ' ' + m).trim().length > n && l) { out.push(l); l = m; } else l = (l + ' ' + m).trim(); } if (l) out.push(l); return out; };
 const ModeleScene: React.FC<P & {s: any; m: number; date?: string}> = ({f, s, nom, compte, piste, m, date}) => {
   const c: Contenu = s.type === 'chiffre'
@@ -429,10 +434,10 @@ const ModeleScene: React.FC<P & {s: any; m: number; date?: string}> = ({f, s, no
     <Pied source={s.source} compte={compte} sombre={clair} />
   </AbsoluteFill>);
 };
-// Choix de l'écran : sur 54 mises en page (les 4 d'origine et les 50 modèles), sans répétition dans une même vidéo,
+// Choix de l'écran : sur 104 mises en page (les 4 d'origine et les 100 modèles), sans répétition dans une même vidéo,
 // et un départ différent chaque jour. « modele » (dans le script) force un modèle précis, pour les aperçus.
 const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste | null; duree: number; index: number; nInfo: number; date?: string; modele?: number}> = ({s, nom, compte, piste, duree, index, nInfo, date, modele}) => {
-  const jour = nInfo - index, choixInfo = modele ?? (jour * 7 + index * 11) % 54, choixChiffre = (jour + index) % 4;
+  const jour = nInfo - index, choixInfo = modele ?? (jour * 7 + index * 11) % (4 + MODELES.length), choixChiffre = (jour + index) % 4;
   const f = useCurrentFrame();
   const p = {f, nom, compte, piste};
   const q = {...p, duree, o: OUTILS};
