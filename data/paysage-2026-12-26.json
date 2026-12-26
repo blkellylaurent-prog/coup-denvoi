@@ -1,0 +1,443 @@
+{
+  "date": "2026-12-26",
+  "edition": "paysage",
+  "partie": "journal",
+  "emission": [
+    "LE JOURNAL",
+    "DU SOIR"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-25",
+  "fin": "2026-12-26",
+  "titreYoutube": "Newcastle United tombe 1-2 contre Man City, Liverpool accroché 1-1 par Hull City | Le journal du soi",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "City s'impose et Liverpool cale",
+      "puces": [
+        "Newcastle United 1-2 Manchester City",
+        "Hull City 1-1 Liverpool",
+        "Tottenham Hotspur 1-0 AFC Bournemouth"
+      ],
+      "voix": "Manchester City frappe un grand coup. Manchester City gagne 2 à 1 à Newcastle United grâce à Erling Haaland et Jérémy Doku. Les Citizens ont fait la différence dès la première mi-temps. À Hull City, Liverpool concède un nul 1 partout après le but de John Egan. Analyse complète de ce samedi en Premier League.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 26 décembre",
+        "aLaUne": [
+          {
+            "jour": "samedi",
+            "competition": "Premier League",
+            "domicile": "Newcastle United",
+            "exterieur": "Manchester City",
+            "scoreD": 1,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "17'",
+                "joueur": "Erling Haaland",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "41'",
+                "joueur": "Jacob Murphy",
+                "equipe": "Newcastle United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "44'",
+                "joueur": "Jérémy Doku",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "NEW",
+            "codeE": "MNC",
+            "couleurD": "#000000",
+            "couleurE": "#99c5ea"
+          },
+          {
+            "jour": "samedi",
+            "competition": "Premier League",
+            "domicile": "Hull City",
+            "exterieur": "Liverpool",
+            "scoreD": 1,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "45'+1'",
+                "joueur": "Alexis Mac Allister",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "60'",
+                "joueur": "John Egan",
+                "equipe": "Hull City",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "HUL",
+            "codeE": "LIV",
+            "couleurD": "#f28800",
+            "couleurE": "#d11317"
+          },
+          {
+            "jour": "samedi",
+            "competition": "Premier League",
+            "domicile": "Tottenham Hotspur",
+            "exterieur": "AFC Bournemouth",
+            "scoreD": 1,
+            "scoreE": 0,
+            "buts": [
+              {
+                "minute": "12'",
+                "joueur": "James Maddison",
+                "equipe": "Tottenham Hotspur",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "TOT",
+            "codeE": "BOU",
+            "couleurD": "#ffffff",
+            "couleurE": "#f42727"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matchs-du-jour",
+      "type": "resultats",
+      "badge": "LES MATCHS DU JOUR",
+      "titre": "Résultats de Premier League",
+      "puces": [
+        "City gagne 2 à 1 à Newcastle",
+        "Liverpool accroché 1 partout à Hull",
+        "Tottenham bat Bournemouth 1 à 0"
+      ],
+      "voix": "Manchester City s'impose 2 buts à 1 face à Newcastle United ce samedi en Premier League. Erling Haaland ouvre le score à la 17 minute, puis Jérémy Doku inscrit le but de la victoire à la 44 minute après l'égalisation de Jacob Murphy. Avec 31 points, City revient à 6 points du leader. Le club confirme sa solidité offensive. Liverpool concède le nul 1 partout contre Hull City. Alexis Mac Allister marque à la 45 plus 1 minute, mais John Egan égalise à la 60 minute. Liverpool compte 30 points et reste à 7 points du sommet. Les Reds ont manqué de réalisme face à une défense regroupée. Enfin, Tottenham Hotspur bat AFC Bournemouth 1 à 0 grâce à James Maddison à la 12 minute. Les deux équipes totalisent désormais 23 points au classement. Abonne-toi pour ne rien manquer de la suite de la saison.",
+      "source": "ESPN",
+      "donnees": {
+        "resultats": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 20,
+            "jour": "samedi",
+            "date": "2026-12-26",
+            "domicile": "Newcastle United",
+            "exterieur": "Manchester City",
+            "codeD": "NEW",
+            "codeE": "MNC",
+            "couleurD": "#000000",
+            "couleurE": "#99c5ea",
+            "scoreD": 1,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "17'",
+                "joueur": "Erling Haaland",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "41'",
+                "joueur": "Jacob Murphy",
+                "equipe": "Newcastle United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "44'",
+                "joueur": "Jérémy Doku",
+                "equipe": "Manchester City",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 9,
+                "points": 25,
+                "ecartLeader": 12
+              },
+              "exterieur": {
+                "rang": 3,
+                "points": 31,
+                "ecartLeader": 6
+              }
+            }
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "samedi",
+            "date": "2026-12-26",
+            "domicile": "Hull City",
+            "exterieur": "Liverpool",
+            "codeD": "HUL",
+            "codeE": "LIV",
+            "couleurD": "#f28800",
+            "couleurE": "#d11317",
+            "scoreD": 1,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "45'+1'",
+                "joueur": "Alexis Mac Allister",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "60'",
+                "joueur": "John Egan",
+                "equipe": "Hull City",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 8,
+                "points": 25,
+                "ecartLeader": 12
+              },
+              "exterieur": {
+                "rang": 4,
+                "points": 30,
+                "ecartLeader": 7
+              }
+            }
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "samedi",
+            "date": "2026-12-26",
+            "domicile": "Tottenham Hotspur",
+            "exterieur": "AFC Bournemouth",
+            "codeD": "TOT",
+            "codeE": "BOU",
+            "couleurD": "#ffffff",
+            "couleurE": "#f42727",
+            "scoreD": 1,
+            "scoreE": 0,
+            "buts": [
+              {
+                "minute": "12'",
+                "joueur": "James Maddison",
+                "equipe": "Tottenham Hotspur",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 11,
+                "points": 23,
+                "ecartLeader": 14
+              },
+              "exterieur": {
+                "rang": 12,
+                "points": 23,
+                "ecartLeader": 14
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "histoire",
+      "type": "histoire",
+      "badge": "L'INFO DU JOUR",
+      "titre": "Mercato : Baldé reste au Barça",
+      "puces": [
+        "Barcelona leader de Liga avec 51 points",
+        "8 points d'avance sur Real Madrid (43 pts)",
+        "Baldé conservé cet hiver selon Foot Mercato"
+      ],
+      "voix": "Au FC Barcelone, le dossier Alejandro Baldé connaît un tournant inattendu. Selon Foot Mercato, le latéral gauche espagnol pourrait finalement rester en Catalogne cet hiver en raison d'un revirement stratégique de la direction. Cette décision verrouille un couloir gauche essentiel dans le système catalan. En Liga, Barcelona occupe la première place avec 51 points. Le club catalan compte déjà 8 points d'avance sur Real Madrid, deuxième avec 43 points. Ce matelas confortable permet aux dirigeants de négocier sans urgence. Selon BBC Sport, le Barça s'intéresserait aussi à Jean-Philippe Mateta pour densifier son attaque. Conserver Baldé évite de déstabiliser une défense qui tourne déjà à plein régime. Abonne-toi pour suivre chaque jour les coulisses du mercato.",
+      "source": "Foot Mercato",
+      "donnees": {
+        "classementsLeaders": [
+          {
+            "competition": "Liga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Barcelona",
+                "code": "BAR",
+                "couleur": null,
+                "points": 51
+              },
+              {
+                "rang": 2,
+                "equipe": "Real Madrid",
+                "code": "RMA",
+                "couleur": null,
+                "points": 43
+              },
+              {
+                "rang": 3,
+                "equipe": "Atlético Madrid",
+                "code": "ATM",
+                "couleur": null,
+                "points": 38
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Premier League",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Arsenal",
+                "code": "ARS",
+                "couleur": null,
+                "points": 37
+              },
+              {
+                "rang": 2,
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
+                "couleur": null,
+                "points": 33
+              },
+              {
+                "rang": 3,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 31
+              }
+            ],
+            "ecart": 4
+          },
+          {
+            "competition": "Ligue 1",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Paris Saint-Germain",
+                "code": "PSG",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 2,
+                "equipe": "Marseille",
+                "code": "OLM",
+                "couleur": null,
+                "points": 27
+              },
+              {
+                "rang": 3,
+                "equipe": "Paris FC",
+                "code": "PAR",
+                "couleur": null,
+                "points": 24
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Serie A",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Lazio",
+                "code": "LAZ",
+                "couleur": null,
+                "points": 42
+              },
+              {
+                "rang": 2,
+                "equipe": "Internazionale",
+                "code": "INT",
+                "couleur": null,
+                "points": 37
+              },
+              {
+                "rang": 3,
+                "equipe": "AC Milan",
+                "code": "MIL",
+                "couleur": null,
+                "points": 35
+              }
+            ],
+            "ecart": 5
+          },
+          {
+            "competition": "Bundesliga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Bayer Leverkusen",
+                "code": "B04",
+                "couleur": null,
+                "points": 31
+              },
+              {
+                "rang": 2,
+                "equipe": "SC Freiburg",
+                "code": "SCF",
+                "couleur": null,
+                "points": 30
+              },
+              {
+                "rang": 3,
+                "equipe": "Borussia Dortmund",
+                "code": "DOR",
+                "couleur": null,
+                "points": 30
+              }
+            ],
+            "ecart": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Bilan des matchs en Angleterre",
+      "puces": [
+        "Newcastle United 1-2 Manchester City",
+        "Hull City 1-1 Liverpool",
+        "Tottenham Hotspur 1-0 AFC Bournemouth"
+      ],
+      "voix": "Manchester City s'impose 1-2 à Newcastle United pendant que Liverpool concède le nul 1-1 à Hull City. Pour suivre toute l'actualité du football, abonne-toi à Coup d'Envoi. Selon toi, Manchester City a-t-il les armes pour dépasser Liverpool cette saison ?",
+      "source": "ESPN",
+      "donnees": {
+        "matchs": [
+          "Newcastle United 1-2 Manchester City",
+          "Hull City 1-1 Liverpool",
+          "Tottenham Hotspur 1-0 AFC Bournemouth"
+        ]
+      }
+    }
+  ]
+}
