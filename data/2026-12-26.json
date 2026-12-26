@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-26",
+  "edition": "matin",
+  "format": "agenda",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Leeds United défie Aston Villa à Villa Park avec l'ambition de consolider sa position dans le top 5 de Premier League.",
+  "titreYoutube": "Real Madrid : Vinicius Jr pourrait-il signer au PSG cet hiver ? | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Leeds peut-il confirmer sa forme ? L'affiche de ce samedi s'annonce électrique.",
+      "surtitre": "L'agenda foot",
+      "lignes": [
+        "Choc pour",
+        "le top 5"
+      ],
+      "variante": 3,
+      "couleurs": [
+        "#660e36",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce samedi à douze heures trente GMT, place à la Premier League avec Aston Villa qui accueille Leeds United.",
+      "source": "ESPN",
+      "etiquette": "Aujourd'hui",
+      "competition": "Premier League",
+      "domicile": "Aston Villa",
+      "exterieur": "Leeds United",
+      "codeD": "AVL",
+      "codeE": "LEE",
+      "couleurD": "#660e36",
+      "couleurE": "#ffffff",
+      "quand": "Samedi · 12h30 GMT",
+      "stade": "Villa Park",
+      "ville": "Birmingham"
+    },
+    {
+      "type": "info",
+      "voix": "Cinquième avec vingt-sept points, Leeds cherche à s'installer en haut de tableau face à des Villans septièmes à deux longueurs.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Duel pour les",
+        "places de tête"
+      ],
+      "detail": "Leeds occupe la 5e place avec 27 points, tandis qu'Aston Villa pointe au 7e rang avec 25 points."
+    },
+    {
+      "type": "trio",
+      "voix": "Leeds reste sur deux victoires lors de ses cinq derniers matchs, tandis que Villa compte vingt-cinq points en seize journées.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 27,
+          "texte": "points pour leeds, 5e"
+        },
+        {
+          "valeur": 25,
+          "texte": "points pour villa, 7e"
+        },
+        {
+          "valeur": 3,
+          "texte": "victoires sur 5 matchs"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Dimanche à seize heures trente GMT, Manchester United affronte Nottingham Forest en Premier League.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "competition": "Premier League",
+      "domicile": "Manchester United",
+      "exterieur": "Nottingham Forest",
+      "codeD": "MAN",
+      "codeE": "NFO",
+      "couleurD": "#da020e",
+      "couleurE": "#c8102e",
+      "quand": "Dimanche · 16h30 GMT",
+      "stade": "Old Trafford",
+      "ville": "Manchester"
+    },
+    {
+      "type": "info",
+      "voix": "Au Real Madrid, l'ailier brésilien Vinicius Jr envisage de partir dès cet hiver. Moins utilisé par l'entraîneur José Mourinho, le joueur attire le PSG.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "afrique": false,
+      "texte": "Vinicius Jr sur le départ",
+      "titre": [
+        "Au Real Madrid"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Selon toi, Vinicius Jr doit-il quitter le Real Madrid dès ce mercato d'hiver ? Réponds en commentaire. Abonne-toi pour suivre la suite du dossier Vinicius Jr.",
+      "etiquette": "Fin",
+      "titre": "Bonne journée !",
+      "question": "Selon toi, Vinicius Jr doit-il quitter le Real Madrid dès ce mercato d'hiver ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
