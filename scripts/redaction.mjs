@@ -40,7 +40,10 @@ for (const f of fs.readdirSync(path.join(racine, 'data'))) {
     if (sc.type === 'affiche') dejaMatchs.add(`${sc.domicile}|${sc.exterieur}|${sc.quand === 'Terminé' ? 'resultat' : 'affiche'}`);
   }
 }
-matchs = SUJET ? SUJET.matchs : matchs.filter((m) => !dejaMatchs.has(`${m.domicile}|${m.exterieur}|${m.genre}`));
+// Option « soirée » de la vidéo à la demande : le club d'abord, puis les autres résultats du jour (environ 2 min)
+const autresDuJour = SUJET && process.env.SOIREE === 'true' ? matchs.filter((m) => m.genre === 'resultat' && m.quand.slice(0, 10) === date && !SUJET.matchs.some((s) => s.domicile === m.domicile && s.exterieur === m.exterieur)) : [];
+const SOIREE = autresDuJour.length > 0;
+matchs = SUJET ? [...SUJET.matchs, ...autresDuJour] : matchs.filter((m) => !dejaMatchs.has(`${m.domicile}|${m.exterieur}|${m.genre}`));
 const mots = (t) => new Set(t.toLowerCase().normalize('NFD').replace(new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g'), '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 3));
 const motsVieux = dejaDit.map(mots);
 const repete = (voix) => {
@@ -203,6 +206,24 @@ ${COMMUN_FLASH}`
 8. info : LA CLÉ DU MATCH, ce qui va décider, dit comme un consultant, avec nuance et humilité (personne ne connaît le score). etiquette « La clé du match ».
 9. question : question courte au « tu » sans affirmation (ex. « Barça ou Real Sociedad ? »), options = 2 ou 3 réponses courtes ; aucun pari, et pas de réponse évidente. etiquette « Ton avis ».
 10. ${FIN('À ce soir !')}
+${COMMUN_FLASH}`]];
+if (SOIREE && fini) STRUCTURES.flash = [['flash-soiree', `Durée visée : 115 à 125 secondes (deux minutes), 16 scènes, soit 2000 à 2200 caractères de voix AU TOTAL (jamais plus de 2200). VIDÉO SPÉCIALE « ${SUJET?.sujet} » PUIS LES AUTRES RÉSULTATS DU JOUR. La première moitié porte sur le match du club (le DOSSIER ESPN est ta matière principale), la seconde sur les AUTRES matchs joués aujourd'hui (liste MATCHS). Structure (dans cet ordre) :
+1. intro : surtitre court sur le club (ex. « Spécial City »), ${TITRE_INTRO}.
+2. affiche = LE MATCH DU CLUB : ${AFF_FINI} ; etiquette « Le match » ; la voix donne le score, la compétition et le stade.
+3. frise : domicile et exterieur = ce match ; la voix raconte les buts dans l'ordre (minute, buteur, passeur), et un carton rouge s'il y en a. etiquette « Le film du match ».
+4. info : LE TOURNANT, le moment qui a fait basculer le match, avec sa minute, et pourquoi. etiquette « Le tournant ».
+5. duel : domicile et exterieur = ce match ; la voix dit ce que les stats racontent. etiquette « Les stats ».
+6. joueur : nom = l'homme du match selon « JOUEURS DÉCISIFS », club = son club ; la voix dit ce qu'il a fait. etiquette « L'homme du match ».
+7. classement : equipe = le club du sujet (si championnat) ; la voix dit ce que ça change. etiquette « Ce que ça change ».
+8. info : L'ANALYSE, avec nuance (voir ÉCRITURE HUMAINE). etiquette « L'analyse ».
+9. info : la transition vers le reste de la journée, en une phrase vivante. etiquette « Le reste de la journée ».
+10. affiche = l'autre résultat le plus fort du jour (une SURPRISE ou un grand club en priorité) : ${AFF_FINI} ; etiquette « Le résultat » ou « La surprise ».
+11. frise : domicile et exterieur = ce match ; la voix raconte ses buts. etiquette « Le film du match ».
+12. affiche = un troisième résultat du jour : ${AFF_FINI} ; etiquette « Le résultat ».
+13. duel : domicile et exterieur = ce match ; la voix lit les stats. etiquette « Les stats ».
+14. affiche = un quatrième résultat du jour : ${AFF_FINI} ; etiquette « Le résultat ».
+15. info : les AUTRES scores du jour en une phrase rapide (tous les matchs de la liste MATCHS pas encore cités, avec le score). etiquette « Les autres scores ».
+16. ${FIN('À très vite !')}
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
 let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
