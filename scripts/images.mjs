@@ -168,6 +168,9 @@ export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
 
 // Vidéos paysage : plusieurs photos libres par chapitre (elles défilent pour que l'image change souvent)
 const COMPETITION_CODE = {'esp.1': 'La Liga', 'eng.1': 'Premier League', 'fra.1': 'Ligue 1', 'ita.1': 'Serie A', 'ger.1': 'Meisterschale', 'uefa.champions': 'UEFA Champions League trophy'};
+// Personnes nommées dans une voix (« Hansi Flick », « Kylian Mbappé ») : leur photo d'abord, c'est ce qui retient
+const PAS_PERSONNE = /^(Real|Manchester|Aston|Crystal|Nottingham|Paris|Saint|Atl[ée]tico|Athletic|Borussia|Bayer|Eintracht|Coup|Premier|Ligue|Serie|Coupe|Foot|Mundo|Le|La|Les|Selon|Sporting|Inter|West|Leeds|Coventry)$/;
+const personnes = (voix = '') => [...new Set(((voix.match(/(?<!\p{L})\p{Lu}[\p{Ll}-]+ \p{Lu}[\p{L}-]{2,}(?!\p{L})/gu) ?? []).filter((n) => !PAS_PERSONNE.test(n.split(' ')[0]))))].slice(0, 3).map((x) => ({genre: 'joueur', texte: x}));
 const sujetsChapitre = (ch) => {
   const d = ch.donnees ?? {};
   const club = (x) => ({genre: 'supporters', texte: x});
@@ -176,14 +179,14 @@ const sujetsChapitre = (ch) => {
   const r = d.resultats ?? [];
   switch (ch.type) {
     case 'intro': return (d.aLaUne ?? r).slice(0, 3).flatMap((m) => [club(m.scoreE > m.scoreD ? m.exterieur : m.domicile)]);
-    case 'resultats': return r.slice(0, 4).flatMap((m) => [...(m.buts ?? []).filter((b) => !b.csc).slice(0, 1).map((b) => joueur(b.joueur)), club(m.scoreE > m.scoreD ? m.exterieur : m.domicile)]);
+    case 'resultats': return r.slice(0, 4).flatMap((m) => [...[...new Set((m.buts ?? []).filter((b) => !b.csc).map((b) => b.joueur))].slice(0, r.length === 1 ? 4 : 1).map(joueur), club(m.scoreE > m.scoreD ? m.exterieur : m.domicile)]); // un seul match (le match raconté) : tous ses buteurs
     case 'bref': case 'classement': return [...comp, ...(d.haut ?? []).slice(0, 2).map((t) => club(t.equipe))];
     case 'tops': return (d.leaders ?? []).map((l) => l.top?.[0]?.equipe ?? l.leader?.equipe).filter(Boolean).slice(0, 5).map(club);
     case 'chiffres': return ['La Liga', 'Premier League', 'Ligue 1'].map((t) => ({genre: 'competition', texte: t}));
-    case 'buteurs': return (d.buteurs ?? []).slice(0, 3).map((b) => joueur(b.joueur));
+    case 'buteurs': return (d.buteurs ?? []).slice(0, 5).map((b) => joueur(b.joueur));
     case 'prochaines': return (d.prochaines ?? []).slice(0, 6).map((x) => club(x.club));
     case 'agenda': return (d.affiches ?? []).slice(0, 4).map((a) => club(a.domicile));
-    case 'histoire': return [...new Set((ch.voix ?? '').match(/Real Madrid|Barça|Barcelone|PSG|Paris Saint-Germain|Bayern|Liverpool|Arsenal|Chelsea|Manchester City|Manchester United|Juventus|Inter|Milan|Dortmund|Marseille|Atlético/g) ?? [])].slice(0, 3).map((x) => club({'Barça': 'Barcelona', Barcelone: 'Barcelona', PSG: 'Paris Saint-Germain'}[x] ?? x));
+    case 'histoire': return [...personnes(ch.voix), ...[...new Set((ch.voix ?? '').match(/Real Madrid|Barça|Barcelone|PSG|Paris Saint-Germain|Bayern|Liverpool|Arsenal|Chelsea|Manchester City|Manchester United|Juventus|Inter|Milan|Dortmund|Marseille|Atlético/g) ?? [])].slice(0, 3).map((x) => club({'Barça': 'Barcelona', Barcelone: 'Barcelona', PSG: 'Paris Saint-Germain'}[x] ?? x))];
     case 'fin': return (d.affiches ?? []).slice(0, 2).map((a) => club(a.domicile)).concat((d.leaders ?? []).slice(0, 2).map((l) => club(String(l).split(' : ')[1] ?? l)));
     default: return [];
   }

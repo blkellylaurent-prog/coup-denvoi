@@ -7,12 +7,12 @@ on:
         description: 'Dernier jour de la semaine (AAAA-MM-JJ, vide = aujourd''hui)'
         default: ''
       partie:
-        description: 'resultats = le grand tour (dimanche soir) ; avant = la semaine qui arrive (lundi matin)'
+        description: 'resultats = le grand tour ; avant = la semaine qui arrive ; jour = la vidéo paysage du jour (format selon le jour) ; ou un format du jour précis'
         type: choice
-        options: [resultats, avant]
+        options: [resultats, avant, jour, journal, match, dossier, top5, programme]
         default: resultats
 
-run-name: ${{ inputs.partie == 'avant' && 'La semaine qui arrive' || 'Le grand tour' }} ${{ inputs.date }}
+run-name: ${{ inputs.partie == 'avant' && 'La semaine qui arrive' || inputs.partie == 'resultats' && 'Le grand tour' || format('Vidéo paysage du jour ({0})', inputs.partie) }} ${{ inputs.date }}
 
 permissions:
   contents: write
@@ -34,7 +34,12 @@ jobs:
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Date invalide"; exit 1; }
           echo "DATE=$D" >> "$GITHUB_ENV"
-          if [ "${{ inputs.partie }}" = "avant" ]; then echo "PARTIE=avant" >> "$GITHUB_ENV"; echo "SRC=hebdo-avant-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-avant-$D" >> "$GITHUB_ENV";
+          P="${{ inputs.partie }}"
+          if [ "$P" != "resultats" ] && [ "$P" != "avant" ]; then
+            # Vidéo du jour : peu de jours à lire (hier et aujourd'hui, demain) ; le top 5 regarde 7 jours
+            echo "PARTIE=$P" >> "$GITHUB_ENV"; echo "SRC=paysage-$D" >> "$GITHUB_ENV"; echo "DEST=paysage-$D" >> "$GITHUB_ENV"; echo "FUTUR=1" >> "$GITHUB_ENV"
+            if [ "$P" = "top5" ] || { [ "$P" = "jour" ] && [ "$(date -u -d "$D" +%u)" = "4" ]; }; then echo "PASSE=6" >> "$GITHUB_ENV"; else echo "PASSE=1" >> "$GITHUB_ENV"; fi
+          elif [ "$P" = "avant" ]; then echo "PARTIE=avant" >> "$GITHUB_ENV"; echo "SRC=hebdo-avant-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-avant-$D" >> "$GITHUB_ENV";
           else echo "PARTIE=resultats" >> "$GITHUB_ENV"; echo "SRC=hebdo-script-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-$D" >> "$GITHUB_ENV"; fi
       - uses: actions/setup-node@v7
         with:
@@ -86,7 +91,7 @@ jobs:
             avant=$(git rev-parse -q --verify origin/videos || echo "")
             for ext in mp4 jpg json; do cp "out/$SRC.$ext" "$dossier/$DEST.$ext"; done
             cd "$dossier"
-            for motif in "hebdo-2*.json" "hebdo-avant-*.json"; do ls $motif 2>/dev/null | sort -r | tail -n +5 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done; done
+            for motif in "hebdo-2*.json" "hebdo-avant-*.json" "paysage-*.json"; do ls $motif 2>/dev/null | sort -r | tail -n +5 | while read f; do rm -f "$f" "${f%.json}.mp4" "${f%.json}.jpg"; done; done
             rm -rf .git && git init -q -b videos
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

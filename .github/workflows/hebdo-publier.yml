@@ -7,12 +7,12 @@ on:
         description: 'Date du grand tour (AAAA-MM-JJ)'
         required: true
       partie:
-        description: 'resultats = le grand tour ; avant = la semaine qui arrive'
+        description: 'resultats = le grand tour ; avant = la semaine qui arrive ; jour = la vidéo paysage du jour'
         type: choice
-        options: [resultats, avant]
+        options: [resultats, avant, jour]
         default: resultats
 
-run-name: Publication ${{ inputs.partie == 'avant' && 'de la semaine qui arrive' || 'du grand tour' }} ${{ inputs.date }}
+run-name: Publication ${{ inputs.partie == 'avant' && 'de la semaine qui arrive' || inputs.partie == 'jour' && 'de la vidéo paysage du jour' || 'du grand tour' }} ${{ inputs.date }}
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 30
     env:
       DATE: ${{ inputs.date }}
-      CLE: ${{ inputs.partie == 'avant' && format('hebdo-avant-{0}', inputs.date) || format('hebdo-{0}', inputs.date) }}
+      CLE: ${{ inputs.partie == 'avant' && format('hebdo-avant-{0}', inputs.date) || inputs.partie == 'jour' && format('paysage-{0}', inputs.date) || format('hebdo-{0}', inputs.date) }}
     steps:
       - uses: actions/checkout@v7
       - name: Récupération de la vidéo déjà fabriquée

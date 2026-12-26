@@ -22,7 +22,9 @@ const get = async (url) => (await lireEspn(url)).json;
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const stat = (e, n) => Number(e.stats.find((s) => s.name === n)?.value ?? 0);
 
-const sortie = {fin, debut: decaler(fin, -6), competitions: []};
+// Vidéo paysage du jour : moins de jours à lire (PASSE jours en arrière, FUTUR jours en avant), ESPN est moins sollicité
+const PASSE = Number(process.env.PASSE ?? 6), FUTUR = Number(process.env.FUTUR ?? 14);
+const sortie = {fin, debut: decaler(fin, -PASSE), competitions: []};
 for (const [code, nom, poids] of COMPETITIONS) {
   // ESPN refuse les plages de dates : une requête par jour
   const jours = async (de, a) => {
@@ -35,8 +37,8 @@ for (const [code, nom, poids] of COMPETITIONS) {
     }
     return {events: evts};
   };
-  const passe = await jours(-6, 0);
-  const futur = await jours(0, 14); // dès aujourd'hui (matchs pas encore joués) jusqu'à 14 jours
+  const passe = await jours(-PASSE, 0);
+  const futur = await jours(0, FUTUR); // dès aujourd'hui (matchs pas encore joués) jusqu'à 14 jours
   const classement = await get(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`);
   const resultats = [];
   for (const e of passe?.events ?? []) {

@@ -5,6 +5,7 @@ import '@fontsource/anton/400.css';
 import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/800.css';
 import '@fontsource/barlow/500.css';
+import '@fontsource/playfair-display/800-italic.css';
 import {K} from './Sport';
 import {MARGE_VOIX, Piste} from './timing';
 
@@ -21,7 +22,7 @@ type Match = {jour: string; competition: string; domicile: string; exterieur: st
 type Ligne = {rang: number; equipe: string; code: string; couleur: string | null; joues: number; diff: number; points: number};
 type Affiche = {jour: string; date: string; heureGMT: string; competition: string; domicile: string; exterieur: string; codeD?: string; codeE?: string; couleurD?: string | null; couleurE?: string | null};
 export type Chapitre = {id: string; type: string; comp?: string; badge?: string; titre: string; puces: string[]; voix: string; source: string; donnees: any};
-export type HebdoProps = {date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[]; partie?: 'resultats' | 'avant';
+export type HebdoProps = {style?: 'A' | 'B' | 'C'; date: string; debut: string; fin: string; titreYoutube: string; chapitres: Chapitre[]; partie?: string; emission?: string[]; finLignes?: string[];
   nom: string; compte: string; voix: (Piste | null)[] | null; musique: string | null};
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -68,7 +69,7 @@ const focus = (piste: Piste | null, f: number, scores: (phrase: string) => numbe
 // ---------- Décor animé ----------
 // Photos libres qui défilent (une toutes les ~7 s, fondu enchaîné, zoom lent dans un sens puis l'autre)
 type PhotoH = {src: string; credit: string};
-const PAR_PHOTO = 210, FONDU = 24;
+const PAR_PHOTO = 150, FONDU = 20; // une photo de fond ne reste pas plus de 5 s
 const Fond: React.FC<{f: number; teinte?: string; photos?: PhotoH[]}> = ({f, teinte = K.gazon, photos}) => {
   const image = photos?.length ? photos : null;
   const k = image ? Math.floor(f / PAR_PHOTO) % image.length : 0;
@@ -160,8 +161,8 @@ const Compteur: React.FC<{valeur: number; f: number; d?: number; dur?: number}> 
 const Titre: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
     <div style={{position: 'absolute', top: 0, bottom: 0, left: `${-30 + (f * 1.1) % 160}%`, width: '14%', background: 'linear-gradient(90deg, transparent, rgba(198,255,0,.16), transparent)', transform: 'skewX(-14deg)'}} />
-    <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 12, opacity: pr(f, 0, 12)}}>SEMAINE DU {dateFr(p.debut).toUpperCase()} AU {dateFr(p.fin).toUpperCase()}</div>
-    {(p.partie === 'avant' ? ['LA SEMAINE', 'QUI ARRIVE'] : ['LE GRAND', 'TOUR']).map((l, i) => (<div key={i} style={{fontFamily: T, fontSize: 250, lineHeight: 0.95, color: i ? K.lime : K.blanc, transform: `translateX(${(1 - rs(f, 6 + i * 8)) * (i ? 1400 : -1400)}px) scale(${1 + 0.02 * sin(f, 80, i * 20)})`}}>{l}</div>))}
+    <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: K.lime, letterSpacing: 12, opacity: pr(f, 0, 12)}}>{p.emission ? `${p.partie === 'programme' ? 'POUR DEMAIN · ' : ''}${dateFr(p.fin).toUpperCase()}` : `SEMAINE DU ${dateFr(p.debut).toUpperCase()} AU ${dateFr(p.fin).toUpperCase()}`}</div>
+    {(p.emission ?? (p.partie === 'avant' ? ['LA SEMAINE', 'QUI ARRIVE'] : ['LE GRAND', 'TOUR'])).map((l, i) => (<div key={i} style={{fontFamily: T, fontSize: 250, lineHeight: 0.95, color: i ? K.lime : K.blanc, transform: `translateX(${(1 - rs(f, 6 + i * 8)) * (i ? 1400 : -1400)}px) scale(${1 + 0.02 * sin(f, 80, i * 20)})`}}>{l}</div>))}
     <div style={{display: 'flex', gap: 20, marginTop: 40}}>
       {['LIGA', 'PREMIER LEAGUE', 'LIGUE 1', 'SERIE A', 'BUNDESLIGA'].map((c, i) => (<div key={c} style={{background: K.blanc, color: K.noir, fontFamily: T, fontSize: 44, padding: '6px 26px', opacity: rs(f, 34 + i * 5), transform: `translateY(${(1 - rs(f, 34 + i * 5)) * 60}px)`}}>{c}</div>))}
     </div>
@@ -185,7 +186,7 @@ const Intro: React.FC<{f: number; p: HebdoProps; ch: Chapitre; piste: Piste | nu
   const c = cartes[k], e = rs(lf, 0, 120), estScore = c.bas.includes(' - ');
   return (
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{position: 'absolute', top: 70, fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 10}}>{p.partie === 'avant' ? 'LA SEMAINE QUI ARRIVE' : 'LE GRAND TOUR'} · À LA UNE</div>
+      <div style={{position: 'absolute', top: 70, fontFamily: S, fontWeight: 800, fontSize: 44, color: K.lime, letterSpacing: 10}}>{p.emission ? p.emission.join(' ') : p.partie === 'avant' ? 'LA SEMAINE QUI ARRIVE' : 'LE GRAND TOUR'} · À LA UNE</div>
       <div key={k} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: e, transform: `scale(${0.85 + 0.15 * e})`}}>
         <div style={{background: K.lime, color: K.noir, fontFamily: T, fontSize: 46, padding: '4px 26px', borderRadius: 8, marginBottom: 40}}>{c.haut.toUpperCase()}</div>
         <div style={{display: 'flex', alignItems: 'center', gap: 70}}>
@@ -485,16 +486,73 @@ const Prochaines: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f
 const Fin: React.FC<{f: number; p: HebdoProps}> = ({f, p}) => (
   <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
     {Array.from({length: 40}, (_, i) => (<div key={i} style={{position: 'absolute', left: alea(i) * 1920, top: -40 + ((f * (3 + alea(i + 3) * 5) + alea(i + 7) * 1200) % 1200), width: 14, height: 26, background: [K.lime, K.blanc, K.or][i % 3], transform: `rotate(${f * (4 + i % 5)}deg)`, opacity: 0.8}} />))}
-    <div style={{fontFamily: T, fontSize: 190, color: K.blanc, transform: `scale(${0.7 + 0.3 * rs(f, 4)})`, textAlign: 'center', lineHeight: 1}}>{p.partie === 'avant' ? 'BONNE SEMAINE' : 'DEMAIN MATIN'}<br /><span style={{color: K.lime}}>{p.partie === 'avant' ? 'DE FOOT' : 'LA SUITE'}</span></div>
+    <div style={{fontFamily: T, fontSize: 190, color: K.blanc, transform: `scale(${0.7 + 0.3 * rs(f, 4)})`, textAlign: 'center', lineHeight: 1}}>{p.finLignes?.[0] ?? (p.partie === 'avant' ? 'BONNE SEMAINE' : 'DEMAIN MATIN')}<br /><span style={{color: K.lime}}>{p.finLignes?.[1] ?? (p.partie === 'avant' ? 'DE FOOT' : 'LA SUITE')}</span></div>
     <div style={{marginTop: 40, background: K.lime, color: K.noir, fontFamily: T, fontSize: 60, padding: '8px 44px', opacity: pr(f, 22, 36), transform: `scale(${1 + 0.03 * sin(f, 40)})`}}>ABONNE-TOI · {p.compte.toUpperCase()}</div>
   </AbsoluteFill>
 );
+
+// ---------- Plans : un écran ne reste jamais plus de 5 s ----------
+// Styles en alternance d'un jour à l'autre : A photo plein écran (vert citron), B studio télé (bleu nuit, verre), C magazine (noir profond, rouge, serif)
+const STYLES = {A: {accent: '#C6FF00', fond: '#0E3B22', fond2: '#12522D'}, B: {accent: '#4DE3FF', fond: '#060B1E', fond2: '#0D1A3D'}, C: {accent: '#E0533A', fond: '#0B0B0B', fond2: '#1A1A1A'}};
+const P_SERIF = '"Playfair Display", serif';
+const PLAN = 150;
+const styleDu = (p: HebdoProps): 'A' | 'B' | 'C' => p.style ?? (['A', 'B', 'C'] as const)[Math.floor(Date.parse(`${p.date}T12:00:00Z`) / 86400000) % 3];
+// Plan photo : la personne ou le club dont on parle, en grand, avec un fait du chapitre
+const PlanPhoto: React.FC<{lf: number; k: number; ch: Chapitre; st: 'A' | 'B' | 'C'}> = ({lf, k, ch, st}) => {
+  const photos: PhotoH[] = (ch as any).photos ?? [];
+  const ph = photos.length ? photos[k % photos.length] : null;
+  const textes = [ch.titre, ...(ch.puces ?? [])].filter(Boolean);
+  const brut = textes[k % Math.max(1, textes.length)] ?? '';
+  const texte = st === 'C' ? brut : brut.toUpperCase(); // magazine : casse normale, en italique
+  const e = rs(lf, 0, 140), z = 1.12 + 0.1 * (lf / PLAN), dx = (k % 2 ? -1 : 1) * 40 * (lf / PLAN);
+  const img = ph ? <Img src={staticFile(ph.src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 22%', transform: `scale(${z}) translateX(${dx}px)`, filter: st === 'C' ? 'grayscale(1) contrast(1.15)' : 'none'}} /> : null;
+  const credit = ph ? <div style={{position: 'absolute', right: 24, top: 14, fontFamily: B, fontSize: 18, color: 'rgba(255,255,255,.75)', zIndex: 5}}>{ph.credit.length > 100 ? ph.credit.slice(0, 99) + '…' : ph.credit}</div> : null;
+  const mots = texte.split(' ');
+  // Sans photo libre : plan typographique, fond qui défile, mot géant en contour, texte qui arrive mot par mot
+  if (!ph) return (
+    <AbsoluteFill style={{background: K.gazon, overflow: 'hidden'}}>
+      <AbsoluteFill style={{background: `repeating-linear-gradient(-30deg, ${K.gazon2} 0 90px, transparent 90px 180px)`, transform: `translateX(${(lf * 3) % 208}px)`, opacity: 0.8}} />
+      <div style={{position: 'absolute', top: 120, left: 0, whiteSpace: 'nowrap', fontFamily: T, fontSize: 330, color: 'transparent', WebkitTextStroke: `3px ${K.lime}55`, transform: `translateX(${-300 - lf * 6}px)`}}>{`${(ch.badge ?? 'COUP D’ENVOI').toUpperCase()} · `.repeat(4)}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', padding: '0 160px', fontFamily: st === 'C' ? P_SERIF : T, fontStyle: st === 'C' ? 'italic' : 'normal', fontWeight: st === 'C' ? 800 : 400, fontSize: 110, lineHeight: 1.02, color: K.blanc}}>
+        {mots.map((m, i) => <span key={i} style={{display: 'inline-block', margin: '0 16px', color: i === mots.length - 1 ? K.lime : K.blanc, opacity: pr(lf, 4 + i * 3, 12 + i * 3), transform: `translateY(${(1 - pr(lf, 4 + i * 3, 12 + i * 3)) * 70}px) scale(${1 + 0.02 * sin(lf + i * 7, 40)})`}}>{m}</span>)}
+      </div>
+      <div style={{position: 'absolute', left: '50%', top: 720, width: 260 * e, height: 8, background: K.lime, transform: 'translateX(-50%)'}} />
+    </AbsoluteFill>);
+  if (st === 'B') return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 30% 110%, #1d3a8a, ${K.noir} 70%)`}}>
+      {Array.from({length: 6}, (_, i) => <div key={i} style={{position: 'absolute', left: -200 + ((lf * (4 + i) + i * 400) % 2400), top: 120 + i * 150, width: 300, height: 2, background: K.lime, opacity: 0.35}} />)}
+      <div style={{position: 'absolute', left: 110, top: 150, width: 760, height: 760, borderRadius: 30, overflow: 'hidden', border: `3px solid ${K.lime}`, boxShadow: `0 0 40px ${K.lime}66`, transform: `translateX(${(1 - e) * -300}px) rotate(${(1 - e) * -4}deg)`, background: '#0d1a3d'}}>{img}</div>
+      <div style={{position: 'absolute', left: 960, right: 110, top: 300, padding: '40px 46px', borderRadius: 26, background: 'rgba(255,255,255,.08)', border: '1px solid rgba(77,227,255,.45)', opacity: e, transform: `translateY(${(1 - e) * 60}px)`}}>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 34, color: K.lime, letterSpacing: 6}}>{(ch.badge ?? '').toUpperCase()}</div>
+        <div style={{fontFamily: T, fontSize: 78, lineHeight: 1.02, color: K.blanc, marginTop: 14}}>{texte}</div>
+      </div>{credit}
+    </AbsoluteFill>);
+  if (st === 'C') return (
+    <AbsoluteFill style={{background: K.noir}}>
+      <div style={{position: 'absolute', right: 0, top: 0, width: 1150, height: 1080, overflow: 'hidden', clipPath: `inset(0 0 0 ${(1 - e) * 100}%)`}}>{img}<AbsoluteFill style={{background: 'linear-gradient(90deg, #0b0b0b 0%, transparent 45%)'}} /></div>
+      <div style={{position: 'absolute', left: 110, top: 210, fontFamily: S, fontWeight: 800, fontSize: 30, color: K.lime, letterSpacing: 8, opacity: e}}>{(ch.badge ?? 'COUP D’ENVOI').toUpperCase()}</div>
+      <div style={{position: 'absolute', left: 110, top: 270, width: 120 * e, height: 4, background: K.lime}} />
+      <div style={{position: 'absolute', left: 110, top: 310, width: 900, fontFamily: P_SERIF, fontStyle: 'italic', fontWeight: 800, fontSize: 92, lineHeight: 1.04, color: '#F3EFE6'}}>
+        {mots.map((m, i) => <span key={i} style={{display: 'inline-block', marginRight: 22, opacity: pr(lf, 6 + i * 3, 16 + i * 3), transform: `translateY(${(1 - pr(lf, 6 + i * 3, 16 + i * 3)) * 40}px)`}}>{m}</span>)}
+      </div>{credit}
+    </AbsoluteFill>);
+  return (
+    <AbsoluteFill style={{background: K.noir}}>
+      {img}
+      <AbsoluteFill style={{background: `linear-gradient(90deg, ${K.noir} 0%, ${K.noir}d9 32%, transparent 72%)`}} />
+      <div style={{position: 'absolute', left: 0, top: 230, height: 70, width: 620 * e, background: K.lime, clipPath: 'polygon(0 0, 100% 0, 94% 100%, 0 100%)', display: 'flex', alignItems: 'center', paddingLeft: 110}}>
+        <span style={{fontFamily: T, fontSize: 44, color: K.noir, whiteSpace: 'nowrap'}}>{(ch.badge ?? 'COUP D’ENVOI').toUpperCase()}</span></div>
+      <div style={{position: 'absolute', left: 110, top: 340, width: 860, fontFamily: T, fontSize: 104, lineHeight: 1.0, color: K.blanc}}>
+        {mots.map((m, i) => <span key={i} style={{display: 'inline-block', marginRight: 24, color: i === mots.length - 1 ? K.lime : K.blanc, opacity: pr(lf, 4 + i * 3, 12 + i * 3), transform: `translateX(${(1 - pr(lf, 4 + i * 3, 12 + i * 3)) * -80}px)`}}>{m}</span>)}
+      </div>{credit}
+    </AbsoluteFill>);
+};
 
 // ---------- Vidéo ----------
 const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = ({p, ch, i, duree}) => {
   const f = useCurrentFrame();
   const piste = p.voix?.[i] ?? null;
-  const teinte = ch.type === 'histoire' ? '#0a2a3a' : ch.type === 'chiffres' || ch.type === 'buteurs' ? '#1a1f12' : ch.type === 'tops' ? '#10243a' : K.gazon;
+  const teinte = styleDu(p) !== 'A' ? K.gazon : ch.type === 'histoire' ? '#0a2a3a' : ch.type === 'chiffres' || ch.type === 'buteurs' ? '#1a1f12' : ch.type === 'tops' ? '#10243a' : K.gazon;
   // caméra : lent zoom + dérive, pour que l'image ne soit jamais figée
   const prog = f / Math.max(1, duree);
   const cam = `scale(${1 + 0.035 * prog}) translate(${(-14 + 28 * prog)}px, ${(6 - 12 * prog)}px)`;
@@ -504,11 +562,15 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
   const sortie = interpolate(f, [0, T_], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const aSortie = i > 0 && f < T_, aEntree = ch.type !== 'fin' && f > duree - T_;
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125;
+  // Plans de 5 s : un plan sur deux montre une photo en grand (la personne, le club), l'autre l'écran de données qui suit la voix
+  const kp = Math.floor(f / PLAN), lfp = f - kp * PLAN, dernier = Math.floor((duree - 1) / PLAN);
+  const photoPlan = kp % 2 === 1 && !(ch.type === 'intro' && kp === 0) && duree - kp * PLAN > 45;
+  const coupure = kp > 0 && lfp < 10 && !aSortie;
   return (
     <AbsoluteFill>
       <Fond f={f} teinte={teinte} photos={(ch as any).photos ?? ((ch as any).fond ? [{src: (ch as any).fond, credit: ''}] : undefined)} />
       <Dessins f={f} type={ch.id === 'enjeux' ? 'classement' : ch.type} graine={i} />
-      <AbsoluteFill style={{transform: cam, transformOrigin: '50% 50%'}}>
+      <AbsoluteFill style={{transform: `${cam} scale(${1 + 0.04 * ((Math.floor(f / PLAN) / 2) % 2)})`, transformOrigin: (Math.floor(f / PLAN) / 2) % 2 ? '30% 40%' : '50% 50%'}}>
         {ch.type === 'intro' ? <Intro f={f} p={p} ch={ch} piste={piste} />
           : ch.type === 'resultats' ? <Resultats f={f} ch={ch} piste={piste} />
           : ch.type === 'bref' ? <Bref f={f} ch={ch} piste={piste} />
@@ -523,6 +585,8 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
       </AbsoluteFill>
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Entete f={f} ch={ch} /> : null}
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Pied source={ch.source} compte={p.compte} /> : null}
+      {photoPlan ? <AbsoluteFill style={{opacity: Math.min(1, lfp / 8, (PLAN - lfp) / 8 + (kp === dernier ? 1 : 0))}}><PlanPhoto lf={lfp} k={(kp - 1) / 2} ch={ch} st={styleDu(p)} /></AbsoluteFill> : null}
+      {coupure ? <div style={{position: 'absolute', top: -60, bottom: -60, left: `${-40 + (lfp / 10) * 160}%`, width: '30%', background: K.lime, transform: 'skewX(-14deg)', opacity: 0.9}} /> : null}
       <SousTitres piste={piste} f={f} />
       {aSortie || aEntree ? (<>
         <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x - 12}%`, width: '125%', background: K.blanc, transform: 'skewX(-14deg)'}} />
@@ -535,6 +599,8 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
 };
 
 export const HebdoVideo: React.FC<HebdoProps> = (p) => {
+  const st = STYLES[styleDu(p)];
+  Object.assign(K, {lime: st.accent, gazon: st.fond, gazon2: st.fond2});
   const t = dureesHebdo(p.chapitres, p.voix);
   const frame = useCurrentFrame();
   return (
