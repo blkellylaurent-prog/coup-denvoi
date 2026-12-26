@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-26",
+  "edition": "midi",
+  "format": "classique",
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "La Premier League ne s'arrête jamais, et le Boxing Day est le moment où les clubs en difficulté comme Fulham doivent prouver qu'ils peuvent tenir le choc face aux équipes du haut de tableau.",
+  "titreYoutube": "Premier League : Fulham peut-il stopper la dynamique de Brighton ? | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, le Boxing Day est lancé. Personne n'avait vu ça venir, mais le rythme est déjà infernal.",
+      "titre": [
+        "Boxing",
+        "Day",
+        "en feu"
+      ],
+      "surligne": 1,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Boxing",
+        "Day",
+        "en feu"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#0606fa",
+        "#EB172B"
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Brighton est troisième en Premier League, alors que Fulham, dix-septième, doit impérativement prendre des points pour s'éloigner de la zone rouge.",
+      "equipe": "Brighton & Hove Albion",
+      "club": "Brighton & Hove Albion",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 30,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 29,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 27,
+          "joues": 16
+        },
+        {
+          "rang": 14,
+          "equipe": "Everton",
+          "points": 18,
+          "joues": 16
+        },
+        {
+          "rang": 16,
+          "equipe": "Sunderland",
+          "points": 14,
+          "joues": 16
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "info",
+      "voix": "Fulham est en difficulté avec trois défaites sur ses cinq derniers matchs. En face, Brighton affiche une forme solide avec deux victoires sur la même période.",
+      "etiquette": "L'enjeu",
+      "detail": "Fulham compte treize points en seize matchs, tandis que Brighton en totalise trente.",
+      "source": "ESPN",
+      "titre": [
+        "Fulham est en",
+        "difficulté",
+        "avec trois"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "À la même heure, Everton reçoit Sunderland pour un duel crucial dans le bas du classement de Premier League.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Everton",
+      "exterieur": "Sunderland",
+      "codeD": "EVE",
+      "codeE": "SUN",
+      "couleurD": "#0606fa",
+      "couleurE": "#EB172B",
+      "quand": "Samedi · 15h00 GMT",
+      "competition": "Premier League",
+      "stade": "Hill Dickinson Stadium",
+      "ville": "Liverpool"
+    },
+    {
+      "type": "info",
+      "voix": "Thierno Barry, l'attaquant français d'Everton, porte son équipe avec sept buts cette saison et utilise même ChatGPT pour atteindre ses objectifs statistiques.",
+      "etiquette": "Du nouveau",
+      "badge": "Everton",
+      "titre": [
+        "Thierno",
+        "Barry",
+        "en forme"
+      ],
+      "afrique": false,
+      "surtitre": "Everton",
+      "lignes": [
+        "Sept buts",
+        "pour le",
+        "Français"
+      ],
+      "source": "RMC Sport"
+    },
+    {
+      "type": "fin",
+      "voix": "Brighton doit-il viser le titre plutôt que le podium cette saison ? Donne ton avis en commentaire. Abonne-toi pour suivre la suite du dossier Brighton.",
+      "titre": "À ce soir !",
+      "question": "Brighton doit-il viser le titre plutôt que le podium cette saison ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}
