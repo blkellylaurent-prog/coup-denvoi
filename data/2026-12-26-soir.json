@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-26",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "braise",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Liverpool se fait piéger à Hull City pendant que Manchester City s'impose à Newcastle malgré les erreurs de Gianluigi Donnarumma.",
+  "titreYoutube": "Liverpool : pourquoi les Reds ont piétiné face à Hull | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Liverpool se fait piéger. Les Reds perdent de précieux points sur la pelouse de Hull City ce samedi.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "Liverpool",
+        "accroché",
+        "à Hull"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#f28800",
+        "#d11317"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "C'est la surprise du Boxing Day en Premier League. Liverpool, quatrième au classement, a été tenu en échec un but partout sur la pelouse de Hull City.",
+      "competition": "Premier League",
+      "domicile": "Hull City",
+      "exterieur": "Liverpool",
+      "codeD": "HUL",
+      "codeE": "LIV",
+      "couleurD": "#f28800",
+      "couleurE": "#d11317",
+      "scoreD": 1,
+      "scoreE": 1,
+      "equipe": "Hull City",
+      "nom": "Alexis Mac Allister",
+      "club": "Liverpool",
+      "stade": "The MKM Stadium",
+      "ville": "Hull",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "frise",
+      "voix": "Alexis Mac Allister avait ouvert le score juste avant la pause. Mais le défenseur John Egan a égalisé à la soixantième minute pour Hull City.",
+      "domicile": "Hull City",
+      "exterieur": "Liverpool",
+      "equipe": "Hull City",
+      "nom": "John Egan",
+      "club": "Hull City",
+      "codeD": "HUL",
+      "codeE": "LIV",
+      "couleurD": "#f28800",
+      "couleurE": "#d11317",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Premier League",
+      "source": "ESPN",
+      "evenements": [
+        {
+          "minute": 45.1,
+          "type": "but",
+          "joueur": "Alexis Mac Allister",
+          "passeur": "Dominik Szoboszlai",
+          "cote": "E"
+        },
+        {
+          "minute": 60,
+          "type": "but",
+          "joueur": "John Egan",
+          "passeur": "Sorba Thomas",
+          "cote": "D"
+        }
+      ],
+      "etiquette": "Le film du match"
+    },
+    {
+      "type": "affiche",
+      "voix": "Dans le choc de vingt heures GMT, Manchester City est allé s'imposer deux buts à un à Newcastle au terme d'un duel intense.",
+      "competition": "Premier League",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "equipe": "Manchester City",
+      "nom": "Erling Haaland",
+      "club": "Manchester City",
+      "stade": "St. James' Park",
+      "ville": "Newcastle-upon-Tyne",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "duel",
+      "voix": "Cinquante pour cent de possession partout et douze tirs de chaque côté : la rencontre a été équilibrée, mais l'efficacité des Skyblues a fait la différence.",
+      "domicile": "Newcastle United",
+      "exterieur": "Manchester City",
+      "equipe": "Manchester City",
+      "nom": "Jérémy Doku",
+      "club": "Manchester City",
+      "codeD": "NEW",
+      "codeE": "MNC",
+      "couleurD": "#000000",
+      "couleurE": "#99c5ea",
+      "scoreD": 1,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "source": "ESPN",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 50,
+          "e": 50
+        },
+        {
+          "texte": "tirs",
+          "d": 12,
+          "e": 12
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 5,
+          "e": 6
+        },
+        {
+          "texte": "corners",
+          "d": 6,
+          "e": 4
+        }
+      ],
+      "etiquette": "Les stats"
+    },
+    {
+      "type": "info",
+      "voix": "Erling Haaland et l'ailier belge Jérémy Doku ont porté les hommes de Pep Guardiola. Le problème, c'est la nouvelle boulette du gardien Gianluigi Donnarumma qui prend un lob gag.",
+      "source": "RMC Sport",
+      "etiquette": "L'analyse",
+      "badge": "PL",
+      "titre": [
+        "City passe",
+        "Donnarumma",
+        "fautif"
+      ],
+      "surligne": 1,
+      "detail": "Quatrième erreur menant à un but cette saison pour l'Italien."
+    },
+    {
+      "type": "affiche",
+      "voix": "Le carton du jour est signé Brighton, venu battre Fulham quatre buts à zéro sur sa pelouse avec vingt et un tirs tentés contre seulement quatre concédés.",
+      "competition": "Premier League",
+      "domicile": "Fulham",
+      "exterieur": "Brighton & Hove Albion",
+      "codeD": "FUL",
+      "codeE": "BHA",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "scoreD": 0,
+      "scoreE": 4,
+      "equipe": "Brighton & Hove Albion",
+      "nom": "Jack Hinshelwood",
+      "club": "Brighton & Hove Albion",
+      "stade": "Craven Cottage",
+      "ville": "London",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "classement",
+      "voix": "Grâce à ce succès en Premier League, Manchester City est deuxième avec trente et un points, revenant à six longueurs d'Arsenal.",
+      "equipe": "Manchester City",
+      "nom": "Erling Haaland",
+      "club": "Manchester City",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 31,
+          "joues": 16
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 30,
+          "joues": 16
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 29,
+          "joues": 16
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 27,
+          "joues": 16
+        },
+        {
+          "rang": 9,
+          "equipe": "Hull City",
+          "points": 24,
+          "joues": 16
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "joueur",
+      "voix": "L'attaquant norvégien Erling Haaland a été décisif avec un but inscrit dès la dix-septième minute puis une passe décisive donnée à Jérémy Doku.",
+      "nom": "Erling Haaland",
+      "club": "Manchester City",
+      "couleur": "#99c5ea",
+      "source": "ESPN",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "but"
+        },
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ],
+      "etiquette": "Le joueur"
+    },
+    {
+      "type": "fin",
+      "voix": "Gianluigi Donnarumma doit-il être écarté par Pep Guardiola après ses erreurs répétées ? Le débat est ouvert en commentaire. Abonne-toi pour suivre la suite du dossier Gianluigi Donnarumma.",
+      "titre": "À demain !",
+      "equipe": "Manchester City",
+      "nom": "Gianluigi Donnarumma",
+      "club": "Manchester City",
+      "question": "Gianluigi Donnarumma doit-il être écarté par Pep Guardiola après ses erreurs répétées ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}
