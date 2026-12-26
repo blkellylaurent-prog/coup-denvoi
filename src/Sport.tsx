@@ -7,6 +7,7 @@ import '@fontsource/barlow/500.css';
 import {calculer, MARGE_VOIX, Piste, SceneSport, Script} from './timing';
 import {Frise, Duel, Compo, Classement, Joueur} from './Ecrans';
 import {PhotoFond, Credit, Maillot, Tribunes, Ballon} from './Vivant';
+import {MODELES, CLAIRS, POUR_CHIFFRES, Contenu} from './Modeles';
 
 export const K = {noir: '#0A0D0B', gazon: '#0E3B22', gazon2: '#12522D', lime: '#C6FF00', rouge: '#FF3D2E', blanc: '#FFFFFF', gris: '#9DB3A5', or: '#FFC400'};
 // Thèmes : chaque édition / format a sa palette et son décor (la vidéo ne se ressemble pas tous les jours)
@@ -402,7 +403,7 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
       {props.voixPiste ? <Audio src={staticFile(props.voixPiste)} /> : null}
       {props.scenes.map((s, i) => (
         <Sequence key={i} from={t.debuts[i]} durationInFrames={t.durees[i]} name={`${i + 1}. ${s.type}`}>
-          <Scene s={s} nom={props.nom} compte={props.compte} piste={props.voix?.[i] ?? null} duree={t.durees[i]} index={i} nInfo={i + (Number(String(props.date ?? '').slice(8, 10)) || 0)} />
+          <Scene s={s} nom={props.nom} compte={props.compte} piste={props.voix?.[i] ?? null} duree={t.durees[i]} index={i} nInfo={i + (Number(String(props.date ?? '').slice(8, 10)) || 0)} date={props.date} modele={(s as any).modele ?? (props as any).modele} />
           {props.voix?.[i] && !props.voixPiste ? <Sequence from={MARGE_VOIX}><Audio src={staticFile(props.voix[i]!.src)} /></Sequence> : null}
         </Sequence>
       ))}
@@ -413,7 +414,25 @@ export const SportVideo: React.FC<VideoProps> = (props) => {
 };
 
 const OUTILS = {K, T: T_FONT, S, B, Pelouse, Bandeau, Pied, SousTitres, sombre};
-const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste | null; duree: number; index: number; nInfo: number}> = ({s, nom, compte, piste, duree, index, nInfo}) => {
+// Un des 50 modèles d'écran (src/Modeles.tsx), avec le bandeau, le crédit photo, les sous-titres et la source
+const coupe = (t: string, n = 20) => { const out: string[] = []; let l = ''; for (const m of t.split(' ')) { if ((l + ' ' + m).trim().length > n && l) { out.push(l); l = m; } else l = (l + ' ' + m).trim(); } if (l) out.push(l); return out; };
+const ModeleScene: React.FC<P & {s: any; m: number; date?: string}> = ({f, s, nom, compte, piste, m, date}) => {
+  const c: Contenu = s.type === 'chiffre'
+    ? {etiquette: s.etiquette, badge: s.etiquette, lignes: [String(s.valeur), ...coupe(s.texte).slice(0, 2)], surligne: 0, detail: s.detail, photo: s.photo, date}
+    : {etiquette: s.etiquette, badge: s.badge, lignes: s.titre, surligne: s.surligne ?? -1, detail: s.detail, photo: s.photo, date};
+  const Mod = MODELES[m % MODELES.length], clair = CLAIRS.has(m % MODELES.length);
+  return (<AbsoluteFill style={{background: K.noir}}>
+    <Mod f={f} c={c} a={s.afrique ? K.or : K.lime} K={K} />
+    <Credit photo={s.photo} f={f} clair={clair} />
+    <Bandeau f={f} nom={nom} label={clair ? '' : s.etiquette.toUpperCase()} />
+    {piste ? <SousTitres piste={piste} f={f} sombre={clair} /> : null}
+    <Pied source={s.source} compte={compte} sombre={clair} />
+  </AbsoluteFill>);
+};
+// Choix de l'écran : sur 54 mises en page (les 4 d'origine et les 50 modèles), sans répétition dans une même vidéo,
+// et un départ différent chaque jour. « modele » (dans le script) force un modèle précis, pour les aperçus.
+const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste | null; duree: number; index: number; nInfo: number; date?: string; modele?: number}> = ({s, nom, compte, piste, duree, index, nInfo, date, modele}) => {
+  const jour = nInfo - index, choixInfo = modele ?? (jour * 7 + index * 11) % 54, choixChiffre = (jour + index) % 4;
   const f = useCurrentFrame();
   const p = {f, nom, compte, piste};
   const q = {...p, duree, o: OUTILS};
@@ -427,7 +446,8 @@ const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste 
   const aEntree = s.type !== 'fin' && f > duree - T;
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125; // en % de la largeur
   return (<AbsoluteFill>
-    {s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? <Chiffre {...p} s={s} dispo={nInfo} /> : s.type === 'info' ? <Info {...p} s={s} dispo={nInfo % 4} /> : s.type === 'trio' ? <Trio {...p} s={s} />
+    {s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? (modele !== undefined || choixChiffre >= 2 ? <ModeleScene {...p} s={s} m={modele ?? POUR_CHIFFRES[(jour * 3 + index) % POUR_CHIFFRES.length]} date={date} /> : <Chiffre {...p} s={s} dispo={nInfo} />)
+      : s.type === 'info' ? (choixInfo >= 4 ? <ModeleScene {...p} s={s} m={choixInfo - 4} date={date} /> : <Info {...p} s={s} dispo={choixInfo} />) : s.type === 'trio' ? <Trio {...p} s={s} />
       : s.type === 'question' ? <Question {...p} s={s} /> : s.type === 'frise' ? <Frise {...q} s={s} /> : s.type === 'duel' ? <Duel {...q} s={s} /> : s.type === 'compo' ? <Compo {...q} s={s} /> : s.type === 'classement' ? <Classement {...q} s={s} /> : s.type === 'joueur' ? <Joueur {...q} s={s} /> : <Fin {...p} s={s as Extract<SceneSport, {type: 'fin'}>} />}
     {((aSortie && styleSortie === 3) || (aEntree && style === 3)) ? (() => { const p = aSortie ? 1 : entree; const xB = -200 + p * 1480; return (<>
       <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: Math.max(0, xB + 60), background: K.lime, opacity: aSortie ? 1 - sortie : 1}} />
