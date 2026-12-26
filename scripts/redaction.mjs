@@ -207,7 +207,7 @@ ${COMMUN_FLASH}`
 9. question : question courte au « tu » sans affirmation (ex. « Barça ou Real Sociedad ? »), options = 2 ou 3 réponses courtes ; aucun pari, et pas de réponse évidente. etiquette « Ton avis ».
 10. ${FIN('À ce soir !')}
 ${COMMUN_FLASH}`]];
-if (SOIREE && fini) STRUCTURES.flash = [['flash-soiree', `Durée visée : 115 à 125 secondes (deux minutes), 16 scènes, soit 2000 à 2200 caractères de voix AU TOTAL (jamais plus de 2200). VIDÉO SPÉCIALE « ${SUJET?.sujet} » PUIS LES AUTRES RÉSULTATS DU JOUR. La première moitié porte sur le match du club (le DOSSIER ESPN est ta matière principale), la seconde sur les AUTRES matchs joués aujourd'hui (liste MATCHS). Structure (dans cet ordre) :
+if (SOIREE && fini) STRUCTURES.flash = [['flash-soiree', `Durée visée : 115 à 125 secondes (deux minutes), 15 scènes, soit 2000 à 2200 caractères de voix AU TOTAL (jamais plus de 2200). VIDÉO SPÉCIALE « ${SUJET?.sujet} » PUIS LES AUTRES RÉSULTATS DU JOUR. La première moitié porte sur le match du club (le DOSSIER ESPN est ta matière principale), la seconde sur les AUTRES matchs joués aujourd'hui (liste MATCHS). Structure (dans cet ordre) :
 1. intro : surtitre court sur le club (ex. « Spécial City »), ${TITRE_INTRO}.
 2. affiche = LE MATCH DU CLUB : ${AFF_FINI} ; etiquette « Le match » ; la voix donne le score, la compétition et le stade.
 3. frise : domicile et exterieur = ce match ; la voix raconte les buts dans l'ordre (minute, buteur, passeur), et un carton rouge s'il y en a. etiquette « Le film du match ».
@@ -216,14 +216,13 @@ if (SOIREE && fini) STRUCTURES.flash = [['flash-soiree', `Durée visée : 115 à
 6. joueur : nom = l'homme du match selon « JOUEURS DÉCISIFS », club = son club ; la voix dit ce qu'il a fait. etiquette « L'homme du match ».
 7. classement : equipe = le club du sujet (si championnat) ; la voix dit ce que ça change. etiquette « Ce que ça change ».
 8. info : L'ANALYSE, avec nuance (voir ÉCRITURE HUMAINE). etiquette « L'analyse ».
-9. info : la transition vers le reste de la journée, en une phrase vivante. etiquette « Le reste de la journée ».
-10. affiche = l'autre résultat le plus fort du jour (une SURPRISE ou un grand club en priorité) : ${AFF_FINI} ; etiquette « Le résultat » ou « La surprise ».
-11. frise : domicile et exterieur = ce match ; la voix raconte ses buts. etiquette « Le film du match ».
-12. affiche = un troisième résultat du jour : ${AFF_FINI} ; etiquette « Le résultat ».
-13. duel : domicile et exterieur = ce match ; la voix lit les stats. etiquette « Les stats ».
-14. affiche = un quatrième résultat du jour : ${AFF_FINI} ; etiquette « Le résultat ».
-15. info : les AUTRES scores du jour en une phrase rapide (tous les matchs de la liste MATCHS pas encore cités, avec le score). etiquette « Les autres scores ».
-16. ${FIN('À très vite !')}
+9. affiche = l'autre résultat le plus fort du jour (une SURPRISE ou un grand club en priorité) : ${AFF_FINI} ; etiquette « Le résultat » ou « La surprise » ; la voix commence par une transition vivante vers le reste de la journée.
+10. frise : domicile et exterieur = ce match ; la voix raconte ses buts. etiquette « Le film du match ».
+11. affiche = un troisième résultat du jour : ${AFF_FINI} ; etiquette « Le résultat ».
+12. duel : domicile et exterieur = ce match ; la voix lit les stats. etiquette « Les stats ».
+13. affiche = un quatrième résultat du jour : ${AFF_FINI} ; etiquette « Le résultat ».
+14. info : les AUTRES scores du jour en une phrase rapide (les matchs de la liste MATCHS pas encore cités, avec le score, noms d'équipes recopiés EXACTEMENT de la liste MATCHS) ; source « ESPN ». etiquette « Les autres scores ».
+15. ${FIN('À très vite !')}
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
 let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
@@ -635,7 +634,9 @@ const verifier = (s, minScenes, strict = true) => {
   // Garde-fou durée : mesuré sur les vidéos publiées, environ 18 caractères de voix par seconde ; au-delà de 88 s Facebook refuserait
   const car = (s.scenes ?? []).reduce((n, x) => n + String(x.voix ?? '').length, 0);
   const sec = car / 17.5 + 1;
-  if (sec > 88) pb.push(`trop long (environ ${Math.round(sec)} s, maximum 88) : raccourcis les voix`);
+  const MAXS = SOIREE && fini ? 128 : 88; // option soirée : deux minutes (YouTube l'accepte ; Facebook et Instagram peuvent refuser)
+  if (sec > MAXS) pb.push(`trop long (environ ${Math.round(sec)} s, maximum ${MAXS}) : raccourcis les voix`);
+  if (SOIREE && fini && sec < 100) pb.push(`trop court (environ ${Math.round(sec)} s) : la vidéo doit durer deux minutes, développe chaque scène (2000 à 2200 caractères de voix au total)`);
   return pb;
 };
 
