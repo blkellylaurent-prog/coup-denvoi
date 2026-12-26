@@ -44,3 +44,7 @@ jobs:
       - name: Fabrication
         if: steps.deja.outputs.fait == 'non'
         run: gh workflow run quotidien.yml --repo "$GITHUB_REPOSITORY" --ref main -f date="$D" -f edition=soir
+      # Vidéo paysage du jour (~2 min 30, un format par jour) : fabriquée juste après, sans publication (validation d'abord)
+      - name: Vidéo paysage du jour
+        if: steps.deja.outputs.fait == 'non'
+        run: gh workflow run hebdo.yml --repo "$GITHUB_REPOSITORY" --ref main -f date="$D" -f partie=jour

@@ -13,13 +13,17 @@ const racine = path.resolve(import.meta.dirname, '..');
 const fin = (process.argv[2] ?? new Date().toISOString().slice(0, 10)).slice(0, 10);
 const cle = process.env.GEMINI_API_KEY;
 if (!cle) { console.error('GEMINI_API_KEY manquante.'); process.exit(2); }
-const PARTIE = process.argv[3] === 'avant' ? 'avant' : 'resultats';
+// Vidéos paysage du jour (~2 min 30) : un format par jour de la semaine (« jour »), ou un format donné
+const FORMATS_JOUR = {1: 'programme', 2: 'dossier', 3: 'match', 4: 'top5', 5: 'programme', 6: 'journal', 0: 'journal'};
+const demande = process.argv[3] === 'jour' ? FORMATS_JOUR[new Date(`${fin}T12:00:00Z`).getUTCDay()] : process.argv[3];
+let PARTIE = ['avant', 'journal', 'match', 'dossier', 'top5', 'programme'].includes(demande) ? demande : 'resultats';
+const QUOTIDIEN = ['journal', 'match', 'dossier', 'top5', 'programme'].includes(PARTIE);
 const donnees = JSON.parse(fs.readFileSync(path.join(racine, 'data', `hebdo-${fin}.json`), 'utf8'));
 const fCand = path.join(racine, 'data', `candidats-${fin}.json`);
 const candidats = (fs.existsSync(fCand) ? JSON.parse(fs.readFileSync(fCand, 'utf8')) : []).filter((c) => !horsFoot(c));
 const comp = (code) => donnees.competitions.find((c) => c.code === code);
 const L = comp('esp.1'), P = comp('eng.1'), F = comp('fra.1'), I = comp('ita.1'), G = comp('ger.1'), CL = comp('uefa.champions');
-const sortie = path.join(racine, 'data', PARTIE === 'avant' ? `hebdo-avant-${fin}.json` : `hebdo-script-${fin}.json`);
+const sortie = path.join(racine, 'data', QUOTIDIEN ? `paysage-${fin}.json` : PARTIE === 'avant' ? `hebdo-avant-${fin}.json` : `hebdo-script-${fin}.json`);
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const decalerJ = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -65,7 +69,53 @@ const sansButs = (r) => r.map(({jour, domicile, exterieur, scoreD, scoreE, buts,
 // ---------- Chapitres (les championnats sans match cette semaine sont sautés) ----------
 const CH = [];
 const ajout = (c) => CH.push(c);
-if (PARTIE === 'resultats') {
+// ---------- Vidéos du jour : faits du jour (aujourd'hui, sinon hier) ; un format sans matière passe à un autre ----------
+const duJour = (() => { const a = tousResultats.filter((m) => ageJours(m) <= 0); return (a.length ? a : tousResultats.filter((m) => ageJours(m) <= 1)).sort((x, y) => score(y) - score(x)); })();
+const demain = decalerJ(fin, 1);
+const affichesDemain = toutesAffiches.filter((a) => a.date === demain).sort((a, b) => b.importance - a.importance);
+if (PARTIE === 'match' && !duJour.length) PARTIE = 'journal';
+if (PARTIE === 'programme' && !affichesDemain.length) PARTIE = 'dossier';
+const TEXTES_GRANDS = /real madrid|barça|barcelona|psg|paris|bayern|manchester|liverpool|arsenal|inter|juventus|milan|chelsea|dortmund|atl[eé]tico|marseille|napoli/i;
+const avecContexte = (m) => ({...m, contexte: {domicile: (() => { const c = comp(m.code); const t = c?.classement.find((x) => x.equipe === m.domicile); return t ? {rang: t.rang, points: t.points, ecartLeader: c.classement[0].points - t.points} : null; })(),
+  exterieur: (() => { const c = comp(m.code); const t = c?.classement.find((x) => x.equipe === m.exterieur); return t ? {rang: t.rang, points: t.points, ecartLeader: c.classement[0].points - t.points} : null; })()}});
+const INTRO_JOUR = "Ouverture COURTE (environ 15 secondes). PREMIÈRE PHRASE : 3 à 7 mots chargés d'émotion sur le fait le plus fort, SANS salut. Puis une phrase qui annonce ce que la vidéo va expliquer.";
+const FIN_JOUR = "Conclusion en 3 phrases : l'enseignement principal en une phrase, « abonne-toi à Coup d'Envoi », puis UNE QUESTION DE DÉBAT qui nomme un club ou un joueur du sujet, où les avis se partagent vraiment (jamais une réponse évidente, jamais un pronostic chiffré).";
+let top5Buteurs = [];
+if (PARTIE === 'journal') {
+  const top = duJour.slice(0, 3).map(avecContexte);
+  ajout({id: 'intro', type: 'intro', mots: 45, consigne: INTRO_JOUR, don: () => ({periode: `du ${dateFr(fin)}`, aLaUne: sansButs(top)})});
+  if (top.length) ajout({id: 'matchs-du-jour', type: 'resultats', badge: 'LES MATCHS DU JOUR', mots: 150, consigne: "Les grands matchs du jour, dans l'ordre de la liste : pour chacun, le score, qui a marqué et quand, et ce que ça change au classement (contexte fourni).", don: () => ({resultats: sansButs(top).map((m, k) => ({...m, contexte: top[k].contexte}))}), liste: () => top});
+  ajout({id: 'histoire', type: 'histoire', badge: "L'INFO DU JOUR", mots: top.length ? 110 : 230, consigne: "Choisis LA nouvelle la plus forte des TEXTES sur un grand club, avec son POURQUOI, reformulée, la source citée dans la phrase (« selon … »). Rumeur au conditionnel.", don: () => ({classementsLeaders: leaders}), textes: TEXTES_GRANDS});
+  ajout({id: 'fin', type: 'fin', mots: 45, consigne: FIN_JOUR, don: () => ({matchs: top.map((m) => `${m.domicile} ${m.scoreD}-${m.scoreE} ${m.exterieur}`)})});
+} else if (PARTIE === 'match') {
+  const m = avecContexte(duJour[0]); const c = comp(m.code);
+  ajout({id: 'intro', type: 'intro', mots: 45, consigne: INTRO_JOUR + ' Le sujet : ce seul match.', don: () => ({periode: `du ${dateFr(fin)}`, aLaUne: sansButs([m])})});
+  ajout({id: 'le-match', type: 'resultats', badge: 'LE MATCH RACONTÉ', mots: 190, consigne: "Raconte CE match en entier, dans l'ordre : le contexte avant (places au classement fournies), puis chaque but avec sa minute et son buteur, les cartons rouges s'il y en a, comment le match a basculé, et ce que le résultat change.", don: () => ({resultats: [{...m}]}), liste: () => [m]});
+  if (c?.classement?.length) ajout({id: `${c.code}-classement`, type: 'classement', comp: c.code, badge: c.nom.toUpperCase(), mots: 80, consigne: `Le classement de la ${c.nom} après ce match : la place des deux équipes, la course en tête (écart en points).`, don: () => classementResume(c)});
+  ajout({id: 'fin', type: 'fin', mots: 45, consigne: FIN_JOUR, don: () => ({match: `${m.domicile} ${m.scoreD}-${m.scoreE} ${m.exterieur}`})});
+} else if (PARTIE === 'dossier') {
+  ajout({id: 'intro', type: 'intro', mots: 45, consigne: INTRO_JOUR + " Le sujet : l'histoire la plus forte des TEXTES sur un grand club (celle du dossier qui suit).", don: () => ({periode: `du ${dateFr(fin)}`}), textes: TEXTES_GRANDS});
+  ajout({id: 'histoire', type: 'histoire', badge: 'LE DOSSIER DU JOUR', mots: 240, consigne: "UN SEUL sujet, expliqué en entier comme un dossier : les faits, le contexte (place au classement, chiffres des DONNÉES), le POURQUOI, ce que disent les différentes sources, et ce qui peut se passer ensuite (prudemment). Reformule, cite les sources dans les phrases. Rumeur au conditionnel.", don: () => ({classementsLeaders: leaders}), textes: TEXTES_GRANDS});
+  ajout({id: 'fin', type: 'fin', mots: 45, consigne: FIN_JOUR, don: () => ({leaders: leaders.map((l) => `${l.competition} : ${l.top[0].equipe}`)}), textes: TEXTES_GRANDS});
+} else if (PARTIE === 'top5') {
+  // Top 5 : seulement les 5 grands championnats et la Ligue des champions (pas les coupes nationales)
+  const n = new Map();
+  for (const c of donnees.competitions.filter((x) => ['esp.1', 'eng.1', 'fra.1', 'ita.1', 'ger.1', 'uefa.champions'].includes(x.code))) for (const r of c.resultats) for (const b of r.buts) if (!b.csc) { const k = `${b.joueur}|${b.equipe}|${c.nom}`; n.set(k, (n.get(k) ?? 0) + 1); }
+  const b5 = [...n.entries()].map(([k, buts]) => { const [joueur, equipe, competition] = k.split('|'); return {joueur, equipe, competition, buts}; }).sort((a, b) => b.buts - a.buts || GRANDS_CLUBS.includes(b.equipe) - GRANDS_CLUBS.includes(a.equipe)).slice(0, 5);
+  top5Buteurs = b5;
+  ajout({id: 'intro', type: 'intro', mots: 40, consigne: INTRO_JOUR + ' Le sujet : le top 5 des buteurs des sept derniers jours, puis les leaders.', don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(fin)}`, grandsMatchs: sansButs(grandsMatchs.slice(0, 3))})});
+  if (b5.length) ajout({id: 'buteurs', type: 'buteurs', badge: 'LE TOP 5 DES BUTEURS', mots: 140, consigne: "Le top 5 des buteurs des sept derniers jours, du cinquième au premier (compte à rebours) : nom, club, nombre de buts sur la période uniquement.", don: () => ({buteurs: b5})});
+  ajout({id: 'leaders', type: 'tops', badge: 'LES LEADERS', mots: 110, consigne: "Les leaders des 5 grands championnats : le leader, ses points, l'écart sur le deuxième. Termine par le championnat le plus serré d'après les écarts.", don: () => ({leaders})});
+  ajout({id: 'fin', type: 'fin', mots: 45, consigne: FIN_JOUR, don: () => ({buteurs: b5.map((x) => `${x.joueur} (${x.equipe})`)})});
+} else if (PARTIE === 'programme') {
+  const grands = affichesDemain.filter((a) => GRANDS_CLUBS.includes(a.domicile) || GRANDS_CLUBS.includes(a.exterieur));
+  const prochDemain = prochaines.filter((x) => x.date === demain);
+  const autres = affichesDemain.filter((a) => !prochDemain.some((x) => [a.domicile, a.exterieur].includes(x.club))).slice(0, 8);
+  ajout({id: 'intro', type: 'intro', mots: 45, consigne: INTRO_JOUR + ` Le sujet : les matchs de demain, ${dateFr(demain)}.`, don: () => ({periode: `du ${dateFr(demain)}`, affiches: (grands.length ? grands : affichesDemain).slice(0, 3)})});
+  if (prochDemain.length) ajout({id: 'prochaines', type: 'prochaines', badge: 'DEMAIN', mots: 130, consigne: "Pour chaque grand club de la liste : son match de demain, adversaire, compétition, heure GMT, à domicile ou à l'extérieur, et l'enjeu tiré du classement des DONNÉES. Sans pronostic.", don: () => ({prochaines: prochDemain})});
+  if (autres.length) ajout({id: 'agenda', type: 'agenda', badge: 'AUSSI DEMAIN', mots: prochDemain.length ? 80 : 180, consigne: "Les autres affiches de demain, en bref, avec compétition et heure GMT. Sans pronostic.", don: () => ({affiches: autres})});
+  ajout({id: 'fin', type: 'fin', mots: 45, consigne: FIN_JOUR + ' La question porte sur le plus gros match de demain.', don: () => ({affiches: affichesDemain.slice(0, 3)})});
+} else if (PARTIE === 'resultats') {
 ajout({id: 'intro', type: 'intro', mots: 55, consigne: "Ouverture COURTE et percutante (environ 20 secondes, l'écran montre les scores). PREMIÈRE PHRASE : 3 à 7 mots chargés d'émotion sur le fait le plus fort, qui donnent envie de rester (ex. « Dortmund s'est effondré à Leipzig. »), SANS salut avant. Puis annonce le grand tour de la semaine du football européen (Liga, Premier League, Ligue 1, Serie A, Bundesliga et Ligue des champions quand il y a des matchs), OUVRE OBLIGATOIREMENT sur le fait le plus récent et le plus fort : le premier match de « aLaUne » (gros résultat d'aujourd'hui ou d'hier d'un grand club, avec le score), raconté avec énergie dès la première phrase après le salut ; puis cite rapidement un ou deux autres faits de « aLaUne » s'il y en a. Termine par une phrase qui lance le premier chapitre.", don: () => ({periode: `du ${dateFr(donnees.debut)} au ${dateFr(donnees.fin)}`, aLaUne: sansButs(aLaUne.length ? aLaUne : grandsMatchs.slice(0, 1)), grandsMatchs: sansButs(grandsMatchs.slice(0, 3)), leaders: leaders.map((l) => ({competition: l.competition, leader: l.top[0]}))})});
 // Grands matchs : le cœur de l'émission. Chaque match arrive avec son contexte au classement (calculé, jamais inventé).
 const rangDe = (code, equipe) => { const c = comp(code); const t = c?.classement.find((x) => x.equipe === equipe); return t ? {rang: t.rang, points: t.points, ecartLeader: c.classement[0].points - t.points} : null; };
@@ -98,11 +148,11 @@ const CHAPITRES = CH;
 
 // La voix lit environ 3 mots par seconde : 9 à 10 minutes demandent ~1 800 mots (Gemini écrit un peu moins que la cible)
 // résultats : ~8 min 30 ; avant : ~4 min 30
-CHAPITRES.forEach((c) => { c.mots = Math.round(c.mots * (PARTIE === 'avant' ? 1.1 : 1.26)); });
+CHAPITRES.forEach((c) => { c.mots = Math.round(c.mots * (QUOTIDIEN ? 1.1 : PARTIE === 'avant' ? 1.1 : 1.26)); });
 
 // ---------- Mémoire : ne pas répéter une semaine sur l'autre ----------
 const mots = (t) => new Set(String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 4));
-const anciens = fs.readdirSync(path.join(racine, 'data')).filter((f) => /^hebdo-(script|avant)-\d{4}-\d{2}-\d{2}\.json$/.test(f) && f !== path.basename(sortie))
+const anciens = fs.readdirSync(path.join(racine, 'data')).filter((f) => /^(hebdo-(script|avant)|paysage)-\d{4}-\d{2}-\d{2}\.json$/.test(f) && f !== path.basename(sortie))
   .flatMap((f) => { try { return JSON.parse(fs.readFileSync(path.join(racine, 'data', f), 'utf8')).chapitres.filter((c) => c.type === 'histoire').map((c) => mots(c.voix)); } catch { return []; } });
 const repete = (voix) => { const a = mots(voix); return anciens.some((b) => { const m = Math.min(a.size, b.size); return m >= 8 && [...a].filter((w) => b.has(w)).length / m > 0.5; }); };
 
@@ -110,7 +160,7 @@ const repete = (voix) => { const a = mots(voix); return anciens.some((b) => { co
 const MODELES = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
 const SCHEMA = {type: 'object', properties: {voix: {type: 'string'}, titre: {type: 'string'}, puces: {type: 'array', items: {type: 'string'}}}, required: ['voix', 'titre', 'puces']};
 const REGLES = `RÈGLE ABSOLUE : jamais de tiret cadratin (« — » ou « – ») dans aucun texte ; utilise une virgule, un point ou deux-points.
-Tu es la voix de « Coup d'Envoi », une chaîne de football en français. Tu écris UN chapitre d'une vidéo de 10 minutes.
+Tu es la voix de « Coup d'Envoi », une chaîne de football en français. Tu écris UN chapitre d'une vidéo de ${QUOTIDIEN ? '2 minutes 30' : '10 minutes'}.
 RÈGLES STRICTES :
 - PRÉCISION : chaque match À VENIR cité se donne avec son jour, son heure GMT et sa compétition. Chaque grand club cité (Real, Barça, PSG, City, Liverpool, Arsenal, Bayern, Inter, Juventus, Milan, OM…) reçoit au moins un fait concret tiré des données : sa place et ses points, l'écart avec le leader, son dernier score ou son buteur. Jamais de généralité vide (« il est en forme ») sans le chiffre qui la prouve.
 - Texte ORAL fait pour être lu à voix haute : phrases courtes (25 mots maximum), ton posé, passionné mais neutre et respectueux. Pas d'émojis, pas de listes, pas de markdown, pas de parenthèses.
@@ -164,7 +214,7 @@ const verifier = (ch, rep, ctx, essai) => {
     if (!q || !/[A-ZÉ][a-zéèëïç]{2,}/.test(q.replace(/^[^ ]+ /, '')) || /ton avis \?|qu'en penses-tu \?|qui sera champion \?/i.test(q)) pb.push('question de fin trop vague : un débat qui nomme le club ou le joueur');
   }
   // L'ouverture doit parler du fait le plus récent : le premier match « à la une » (une équipe + son score) dans les 3 premières phrases
-  if (ch.id === 'intro' && aLaUne.length && essai < 10) {
+  if (ch.id === 'intro' && aLaUne.length && ['resultats', 'journal', 'match'].includes(PARTIE) && essai < 10) {
     const m = aLaUne[0]; const debut = rep.voix.split(/(?<=[.!?])\s+/).slice(0, 3).join(' ');
     const court = (x) => x.replace(/^(FC|AC|AS|SC|TSG|Real|Stade)\s+/i, '').split(' ')[0];
     const equipe = [m.domicile, m.exterieur].some((x) => debut.includes(x) || debut.includes(court(x)));
@@ -243,7 +293,19 @@ const recit = (m) => {
   return `${nc(club)} accroché ${pour}-${contre} par ${nc(autre)}`;
 };
 const hook = PARTIE === 'avant' && grosseAffiche.length ? grosseAffiche.map((m) => `${nc(m.domicile)} - ${nc(m.exterieur)}`).join(', ') : aLaUne.length ? aLaUne.slice(0, 2).map(recit).join(', ') : resultat[0].titre;
-const script = PARTIE === 'avant'
+const EMISSIONS = {journal: ['LE JOURNAL', 'DU SOIR'], match: ['LE MATCH', 'RACONTÉ'], dossier: ['LE DOSSIER', 'DU JOUR'], top5: ['LE TOP 5', 'DES BUTEURS'], programme: ['DEMAIN', 'AU PROGRAMME']};
+const nomEmission = (x) => ({journal: 'Le journal du soir', match: 'Le match raconté', dossier: 'Le dossier du jour', top5: 'Le top 5 des buteurs', programme: 'Demain au programme'})[x];
+const accrocheJour = () => {
+  if (PARTIE === 'journal' && duJour.length) return duJour.slice(0, 2).map(recit).join(', ');
+  if (PARTIE === 'match') return recit(duJour[0]);
+  if (PARTIE === 'top5') { const b = top5Buteurs[0]; const b2 = top5Buteurs[1]; return b ? (b2?.buts === b.buts ? `${b.joueur} et ${b2.joueur}, ${b.buts} buts en 7 jours` : `${b.joueur} en tête, ${b.buts} buts en 7 jours`) : resultat[0].titre; }
+  if (PARTIE === 'programme' && affichesDemain.length) return affichesDemain.slice(0, 2).map((m) => `${nc(m.domicile)} - ${nc(m.exterieur)}`).join(', ');
+  return (resultat.find((c) => c.type === 'histoire') ?? resultat[0]).titre;
+};
+const script = QUOTIDIEN
+  ? {date: fin, edition: 'paysage', partie: PARTIE, emission: EMISSIONS[PARTIE], finLignes: ['À DEMAIN', "SUR COUP D'ENVOI"], statut: 'a_valider', debut: donnees.debut, fin,
+    titreYoutube: `${accrocheJour()} | ${nomEmission(PARTIE)} (${dateFr(fin)})`.slice(0, 100), chapitres: resultat}
+  : PARTIE === 'avant'
   ? {date: fin, edition: 'hebdo-avant', partie: 'avant', statut: 'a_valider', debut: fin, fin: decalerJ(fin, 6),
     titreYoutube: `${hook} | La semaine qui arrive (${new Date(`${fin}T12:00:00Z`).getUTCDate()}-${dateFr(decalerJ(fin, 6))})`.slice(0, 100), chapitres: resultat}
   : {date: fin, edition: 'hebdo', partie: 'resultats', statut: 'a_valider', debut: donnees.debut, fin: donnees.fin,
