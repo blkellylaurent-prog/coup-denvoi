@@ -384,8 +384,11 @@ const reparer = (s) => {
   const garde = [];
   const TU = [[/\bAbonnez-vous\b/g, 'Abonne-toi'], [/\babonnez-vous\b/g, 'abonne-toi'], [/\bDites-moi\b/g, 'Dis-moi'], [/\bdites-moi\b/g, 'dis-moi'], [/\bDites-nous\b/g, 'Dis-nous'], [/\bdites-nous\b/g, 'dis-nous'],
     [/\bvotre avis\b/gi, 'ton avis'], [/\bVotre\b/g, 'Ton'], [/\bvotre\b/g, 'ton'], [/\bvos\b/g, 'tes'], [/\bVos\b/g, 'Tes'], [/\bpensez-vous\b/g, 'penses-tu'], [/\bPensez-vous\b/g, 'Penses-tu'],
-    [/\bvoyez-vous\b/g, 'vois-tu'], [/\bVoyez-vous\b/g, 'Vois-tu'], [/\bcommentez\b/g, 'commente'], [/\bCommentez\b/g, 'Commente'], [/\bsuivez\b/g, 'suis'], [/\bSuivez\b/g, 'Suis']];
-  for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') for (const [re, t] of TU) sc[k] = sc[k].replace(re, t);
+    [/\bvoyez-vous\b/g, 'vois-tu'], [/\bVoyez-vous\b/g, 'Vois-tu'], [/\bcommentez\b/g, 'commente'], [/\bCommentez\b/g, 'Commente'], [/\bsuivez\b/g, 'suis'], [/\bSuivez\b/g, 'Suis'],
+    [/\bEt vous\b/g, 'Et toi'], [/\bet vous\b/g, 'et toi'], [/\bDites\b/g, 'Dis'], [/\bdites\b/g, 'dis'], [/\bselon vous\b/gi, 'selon toi']];
+  // « doubler la mise » (interdit) : remplacé par « creuser l'écart », au même temps
+  const MISE = (m, base, fin) => `creus${fin} l'écart`;
+  for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') { for (const [re, t] of TU) sc[k] = sc[k].replace(re, t); sc[k] = sc[k].replace(/(doubl|tripl)(\p{L}*) la mise/giu, MISE); }
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
     if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = Array.isArray(sc.titre) && sc.titre.length ? sc.titre.slice(0, 3) : ['Coup', "d'envoi"]; }
