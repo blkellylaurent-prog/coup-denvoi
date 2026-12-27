@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-27",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Arsenal cale face à la lanterne rouge et Manchester United se donne de l'air.",
+  "titreYoutube": "Arsenal : le nul qui fait mal face à Crystal Palace | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Arsenal a craqué. Le leader de Premier League a été tenu en échec par Crystal Palace. Un résultat qui relance tout en haut du classement.",
+      "titre": [
+        "Arsenal",
+        "1-1",
+        "Piégé"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Arsenal",
+        "1-1",
+        "Piégé"
+      ],
+      "variante": 4,
+      "couleurs": [
+        "#0202fb",
+        "#e20520"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "voix : « Les Gunners ont concédé le nul un partout sur la pelouse de Crystal Palace. Avec sept tirs cadrés et soixante-sept pour cent de possession, Arsenal a manqué de réalisme face à un adversaire solidaire. »",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "scoreD": 1,
+      "scoreE": 1,
+      "equipe": "Arsenal",
+      "nom": "Crystal Palace",
+      "club": "Arsenal",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "competition": "Premier League",
+      "stade": "Selhurst Park",
+      "ville": "London",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Kai Havertz ouvre le score à la soixante-et-onzième minute sur une passe de Martin Ødegaard. Mais Axel Disasi égalise pour les locaux neuf minutes plus tard, servi par Daichi Kamada.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Premier League",
+      "evenements": [
+        {
+          "minute": 71,
+          "type": "but",
+          "joueur": "Kai Havertz",
+          "passeur": "Martin Ødegaard",
+          "cote": "E"
+        },
+        {
+          "minute": 80,
+          "type": "but",
+          "joueur": "Axel Disasi",
+          "passeur": "Daichi Kamada",
+          "cote": "D"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Manchester United a enfin retrouvé le sourire à Old Trafford. Les Red Devils s'imposent deux à zéro face à Nottingham Forest, une victoire maîtrisée devant plus de soixante-quatorze mille personnes.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Manchester United",
+      "exterieur": "Nottingham Forest",
+      "codeD": "MAN",
+      "codeE": "NFO",
+      "scoreD": 2,
+      "scoreE": 0,
+      "couleurD": "#da020e",
+      "couleurE": "#c8102e",
+      "competition": "Premier League",
+      "stade": "Old Trafford",
+      "ville": "Manchester",
+      "quand": "Terminé"
+    },
+    {
+      "type": "duel",
+      "voix": "United a dominé les débats avec seize tirs tentés contre treize. Le coach adverse, Oliver Glasner, a d'ailleurs assumé la responsabilité de cette défaite après la rencontre.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Manchester United",
+      "exterieur": "Nottingham Forest",
+      "codeD": "MAN",
+      "codeE": "NFO",
+      "couleurD": "#da020e",
+      "couleurE": "#c8102e",
+      "scoreD": 2,
+      "scoreE": 0,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 55,
+          "e": 45
+        },
+        {
+          "texte": "tirs",
+          "d": 16,
+          "e": 13
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 3,
+          "e": 4
+        },
+        {
+          "texte": "corners",
+          "d": 7,
+          "e": 2
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Arsenal perd de précieux points dans la course au titre, tandis que Manchester United sort enfin la tête de l'eau. Le problème, c'est que les Gunners manquent de tranchant face aux blocs bas.",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Arsenal",
+        "en doute"
+      ],
+      "surligne": 1,
+      "source": "RMC Sport"
+    },
+    {
+      "type": "classement",
+      "voix": "Avec ce nul, Arsenal ne compte plus que trois points d'avance sur Manchester City. La Premier League est plus ouverte que jamais.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "competition": "Premier League",
+      "equipe": "Arsenal",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 19,
+          "equipe": "Crystal Palace",
+          "points": 12,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Marcus Rashford est l'homme de la soirée à Manchester. Buteur, il confirme son retour en forme sous les ordres de Mauricio Pochettino.",
+      "source": "ESPN",
+      "etiquette": "Le détail qui tue",
+      "nom": "Marcus Rashford",
+      "club": "Manchester United",
+      "couleur": "#da020e",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "but"
+        }
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Arsenal a-t-il les épaules pour tenir le rythme face à City cette saison ? Dis-le en commentaire. Abonne-toi pour suivre la suite du dossier Arsenal.",
+      "titre": "À demain !",
+      "question": "Arsenal a-t-il les épaules pour tenir le rythme face à City cette saison ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}
