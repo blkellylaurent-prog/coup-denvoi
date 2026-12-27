@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-27",
+  "edition": "flash-2054",
+  "format": "flash-apres",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Arsenal concède le nul à Crystal Palace et gâche une occasion de s'envoler en tête de Premier League malgré une domination stérile.",
+  "titreYoutube": "Arsenal : pourquoi les Gunners ont tout gâché à Crystal Palace | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Arsenal a encore tout gâché. Les Gunners s'arrêtent à Selhurst Park.",
+      "surtitre": "Spécial Arsenal",
+      "lignes": [
+        "Arsenal",
+        "butte sur",
+        "Palace"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#0202fb",
+        "#e20520"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Un partout entre Crystal Palace et Arsenal en Premier League. Un score amer pour les hommes de Mikel Arteta.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "scoreD": 1,
+      "scoreE": 1,
+      "equipe": "Arsenal",
+      "nom": "Kai Havertz",
+      "club": "Arsenal",
+      "competition": "Premier League",
+      "stade": "Selhurst Park",
+      "ville": "London",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "Kai Havertz ouvre le score à la soixante-onzième minute sur un service de Martin Ødegaard. Axel Disasi égalise de la tête dix minutes plus tard sur une passe de Daichi Kamada.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Premier League",
+      "evenements": [
+        {
+          "minute": 71,
+          "type": "but",
+          "joueur": "Kai Havertz",
+          "passeur": "Martin Ødegaard",
+          "cote": "E"
+        },
+        {
+          "minute": 80,
+          "type": "but",
+          "joueur": "Axel Disasi",
+          "passeur": "Daichi Kamada",
+          "cote": "D"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "À la quatre-vingtième minute, Daichi Kamada dépose un coup franc sur la tête d'Axel Disasi. Palace égalise sur sa seule frappe cadrée du match.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "titre": [
+        "Égalisation",
+        "de Disasi"
+      ],
+      "surligne": 0,
+      "detail": "Tête à la 80e minute"
+    },
+    {
+      "type": "duel",
+      "voix": "Soixante-sept pour cent de possession et quatre cent quatre-vingt-neuf passes réussies pour Arsenal. Mais seulement neuf tirs tentés contre six pour Palace.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 33,
+          "e": 67
+        },
+        {
+          "texte": "tirs",
+          "d": 6,
+          "e": 9
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 1,
+          "e": 7
+        },
+        {
+          "texte": "corners",
+          "d": 1,
+          "e": 9
+        }
+      ]
+    },
+    {
+      "type": "compo",
+      "voix": "Dans son quatre trois trois avec Kai Havertz devant et le jeune Max Dowman titulaire, Arsenal a dominé les débats sans jamais se mettre à l'abri.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "equipe": "Arsenal",
+      "couleur": "#e20520",
+      "systeme": "4-3-3",
+      "lignesCompo": [
+        [
+          "David Raya"
+        ],
+        [
+          "Gabriel Magalhães",
+          "Riccardo Calafiori",
+          "William Saliba",
+          "Ben White"
+        ],
+        [
+          "Mikel Merino",
+          "Declan Rice",
+          "Martin Ødegaard"
+        ],
+        [
+          "Christos Tzolis",
+          "Kai Havertz",
+          "Max Dowman"
+        ]
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "Arsenal garde la tête de Premier League avec trente-sept points en seize matchs. Mais Manchester City revient à trois longueurs.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Arsenal",
+      "nom": "Arsenal",
+      "club": "Arsenal",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 20,
+          "equipe": "Crystal Palace",
+          "points": 12,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Le capitaine Martin Ødegaard offre une passe décisive sur l'ouverture du score. Il a bien distribué le jeu mais l'attaque a manqué de réalisme.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "nom": "Martin Ødegaard",
+      "club": "Arsenal",
+      "couleur": "#e20520",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "passe décisive"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Mikel Arteta prône l'efficacité sur le terrain, mais son équipe a manqué de tranchant offensif et concède l'égalisation sur un coup de pied arrêté.",
+      "source": "RMC Sport",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Équilibre",
+        "fragile"
+      ],
+      "surligne": 0,
+      "detail": "Un manque d'efficacité"
+    },
+    {
+      "type": "affiche",
+      "voix": "Arsenal enchaîne dès mercredi à dix-neuf heures trente GMT sur la pelouse de Fulham en Premier League.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Fulham",
+      "exterieur": "Arsenal",
+      "codeD": "FUL",
+      "codeE": "ARS",
+      "couleurD": "#ffffff",
+      "couleurE": "#e20520",
+      "equipe": "Arsenal",
+      "nom": "Fulham",
+      "competition": "Premier League",
+      "stade": "Craven Cottage",
+      "ville": "London",
+      "quand": "Mercredi · 19h30 GMT"
+    },
+    {
+      "type": "fin",
+      "voix": "Mikel Arteta doit-il impérativement recruter un grand attaquant en janvier pour mener Arsenal au titre ? Le débat est ouvert en commentaire. Abonne-toi pour ne rien rater de la suite pour Mikel Arteta.",
+      "titre": "À très vite !",
+      "question": "Mikel Arteta doit-il impérativement recruter un grand attaquant en janvier pour mener Arsenal au titre ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}

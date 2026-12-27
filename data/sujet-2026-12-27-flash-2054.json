@@ -1,0 +1,196 @@
+{
+  "sujet": "Arsenal",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Premier League",
+      "quand": "2026-12-27T19:00Z",
+      "quandTexte": "Dimanche · 19h00 GMT",
+      "domicile": "Crystal Palace",
+      "exterieur": "Arsenal",
+      "codeD": "CRY",
+      "codeE": "ARS",
+      "couleurD": "#0202fb",
+      "couleurE": "#e20520",
+      "scoreD": 1,
+      "scoreE": 1,
+      "stade": "Selhurst Park",
+      "ville": "London",
+      "evenements": [
+        {
+          "minute": 71,
+          "type": "but",
+          "joueur": "Kai Havertz",
+          "passeur": "Martin Ødegaard",
+          "cote": "E"
+        },
+        {
+          "minute": 80,
+          "type": "but",
+          "joueur": "Axel Disasi",
+          "passeur": "Daichi Kamada",
+          "cote": "D"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "Kai Havertz",
+          "buts": 1,
+          "passes": 0,
+          "cote": "E"
+        },
+        {
+          "nom": "Martin Ødegaard",
+          "buts": 0,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Axel Disasi",
+          "buts": 1,
+          "passes": 0,
+          "cote": "D"
+        },
+        {
+          "nom": "Daichi Kamada",
+          "buts": 0,
+          "passes": 1,
+          "cote": "D"
+        }
+      ],
+      "decisifs": [
+        "Martin Ødegaard : 1 passe décisive",
+        "Daichi Kamada : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          33,
+          67
+        ],
+        "tirs": [
+          6,
+          9
+        ],
+        "cadres": [
+          1,
+          7
+        ],
+        "corners": [
+          1,
+          9
+        ],
+        "arrets": [
+          6,
+          0
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "3-4-2-1",
+          "lignes": [
+            [
+              "Dean Henderson"
+            ],
+            [
+              "Jaydee Canvot",
+              "Axel Disasi",
+              "Chris Richards"
+            ],
+            [
+              "Daichi Kamada",
+              "Tyrick Mitchell",
+              "Adam Wharton",
+              "Anan Khalaili"
+            ],
+            [
+              "Yéremy Pino",
+              "Eddie Nketiah"
+            ],
+            [
+              "Darío Osorio"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "4-3-3",
+          "lignes": [
+            [
+              "David Raya"
+            ],
+            [
+              "Gabriel Magalhães",
+              "Riccardo Calafiori",
+              "William Saliba",
+              "Ben White"
+            ],
+            [
+              "Mikel Merino",
+              "Declan Rice",
+              "Martin Ødegaard"
+            ],
+            [
+              "Christos Tzolis",
+              "Kai Havertz",
+              "Max Dowman"
+            ]
+          ]
+        }
+      },
+      "rouges": [],
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 20,
+          "equipe": "Crystal Palace",
+          "points": 12,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "genre": "affiche",
+      "competition": "Premier League",
+      "quand": "2026-12-30T19:30Z",
+      "quandTexte": "Mercredi · 19h30 GMT",
+      "domicile": "Fulham",
+      "exterieur": "Arsenal",
+      "codeD": "FUL",
+      "codeE": "ARS",
+      "couleurD": "#ffffff",
+      "couleurE": "#e20520",
+      "stade": "Craven Cottage",
+      "ville": "London"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Premier League, Dimanche · 19h00 GMT, Crystal Palace 1-1 Arsenal, stade Selhurst Park\n\nBUTS ET FAITS DU MATCH :\n- 71' Goal! Crystal Palace 0, Arsenal 1. Kai Havertz (Arsenal) left footed shot from the centre of the box to the bottom right corner. Assisted by Martin Ødegaard with a through ball.Goal confirmed following VAR Review.\n- 80' Goal! Crystal Palace 1, Arsenal 1. Axel Disasi (Crystal Palace) header from the centre of the box to the top left corner. Assisted by Daichi Kamada with a cross following a set piece situation.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- Kai Havertz (Arsenal) : 1 but\n- Martin Ødegaard (Arsenal) : 1 passe décisive\n- Axel Disasi (Crystal Palace) : 1 but\n- Daichi Kamada (Crystal Palace) : 1 passe décisive\n\nSTATISTIQUES :\n- Crystal Palace : fautes 14, cartons jaunes 2, cartons rouges 0, hors-jeu 3, corners 1, arrêts du gardien 6, possession (%) 33, tirs 6, tirs cadrés 1, passes réussies 229\n- Arsenal : fautes 13, cartons jaunes 3, cartons rouges 0, hors-jeu 2, corners 9, arrêts du gardien 0, possession (%) 67, tirs 9, tirs cadrés 7, passes réussies 489\n\nCOMPOSITIONS DE DÉPART :\n- Crystal Palace (3-4-2-1) : Dean Henderson, Axel Disasi, Jaydee Canvot, Chris Richards, Daichi Kamada, Adam Wharton, Tyrick Mitchell, Anan Khalaili, Eddie Nketiah, Yéremy Pino, Darío Osorio\n- Arsenal (4-3-3) : David Raya, Gabriel Magalhães, William Saliba, Riccardo Calafiori, Ben White, Declan Rice, Mikel Merino, Martin Ødegaard, Kai Havertz, Christos Tzolis, Max Dowman\n\nFORME (5 derniers matchs, V/N/D) : Crystal Palace NNVVN ; Arsenal NVVDN\n\nDERNIERS RÉSULTATS :\n- Crystal Palace : D 3-3 @ Aston Villa ; D 2-2 @ Jagiellonia Bialystok ; W 2-1 vs Manchester United ; W 1-0 vs Sunderland ; D 2-2 @ Sunderland\n- Arsenal : D 1-1 @ Brentford ; D 1-1 @ Tottenham Hotspur ; L 4-2 vs Real Madrid ; W 4-1 vs AFC Bournemouth ; W 3-2 vs Manchester United\n\nCLASSEMENT Premier League :\n- 1. Arsenal 37 pts (16 matchs, différence +14)\n- 2. Manchester City 34 pts (17 matchs, différence +12)\n- 3. Brighton & Hove Albion 33 pts (17 matchs, différence +25)\n- 4. Liverpool 30 pts (17 matchs, différence +7)\n- 5. Aston Villa 28 pts (17 matchs, différence +8)\n- 20. Crystal Palace 12 pts (16 matchs, différence -16)\n\nPROCHAIN MATCH DU CLUB : Premier League, Mercredi · 19h30 GMT, Fulham contre Arsenal"
+}
