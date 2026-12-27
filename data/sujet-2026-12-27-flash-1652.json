@@ -1,0 +1,234 @@
+{
+  "sujet": "Chelsea",
+  "etat": "fini",
+  "matchs": [
+    {
+      "genre": "resultat",
+      "competition": "Premier League",
+      "quand": "2026-12-27T14:00Z",
+      "quandTexte": "Dimanche · 14h00 GMT",
+      "domicile": "Coventry City",
+      "exterieur": "Chelsea",
+      "codeD": "COV",
+      "codeE": "CHE",
+      "couleurD": "#87cced",
+      "couleurE": "#144992",
+      "scoreD": 1,
+      "scoreE": 3,
+      "stade": "Coventry Building Society Arena",
+      "ville": "Coventry",
+      "evenements": [
+        {
+          "minute": 7,
+          "type": "but",
+          "joueur": "João Pedro",
+          "passeur": "Malo Gusto",
+          "cote": "E"
+        },
+        {
+          "minute": 56,
+          "type": "but",
+          "joueur": "João Pedro",
+          "passeur": "Cole Palmer",
+          "cote": "E"
+        },
+        {
+          "minute": 62,
+          "type": "but",
+          "joueur": "João Pedro",
+          "passeur": "Morgan Rogers",
+          "cote": "E"
+        },
+        {
+          "minute": 76,
+          "type": "but",
+          "joueur": "Ephron Mason-Clark",
+          "passeur": "Brandon Thomas-Asante",
+          "cote": "D"
+        }
+      ],
+      "decisifsNum": [
+        {
+          "nom": "João Pedro",
+          "buts": 3,
+          "passes": 0,
+          "cote": "E"
+        },
+        {
+          "nom": "Malo Gusto",
+          "buts": 0,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Cole Palmer",
+          "buts": 0,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Morgan Rogers",
+          "buts": 0,
+          "passes": 1,
+          "cote": "E"
+        },
+        {
+          "nom": "Ephron Mason-Clark",
+          "buts": 1,
+          "passes": 0,
+          "cote": "D"
+        },
+        {
+          "nom": "Brandon Thomas-Asante",
+          "buts": 0,
+          "passes": 1,
+          "cote": "D"
+        }
+      ],
+      "decisifs": [
+        "João Pedro : 3 buts",
+        "Malo Gusto : 1 passe décisive",
+        "Cole Palmer : 1 passe décisive",
+        "Morgan Rogers : 1 passe décisive",
+        "Brandon Thomas-Asante : 1 passe décisive"
+      ],
+      "statsNum": {
+        "possession": [
+          28,
+          72
+        ],
+        "tirs": [
+          11,
+          13
+        ],
+        "cadres": [
+          4,
+          4
+        ],
+        "corners": [
+          5,
+          1
+        ],
+        "arrets": [
+          1,
+          4
+        ]
+      },
+      "compos": {
+        "D": {
+          "systeme": "3-4-2-1",
+          "lignes": [
+            [
+              "Carl Rushworth"
+            ],
+            [
+              "Ethan Pinnock",
+              "Bobby Thomas",
+              "Aurèle Amenda"
+            ],
+            [
+              "Gustavo Hamer",
+              "Stephen Mfuni",
+              "Victor Torp",
+              "Milan van Ewijk"
+            ],
+            [
+              "Yann Gboho",
+              "Sidiki Cherif"
+            ],
+            [
+              "Tatsuhiro Sakamoto"
+            ]
+          ]
+        },
+        "E": {
+          "systeme": "4-2-3-1",
+          "lignes": [
+            [
+              "Emiliano Martínez"
+            ],
+            [
+              "Maxence Lacroix",
+              "Pep Chavarría",
+              "Josh Acheampong",
+              "Malo Gusto"
+            ],
+            [
+              "Moisés Caicedo",
+              "Jordan Henderson"
+            ],
+            [
+              "Pedro Neto",
+              "Morgan Rogers",
+              "Cole Palmer"
+            ],
+            [
+              "João Pedro"
+            ]
+          ]
+        }
+      },
+      "rouges": [],
+      "spectateurs": 31729,
+      "classement": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 8,
+          "equipe": "Chelsea",
+          "points": 26,
+          "joues": 17
+        },
+        {
+          "rang": 16,
+          "equipe": "Coventry City",
+          "points": 16,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "genre": "affiche",
+      "competition": "Premier League",
+      "quand": "2026-12-30T20:15Z",
+      "quandTexte": "Mercredi · 20h15 GMT",
+      "domicile": "Ipswich Town",
+      "exterieur": "Chelsea",
+      "codeD": "IPS",
+      "codeE": "CHE",
+      "couleurD": "#0000fa",
+      "couleurE": "#144992",
+      "stade": "Portman Road",
+      "ville": "Ipswich"
+    }
+  ],
+  "dossier": "MATCH PRINCIPAL (terminé) : Premier League, Dimanche · 14h00 GMT, Coventry City 1-3 Chelsea, stade Coventry Building Society Arena, 31729 spectateurs\n\nBUTS ET FAITS DU MATCH :\n- 7' Goal! Coventry City 0, Chelsea 1. João Pedro (Chelsea) left footed shot from the centre of the box to the centre of the goal. Assisted by Malo Gusto with a cross.\n- 56' Goal! Coventry City 0, Chelsea 2. João Pedro (Chelsea) right footed shot from very close range to the centre of the goal. Assisted by Cole Palmer with a through ball.\n- 62' Goal! Coventry City 0, Chelsea 3. João Pedro (Chelsea) right footed shot from the centre of the box to the bottom left corner. Assisted by Morgan Rogers with a through ball.\n- 76' Goal! Coventry City 1, Chelsea 3. Ephron Mason-Clark (Coventry City) right footed shot from the centre of the box to the centre of the goal. Assisted by Brandon Thomas-Asante following a fast break.Goal awarded following VAR Review.\n\nJOUEURS DÉCISIFS (compté sur les buts du match) :\n- João Pedro (Chelsea) : 3 buts\n- Malo Gusto (Chelsea) : 1 passe décisive\n- Cole Palmer (Chelsea) : 1 passe décisive\n- Morgan Rogers (Chelsea) : 1 passe décisive\n- Ephron Mason-Clark (Coventry City) : 1 but\n- Brandon Thomas-Asante (Coventry City) : 1 passe décisive\n\nSTATISTIQUES :\n- Coventry City : fautes 15, cartons jaunes 2, cartons rouges 0, hors-jeu 2, corners 5, arrêts du gardien 1, possession (%) 28, tirs 11, tirs cadrés 4, passes réussies 195\n- Chelsea : fautes 11, cartons jaunes 3, cartons rouges 0, hors-jeu 0, corners 1, arrêts du gardien 4, possession (%) 72, tirs 13, tirs cadrés 4, passes réussies 638\n\nCOMPOSITIONS DE DÉPART :\n- Coventry City (3-4-2-1) : Carl Rushworth, Bobby Thomas, Ethan Pinnock, Aurèle Amenda, Gustavo Hamer, Victor Torp, Stephen Mfuni, Milan van Ewijk, Sidiki Cherif, Yann Gboho, Tatsuhiro Sakamoto\n- Chelsea (4-2-3-1) : Emiliano Martínez, Maxence Lacroix, Josh Acheampong, Pep Chavarría, Malo Gusto, Morgan Rogers, Moisés Caicedo, Jordan Henderson, João Pedro, Pedro Neto, Cole Palmer\n\nFORME (5 derniers matchs, V/N/D) : Coventry City DNDDV ; Chelsea VDNVV\n\nDERNIERS RÉSULTATS :\n- Coventry City : L 3-0 @ Leeds United ; W 2-0 vs Ipswich Town ; L 3-1 @ Manchester United ; L 6-0 vs Aston Villa ; D 1-1 @ AFC Bournemouth\n- Chelsea : L 3-2 @ Nottingham Forest ; W 2-1 vs Crystal Palace ; W 3-0 vs Liverpool ; D 3-3 @ Manchester City ; L 2-0 vs Aston Villa\n\nCLASSEMENT Premier League :\n- 1. Arsenal 37 pts (16 matchs, différence +14)\n- 2. Manchester City 34 pts (17 matchs, différence +12)\n- 3. Brighton & Hove Albion 33 pts (17 matchs, différence +25)\n- 4. Liverpool 30 pts (17 matchs, différence +7)\n- 5. Aston Villa 28 pts (17 matchs, différence +8)\n- 8. Chelsea 26 pts (17 matchs, différence +3)\n- 16. Coventry City 16 pts (17 matchs, différence -19)\n\nPROCHAIN MATCH DU CLUB : Premier League, Mercredi · 20h15 GMT, Ipswich Town contre Chelsea"
+}

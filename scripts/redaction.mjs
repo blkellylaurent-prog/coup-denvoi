@@ -384,8 +384,11 @@ const reparer = (s) => {
   const garde = [];
   const TU = [[/\bAbonnez-vous\b/g, 'Abonne-toi'], [/\babonnez-vous\b/g, 'abonne-toi'], [/\bDites-moi\b/g, 'Dis-moi'], [/\bdites-moi\b/g, 'dis-moi'], [/\bDites-nous\b/g, 'Dis-nous'], [/\bdites-nous\b/g, 'dis-nous'],
     [/\bvotre avis\b/gi, 'ton avis'], [/\bVotre\b/g, 'Ton'], [/\bvotre\b/g, 'ton'], [/\bvos\b/g, 'tes'], [/\bVos\b/g, 'Tes'], [/\bpensez-vous\b/g, 'penses-tu'], [/\bPensez-vous\b/g, 'Penses-tu'],
-    [/\bvoyez-vous\b/g, 'vois-tu'], [/\bVoyez-vous\b/g, 'Vois-tu'], [/\bcommentez\b/g, 'commente'], [/\bCommentez\b/g, 'Commente'], [/\bsuivez\b/g, 'suis'], [/\bSuivez\b/g, 'Suis']];
-  for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') for (const [re, t] of TU) sc[k] = sc[k].replace(re, t);
+    [/\bvoyez-vous\b/g, 'vois-tu'], [/\bVoyez-vous\b/g, 'Vois-tu'], [/\bcommentez\b/g, 'commente'], [/\bCommentez\b/g, 'Commente'], [/\bsuivez\b/g, 'suis'], [/\bSuivez\b/g, 'Suis'],
+    [/\bEt vous\b/g, 'Et toi'], [/\bet vous\b/g, 'et toi'], [/\bDites\b/g, 'Dis'], [/\bdites\b/g, 'dis'], [/\bselon vous\b/gi, 'selon toi']];
+  // « doubler la mise » (interdit) : remplacé par « creuser l'écart », au même temps
+  const MISE = (m, base, fin) => `creus${fin} l'écart`;
+  for (const sc of s.scenes ?? []) for (const k of ['voix', 'question']) if (typeof sc[k] === 'string') { for (const [re, t] of TU) sc[k] = sc[k].replace(re, t); sc[k] = sc[k].replace(/(doubl|tripl)(\p{L}*) la mise/giu, MISE); }
   (s.scenes ?? []).forEach((sc, i) => {
     const n = i + 1;
     if (sc.type === 'intro') { sc.surtitre ||= 'Coup d\'Envoi'; if (!Array.isArray(sc.lignes) || !sc.lignes.length) sc.lignes = Array.isArray(sc.titre) && sc.titre.length ? sc.titre.slice(0, 3) : ['Coup', "d'envoi"]; }
@@ -515,8 +518,8 @@ const controleFaits = (s) => {
       if (!COMPETITIONS_CONNUES.test(t)) pb.push(`place « ${p} » (${sc.type}) sans compétition nommée (dis « en Liga », « en Premier League »…)`);
     }
     if (sc.type === 'titre') continue;
-    // 2. Source « ESPN » : seulement pour un contenu tiré des MATCHS
-    if (sc.source === 'ESPN' && ['info', 'trio', 'chiffre', 'question'].includes(sc.type) && !clubDe({}, t).length) pb.push(`scène ${sc.type} attribuée à ESPN sans équipe des MATCHS : mets la vraie source ou retire-la`);
+    // 2. Source « ESPN » : seulement pour un contenu tiré des MATCHS (vidéo à la demande : tout parle du club demandé, pas besoin de le renommer)
+    if (sc.source === 'ESPN' && ['info', 'trio', 'chiffre', 'question'].includes(sc.type) && !SUJET && !clubDe({}, t).length) pb.push(`scène ${sc.type} attribuée à ESPN sans équipe des MATCHS : mets la vraie source ou retire-la`);
     // 3. Un match annoncé (à venir) existe dans les MATCHS et nomme sa compétition
     if (['info', 'trio', 'chiffre', 'question', 'intro'].includes(sc.type) && /\b(match|rencontre|affiche|choc|derby)\b/i.test(t) && /(\bheures?\b|\bgmt\b|ce soir|demain|aujourd'hui|cet apr[eè]s-midi|en retard|à venir|prochain)/i.test(t)) {
       const clubs = clubDe(sc, t).filter((c) => tousMatchs.some((m) => m.genre !== 'resultat' && (memeEquipe(m.domicile, c) || memeEquipe(m.exterieur, c))));
