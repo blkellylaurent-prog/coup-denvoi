@@ -515,8 +515,8 @@ const controleFaits = (s) => {
       if (!COMPETITIONS_CONNUES.test(t)) pb.push(`place « ${p} » (${sc.type}) sans compétition nommée (dis « en Liga », « en Premier League »…)`);
     }
     if (sc.type === 'titre') continue;
-    // 2. Source « ESPN » : seulement pour un contenu tiré des MATCHS
-    if (sc.source === 'ESPN' && ['info', 'trio', 'chiffre', 'question'].includes(sc.type) && !clubDe({}, t).length) pb.push(`scène ${sc.type} attribuée à ESPN sans équipe des MATCHS : mets la vraie source ou retire-la`);
+    // 2. Source « ESPN » : seulement pour un contenu tiré des MATCHS (vidéo à la demande : tout parle du club demandé, pas besoin de le renommer)
+    if (sc.source === 'ESPN' && ['info', 'trio', 'chiffre', 'question'].includes(sc.type) && !SUJET && !clubDe({}, t).length) pb.push(`scène ${sc.type} attribuée à ESPN sans équipe des MATCHS : mets la vraie source ou retire-la`);
     // 3. Un match annoncé (à venir) existe dans les MATCHS et nomme sa compétition
     if (['info', 'trio', 'chiffre', 'question', 'intro'].includes(sc.type) && /\b(match|rencontre|affiche|choc|derby)\b/i.test(t) && /(\bheures?\b|\bgmt\b|ce soir|demain|aujourd'hui|cet apr[eè]s-midi|en retard|à venir|prochain)/i.test(t)) {
       const clubs = clubDe(sc, t).filter((c) => tousMatchs.some((m) => m.genre !== 'resultat' && (memeEquipe(m.domicile, c) || memeEquipe(m.exterieur, c))));
