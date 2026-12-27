@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-27",
+  "edition": "midi",
+  "format": "actualite",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Alexander Isak déçoit à Liverpool après sept matchs consécutifs sans marquer le moindre but.",
+  "titreYoutube": "Alexander Isak inquiète après sept matchs sans but | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "C'est la crise pour Alexander Isak. L'attaquant n'y arrive plus.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Isak",
+        "en crise",
+        "0 but"
+      ],
+      "variante": 3
+    },
+    {
+      "type": "info",
+      "voix": "Alexander Isak subit de vives critiques. Il reste muet depuis sept rencontres d'affilée.",
+      "source": "Foot Mercato",
+      "etiquette": "L'info du jour",
+      "surligne": 1,
+      "detail": "Sept matchs consécutifs sans marquer pour le joueur le plus cher des Reds.",
+      "titre": [
+        "Alexander Isak",
+        "subit de vives",
+        "critiques"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "Le Paris Saint-Germain préparerait une offre de quatre-vingts millions d'euros pour s'offrir Kenan Yildiz, le jeune milieu de la Juventus Turin.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "valeur": 80,
+      "texte": "Millions d'euros préparés par le PSG pour Kenan Yildiz."
+    },
+    {
+      "type": "info",
+      "voix": "À Manchester City, l'entraîneur Enzo Maresca envisage d'écarter son gardien Gianluigi Donnarumma après sa sixième faute directe ayant mené à un but.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Maresca",
+        "tranche"
+      ],
+      "surligne": 0,
+      "detail": "Le coach des Skyblues réfléchit à donner du repos au portier italien."
+    },
+    {
+      "type": "question",
+      "voix": "Liverpool doit-il mettre Alexander Isak sur le banc pour redynamiser son attaque ?",
+      "question": "Mettre Isak sur le banc ?",
+      "options": [
+        "Oui, indispensable",
+        "Non, le soutenir"
+      ],
+      "etiquette": "Ton avis"
+    },
+    {
+      "type": "info",
+      "voix": "Sone Aluko, l'ancien international nigérian, est devenu le premier entraîneur africain de l'histoire à diriger un club en Premier League avec Ipswich Town.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "Histoire",
+      "afrique": true,
+      "texte": "Aluko entre dans l'histoire.",
+      "titre": [
+        "Sone Aluko"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Faut-il écarter Alexander Isak du onze de départ ? Réponds en commentaire. Abonne-toi, on se retrouve au prochain coup d'envoi.",
+      "titre": "À ce soir !",
+      "question": "Faut-il écarter Alexander Isak du onze de départ ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "RMC Sport",
+    "Afrik-Foot"
+  ]
+}
