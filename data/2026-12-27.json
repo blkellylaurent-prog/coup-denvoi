@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-27",
+  "edition": "matin",
+  "format": "programme",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Chelsea se déplace à Coventry avec l'obligation de s'imposer pour stopper sa série noire et remonter au classement.",
+  "titreYoutube": "Chelsea en déplacement à Coventry : les enjeux du match | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Chelsea joue très gros ce dimanche. Le club londonien peut-il confirmer ses ambitions ?",
+      "lignes": [
+        "Chelsea",
+        "sous",
+        "pression"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "variante": 2,
+      "couleurs": [
+        "#87cced",
+        "#144992"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce dimanche à quatorze heures GMT, place au championnat d'Angleterre avec l'affiche entre Coventry City et Chelsea sur la pelouse du Coventry Building Society Arena, en direct sur ESPN.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Coventry City",
+      "exterieur": "Chelsea",
+      "codeD": "COV",
+      "codeE": "CHE",
+      "couleurD": "#87cced",
+      "couleurE": "#144992",
+      "quand": "Dimanche · 14h00 GMT",
+      "competition": "Premier League",
+      "stade": "Coventry Building Society Arena",
+      "ville": "Coventry"
+    },
+    {
+      "type": "classement",
+      "voix": "Au classement de Premier League, Chelsea pointe à la dixième place avec vingt-trois points en seize matchs, à quatorze longueurs du leader Arsenal. En face, Coventry est seizième.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "equipe": "Chelsea",
+      "club": "Chelsea FC",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 10,
+          "equipe": "Chelsea",
+          "points": 23,
+          "joues": 16
+        },
+        {
+          "rang": 16,
+          "equipe": "Coventry City",
+          "points": 16,
+          "joues": 16
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Mardi à dix-neuf heures trente GMT, Tottenham Hotspur accueille Brighton et Hove Albion au Tottenham Hotspur Stadium en Premier League, un match à suivre sur ESPN.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Tottenham Hotspur",
+      "exterieur": "Brighton & Hove Albion",
+      "codeD": "TOT",
+      "codeE": "BHA",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "quand": "Mardi · 19h30 GMT",
+      "competition": "Premier League",
+      "stade": "Tottenham Hotspur Stadium",
+      "ville": "London"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau au Bayern Munich. Selon The Athletic, le club allemand étudie la piste d'un prêt de Marcus Rashford en provenance de Manchester United pour renforcer son attaque cet hiver.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Rashford",
+        "vers",
+        "le Bayern"
+      ],
+      "surligne": 1,
+      "detail": "Le Bayern Munich pense à un prêt de Marcus Rashford."
+    },
+    {
+      "type": "info",
+      "voix": "Côté Afrique, le sélectionneur du Mali, Anthony da Silva, tente de convaincre l'ancien milieu du Paris Saint-Germain Oumar Camara de rejoindre les Aigles pour la Coupe d'Afrique des nations.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "CAN 2027",
+      "afrique": true,
+      "surtitre": "Sélection",
+      "lignes": [
+        "Oumar Camara",
+        "courtisé",
+        "par le Mali"
+      ],
+      "titre": [
+        "Côté Afrique"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Chelsea a-t-il les ressources nécessaires pour s'imposer face à Coventry et relancer sa saison en Premier League ? Réponds en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "Bonne journée !",
+      "question": "Chelsea a-t-il les ressources nécessaires pour s'imposer face à Coventry et relancer sa saison en Premier League ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport",
+    "Afrik-Foot"
+  ]
+}
