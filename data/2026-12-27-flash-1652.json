@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-27",
+  "edition": "flash-1652",
+  "format": "flash-apres",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "João Pedro porte Chelsea avec un triplé fracassant mais retombe aussitôt à l'infirmerie.",
+  "titreYoutube": "Chelsea : le drame de João Pedro après son triplé | Coup d'Envoi",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "João Pedro a tout brisé ! Mais la soirée a tourné au drame pour Chelsea.",
+      "surtitre": "Spécial Chelsea",
+      "lignes": [
+        "João",
+        "Pedro",
+        "blessé !"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#87cced",
+        "#144992"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "En Premier League, Chelsea s'impose trois buts à un face à Coventry City.",
+      "source": "ESPN",
+      "etiquette": "Le match",
+      "domicile": "Coventry City",
+      "exterieur": "Chelsea",
+      "codeD": "COV",
+      "codeE": "CHE",
+      "couleurD": "#87cced",
+      "couleurE": "#144992",
+      "scoreD": 1,
+      "scoreE": 3,
+      "nom": "Coventry Building Society Arena",
+      "club": "Coventry Building Society Arena",
+      "competition": "Premier League",
+      "stade": "Coventry Building Society Arena",
+      "ville": "Coventry",
+      "quand": "Terminé"
+    },
+    {
+      "type": "frise",
+      "voix": "João Pedro ouvre le score à la septième minute, creuse l'écart à la cinquante-sixième et signe son triplé à la soixante-deuxième minute.",
+      "source": "ESPN",
+      "etiquette": "Le film du match",
+      "domicile": "Coventry City",
+      "exterieur": "Chelsea",
+      "codeD": "COV",
+      "codeE": "CHE",
+      "couleurD": "#87cced",
+      "couleurE": "#144992",
+      "scoreD": 1,
+      "scoreE": 3,
+      "competition": "Premier League",
+      "evenements": [
+        {
+          "minute": 7,
+          "type": "but",
+          "joueur": "João Pedro",
+          "passeur": "Malo Gusto",
+          "cote": "E"
+        },
+        {
+          "minute": 56,
+          "type": "but",
+          "joueur": "João Pedro",
+          "passeur": "Cole Palmer",
+          "cote": "E"
+        },
+        {
+          "minute": 62,
+          "type": "but",
+          "joueur": "João Pedro",
+          "passeur": "Morgan Rogers",
+          "cote": "E"
+        },
+        {
+          "minute": 76,
+          "type": "but",
+          "joueur": "Ephron Mason-Clark",
+          "passeur": "Brandon Thomas-Asante",
+          "cote": "D"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Selon Foot Mercato, l'attaquant brésilien João Pedro est de nouveau sorti sur blessure après son triplé.",
+      "source": "ESPN",
+      "etiquette": "Le tournant",
+      "surligne": 1,
+      "detail": "62e minute",
+      "titre": [
+        "Selon Foot",
+        "Mercato"
+      ]
+    },
+    {
+      "type": "duel",
+      "voix": "Chelsea a dominé les débats avec soixante-douze pour cent de possession et six cent trente-huit passes réussies contre cent quatre-vingt-quinze pour Coventry.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Coventry City",
+      "exterieur": "Chelsea",
+      "codeD": "COV",
+      "codeE": "CHE",
+      "couleurD": "#87cced",
+      "couleurE": "#144992",
+      "scoreD": 1,
+      "scoreE": 3,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 28,
+          "e": 72
+        },
+        {
+          "texte": "tirs",
+          "d": 11,
+          "e": 13
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 4,
+          "e": 4
+        },
+        {
+          "texte": "corners",
+          "d": 5,
+          "e": 1
+        }
+      ]
+    },
+    {
+      "type": "compo",
+      "voix": "Positionné en quatre deux trois un avec Cole Palmer en soutien, Chelsea a constamment perforé la défense adverse.",
+      "source": "ESPN",
+      "etiquette": "Le plan de jeu",
+      "equipe": "Chelsea",
+      "couleur": "#144992",
+      "systeme": "4-2-3-1",
+      "lignesCompo": [
+        [
+          "Emiliano Martínez"
+        ],
+        [
+          "Maxence Lacroix",
+          "Pep Chavarría",
+          "Josh Acheampong",
+          "Malo Gusto"
+        ],
+        [
+          "Moisés Caicedo",
+          "Jordan Henderson"
+        ],
+        [
+          "Pedro Neto",
+          "Morgan Rogers",
+          "Cole Palmer"
+        ],
+        [
+          "João Pedro"
+        ]
+      ]
+    },
+    {
+      "type": "classement",
+      "voix": "En Premier League, Chelsea remonte à la huitième place avec vingt-six points, à seulement quatre longueurs du top quatre.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Chelsea",
+      "club": "Chelsea",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 37,
+          "joues": 16
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 8,
+          "equipe": "Chelsea",
+          "points": 26,
+          "joues": 17
+        },
+        {
+          "rang": 16,
+          "equipe": "Coventry City",
+          "points": 16,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Auteur d'un triplé retentissant pour son retour, l'attaquant brésilien João Pedro a malheureusement rechuté.",
+      "source": "ESPN",
+      "etiquette": "L'homme du match",
+      "nom": "João Pedro",
+      "club": "Chelsea",
+      "couleur": "#144992",
+      "elements": [
+        {
+          "valeur": 3,
+          "texte": "buts"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Le problème, c'est que Chelsea retrouve l'efficacité offensive mais replonge immédiatement son buteur à l'infirmerie.",
+      "source": "Foot Mercato",
+      "etiquette": "L'analyse",
+      "titre": [
+        "Efficacité",
+        "retrouvée",
+        "mais gâchée"
+      ],
+      "surligne": 0,
+      "detail": "Inquiétude à Chelsea"
+    },
+    {
+      "type": "affiche",
+      "voix": "Chelsea enchaîne dès mercredi à vingt heures quinze GMT sur le terrain d'Ipswich Town en Premier League.",
+      "source": "ESPN",
+      "etiquette": "Prochain rendez-vous",
+      "domicile": "Ipswich Town",
+      "exterieur": "Chelsea",
+      "codeD": "IPS",
+      "codeE": "CHE",
+      "couleurD": "#0000fa",
+      "couleurE": "#144992",
+      "quand": "Mercredi · 20h15 GMT",
+      "competition": "Premier League",
+      "stade": "Portman Road",
+      "ville": "Ipswich"
+    },
+    {
+      "type": "fin",
+      "voix": "Chelsea peut-il viser le top quatre sans João Pedro ? Dis-le en commentaire. Abonne-toi pour ne rien rater de la suite pour Chelsea.",
+      "titre": "À bientôt !",
+      "question": "Chelsea peut-il viser le top quatre sans João Pedro ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
