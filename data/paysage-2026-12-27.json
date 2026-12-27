@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-27",
+  "edition": "paysage",
+  "partie": "journal",
+  "emission": [
+    "LE JOURNAL",
+    "DU SOIR"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-26",
+  "fin": "2026-12-27",
+  "titreYoutube": "Arsenal accroché 1-1 par Crystal Palace, Chelsea gagne 3-1 chez Coventry City | Le journal du soir (",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Arsenal freiné et Chelsea en forme",
+      "puces": [
+        "Arsenal et Crystal Palace font 1-1",
+        "Triplé de João Pedro pour Chelsea",
+        "Manchester United bat Nottingham 2-0"
+      ],
+      "voix": "Arsenal cale en Premier League. Tu vas découvrir pourquoi les Gunners ont perdu des points précieux ce dimanche face à Crystal Palace. Chelsea brille grâce à un triplé de João Pedro et Manchester United confirme son retour en forme avec deux buts rapides après la pause.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 27 décembre",
+        "aLaUne": [
+          {
+            "jour": "dimanche",
+            "competition": "Premier League",
+            "domicile": "Crystal Palace",
+            "exterieur": "Arsenal",
+            "scoreD": 1,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "71'",
+                "joueur": "Kai Havertz",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "80'",
+                "joueur": "Axel Disasi",
+                "equipe": "Crystal Palace",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "CRY",
+            "codeE": "ARS",
+            "couleurD": "#0202fb",
+            "couleurE": "#e20520"
+          },
+          {
+            "jour": "dimanche",
+            "competition": "Premier League",
+            "domicile": "Coventry City",
+            "exterieur": "Chelsea",
+            "scoreD": 1,
+            "scoreE": 3,
+            "buts": [
+              {
+                "minute": "7'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "56'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "62'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "76'",
+                "joueur": "Ephron Mason-Clark",
+                "equipe": "Coventry City",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "COV",
+            "codeE": "CHE",
+            "couleurD": "#87cced",
+            "couleurE": "#144992"
+          },
+          {
+            "jour": "dimanche",
+            "competition": "Premier League",
+            "domicile": "Manchester United",
+            "exterieur": "Nottingham Forest",
+            "scoreD": 2,
+            "scoreE": 0,
+            "buts": [
+              {
+                "minute": "47'",
+                "joueur": "Youri Tielemans",
+                "equipe": "Manchester United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "51'",
+                "joueur": "Marcus Rashford",
+                "equipe": "Manchester United",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "MAN",
+            "codeE": "NFO",
+            "couleurD": "#da020e",
+            "couleurE": "#c8102e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matchs-du-jour",
+      "type": "resultats",
+      "badge": "LES MATCHS DU JOUR",
+      "titre": "Le point sur la Premier League",
+      "puces": [
+        "Arsenal leader avec 38 points",
+        "Triplé de João Pedro pour Chelsea",
+        "Manchester United gagne 2-0"
+      ],
+      "voix": "Arsenal reste en tête de la Premier League avec 38 points, mais le nul 1-1 contre Crystal Palace freine sa progression. Kai Havertz a ouvert le score à la 71e minute, avant qu'Axel Disasi n'égalise à la 80e minute. Ce résultat montre la difficulté des Gunners à verrouiller leurs fins de match face à une équipe classée 19e. Chelsea s'impose 3-1 face à Coventry City. João Pedro a porté les Blues avec un triplé aux 7e, 56e et 62e minutes. Cette efficacité offensive permet à Chelsea de remonter à la 8e place. Manchester United bat Nottingham Forest 2-0. Youri Tielemans et Marcus Rashford ont marqué rapidement après la pause, aux 47e et 51e minutes. Ce succès permet aux Red Devils de sortir de la zone rouge avec 14 points. Le réalisme devant le but a fait la différence pour Manchester United, qui a su concrétiser ses occasions dès le retour des vestiaires.",
+      "source": "ESPN",
+      "donnees": {
+        "resultats": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "dimanche",
+            "date": "2026-12-27",
+            "domicile": "Crystal Palace",
+            "exterieur": "Arsenal",
+            "codeD": "CRY",
+            "codeE": "ARS",
+            "couleurD": "#0202fb",
+            "couleurE": "#e20520",
+            "scoreD": 1,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "71'",
+                "joueur": "Kai Havertz",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "80'",
+                "joueur": "Axel Disasi",
+                "equipe": "Crystal Palace",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 19,
+                "points": 13,
+                "ecartLeader": 25
+              },
+              "exterieur": {
+                "rang": 1,
+                "points": 38,
+                "ecartLeader": 0
+              }
+            }
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "dimanche",
+            "date": "2026-12-27",
+            "domicile": "Coventry City",
+            "exterieur": "Chelsea",
+            "codeD": "COV",
+            "codeE": "CHE",
+            "couleurD": "#87cced",
+            "couleurE": "#144992",
+            "scoreD": 1,
+            "scoreE": 3,
+            "buts": [
+              {
+                "minute": "7'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "56'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "62'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "76'",
+                "joueur": "Ephron Mason-Clark",
+                "equipe": "Coventry City",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 16,
+                "points": 16,
+                "ecartLeader": 22
+              },
+              "exterieur": {
+                "rang": 8,
+                "points": 26,
+                "ecartLeader": 12
+              }
+            }
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "dimanche",
+            "date": "2026-12-27",
+            "domicile": "Manchester United",
+            "exterieur": "Nottingham Forest",
+            "codeD": "MAN",
+            "codeE": "NFO",
+            "couleurD": "#da020e",
+            "couleurE": "#c8102e",
+            "scoreD": 2,
+            "scoreE": 0,
+            "buts": [
+              {
+                "minute": "47'",
+                "joueur": "Youri Tielemans",
+                "equipe": "Manchester United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "51'",
+                "joueur": "Marcus Rashford",
+                "equipe": "Manchester United",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 17,
+                "points": 14,
+                "ecartLeader": 24
+              },
+              "exterieur": {
+                "rang": 13,
+                "points": 18,
+                "ecartLeader": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "histoire",
+      "type": "histoire",
+      "badge": "L'INFO DU JOUR",
+      "titre": "Le PSG vise Yildiz et Arsenal piétine",
+      "puces": [
+        "PSG premier en Ligue 1 avec 35 points",
+        "Arsenal leader avec 4 points d'avance",
+        "Yildiz suivi par le PSG selon Foot Mercato"
+      ],
+      "voix": "Le PSG rêve de Kenan Yildiz, selon Foot Mercato. Le club parisien, premier de Ligue 1 avec 35 points, suit le milieu offensif de la Juventus. Ce dossier complexe reste ouvert car la Juventus ne souhaite pas brader son joueur. En parallèle, Arsenal a perdu des points précieux en Premier League. Avec 38 points, les Gunners ne comptent plus que 4 points d'avance sur Manchester City. Ce match nul contre Crystal Palace relance la course au titre, selon RMC Sport. Arsenal a manqué de précision dans le dernier geste pour creuser l'écart. Le leader londonien devra impérativement retrouver son efficacité offensive pour maintenir sa position. La fin de saison s'annonce disputée dans le championnat anglais.",
+      "source": "Foot Mercato, RMC Sport",
+      "donnees": {
+        "classementsLeaders": [
+          {
+            "competition": "Liga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Barcelona",
+                "code": "BAR",
+                "couleur": null,
+                "points": 51
+              },
+              {
+                "rang": 2,
+                "equipe": "Real Madrid",
+                "code": "RMA",
+                "couleur": null,
+                "points": 43
+              },
+              {
+                "rang": 3,
+                "equipe": "Atlético Madrid",
+                "code": "ATM",
+                "couleur": null,
+                "points": 38
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Premier League",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Arsenal",
+                "code": "ARS",
+                "couleur": null,
+                "points": 38
+              },
+              {
+                "rang": 2,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 34
+              },
+              {
+                "rang": 3,
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
+                "couleur": null,
+                "points": 33
+              }
+            ],
+            "ecart": 4
+          },
+          {
+            "competition": "Ligue 1",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Paris Saint-Germain",
+                "code": "PSG",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 2,
+                "equipe": "Marseille",
+                "code": "OLM",
+                "couleur": null,
+                "points": 27
+              },
+              {
+                "rang": 3,
+                "equipe": "Paris FC",
+                "code": "PAR",
+                "couleur": null,
+                "points": 24
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Serie A",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Lazio",
+                "code": "LAZ",
+                "couleur": null,
+                "points": 42
+              },
+              {
+                "rang": 2,
+                "equipe": "Internazionale",
+                "code": "INT",
+                "couleur": null,
+                "points": 37
+              },
+              {
+                "rang": 3,
+                "equipe": "AC Milan",
+                "code": "MIL",
+                "couleur": null,
+                "points": 35
+              }
+            ],
+            "ecart": 5
+          },
+          {
+            "competition": "Bundesliga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Bayer Leverkusen",
+                "code": "B04",
+                "couleur": null,
+                "points": 31
+              },
+              {
+                "rang": 2,
+                "equipe": "SC Freiburg",
+                "code": "SCF",
+                "couleur": null,
+                "points": 30
+              },
+              {
+                "rang": 3,
+                "equipe": "Borussia Dortmund",
+                "code": "DOR",
+                "couleur": null,
+                "points": 30
+              }
+            ],
+            "ecart": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Le bilan des matchs",
+      "puces": [
+        "Crystal Palace 1-1 Arsenal",
+        "Coventry City 1-3 Chelsea",
+        "Manchester United 2-0 Nottingham Forest"
+      ],
+      "voix": "Arsenal perd 2 points avec ce score de 1-1 à Crystal Palace pendant que Manchester United s'impose 2-0 contre Nottingham Forest. Abonne-toi à Coup d'Envoi pour ne rien manquer des prochains débats. Arsenal a-t-il les ressources collectives suffisantes pour conserver son rang face à Chelsea et Manchester United ?",
+      "source": "ESPN",
+      "donnees": {
+        "matchs": [
+          "Crystal Palace 1-1 Arsenal",
+          "Coventry City 1-3 Chelsea",
+          "Manchester United 2-0 Nottingham Forest"
+        ]
+      }
+    }
+  ]
+}
