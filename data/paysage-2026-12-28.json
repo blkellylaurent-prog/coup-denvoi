@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-28",
+  "edition": "paysage",
+  "partie": "programme",
+  "emission": [
+    "DEMAIN",
+    "AU PROGRAMME"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-27",
+  "fin": "2026-12-28",
+  "titreYoutube": "Everton - Man City, Tottenham Hotspur - Brighton & Hove Albion | Demain au programme (28 décembre)",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "City en déplacement à Everton",
+      "puces": [
+        "Everton contre Manchester City",
+        "Mardi 29 décembre à 20h15 heure GMT",
+        "Compétition Premier League"
+      ],
+      "voix": "Manchester City joue gros ce mardi. Le club se déplace sur la pelouse d'Everton pour un match crucial en Premier League. Cette rencontre se déroulera le mardi 29 décembre à 20h15 heure GMT. Manchester City doit impérativement gagner pour maintenir sa dynamique au classement face à une équipe d'Everton qui cherche des points.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 29 décembre",
+        "affiches": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "20h15",
+            "domicile": "Everton",
+            "exterieur": "Manchester City",
+            "codeD": "EVE",
+            "codeE": "MNC",
+            "couleurD": "#0606fa",
+            "couleurE": "#99c5ea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prochaines",
+      "type": "prochaines",
+      "badge": "DEMAIN",
+      "titre": "Everton contre Manchester City",
+      "puces": [
+        "Everton contre Manchester City mardi 29 décembre 2026",
+        "Coup d'envoi à 20h15 heure GMT en Premier League",
+        "Manchester City joue à l'extérieur face à Everton"
+      ],
+      "voix": "Tu poursuis avec les affiches à venir sur les terrains européens. Le mardi 29 décembre 2026, Manchester City se déplace sur la pelouse d'Everton. Le coup d'envoi est fixé à 20h15 heure GMT dans le cadre de la Premier League. Manchester City joue à l'extérieur pour cette rencontre importante du championnat anglais. Ce duel oppose Manchester City à Everton pour le compte de la compétition nationale. La formation de Manchester City dispute cette rencontre à l'extérieur mardi soir. Everton accueille Manchester City dans ce match programmé à 20h15 heure GMT. La confrontation entre Everton et Manchester City représente un choc du calendrier. Ce match oppose Everton à Manchester City le mardi 29 décembre 2026. Manchester City cherche un résultat positif hors de ses terres contre Everton. Reste connecté pour suivre cette affiche de Premier League à 20h15 heure GMT.",
+      "source": "ESPN",
+      "donnees": {
+        "prochaines": [
+          {
+            "club": "Manchester City",
+            "code": "MNC",
+            "couleur": "#99c5ea",
+            "adversaire": "Everton",
+            "codeAdv": "EVE",
+            "couleurAdv": "#0606fa",
+            "aDomicile": false,
+            "competition": "Premier League",
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "20h15",
+            "aujourdhui": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "agenda",
+      "type": "agenda",
+      "badge": "AUSSI DEMAIN",
+      "titre": "Les affiches de Premier League",
+      "puces": [
+        "Tottenham Hotspur vs Brighton : mardi à 19h30 GMT",
+        "Hull City vs Leeds United : mardi à 19h30 GMT",
+        "Matchs de Premier League le 29 décembre 2026"
+      ],
+      "voix": "Regardons la suite du programme de ce mardi 29 décembre 2026. En Premier League, Tottenham Hotspur reçoit Brighton & Hove Albion à 19h30 heure GMT. Cette affiche met aux prises deux clubs engagés dans la même soirée. Tottenham Hotspur cherche l'avantage à domicile dès le coup d'envoi à 19h30 heure GMT. À la même heure, 19h30 heure GMT, Hull City croise le fer avec Leeds United, toujours en Premier League. Hull City et Leeds United disputent ce duel simultané pour marquer des points. Abonne-toi pour ne rien manquer.",
+      "source": "ESPN",
+      "donnees": {
+        "affiches": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "19h30",
+            "domicile": "Tottenham Hotspur",
+            "exterieur": "Brighton & Hove Albion",
+            "codeD": "TOT",
+            "codeE": "BHA",
+            "couleurD": "#ffffff",
+            "couleurE": "#0606fa"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 9,
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "19h30",
+            "domicile": "Hull City",
+            "exterieur": "Leeds United",
+            "codeD": "HUL",
+            "codeE": "LEE",
+            "couleurD": "#f28800",
+            "couleurE": "#ffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Bilan et choc Everton Manchester City",
+      "puces": [
+        "Everton contre Manchester City mardi à 20h15 heure GMT",
+        "Tottenham affronte Brighton mardi à 19h30 heure GMT",
+        "Hull City reçoit Leeds United mardi à 19h30 heure GMT"
+      ],
+      "voix": "La Premier League propose de grands duels ce mardi avec le choc entre Everton et Manchester City à 20h15 heure GMT. Abonne-toi à Coup d'Envoi pour ne rien rater des analyses. Manchester City parviendra-t-il à s'imposer sur la pelouse d'Everton ?",
+      "source": "ESPN",
+      "donnees": {
+        "affiches": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "20h15",
+            "domicile": "Everton",
+            "exterieur": "Manchester City",
+            "codeD": "EVE",
+            "codeE": "MNC",
+            "couleurD": "#0606fa",
+            "couleurE": "#99c5ea"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "19h30",
+            "domicile": "Tottenham Hotspur",
+            "exterieur": "Brighton & Hove Albion",
+            "codeD": "TOT",
+            "codeE": "BHA",
+            "couleurD": "#ffffff",
+            "couleurE": "#0606fa"
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 9,
+            "jour": "mardi",
+            "date": "2026-12-29",
+            "heureGMT": "19h30",
+            "domicile": "Hull City",
+            "exterieur": "Leeds United",
+            "codeD": "HUL",
+            "codeE": "LEE",
+            "couleurD": "#f28800",
+            "couleurE": "#ffffff"
+          }
+        ]
+      }
+    }
+  ]
+}
