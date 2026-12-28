@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-28",
+  "edition": "soir",
+  "format": "actualite",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Real Madrid et Kylian Mbappé brillent sous les projecteurs des Globe Soccer Awards à Dubaï.",
+  "titreYoutube": "Globe Soccer Awards : Mbappé sacré joueur de l'année et le palmarès complet | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Kylian Mbappé a été mis à l'honneur lors des Globe Soccer Awards à Dubaï, où le PSG a également été largement récompensé.",
+      "lignes": [
+        "Real",
+        "Mbappé",
+        "Roi"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "variante": 3
+    },
+    {
+      "type": "info",
+      "voix": "Kylian Mbappé a été sacré joueur de l'année lors des Globe Soccer Awards à Dubaï.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "L'info du jour",
+      "titre": [
+        "Mbappé",
+        "Sacre",
+        "Dubaï"
+      ],
+      "detail": "Le Français devance Lamine Yamal au palmarès."
+    },
+    {
+      "type": "chiffre",
+      "voix": "Cinquante-huit buts et treize passes décisives en soixante matchs pour le prodige français.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "Le chiffre",
+      "valeur": 58,
+      "texte": "Buts inscrits par Mbappé sur la saison"
+    },
+    {
+      "type": "info",
+      "voix": "Cristiano Ronaldo a déclaré en marge de la cérémonie vouloir atteindre la barre des mille buts.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "titre": [
+        "Ronaldo",
+        "Objectif",
+        "1000"
+      ],
+      "detail": "La star portugaise vise ce record avant sa retraite."
+    },
+    {
+      "type": "question",
+      "voix": "Cristiano Ronaldo atteindra-t-il la barre mythique des mille buts en carrière ?",
+      "etiquette": "Ton avis",
+      "question": "Ronaldo inscrira-t-il 1000 buts ?",
+      "options": [
+        "Oui, sans aucun doute",
+        "Non, c'est trop dur"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Côté Afrique, Mamadou Sarr est revenu sur la finale de la Coupe d'Afrique des nations et le penalty de Brahim Diaz.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "CAN",
+      "titre": [
+        "Mamadou",
+        "Sarr",
+        "Bilan"
+      ],
+      "afrique": true,
+      "texte": "Le défenseur évoque le duel face à Edouard Mendy."
+    },
+    {
+      "type": "fin",
+      "voix": "Kylian Mbappé remportera-t-il le prochain Ballon d'Or avec le Real Madrid ? Donne ton avis en commentaire. Prends ta place en tribune : abonne-toi.",
+      "titre": "À demain !",
+      "question": "Kylian Mbappé remportera-t-il le prochain Ballon d'Or avec le Real Madrid ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Mundo Deportivo (Real Madrid)",
+    "RMC Sport",
+    "Afrik-Foot"
+  ]
+}
