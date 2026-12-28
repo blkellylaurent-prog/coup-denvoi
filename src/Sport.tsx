@@ -9,6 +9,7 @@ import {Frise, Duel, Compo, Classement, Joueur} from './Ecrans';
 import {PhotoFond, Credit, Maillot, Tribunes, Ballon} from './Vivant';
 import {MODELES as SERIE12, CLAIRS as CLAIRS12, POUR_CHIFFRES as CHIFFRES12, Contenu} from './Modeles';
 import {MODELES2, CLAIRS2, POUR_CHIFFRES2} from './Modeles2';
+import {VARIANTES} from './Donnees2';
 // 100 modèles d'écran : séries 1 et 2 (src/Modeles.tsx), puis série 3 (src/Modeles2.tsx)
 const MODELES = [...SERIE12, ...MODELES2];
 const CLAIRS = new Set([...CLAIRS12, ...[...CLAIRS2].map((i) => i + SERIE12.length)]);
@@ -450,8 +451,13 @@ const Scene: React.FC<{s: SceneSport; nom: string; compte: string; piste: Piste 
   const aSortie = s.type !== 'intro' && f < T;
   const aEntree = s.type !== 'fin' && f > duree - T;
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125; // en % de la largeur
+  // écrans de données (score, film du match, stats, classement, homme du match) : l'écran d'origine ou un des 21 dessins,
+  // tiré selon le jour et la place de la scène. « variante » (dans le script) force un dessin précis : 0 = écran d'origine.
+  const jeu = VARIANTES[s.type];
+  const variante = jeu ? ((s as any).variante as number | undefined) ?? (jour * 3 + index * 2) % (jeu.length + 1) : 0;
+  const V = variante ? jeu?.[variante - 1] : undefined;
   return (<AbsoluteFill>
-    {s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? (modele !== undefined || choixChiffre >= 2 ? <ModeleScene {...p} s={s} m={modele ?? POUR_CHIFFRES[(jour * 3 + index) % POUR_CHIFFRES.length]} date={date} /> : <Chiffre {...p} s={s} dispo={nInfo} />)
+    {V ? <V {...q} s={s} /> : s.type === 'intro' ? <Intro {...p} s={s} /> : s.type === 'affiche' ? <Affiche {...p} s={s} /> : s.type === 'chiffre' ? (modele !== undefined || choixChiffre >= 2 ? <ModeleScene {...p} s={s} m={modele ?? POUR_CHIFFRES[(jour * 3 + index) % POUR_CHIFFRES.length]} date={date} /> : <Chiffre {...p} s={s} dispo={nInfo} />)
       : s.type === 'info' ? (choixInfo >= 4 ? <ModeleScene {...p} s={s} m={choixInfo - 4} date={date} /> : <Info {...p} s={s} dispo={choixInfo} />) : s.type === 'trio' ? <Trio {...p} s={s} />
       : s.type === 'question' ? <Question {...p} s={s} /> : s.type === 'frise' ? <Frise {...q} s={s} /> : s.type === 'duel' ? <Duel {...q} s={s} /> : s.type === 'compo' ? <Compo {...q} s={s} /> : s.type === 'classement' ? <Classement {...q} s={s} /> : s.type === 'joueur' ? <Joueur {...q} s={s} /> : <Fin {...p} s={s as Extract<SceneSport, {type: 'fin'}>} />}
     {((aSortie && styleSortie === 3) || (aEntree && style === 3)) ? (() => { const p = aSortie ? 1 : entree; const xB = -200 + p * 1480; return (<>
