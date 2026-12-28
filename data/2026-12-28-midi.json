@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-28",
+  "edition": "midi",
+  "format": "actualite",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "José Mourinho change de position et autorise le départ d'Endrick du Real Madrid cet hiver.",
+  "titreYoutube": "Real Madrid : Mourinho lâche sa décision cash pour Endrick | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, coup de théâtre au Real Madrid ! José Mourinho vient de changer d'avis sur un départ.",
+      "surtitre": "L'actu foot",
+      "lignes": [
+        "Mourinho",
+        "lâche",
+        "Endrick"
+      ],
+      "variante": 2
+    },
+    {
+      "type": "info",
+      "voix": "Alors que le technicien portugais bloquait tout l'effectif, il accepte désormais de laisser partir le jeune attaquant brésilien Endrick cet hiver pour chercher du temps de jeu.",
+      "etiquette": "L'info du jour",
+      "badge": "Real Madrid",
+      "titre": [
+        "Porte",
+        "ouverte pour",
+        "Endrick"
+      ],
+      "surligne": 1,
+      "detail": "José Mourinho accepte de prêter le jeune attaquant brésilien.",
+      "afrique": false,
+      "contexte": "Manque de temps de jeu",
+      "options": [],
+      "valeur": 0,
+      "club": "Foot Mercato",
+      "source": "Foot Mercato"
+    },
+    {
+      "type": "chiffre",
+      "voix": "Thibaut Courtois, le gardien belge du Real Madrid, annonce qu'il ne pense pas du tout à la retraite et vise encore trois ou quatre saisons au plus haut niveau.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "etiquette": "Le chiffre",
+      "valeur": 4,
+      "texte": "ans de plus visés par Thibaut Courtois"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau à Lille. Rio Mavuba, l'ancien capitaine des Dogues, devient officiellement entraîneur adjoint aux côtés de Davide Ancelotti.",
+      "source": "RMC Sport",
+      "etiquette": "Du nouveau",
+      "badge": "LOSC",
+      "titre": [
+        "Mavuba",
+        "nouveau staff",
+        "au LOSC"
+      ],
+      "surligne": 1,
+      "detail": "L'ancien milieu lillois intègre le staff de Davide Ancelotti.",
+      "afrique": false
+    },
+    {
+      "type": "question",
+      "voix": "Selon toi, le Real Madrid doit-il prêter le jeune attaquant brésilien dès le mois de janvier ?",
+      "etiquette": "Ton avis",
+      "question": "Le Real doit-il prêter Endrick cet hiver ?",
+      "options": [
+        "Oui, pour jouer",
+        "Non, le garder"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "C'est la folie au Nigeria. De passage dans sa ville natale pour les vacances, Victor Osimhen, le buteur des Super Eagles, a provoqué un rassemblement massif dans les rues.",
+      "source": "Foot Mercato",
+      "etiquette": "Afrique",
+      "badge": "Nigeria",
+      "titre": [
+        "Accueil fou",
+        "pour Osimhen",
+        "au pays"
+      ],
+      "surligne": 1,
+      "detail": "Une foule immense est venue saluer l'attaquant nigérian.",
+      "afrique": true
+    },
+    {
+      "type": "fin",
+      "voix": "José Mourinho a-t-il raison de laisser partir Endrick cet hiver ? Écris ta réponse en commentaire. Abonne-toi pour suivre la suite du dossier José Mourinho.",
+      "titre": "À ce soir !",
+      "question": "José Mourinho a-t-il raison de laisser partir Endrick cet hiver ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "Mundo Deportivo (Real Madrid)",
+    "RMC Sport"
+  ]
+}
