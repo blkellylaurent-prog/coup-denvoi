@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-28",
+  "titre": "Chelsea en feu : déjà trop tard pour les autres ? | Le débat",
+  "question": "Chelsea peut-il remonter sur le podium ?",
+  "statut": "a_valider",
+  "type": "resultat",
+  "sujet": {
+    "haut": "Premier League · dimanche",
+    "dom": "Coventry City",
+    "ext": "Chelsea",
+    "codeD": "COV",
+    "codeE": "CHE",
+    "couleurD": "#87cced",
+    "couleurE": "#144992",
+    "bas": "1 - 3"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Le 1-3 de Chelsea face à Coventry est impressionnant ! Avec le triplé de João Pedro, ils sont inarrêtables.",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Du calme Kodjo. Un match ne fait pas une saison. Ils ont gagné, c'est vrai, mais ils restent loin du top 4.",
+      "emotion": "sceptique",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "A",
+      "texte": "Mais regarde cette attaque ! João Pedro a marqué trois fois. Ça montre une confiance retrouvée pour la suite.",
+      "emotion": "joie",
+      "reaction": "neutre"
+    },
+    {
+      "qui": "B",
+      "texte": "La confiance c'est bien, mais les chiffres ne mentent pas. Ils doivent enchaîner les victoires pour rattraper les cadors.",
+      "emotion": "pensif",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "A",
+      "texte": "Tu es toujours aussi pessimiste ! Moi je dis que cette victoire est le déclic pour une remontée spectaculaire.",
+      "emotion": "pensif",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "On verra bien. En attendant, c'est aux fans de trancher : Chelsea peut-il vraiment revenir dans la course ?",
+      "emotion": "neutre",
+      "reaction": "joie"
+    }
+  ]
+}
