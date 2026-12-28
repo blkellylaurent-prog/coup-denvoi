@@ -207,6 +207,31 @@ ${COMMUN_FLASH}`
 9. question : question courte au « tu » sans affirmation (ex. « Barça ou Real Sociedad ? »), options = 2 ou 3 réponses courtes ; aucun pari, et pas de réponse évidente. etiquette « Ton avis ».
 10. ${FIN('À ce soir !')}
 ${COMMUN_FLASH}`]];
+// Vidéos à la demande après le match : quatre plans, tirés au sort à chaque vidéo, pour ne pas toujours ouvrir sur le score.
+if (fini) {
+  const B = {
+    affiche: `affiche = LE MATCH PRINCIPAL : ${AFF_FINI} ; etiquette « Le match » ; la voix donne le score, la compétition et le stade.`,
+    frise: `frise : domicile et exterieur = ce match ; la voix raconte les buts dans l'ordre (minute, buteur, passeur), et un carton rouge s'il y en a. etiquette « Le film du match ».`,
+    tournant: `info : LE TOURNANT, le moment qui a fait basculer le match (but, carton rouge, changement), avec sa minute, et pourquoi. etiquette « Le tournant ».`,
+    duel: `duel : domicile et exterieur = ce match ; la voix dit ce que les stats racontent. etiquette « Les stats ».`,
+    compo: `compo : equipe = le club du sujet ; la voix dit le système de jeu et ce qu'il a donné. etiquette « Le plan de jeu ».`,
+    classement: `classement : equipe = le club du sujet (si championnat) ; la voix dit ce que ça change. Si c'est une coupe : une info « La suite » sur la qualification, seulement si le DOSSIER ou un ARTICLE le dit. etiquette « Ce que ça change ».`,
+    joueur: `joueur : nom = l'homme du match selon « JOUEURS DÉCISIFS », club = son club ; la voix dit ce qu'il a fait. Un record seulement s'il est écrit dans un ARTICLE (avec sa source). etiquette « L'homme du match ».`,
+    analyse: `info : L'ANALYSE, avec nuance (voir ÉCRITURE HUMAINE). etiquette « L'analyse ».`,
+    prochain: `affiche = LE PROCHAIN MATCH DU CLUB (s'il est dans le DOSSIER) : ${AFF_VENIR} ; etiquette « Prochain rendez-vous ».`,
+  };
+  const plan = (nomPlan, ouverture, ordre) => [nomPlan, `Durée visée : 75 à 88 secondes, 11 scènes, soit 1300 à 1500 caractères de voix AU TOTAL (jamais plus de 1500). VIDÉO SPÉCIALE « ${SUJET?.sujet} », APRÈS LE MATCH : toute la vidéo porte sur ce match. Le DOSSIER (ESPN) est ta matière principale.${ouverture} Structure (dans cet ordre) :
+1. intro : surtitre court sur le club (ex. « Spécial Barça »), ${TITRE_INTRO}.
+${ordre.map((k, i) => `${i + 2}. ${B[k]}`).join(String.fromCharCode(10))}
+${ordre.length + 2}. ${FIN('À très vite !')}
+${COMMUN_FLASH}`];
+  STRUCTURES.flash = [
+    plan('flash-apres', '', ['affiche', 'frise', 'tournant', 'duel', 'compo', 'classement', 'joueur', 'analyse', 'prochain']),
+    plan('flash-heros', " PLAN « LE HÉROS » : la vidéo s'ouvre sur l'homme du match ; la voix de la scène joueur commence par ce qu'il a fait de plus fort, sans donner le score, puis la scène affiche donne le score.", ['joueur', 'affiche', 'frise', 'tournant', 'duel', 'compo', 'classement', 'analyse', 'prochain']),
+    plan('flash-tournant', " PLAN « LE TOURNANT » : la vidéo s'ouvre sur le moment qui a fait basculer le match, raconté comme une scène (minute, geste, joueur) ; le score complet vient juste après, dans la scène affiche.", ['tournant', 'affiche', 'frise', 'joueur', 'duel', 'compo', 'classement', 'analyse', 'prochain']),
+    plan('flash-classement', " PLAN « LE CLASSEMENT » : la vidéo s'ouvre sur ce que ce résultat change au classement (place, écart de points, tirés du DOSSIER) ; le score vient juste après, dans la scène affiche. Si c'est une coupe, ouvre plutôt sur la qualification, seulement si le DOSSIER ou un ARTICLE la donne.", ['classement', 'affiche', 'frise', 'tournant', 'duel', 'compo', 'joueur', 'analyse', 'prochain']),
+  ];
+}
 if (SOIREE && fini) STRUCTURES.flash = [['flash-soiree', `Durée visée : 115 à 125 secondes (deux minutes), 15 scènes, soit 2000 à 2200 caractères de voix AU TOTAL (jamais plus de 2200). VIDÉO SPÉCIALE « ${SUJET?.sujet} » PUIS LES AUTRES RÉSULTATS DU JOUR. La première moitié porte sur le match du club (le DOSSIER ESPN est ta matière principale), la seconde sur les AUTRES matchs joués aujourd'hui (liste MATCHS). Structure (dans cet ordre) :
 1. intro : surtitre court sur le club (ex. « Spécial City »), ${TITRE_INTRO}.
 2. affiche = LE MATCH DU CLUB : ${AFF_FINI} ; etiquette « Le match » ; la voix donne le score, la compétition et le stade.
@@ -225,7 +250,9 @@ if (SOIREE && fini) STRUCTURES.flash = [['flash-soiree', `Durée visée : 115 à
 15. ${FIN('À très vite !')}
 ${COMMUN_FLASH}`]];
 const liste = SUJET ? STRUCTURES.flash : STRUCTURES[edition] ?? STRUCTURES.matin;
-let [format, STRUCTURE] = liste[(numJour + numEd) % liste.length];
+// vidéo à la demande : le plan dépend de l'heure de la demande (id « …-flash-HHMM »), pour changer d'une vidéo à l'autre
+const tirage = SUJET ? [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) : numJour + numEd;
+let [format, STRUCTURE] = liste[tirage % liste.length];
 if (ACTU_SEULE) {
   console.warn(ESPN_BLOQUE ? '⚠ ESPN indisponible : vidéo d\'actualité, sans données de matchs' : 'Aucun match utile à cette édition : vidéo d\'actualité');
   format = 'actualite';
