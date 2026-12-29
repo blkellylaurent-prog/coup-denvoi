@@ -24,7 +24,7 @@ const stat = (e, n) => Number(e.stats.find((s) => s.name === n)?.value ?? 0);
 
 // Vidéo paysage du jour : moins de jours à lire (PASSE jours en arrière, FUTUR jours en avant), ESPN est moins sollicité
 const PASSE = Number(process.env.PASSE ?? 6), FUTUR = Number(process.env.FUTUR ?? 14);
-const sortie = {fin, debut: decaler(fin, -PASSE), competitions: []};
+const sortie = {fin, debut: decaler(fin, -PASSE), competitions: [], equipes: {}}; // equipes : nom ESPN → {id, ligue}, pour l'effectif (photos des joueurs)
 for (const [code, nom, poids] of COMPETITIONS) {
   // ESPN refuse les plages de dates : une requête par jour
   const jours = async (de, a) => {
@@ -70,6 +70,8 @@ for (const [code, nom, poids] of COMPETITIONS) {
       domicile: dom.team.displayName, exterieur: ext.team.displayName, codeD: dom.team.abbreviation, codeE: ext.team.abbreviation,
       couleurD: dom.team.color ? `#${dom.team.color}` : null, couleurE: ext.team.color ? `#${ext.team.color}` : null};
   });
+  for (const ev of [...(passe?.events ?? []), ...(futur?.events ?? [])]) for (const x of ev.competitions?.[0]?.competitors ?? []) if (x.team?.id && !sortie.equipes[x.team.displayName]) sortie.equipes[x.team.displayName] = {id: x.team.id, ligue: code};
+  for (const e of classement?.children?.[0]?.standings?.entries ?? []) if (e.team?.id && !sortie.equipes[e.team.displayName]) sortie.equipes[e.team.displayName] = {id: e.team.id, ligue: code};
   if (!table.length && !resultats.length && !affiches.length) continue;
   sortie.competitions.push({code, nom, resultats, classement: table, affiches});
   console.log(`${nom} : ${resultats.length} résultats, ${table.length} équipes au classement, ${affiches.length} affiches à venir`);
