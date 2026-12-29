@@ -40,7 +40,8 @@ jobs:
           if [ "$P" != "resultats" ] && [ "$P" != "avant" ]; then
             # Vidéo du jour : peu de jours à lire (hier et aujourd'hui, demain) ; le top 5 regarde 7 jours
             echo "PARTIE=$P" >> "$GITHUB_ENV"; echo "SRC=paysage-$D" >> "$GITHUB_ENV"; echo "DEST=paysage-$D" >> "$GITHUB_ENV"; echo "FUTUR=1" >> "$GITHUB_ENV"
-            if [ "$P" = "top5" ] || { [ "$P" = "jour" ] && [ "$(date -u -d "$D" +%u)" = "4" ]; }; then echo "PASSE=6" >> "$GITHUB_ENV"; else echo "PASSE=1" >> "$GITHUB_ENV"; fi
+            # « jour » tourne sur 14 formats, dont plusieurs regardent la semaine (top 5, duel, classements, chiffres)
+            if [[ "$P" =~ ^(top5|duel|classements|chiffre|jour)$ ]]; then echo "PASSE=6" >> "$GITHUB_ENV"; else echo "PASSE=1" >> "$GITHUB_ENV"; fi
           elif [ "$P" = "avant" ]; then echo "PARTIE=avant" >> "$GITHUB_ENV"; echo "SRC=hebdo-avant-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-avant-$D" >> "$GITHUB_ENV";
           else echo "PARTIE=resultats" >> "$GITHUB_ENV"; echo "SRC=hebdo-script-$D" >> "$GITHUB_ENV"; echo "DEST=hebdo-$D" >> "$GITHUB_ENV"; fi
       - uses: actions/setup-node@v7
