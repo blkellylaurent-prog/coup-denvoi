@@ -11,20 +11,20 @@
     "SUR COUP D'ENVOI"
   ],
   "statut": "a_valider",
-  "debut": "2026-12-28",
+  "debut": "2026-12-23",
   "fin": "2026-12-29",
-  "titreYoutube": "Real Madrid : le dossier Endrick | Le dossier du jour (29 décembre)",
+  "titreYoutube": "Manchester City et les dossiers chauds | Le dossier du jour (29 décembre)",
   "chapitres": [
     {
       "id": "intro",
       "type": "intro",
-      "titre": "Endrick retenu au Real Madrid",
+      "titre": "Donnarumma écarté à Manchester City",
       "puces": [
-        "Endrick veut quitter le Real Madrid en janvier",
-        "Mourinho s oppose fermement a son depart",
-        "Le club blanc soutient la decision du coach"
+        "Manchester City a fait 0-0 contre Everton.",
+        "Donnarumma a été mis sur le banc par Maresca.",
+        "Rulli a été préféré au gardien italien."
       ],
-      "voix": "Le Real Madrid verrouille son attaquant en plein mercato hivernal. Nous allons voir pourquoi le club refuse tout départ.",
+      "voix": "Un choix fort secoue Manchester City. Enzo Maresca a préféré Gerónimo Rulli à Gianluigi Donnarumma lors du dernier nul 0-0 face à Everton. Manchester City a manqué de tranchant offensif sans concrétiser ses temps forts. Rulli a apporté la sérénité nécessaire en restant imperturbable sur sa ligne. Tu vas comprendre ce qui a poussé le coach à écarter Donnarumma après ses erreurs. Abonne-toi pour tout suivre.",
       "source": "ESPN",
       "donnees": {
         "periode": "du 29 décembre"
@@ -34,14 +34,15 @@
       "id": "histoire",
       "type": "histoire",
       "badge": "LE DOSSIER DU JOUR",
-      "titre": "Real Madrid : le dossier Endrick",
+      "titre": "Manchester City et les dossiers chauds",
       "puces": [
-        "Real Madrid : 2e de Liga avec 43 points",
-        "Barcelona mène la Liga avec 51 points",
-        "Écart de 8 points entre le leader et le Real"
+        "Manchester City est 3e avec 34 points",
+        "Donnarumma écarté après des erreurs",
+        "Le Real Madrid bloque le départ d'Endrick",
+        "Manchester United reçoit Sunderland"
       ],
-      "voix": "Au Real Madrid, la situation d'Endrick agite les coulisses en ce début d'année. Le jeune attaquant brésilien a affirmé publiquement sa volonté de quitter la capitale espagnole dès le mois de janvier. Pourtant, le club bloque toute négociation. Selon Mundo Deportivo, José Mourinho refuse catégoriquement d'ouvrir la porte à son départ. L'entraîneur a déjà validé le départ de Thiago vers le Racing pour ce mercato hivernal. Dans ce secteur de jeu, Madrid ne possède pas assez de profondeur sur le banc. Le staff technique a besoin de cartouches pour tenir le rythme en Liga. Actuellement, le Real Madrid occupe le 2e rang avec 43 points. La formation madrilène compte 8 points de retard sur Barcelona, leader avec 51 points. Dans cette course au titre, chaque rotation devient capitale face aux blocs compacts. La direction madrilène soutient pleinement la fermeté de son entraîneur. Selon Mundo Deportivo, le club blanc respecte entièrement ce choix stratégique. Les dirigeants refusent d'affaiblir l'effectif alors que le calendrier s'annonce chargé. Garder un joueur frustré reste toutefois un défi délicat pour l'équilibre du vestiaire. La réussite de ce choix dépendra du temps de jeu accordé au Brésilien dans les prochaines semaines. Pour combler son retard sur Barcelona, Madrid aura besoin d'un groupe soudé. Si le club confirme sa position, Endrick devra patienter jusqu'à l'été pour rediscuter de son avenir. Reste à savoir comment Mourinho va relancer son attaquant dans les semaines à venir. Dis-moi en commentaire ce que tu penses de ce dossier, et abonne-toi pour ne rien manquer.",
-      "source": "Mundo Deportivo",
+      "voix": "Manchester City traverse une période complexe. Le club occupe la 3e place de Premier League avec 34 points, soit 4 points de retard sur Arsenal. Lors du dernier match contre Everton, le score est resté nul et vierge. Enzo Maresca a pris une décision forte en écartant Donnarumma au profit de Rulli. Cette sanction fait suite à une série d'erreurs du gardien italien, selon la BBC. En parallèle, Rayan Cherki peine à s'imposer. L'entraîneur lui préfère Enzo Fernandez au poste de meneur de jeu. Maxime Chanot, consultant sur RMC, estime toutefois qu'il ne faut pas s'inquiéter pour le joueur. Par ailleurs, le Paris FC suivrait Kevin De Bruyne, selon Foot Mercato. Ce transfert potentiel interroge les observateurs sur la condition physique du Belge, comme l'a souligné Kevin Diaz. Le Real Madrid, 2e de Liga avec 43 points et 8 points derrière le Barça, gère aussi ses dossiers. Endrick souhaite partir en janvier, mais José Mourinho refuse son départ, une position soutenue par la direction madrilène. Le football anglais reste en mouvement avec Manchester United qui reçoit Sunderland ce mercredi pour tenter d'enchaîner. Le club mancunien cherche à s'éloigner de la zone rouge. Le maintien reste l'objectif principal des supporters, malgré les incertitudes sportives. Le mercato hivernal sera déterminant pour ces effectifs en quête de stabilité. Abonne-toi pour suivre ces évolutions.",
+      "source": "Foot Mercato",
       "donnees": {
         "classementsLeaders": [
           {
@@ -83,17 +84,17 @@
               },
               {
                 "rang": 2,
-                "equipe": "Manchester City",
-                "code": "MNC",
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
                 "couleur": null,
                 "points": 34
               },
               {
                 "rang": 3,
-                "equipe": "Brighton & Hove Albion",
-                "code": "BHA",
+                "equipe": "Manchester City",
+                "code": "MNC",
                 "couleur": null,
-                "points": 33
+                "points": 34
               }
             ],
             "ecart": 4
@@ -185,13 +186,13 @@
     {
       "id": "fin",
       "type": "fin",
-      "titre": "Le dilemme Endrick au Real Madrid",
+      "titre": "Arsenal en tête de Premier League",
       "puces": [
-        "Barcelona leader de Liga",
-        "Arsenal leader de Premier League",
-        "Paris Saint-Germain leader de Ligue 1"
+        "Arsenal occupe la première place en Premier League",
+        "Manchester City concède le nul 0-0 à Everton",
+        "Paris Saint-Germain est leader de Ligue 1"
       ],
-      "voix": "En refusant le départ d'Endrick, José Mourinho choisit de verrouiller son effectif face à Barcelona, leader de Liga. Abonne-toi à Coup d'Envoi. Le Real Madrid doit-il prêter Endrick pour accélérer sa progression, ou le conserver comme doublure sur le banc ?",
+      "voix": "Arsenal conserve la tête du championnat pendant que Manchester City cale à Everton avec ce score de 0-0. Pour ne rien manquer de la saison, abonne-toi à Coup d'Envoi. Enzo Maresca doit-il maintenir Gianluigi Donnarumma sur le banc de Manchester City lors des prochains matchs ?",
       "source": "ESPN",
       "donnees": {
         "leaders": [
