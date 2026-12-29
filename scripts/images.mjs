@@ -68,6 +68,10 @@ const imageEntite = async (texte, genre) => {
   return null;
 };
 
+// Une photo trouvée par recherche libre doit parler de football : sinon « Wesley Fofana » ramène le joueur de rugby
+// du même nom, et « Chelsea supporters » une photo de Chelsea Clinton.
+const FOOT = /(^|[^a-z])(fc|f c|cf|afc|ac|as|football|footballer|futbol|futebol|fussball|soccer|calcio|stadium|stade|stadion|estadio|stadio|ultras|tifo|tifosi|curva|kop|premier league|la liga|ligue 1|serie a|bundesliga|champions league|europa league|selecao|national team)([^a-z]|$)/;
+const parleDeFoot = (t) => FOOT.test(String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[_.\-]+/g, ' '));
 // Recherche libre dans Commons (supporters, ambiance), en écartant les photos d'action de match
 const imageRecherche = async (requete, portrait = false) => {
   const mots = requete.split(' ').filter((m) => m.length > 3 && !/^(supporters|fans|tifosi|ultras|museum|stadium|trophy|skyline|panorama)$/i.test(m)).map((m) => m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
@@ -77,6 +81,7 @@ const imageRecherche = async (requete, portrait = false) => {
     if (/\b(vs?|versus|match|game|derby|final|goal|tackle)\b|\d+[-–]\d+/i.test(titre)) continue;
     const tn = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     if (mots.length && !mots.every((m) => tn.includes(m))) continue; // tous les mots du sujet (« Inter Milan » ne doit pas ramener le musée de l'AC Milan)
+    if (!parleDeFoot(`${titre} ${r.snippet ?? ''}`)) continue;
     const info = await infosFichier(titre);
     if (info && info.largeur >= info.hauteur * 0.6) return info;
   }
@@ -127,7 +132,8 @@ export const imageOpenverse = async (requete, genre) => {
     if (x.width && x.height && x.width < x.height * 0.6) continue;
     const titre = sansAccent(`${x.title ?? ''} ${(x.tags ?? []).map((t) => t.name).join(' ')}`);
     // le sujet doit être nommé : pour une personne, au moins son nom de famille
-    if (genre === 'joueur' ? !titre.includes(mots.at(-1) ?? '') : mots.length && !mots.every((m) => titre.includes(m))) continue;
+    if (genre === 'joueur' ? !mots.every((m) => titre.includes(m)) : mots.length && !mots.every((m) => titre.includes(m))) continue;
+    if (!parleDeFoot(titre)) continue;
     const version = x.license_version && licence.startsWith('CC BY') ? ` ${x.license_version}` : '';
     const auteur = SANS_HTML(x.creator).slice(0, 60) || 'auteur inconnu';
     return {url: x.url, page: x.foreign_landing_url ?? x.url, licence: licence + version, auteur, source: x.source && x.source !== 'openverse' ? `${x.source[0].toUpperCase()}${x.source.slice(1)} via Openverse` : 'Openverse', largeur: x.width, hauteur: x.height};
