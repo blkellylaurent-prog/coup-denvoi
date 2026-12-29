@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-29",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Manchester City piégé par Everton : les Cityzens manquent l'occasion de revenir sur le leader Arsenal",
+  "titreYoutube": "Man City : le gros couac à Everton | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Manchester City sous le choc. Les hommes d'Enzo Maresca s'engluent sur la pelouse d'Everton.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "City",
+        "piégé",
+        "à Everton"
+      ],
+      "variante": 4,
+      "couleurs": [
+        "#0606fa",
+        "#99c5ea"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Zéro zéro au Hill Dickinson Stadium. Manchester City, deuxième de Premier League, s'est fait accrocher par le quatorzième du classement.",
+      "source": "ESPN",
+      "etiquette": "La surprise",
+      "domicile": "Everton",
+      "exterieur": "Manchester City",
+      "codeD": "EVE",
+      "codeE": "MNC",
+      "couleurD": "#0606fa",
+      "couleurE": "#99c5ea",
+      "scoreD": 0,
+      "scoreE": 0,
+      "club": "Manchester City",
+      "competition": "Premier League",
+      "stade": "Hill Dickinson Stadium",
+      "ville": "Liverpool",
+      "quand": "Terminé"
+    },
+    {
+      "type": "affiche",
+      "voix": "Autre surprise ce mardi : Tottenham et Brighton se quittent sur un score de un partout au Tottenham Hotspur Stadium.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Tottenham Hotspur",
+      "exterieur": "Brighton & Hove Albion",
+      "codeD": "TOT",
+      "codeE": "BHA",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Premier League",
+      "stade": "Tottenham Hotspur Stadium",
+      "ville": "London",
+      "quand": "Terminé"
+    },
+    {
+      "type": "duel",
+      "voix": "Omar Marmoush a ouvert la marque à la quatrième minute pour les Spurs, avant l'égalisation de Charalambos Kostoulas pour Brighton à la trente-troisième minute.",
+      "source": "ESPN",
+      "etiquette": "Les stats",
+      "domicile": "Tottenham Hotspur",
+      "exterieur": "Brighton & Hove Albion",
+      "codeD": "TOT",
+      "codeE": "BHA",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "scoreD": 1,
+      "scoreE": 1,
+      "competition": "Premier League",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 54,
+          "e": 47
+        },
+        {
+          "texte": "tirs",
+          "d": 11,
+          "e": 15
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 3,
+          "e": 5
+        },
+        {
+          "texte": "corners",
+          "d": 3,
+          "e": 4
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Tu as vu la contre-performance de Manchester City ? Les hommes d'Enzo Maresca obtiennent un pénible zéro zéro sur le terrain d'Everton.",
+      "source": "Foot Mercato",
+      "etiquette": "L'analyse",
+      "surligne": 1,
+      "detail": "Deux points précieux perdus",
+      "titre": [
+        "Tu as vu la",
+        "contre-performance",
+        "de"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Le gros score du jour est signé Leeds United, vainqueur cinq buts à zéro sur la pelouse de Hull City. Dominic Calvert-Lewin marque sur penalty dès la cinquième minute.",
+      "source": "ESPN",
+      "etiquette": "Le résultat",
+      "domicile": "Hull City",
+      "exterieur": "Leeds United",
+      "codeD": "HUL",
+      "codeE": "LEE",
+      "couleurD": "#f28800",
+      "couleurE": "#ffffff",
+      "scoreD": 0,
+      "scoreE": 5,
+      "competition": "Premier League",
+      "stade": "The MKM Stadium",
+      "ville": "Hull",
+      "quand": "Terminé"
+    },
+    {
+      "type": "classement",
+      "voix": "Au classement de Premier League, Manchester City reste deuxième avec trente-quatre points et manque l'occasion de se rapprocher du leader Arsenal.",
+      "source": "ESPN",
+      "etiquette": "Ce que ça change",
+      "equipe": "Manchester City",
+      "club": "Manchester City",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 38,
+          "joues": 17
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 14,
+          "equipe": "Everton",
+          "points": 18,
+          "joues": 17
+        }
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Tu as vu la fin de match d'Anton Stach ? Le joueur de Leeds United marque les esprits avec deux buts inscrits coup sur coup.",
+      "source": "ESPN",
+      "etiquette": "Le détail qui tue",
+      "nom": "Anton Stach",
+      "club": "Leeds United",
+      "couleur": "#ffffff",
+      "elements": [
+        {
+          "valeur": 2,
+          "texte": "buts"
+        }
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Enzo Maresca a-t-il eu raison d'écarter Gianluigi Donnarumma du onze titulaire face à Everton ? Dis-le en commentaire. Abonne-toi pour suivre la suite du dossier Enzo Maresca.",
+      "titre": "À demain !",
+      "question": "Enzo Maresca a-t-il eu raison d'écarter Gianluigi Donnarumma du onze titulaire face à Everton ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
