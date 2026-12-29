@@ -81,7 +81,7 @@ const imageRecherche = async (requete, portrait = false) => {
     if (/\b(vs?|versus|match|game|derby|final|goal|tackle)\b|\d+[-–]\d+/i.test(titre)) continue;
     const tn = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     if (mots.length && !mots.every((m) => tn.includes(m))) continue; // tous les mots du sujet (« Inter Milan » ne doit pas ramener le musée de l'AC Milan)
-    if (!parleDeFoot(`${titre} ${r.snippet ?? ''}`)) continue;
+    if (!parleDeFoot(portrait ? titre : `${titre} ${r.snippet ?? ''}`)) continue; // une personne : le mot de football doit être dans le nom du fichier
     const info = await infosFichier(titre);
     if (info && info.largeur >= info.hauteur * 0.6) return info;
   }
@@ -222,7 +222,7 @@ export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
 // Vidéos paysage : plusieurs photos libres par chapitre (elles défilent pour que l'image change souvent)
 const COMPETITION_CODE = {'esp.1': 'La Liga', 'eng.1': 'Premier League', 'fra.1': 'Ligue 1', 'ita.1': 'Serie A', 'ger.1': 'Meisterschale', 'uefa.champions': 'UEFA Champions League trophy'};
 // Personnes nommées dans une voix (« Hansi Flick », « Kylian Mbappé ») : leur photo d'abord, c'est ce qui retient
-const PAS_PERSONNE = /^(Real|Manchester|Aston|Crystal|Nottingham|Paris|Saint|Atl[ée]tico|Athletic|Borussia|Bayer|Eintracht|Coup|Premier|Ligue|Serie|Coupe|Foot|Mundo|Le|La|Les|Selon|Sporting|Inter|West|Leeds|Coventry)$/;
+const PAS_PERSONNE = /^(Real|Manchester|Aston|Crystal|Nottingham|Paris|Saint|Atl[ée]tico|Athletic|Borussia|Bayer|Eintracht|Coup|Premier|Ligue|Serie|Coupe|Foot|Mundo|Le|La|Les|Au|Aux|Du|Des|De|En|Et|Pour|Par|Sur|Sous|Dans|Chez|Face|Contre|Avec|Sans|Vers|Depuis|Après|Avant|Quand|Comme|Mais|Selon|Sporting|Inter|West|Leeds|Coventry)$/;
 const personnes = (voix = '') => [...new Set(((voix.match(/(?<!\p{L})\p{Lu}[\p{Ll}-]+ \p{Lu}[\p{L}-]{2,}(?!\p{L})/gu) ?? []).filter((n) => !PAS_PERSONNE.test(n.split(' ')[0]))))].slice(0, 3).map((x) => ({genre: 'joueur', texte: x}));
 const sujetsChapitre = (ch) => {
   const d = ch.donnees ?? {};
@@ -290,7 +290,11 @@ export const visagesClub = async (club, n = 6, espn = null) => {
         if (liste.length >= n) break;
         const nom = noms[b.p.value.split('/').pop()] ?? '';
         // joueur : il doit être dans l'effectif ESPN (nom de famille), quand on l'a ; l'entraîneur vient de Wikidata
-        if (!b.coach && effectif && !effectif.some((x) => x.includes(sansAcc(nom).split(' ').at(-1)))) continue;
+        const mots = sansAcc(nom).split(/[\s-]+/).filter(Boolean);
+        // tous les mots du nom Wikidata doivent être des mots entiers d'un même nom ESPN (« Rodri » n'est pas « Rodrigo »),
+        // sauf les prénoms intermédiaires : premier et dernier mot suffisent (« Erling Braut Haaland » = « Erling Haaland »)
+        const cles = mots.length > 2 ? [mots[0], mots.at(-1)] : mots;
+        if (!b.coach && effectif && !effectif.some((x) => { const m = x.split(/[\s-]+/); return cles.every((k) => m.includes(k)); })) continue;
         b.nom = {value: nom};
         const fichier = decodeURIComponent(b.img.value.split('/').pop());
         const info = await infosFichier(fichier).catch(() => null);
@@ -304,10 +308,15 @@ export const visagesClub = async (club, n = 6, espn = null) => {
   return liste;
 };
 // Clubs dont parle un chapitre (matchs, affiches, classement, prochaines rencontres)
-const clubsChapitre = (ch) => {
+const GRANDS_NOMMES = {'Real Madrid': 'Real Madrid', 'Barça': 'Barcelona', Barcelone: 'Barcelona', Barcelona: 'Barcelona', PSG: 'Paris Saint-Germain', 'Paris Saint-Germain': 'Paris Saint-Germain', Bayern: 'Bayern Munich', Liverpool: 'Liverpool', Arsenal: 'Arsenal', Chelsea: 'Chelsea', 'Manchester City': 'Manchester City', 'Manchester United': 'Manchester United', Juventus: 'Juventus', Inter: 'Internazionale', Milan: 'AC Milan', Dortmund: 'Borussia Dortmund', Marseille: 'Marseille', 'Atlético': 'Atletico Madrid', Tottenham: 'Tottenham Hotspur', Napoli: 'Napoli', Naples: 'Napoli'};
+const clubsChapitre = (ch, equipes = {}) => {
   const d = ch.donnees ?? {};
+  // clubs nommés dans la voix ou le titre (chapitres « dossier », « histoire », sans liste de matchs)
+  const texte = `${ch.titre ?? ''} ${ch.voix ?? ''}`;
+  const nommes = [...Object.keys(GRANDS_NOMMES).filter((k) => new RegExp(`(^|[^\\p{L}])${k}([^\\p{L}]|$)`, 'u').test(texte)).map((k) => GRANDS_NOMMES[k]),
+    ...Object.keys(equipes).filter((k) => k.length > 4 && texte.includes(k))];
   const matchs = [...(d.aLaUne ?? []), ...(d.resultats ?? []), ...(d.affiches ?? [])];
-  return [...new Set([...matchs.flatMap((m) => [m.domicile, m.exterieur]), ...(d.prochaines ?? []).map((x) => x.club), ...(d.haut ?? []).slice(0, 3).map((t) => t.equipe)].filter(Boolean))];
+  return [...new Set([...nommes, ...matchs.flatMap((m) => [m.domicile, m.exterieur]), ...(d.prochaines ?? []).map((x) => x.club), ...(d.haut ?? []).slice(0, 3).map((t) => t.equipe)].filter(Boolean))];
 };
 
 export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equipes = {}) => {
@@ -338,9 +347,12 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equi
       n++;
     }
     // Pas assez de photos : les visages des clubs du chapitre (joueurs vedettes, entraîneur), en alternant les clubs
-    const clubs = clubsChapitre(ch);
+    const clubs = clubsChapitre(ch, equipes);
     const parClub = [];
-    for (const c of clubs.slice(0, 4)) if (n + liste.length < max && liste.length < 6) parClub.push(await visagesClub(c, 6, equipes[c]));
+    const voixPlate = sansAcc(`${ch.titre ?? ''} ${ch.voix ?? ''}`);
+    // les joueurs nommés dans le chapitre (« Endrick ») passent devant les autres visages de leur club
+    const nommeIci = (x) => { const nf = sansAcc(x.nom).split(' ').at(-1); return nf.length > 3 && voixPlate.includes(nf); };
+    for (const c of clubs.slice(0, 4)) if (n + liste.length < max && liste.length < 6) { const v = await visagesClub(c, 8, equipes[c]); parClub.push([...v.filter(nommeIci), ...v.filter((x) => !nommeIci(x))]); }
     for (let r = 0; liste.length < 6 && n < max && parClub.some((v) => v.length > r); r++) {
       for (const v of parClub) {
         const p = v[r];
