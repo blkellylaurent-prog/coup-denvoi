@@ -16,6 +16,8 @@ const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').r
 const script = sansTiret(JSON.parse(fs.readFileSync(fichier, 'utf8')));
 script.titreYoutube = String(script.titreYoutube ?? '').replace('Le grand tour Liga et Premier League', 'Le grand tour du foot européen');
 const cle = path.basename(fichier, '.json');
+// Identifiants ESPN des clubs (données de la vidéo), pour ne montrer que des joueurs de l'effectif actuel
+const equipesEspn = () => { const f = path.join(racine, 'data', `hebdo-${String(script.date ?? '').slice(0, 10)}.json`); try { return JSON.parse(fs.readFileSync(f, 'utf8')).equipes ?? {}; } catch { return {}; } };
 
 let voix = null;
 if (!args.includes('--sans-voix')) {
@@ -33,7 +35,7 @@ if (voix && (script.partie ?? 'resultats') === 'resultats' && secondes < 490) co
 fs.mkdirSync(path.join(racine, 'public', 'musique'), {recursive: true});
 genererMusique(config.musique ?? 'pulse', secondes + 5, `${script.date}-hebdo`, path.join(racine, 'public', 'musique', `${cle}.wav`));
 // Photos libres (Wikimedia Commons) en fond : plusieurs par chapitre, qui défilent (joueurs, supporters, trophées)
-const images = !args.includes('--sans-images') ? await imagesDeFond(script.chapitres, path.join(racine, 'public'), cle) : {fonds: script.chapitres.map(() => null), credits: []};
+const images = !args.includes('--sans-images') ? await imagesDeFond(script.chapitres, path.join(racine, 'public'), cle, 48, equipesEspn()) : {fonds: script.chapitres.map(() => null), credits: []};
 script.chapitres.forEach((c, i) => { if (images.fonds[i]) c.photos = images.fonds[i]; });
 const inputProps = {...script, nom: config.nom, compte: config.compte, voix, musique: `musique/${cle}.wav`};
 

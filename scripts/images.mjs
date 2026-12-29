@@ -68,6 +68,10 @@ const imageEntite = async (texte, genre) => {
   return null;
 };
 
+// Une photo trouvée par recherche libre doit parler de football : sinon « Wesley Fofana » ramène le joueur de rugby
+// du même nom, et « Chelsea supporters » une photo de Chelsea Clinton.
+const FOOT = /(^|[^a-z])(fc|f c|cf|afc|ac|as|football|footballer|futbol|futebol|fussball|soccer|calcio|stadium|stade|stadion|estadio|stadio|ultras|tifo|tifosi|curva|kop|premier league|la liga|ligue 1|serie a|bundesliga|champions league|europa league|selecao|national team)([^a-z]|$)/;
+const parleDeFoot = (t) => FOOT.test(String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[_.\-]+/g, ' '));
 // Recherche libre dans Commons (supporters, ambiance), en écartant les photos d'action de match
 const imageRecherche = async (requete, portrait = false) => {
   const mots = requete.split(' ').filter((m) => m.length > 3 && !/^(supporters|fans|tifosi|ultras|museum|stadium|trophy|skyline|panorama)$/i.test(m)).map((m) => m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
@@ -77,6 +81,7 @@ const imageRecherche = async (requete, portrait = false) => {
     if (/\b(vs?|versus|match|game|derby|final|goal|tackle)\b|\d+[-–]\d+/i.test(titre)) continue;
     const tn = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     if (mots.length && !mots.every((m) => tn.includes(m))) continue; // tous les mots du sujet (« Inter Milan » ne doit pas ramener le musée de l'AC Milan)
+    if (!parleDeFoot(portrait ? titre : `${titre} ${r.snippet ?? ''}`)) continue; // une personne : le mot de football doit être dans le nom du fichier
     const info = await infosFichier(titre);
     if (info && info.largeur >= info.hauteur * 0.6) return info;
   }
@@ -127,7 +132,9 @@ export const imageOpenverse = async (requete, genre) => {
     if (x.width && x.height && x.width < x.height * 0.6) continue;
     const titre = sansAccent(`${x.title ?? ''} ${(x.tags ?? []).map((t) => t.name).join(' ')}`);
     // le sujet doit être nommé : pour une personne, au moins son nom de famille
-    if (genre === 'joueur' ? !titre.includes(mots.at(-1) ?? '') : mots.length && !mots.every((m) => titre.includes(m))) continue;
+    // une personne : son nom complet dans le TITRE de la photo (les mots-clés Flickr sont souvent faux)
+    if (genre === 'joueur' ? !mots.every((m) => sansAccent(x.title).includes(m)) : mots.length && !mots.every((m) => titre.includes(m))) continue;
+    if (!parleDeFoot(titre)) continue;
     const version = x.license_version && licence.startsWith('CC BY') ? ` ${x.license_version}` : '';
     const auteur = SANS_HTML(x.creator).slice(0, 60) || 'auteur inconnu';
     return {url: x.url, page: x.foreign_landing_url ?? x.url, licence: licence + version, auteur, source: x.source && x.source !== 'openverse' ? `${x.source[0].toUpperCase()}${x.source.slice(1)} via Openverse` : 'Openverse', largeur: x.width, hauteur: x.height};
@@ -150,7 +157,8 @@ export const trouverPhoto = async (sujet) => {
     console.warn(`⚠ photo « ${sujet.texte} » sur Wikimedia : ${e.message}`);
   }
   // Wikimedia n'a rien donné : Openverse, d'abord pour les personnes (les photos qui comptent le plus)
-  if (!['joueur', 'supporters', 'club', 'stade'].includes(sujet.genre)) return null;
+  // jamais pour une personne : sur Openverse, le nom dans le titre ne garantit pas la bonne personne (une photo d'Alex Ferguson titrée « Mourinho »)
+  if (!['supporters', 'club', 'stade'].includes(sujet.genre)) return null;
   try {
     return await imageOpenverse(RECHERCHES[sujet.genre](texte)[0], sujet.genre);
   } catch (e) {
@@ -216,7 +224,7 @@ export const ajouterPhotos = async (script, cle, dossierPublic, max = 6) => {
 // Vidéos paysage : plusieurs photos libres par chapitre (elles défilent pour que l'image change souvent)
 const COMPETITION_CODE = {'esp.1': 'La Liga', 'eng.1': 'Premier League', 'fra.1': 'Ligue 1', 'ita.1': 'Serie A', 'ger.1': 'Meisterschale', 'uefa.champions': 'UEFA Champions League trophy'};
 // Personnes nommées dans une voix (« Hansi Flick », « Kylian Mbappé ») : leur photo d'abord, c'est ce qui retient
-const PAS_PERSONNE = /^(Real|Manchester|Aston|Crystal|Nottingham|Paris|Saint|Atl[ée]tico|Athletic|Borussia|Bayer|Eintracht|Coup|Premier|Ligue|Serie|Coupe|Foot|Mundo|Le|La|Les|Selon|Sporting|Inter|West|Leeds|Coventry)$/;
+const PAS_PERSONNE = /^(Real|Manchester|Aston|Crystal|Nottingham|Paris|Saint|Atl[ée]tico|Athletic|Borussia|Bayer|Eintracht|Coup|Premier|Ligue|Serie|Coupe|Foot|Mundo|Le|La|Les|Au|Aux|Du|Des|De|En|Et|Pour|Par|Sur|Sous|Dans|Chez|Face|Contre|Avec|Sans|Vers|Depuis|Après|Avant|Quand|Comme|Mais|Selon|Sporting|Inter|West|Leeds|Coventry)$/;
 const personnes = (voix = '') => [...new Set(((voix.match(/(?<!\p{L})\p{Lu}[\p{Ll}-]+ \p{Lu}[\p{L}-]{2,}(?!\p{L})/gu) ?? []).filter((n) => !PAS_PERSONNE.test(n.split(' ')[0]))))].slice(0, 3).map((x) => ({genre: 'joueur', texte: x}));
 const sujetsChapitre = (ch) => {
   const d = ch.donnees ?? {};
@@ -240,7 +248,97 @@ const sujetsChapitre = (ch) => {
 };
 // Seuls les grands clubs ont de bonnes photos libres de supporters : les autres coûtent des requêtes pour rien
 const GRANDS_PHOTO = /Real Madrid|Barcelona|Atl[ée]tico|Paris Saint-Germain|Marseille|Lyon|Monaco|Lille|Lens|Manchester|Liverpool|Arsenal|Chelsea|Tottenham|Newcastle|Bayern|Dortmund|Leverkusen|Internazionale|Inter|Milan|Juventus|Napoli|Roma|Lazio|Sevilla|Valencia|Benfica|Porto|Ajax/;
-export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 24) => {
+// Les visages d'un club : ses joueurs actuels les plus connus (nombre d'articles Wikipédia) et son entraîneur,
+// avec leur photo principale Wikidata. Une seule requête par club ; licences vérifiées fichier par fichier comme le reste.
+const SPARQL = 'https://query.wikidata.org/sparql?format=json&query=';
+const visagesCache = new Map();
+const sansAcc = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// Effectif actuel du club selon ESPN (noms), pour écarter les joueurs partis que Wikidata garderait au club
+const effectifEspn = async (espn) => {
+  if (!espn?.id || !espn?.ligue) return null;
+  try {
+    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espn.ligue}/teams/${espn.id}/roster`, {signal: AbortSignal.timeout(20000)});
+    if (!r.ok) return null;
+    const noms = ((await r.json()).athletes ?? []).map((a) => sansAcc(a.displayName));
+    return noms.length ? noms : null;
+  } catch { return null; }
+};
+export const visagesClub = async (club, n = 6, espn = null) => {
+  if (visagesCache.has(club)) return visagesCache.get(club);
+  const liste = [];
+  try {
+    const id = await chercherEntite(ALIAS[club] ?? club, 'club');
+    if (id) {
+      // requête volontairement légère (sans noms ni filtres coûteux) : les lourdes sont coupées par le serveur
+      const q = `SELECT ?p ?img ?liens WHERE { ?p p:P54 ?st. ?st ps:P54 wd:${id}. FILTER NOT EXISTS { ?st pq:P582 ?fin } ?p wdt:P18 ?img; wikibase:sitelinks ?liens. } ORDER BY DESC(?liens) LIMIT ${n * 5}`;
+      const j = await json(SPARQL + encodeURIComponent(q));
+      const lignes = (j.results?.bindings ?? []).filter((b, k, t) => t.findIndex((x) => x.p.value === b.p.value) === k);
+      // l'entraîneur (P286 du club), en deuxième position : deux petites requêtes à part (dans la requête SPARQL, il la ferait couper)
+      const cj = await json(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P286&entity=${id}`);
+      const coach = (cj.claims?.P286 ?? []).find((c) => !c.qualifiers?.P582)?.mainsnak?.datavalue?.value?.id;
+      if (coach) {
+        const ij = await json(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P18&entity=${coach}`);
+        const fichierC = ij.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+        if (fichierC) lignes.splice(Math.min(1, lignes.length), 0, {p: {value: `http://www.wikidata.org/entity/${coach}`}, img: {value: `/${encodeURIComponent(fichierC)}`}, coach: true});
+      }
+      const ids = lignes.map((b) => b.p.value.split('/').pop());
+      const noms = {};
+      for (let k = 0; k < ids.length; k += 45) {
+        const e = await json(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=fr|en&ids=${ids.slice(k, k + 45).join('|')}`);
+        for (const [q2, x] of Object.entries(e.entities ?? {})) noms[q2] = x.labels?.fr?.value ?? x.labels?.en?.value ?? '';
+      }
+      const effectif = await effectifEspn(espn);
+      for (const b of lignes) {
+        if (liste.length >= n) break;
+        const nom = noms[b.p.value.split('/').pop()] ?? '';
+        // joueur : il doit être dans l'effectif ESPN (nom de famille), quand on l'a ; l'entraîneur vient de Wikidata
+        const mots = sansAcc(nom).split(/[\s-]+/).filter(Boolean);
+        // tous les mots du nom Wikidata doivent être des mots entiers d'un même nom ESPN (« Rodri » n'est pas « Rodrigo »),
+        // sauf les prénoms intermédiaires : premier et dernier mot suffisent (« Erling Braut Haaland » = « Erling Haaland »)
+        const cles = mots.length > 2 ? [mots[0], mots.at(-1)] : mots;
+        if (!b.coach && effectif && !effectif.some((x) => { const m = x.split(/[\s-]+/); return cles.every((k) => m.includes(k)); })) continue;
+        b.nom = {value: nom};
+        const fichier = decodeURIComponent(b.img.value.split('/').pop());
+        const info = await infosFichier(fichier).catch(() => null);
+        if (info && info.largeur >= info.hauteur * 0.5) liste.push({...info, nom: b.nom.value});
+      }
+    }
+  } catch (e) {
+    console.warn(`⚠ visages de « ${club} » : ${e.message}`);
+  }
+  visagesCache.set(club, liste);
+  return liste;
+};
+// Clubs dont parle un chapitre (matchs, affiches, classement, prochaines rencontres)
+const GRANDS_NOMMES = {'Real Madrid': 'Real Madrid', 'Barça': 'Barcelona', Barcelone: 'Barcelona', Barcelona: 'Barcelona', PSG: 'Paris Saint-Germain', 'Paris Saint-Germain': 'Paris Saint-Germain', Bayern: 'Bayern Munich', Liverpool: 'Liverpool', Arsenal: 'Arsenal', Chelsea: 'Chelsea', 'Manchester City': 'Manchester City', 'Manchester United': 'Manchester United', Juventus: 'Juventus', Inter: 'Internazionale', Milan: 'AC Milan', Dortmund: 'Borussia Dortmund', Marseille: 'Marseille', 'Atlético': 'Atletico Madrid', Tottenham: 'Tottenham Hotspur', Napoli: 'Napoli', Naples: 'Napoli'};
+const clubsChapitre = (ch, equipes = {}) => {
+  const d = ch.donnees ?? {};
+  // clubs nommés dans la voix ou le titre (chapitres « dossier », « histoire », sans liste de matchs)
+  const texte = `${ch.titre ?? ''} ${ch.voix ?? ''}`;
+  // du plus cité au moins cité (le titre compte triple) : le premier est le club du sujet
+  const compte = (k) => (texte.match(new RegExp(`(^|[^\\p{L}])${k}([^\\p{L}]|$)`, 'gu')) ?? []).length + 2 * (String(ch.titre ?? '').includes(k) ? 1 : 0);
+  const nommes = [...Object.keys(GRANDS_NOMMES).filter((k) => compte(k) > 0).sort((a, b) => compte(b) - compte(a)).map((k) => GRANDS_NOMMES[k]),
+    ...Object.keys(equipes).filter((k) => k.length > 4 && texte.includes(k))];
+  const matchs = [...(d.aLaUne ?? []), ...(d.resultats ?? []), ...(d.affiches ?? [])];
+  return [...new Set([...nommes, ...matchs.flatMap((m) => [m.domicile, m.exterieur]), ...(d.prochaines ?? []).map((x) => x.club), ...(d.haut ?? []).slice(0, 3).map((t) => t.equipe)].filter(Boolean))];
+};
+
+// Le club du sujet de toute la vidéo : le plus cité dans les voix et les titres (titres comptés triple)
+const clubDuSujet = (chapitres) => {
+  const n = new Map();
+  for (const ch of chapitres) for (const [k, c] of Object.entries(GRANDS_NOMMES)) {
+    const fois = (`${ch.voix ?? ''}`.match(new RegExp(`(^|[^\\p{L}])${k}([^\\p{L}]|$)`, 'gu')) ?? []).length + 3 * (String(ch.titre ?? '').includes(k) ? 1 : 0);
+    if (fois) n.set(c, (n.get(c) ?? 0) + fois);
+  }
+  const [premier, second] = [...n.entries()].sort((a, b) => b[1] - a[1]);
+  return premier && (!second || premier[1] >= second[1] * 1.5) ? premier[0] : null; // un vrai sujet, pas deux clubs à égalité
+};
+// Chapitres racontés (dossier, histoire, en bref, intro, fin) : seulement les visages du club du sujet.
+// Les autres clubs ne s'affichent que dans les chapitres de matchs, où les deux équipes jouent.
+const RACONTES = new Set(['histoire', 'bref', 'intro', 'fin']);
+export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equipes = {}) => {
+  const sujetClub = clubDuSujet(chapitres);
+  if (sujetClub) console.log(`🖼  club du sujet : ${sujetClub}`);
   let echecs = 0;
   const trouvees = new Map(); // un même sujet n'est cherché qu'une fois
   const vues = new Set();
@@ -249,8 +347,11 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 24) => {
   const fonds = [];
   for (const [i, ch] of chapitres.entries()) {
     const liste = [];
-    for (const su of sujetsChapitre(ch).filter((x) => x.genre !== 'supporters' || GRANDS_PHOTO.test(x.texte))) {
-      if (n >= max || liste.length >= 4 || echecs >= 6) break; // 6 échecs de suite : Wikimedia nous freine, on s'arrête là
+    const raconte = RACONTES.has(ch.type) && sujetClub;
+    // chapitre raconté : pas de photos de supporters ou de joueurs d'un autre club que celui du sujet
+    const sujets = [...(ch.type === 'histoire' ? [] : personnes(ch.voix)), ...sujetsChapitre(ch)].filter((x) => !raconte || x.genre !== 'supporters' || (GRANDS_NOMMES[x.texte] ?? x.texte) === sujetClub);
+    for (const su of sujets.filter((x) => x.genre !== 'supporters' || GRANDS_PHOTO.test(x.texte))) {
+      if (n >= max || liste.length >= 6 || echecs >= 6) break; // 6 échecs de suite : Wikimedia nous freine, on s'arrête là
       const k = `${su.genre}|${su.texte}`;
       if (!trouvees.has(k)) { const t = await trouverPhoto(su); trouvees.set(k, t); echecs = t ? 0 : echecs + 1; }
       const p = trouvees.get(k);
@@ -265,6 +366,29 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 24) => {
       liste.push({src: rel, credit});
       credits.push(`${credit} (${p.page})`);
       n++;
+    }
+    // Pas assez de photos : les visages des clubs du chapitre (joueurs vedettes, entraîneur), en alternant les clubs
+    const clubs = raconte ? [sujetClub] : clubsChapitre(ch, equipes);
+    const parClub = [];
+    const voixPlate = sansAcc(`${ch.titre ?? ''} ${ch.voix ?? ''}`);
+    // les joueurs nommés dans le chapitre (« Endrick ») passent devant les autres visages de leur club
+    const nommeIci = (x) => { const nf = sansAcc(x.nom).split(' ').at(-1); return nf.length > 3 && voixPlate.includes(nf); };
+    for (const c of clubs.slice(0, 4)) if (n + liste.length < max && liste.length < 6) { const v = await visagesClub(c, 8, equipes[c]); parClub.push([...v.filter(nommeIci), ...v.filter((x) => !nommeIci(x))]); }
+    for (let r = 0; liste.length < 6 && n < max && parClub.some((v) => v.length > r); r++) {
+      for (const v of parClub) {
+        const p = v[r];
+        if (!p || vues.has(p.url) || liste.length >= 6 || n >= max) continue;
+        vues.add(p.url);
+        const rep = await fetch(p.url, {headers: UA}).catch(() => null);
+        if (!rep?.ok) continue;
+        const rel = `photos/${cle}/${String(i + 1).padStart(2, '0')}-${liste.length + 1}.jpg`;
+        fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
+        fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await rep.arrayBuffer()));
+        const credit = `Photo : ${p.auteur} · ${p.licence} · Wikimedia Commons`;
+        liste.push({src: rel, credit, nom: p.nom});
+        credits.push(`${credit} (${p.page})`);
+        n++;
+      }
     }
     fonds.push(liste.length ? liste : null);
   }

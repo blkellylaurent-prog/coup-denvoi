@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-29",
+  "edition": "paysage",
+  "partie": "dossier",
+  "emission": [
+    "LE DOSSIER",
+    "DU JOUR"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-28",
+  "fin": "2026-12-29",
+  "titreYoutube": "Real Madrid : le dossier Endrick | Le dossier du jour (29 décembre)",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Endrick retenu au Real Madrid",
+      "puces": [
+        "Endrick veut quitter le Real Madrid en janvier",
+        "Mourinho s oppose fermement a son depart",
+        "Le club blanc soutient la decision du coach"
+      ],
+      "voix": "Le Real Madrid verrouille son attaquant en plein mercato hivernal. Nous allons voir pourquoi le club refuse tout départ.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 29 décembre"
+      }
+    },
+    {
+      "id": "histoire",
+      "type": "histoire",
+      "badge": "LE DOSSIER DU JOUR",
+      "titre": "Real Madrid : le dossier Endrick",
+      "puces": [
+        "Real Madrid : 2e de Liga avec 43 points",
+        "Barcelona mène la Liga avec 51 points",
+        "Écart de 8 points entre le leader et le Real"
+      ],
+      "voix": "Au Real Madrid, la situation d'Endrick agite les coulisses en ce début d'année. Le jeune attaquant brésilien a affirmé publiquement sa volonté de quitter la capitale espagnole dès le mois de janvier. Pourtant, le club bloque toute négociation. Selon Mundo Deportivo, José Mourinho refuse catégoriquement d'ouvrir la porte à son départ. L'entraîneur a déjà validé le départ de Thiago vers le Racing pour ce mercato hivernal. Dans ce secteur de jeu, Madrid ne possède pas assez de profondeur sur le banc. Le staff technique a besoin de cartouches pour tenir le rythme en Liga. Actuellement, le Real Madrid occupe le 2e rang avec 43 points. La formation madrilène compte 8 points de retard sur Barcelona, leader avec 51 points. Dans cette course au titre, chaque rotation devient capitale face aux blocs compacts. La direction madrilène soutient pleinement la fermeté de son entraîneur. Selon Mundo Deportivo, le club blanc respecte entièrement ce choix stratégique. Les dirigeants refusent d'affaiblir l'effectif alors que le calendrier s'annonce chargé. Garder un joueur frustré reste toutefois un défi délicat pour l'équilibre du vestiaire. La réussite de ce choix dépendra du temps de jeu accordé au Brésilien dans les prochaines semaines. Pour combler son retard sur Barcelona, Madrid aura besoin d'un groupe soudé. Si le club confirme sa position, Endrick devra patienter jusqu'à l'été pour rediscuter de son avenir. Reste à savoir comment Mourinho va relancer son attaquant dans les semaines à venir. Dis-moi en commentaire ce que tu penses de ce dossier, et abonne-toi pour ne rien manquer.",
+      "source": "Mundo Deportivo",
+      "donnees": {
+        "classementsLeaders": [
+          {
+            "competition": "Liga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Barcelona",
+                "code": "BAR",
+                "couleur": null,
+                "points": 51
+              },
+              {
+                "rang": 2,
+                "equipe": "Real Madrid",
+                "code": "RMA",
+                "couleur": null,
+                "points": 43
+              },
+              {
+                "rang": 3,
+                "equipe": "Atlético Madrid",
+                "code": "ATM",
+                "couleur": null,
+                "points": 38
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Premier League",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Arsenal",
+                "code": "ARS",
+                "couleur": null,
+                "points": 38
+              },
+              {
+                "rang": 2,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 34
+              },
+              {
+                "rang": 3,
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
+                "couleur": null,
+                "points": 33
+              }
+            ],
+            "ecart": 4
+          },
+          {
+            "competition": "Ligue 1",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Paris Saint-Germain",
+                "code": "PSG",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 2,
+                "equipe": "Marseille",
+                "code": "OLM",
+                "couleur": null,
+                "points": 27
+              },
+              {
+                "rang": 3,
+                "equipe": "Paris FC",
+                "code": "PAR",
+                "couleur": null,
+                "points": 24
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Serie A",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Lazio",
+                "code": "LAZ",
+                "couleur": null,
+                "points": 42
+              },
+              {
+                "rang": 2,
+                "equipe": "Internazionale",
+                "code": "INT",
+                "couleur": null,
+                "points": 37
+              },
+              {
+                "rang": 3,
+                "equipe": "AC Milan",
+                "code": "MIL",
+                "couleur": null,
+                "points": 35
+              }
+            ],
+            "ecart": 5
+          },
+          {
+            "competition": "Bundesliga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Bayer Leverkusen",
+                "code": "B04",
+                "couleur": null,
+                "points": 31
+              },
+              {
+                "rang": 2,
+                "equipe": "SC Freiburg",
+                "code": "SCF",
+                "couleur": null,
+                "points": 30
+              },
+              {
+                "rang": 3,
+                "equipe": "Borussia Dortmund",
+                "code": "DOR",
+                "couleur": null,
+                "points": 30
+              }
+            ],
+            "ecart": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Le dilemme Endrick au Real Madrid",
+      "puces": [
+        "Barcelona leader de Liga",
+        "Arsenal leader de Premier League",
+        "Paris Saint-Germain leader de Ligue 1"
+      ],
+      "voix": "En refusant le départ d'Endrick, José Mourinho choisit de verrouiller son effectif face à Barcelona, leader de Liga. Abonne-toi à Coup d'Envoi. Le Real Madrid doit-il prêter Endrick pour accélérer sa progression, ou le conserver comme doublure sur le banc ?",
+      "source": "ESPN",
+      "donnees": {
+        "leaders": [
+          "Liga : Barcelona",
+          "Premier League : Arsenal",
+          "Ligue 1 : Paris Saint-Germain",
+          "Serie A : Lazio",
+          "Bundesliga : Bayer Leverkusen"
+        ]
+      }
+    }
+  ]
+}
