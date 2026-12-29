@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-29",
+  "edition": "midi",
+  "format": "enjeu",
+  "theme": "stade",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Leeds doit impérativement gagner à Hull pour rester au contact du haut de tableau de Premier League.",
+  "titreYoutube": "Leeds : le match de la dernière chance pour rester dans le top 6 ? | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Alors, Leeds est dos au mur. Deux victoires sur les cinq derniers matchs, c'est trop peu pour viser le sommet.",
+      "titre": [
+        "Leeds",
+        "en",
+        "crise"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Leeds",
+        "en",
+        "crise"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#f28800",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Mardi à dix-neuf heures trente GMT, Leeds se déplace à Hull City pour cette rencontre de Premier League.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Hull City",
+      "exterieur": "Leeds United",
+      "codeD": "HUL",
+      "codeE": "LEE",
+      "couleurD": "#f28800",
+      "couleurE": "#ffffff",
+      "quand": "Mardi · 19h30 GMT",
+      "contexte": "Premier League",
+      "competition": "Premier League",
+      "stade": "The MKM Stadium",
+      "ville": "Hull"
+    },
+    {
+      "type": "trio",
+      "voix": "Hull est neuvième, Leeds sixième. Deux points séparent les deux clubs, mais le bilan comptable est fragile pour les visiteurs.",
+      "source": "ESPN",
+      "etiquette": "Avant le match",
+      "elements": [
+        {
+          "valeur": 27,
+          "texte": "points pour leeds"
+        },
+        {
+          "valeur": 25,
+          "texte": "points pour hull"
+        },
+        {
+          "valeur": 17,
+          "texte": "matchs joués"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "La clé, c'est la solidité défensive. Leeds encaisse trop de buts sur ses dernières sorties et doit impérativement verrouiller son bloc face à une équipe de Hull accrocheuse.",
+      "etiquette": "La clé du match",
+      "titre": [
+        "Défense",
+        "sous",
+        "pression"
+      ],
+      "detail": "Leeds doit corriger ses errements défensifs pour espérer repartir avec les trois points ce soir.",
+      "source": "ESPN"
+    },
+    {
+      "type": "classement",
+      "voix": "Avec onze points de retard sur le leader Arsenal, chaque point compte dans cette course effrénée vers les places européennes.",
+      "etiquette": "Ce qui se joue",
+      "equipe": "Leeds United",
+      "club": "Leeds United",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 38,
+          "joues": 17
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 34,
+          "joues": 17
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 33,
+          "joues": 17
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 30,
+          "joues": 17
+        },
+        {
+          "rang": 5,
+          "equipe": "Aston Villa",
+          "points": 28,
+          "joues": 17
+        },
+        {
+          "rang": 6,
+          "equipe": "Leeds United",
+          "points": 27,
+          "joues": 17
+        },
+        {
+          "rang": 9,
+          "equipe": "Hull City",
+          "points": 25,
+          "joues": 17
+        }
+      ],
+      "source": "ESPN"
+    },
+    {
+      "type": "fin",
+      "voix": "Leeds doit-il changer de système tactique pour sécuriser sa place dans le top six ? Réponds en commentaire. Abonne-toi pour ne rien rater de la suite pour Leeds.",
+      "titre": "À ce soir !",
+      "question": "Leeds doit-il changer de système tactique pour sécuriser sa place dans le top six ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN"
+  ]
+}
