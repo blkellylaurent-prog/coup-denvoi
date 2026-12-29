@@ -13,18 +13,18 @@
   "statut": "a_valider",
   "debut": "2026-12-28",
   "fin": "2026-12-29",
-  "titreYoutube": "Le cas Wesley Fofana à Chelsea | Le dossier du jour (29 décembre)",
+  "titreYoutube": "Real Madrid : le dossier Endrick | Le dossier du jour (29 décembre)",
   "chapitres": [
     {
       "id": "intro",
       "type": "intro",
-      "titre": "Retour de Lamine Yamal au Barça",
+      "titre": "Endrick retenu au Real Madrid",
       "puces": [
-        "Lamine Yamal blessé depuis le 2 décembre",
-        "Retour à l'entraînement collectif ce mardi",
-        "Derby face à l'Espanyol le 2 janvier"
+        "Endrick veut quitter le Real Madrid en janvier",
+        "Mourinho s oppose fermement a son depart",
+        "Le club blanc soutient la decision du coach"
       ],
-      "voix": "Lamine Yamal retrouve enfin ses coéquipiers. Le jeune ailier du FC Barcelone a repris l'entraînement collectif ce mardi après sa blessure à la cuisse survenue le 2 décembre contre l'Atlético de Madrid. Cette étape marque son retour progressif avant le derby face à l'Espanyol prévu le samedi 2 janvier. Le Barça prépare cette échéance après une séance ouverte au public au stade Johan Cruyff.",
+      "voix": "Le Real Madrid verrouille son attaquant en plein mercato hivernal. Nous allons voir pourquoi le club refuse tout départ.",
       "source": "ESPN",
       "donnees": {
         "periode": "du 29 décembre"
@@ -34,14 +34,14 @@
       "id": "histoire",
       "type": "histoire",
       "badge": "LE DOSSIER DU JOUR",
-      "titre": "Le cas Wesley Fofana à Chelsea",
+      "titre": "Real Madrid : le dossier Endrick",
       "puces": [
-        "Arsenal occupe le rang 1 avec 38 points en Premier League",
-        "Manchester City est 2e avec 34 points",
-        "L'écart entre le leader et le dauphin est de 4 points"
+        "Real Madrid : 2e de Liga avec 43 points",
+        "Barcelona mène la Liga avec 51 points",
+        "Écart de 8 points entre le leader et le Real"
       ],
-      "voix": "Au cœur des tensions à Chelsea, Wesley Fofana a brisé le silence. Le défenseur central a présenté ses excuses officielles aux supporters du club. Cette prise de parole fait suite à une polémique née fin novembre. Lors d'un entretien accordé au streamer Zack Nani, le joueur avait tenu des propos jugés maladroits. Selon RMC Sport, les supporters lui reprochaient d'avoir minoré l'importance d'un penalty en League Cup. À cela s'étaient ajoutées des erreurs répétées lors de ses derniers matchs. Sifflé par le public, notamment lors de son entrée contre Coventry, Fofana subissait une pression grandissante. Son entraîneur Xabi Alonso est intervenu en conférence de presse. Selon RMC Sport, le technicien a déclaré que Fofana devait prendre les choses en main. L'objectif était d'éviter de polluer le vestiaire londonien. Selon la BBC, Wesley Fofana a reconnu auprès de Premier League Studios que rester silencieux était une erreur. Cette intervention publique remet le joueur face à ses responsabilités sportives. La gestion directe du conflit par le staff montre la volonté d'éteindre l'incendie avant qu'il n'impacte le groupe. En Premier League, Arsenal occupe la 1re place avec 38 points. Le club londonien compte 4 points d'avance sur Manchester City, 2e avec 34 points. Brighton complète le podium à la 3e place avec 33 points. Chelsea cherche à retrouver de la sérénité interne pour avancer. L'apaisement du climat dépendra uniquement de la rigueur défensive affichée lors des prochaines rencontres. Le terrain reste le seul juge pour effacer les tensions avec les supporters. Si tu veux suivre toute l'actualité du football, abonne-toi à la chaîne.",
-      "source": "RMC Sport",
+      "voix": "Au Real Madrid, la situation d'Endrick agite les coulisses en ce début d'année. Le jeune attaquant brésilien a affirmé publiquement sa volonté de quitter la capitale espagnole dès le mois de janvier. Pourtant, le club bloque toute négociation. Selon Mundo Deportivo, José Mourinho refuse catégoriquement d'ouvrir la porte à son départ. L'entraîneur a déjà validé le départ de Thiago vers le Racing pour ce mercato hivernal. Dans ce secteur de jeu, Madrid ne possède pas assez de profondeur sur le banc. Le staff technique a besoin de cartouches pour tenir le rythme en Liga. Actuellement, le Real Madrid occupe le 2e rang avec 43 points. La formation madrilène compte 8 points de retard sur Barcelona, leader avec 51 points. Dans cette course au titre, chaque rotation devient capitale face aux blocs compacts. La direction madrilène soutient pleinement la fermeté de son entraîneur. Selon Mundo Deportivo, le club blanc respecte entièrement ce choix stratégique. Les dirigeants refusent d'affaiblir l'effectif alors que le calendrier s'annonce chargé. Garder un joueur frustré reste toutefois un défi délicat pour l'équilibre du vestiaire. La réussite de ce choix dépendra du temps de jeu accordé au Brésilien dans les prochaines semaines. Pour combler son retard sur Barcelona, Madrid aura besoin d'un groupe soudé. Si le club confirme sa position, Endrick devra patienter jusqu'à l'été pour rediscuter de son avenir. Reste à savoir comment Mourinho va relancer son attaquant dans les semaines à venir. Dis-moi en commentaire ce que tu penses de ce dossier, et abonne-toi pour ne rien manquer.",
+      "source": "Mundo Deportivo",
       "donnees": {
         "classementsLeaders": [
           {
@@ -185,13 +185,13 @@
     {
       "id": "fin",
       "type": "fin",
-      "titre": "Le retour de Lamine Yamal au Barça",
+      "titre": "Le dilemme Endrick au Real Madrid",
       "puces": [
-        "Barcelona est leader de la Liga",
-        "Lamine Yamal a repris l'entraînement mardi",
-        "Match contre l'Espanyol le samedi 2 janvier"
+        "Barcelona leader de Liga",
+        "Arsenal leader de Premier League",
+        "Paris Saint-Germain leader de Ligue 1"
       ],
-      "voix": "Le retour de Lamine Yamal à l'entraînement relance le FC Barcelone avant le derby contre l'Espanyol. Pour suivre toute l'actualité du football, abonne-toi à Coup d'Envoi. Le FC Barcelone peut-il garder la tête de la Liga grâce au retour de Lamine Yamal ?",
+      "voix": "En refusant le départ d'Endrick, José Mourinho choisit de verrouiller son effectif face à Barcelona, leader de Liga. Abonne-toi à Coup d'Envoi. Le Real Madrid doit-il prêter Endrick pour accélérer sa progression, ou le conserver comme doublure sur le banc ?",
       "source": "ESPN",
       "donnees": {
         "leaders": [
