@@ -5,6 +5,7 @@ import path from 'node:path';
 
 import {blocCommentaires} from './avis.mjs';
 import {horsFoot} from './horsfoot.mjs';
+import {contexte, choisirStyle, structureDuStyle} from './styles.mjs';
 const racine = path.resolve(import.meta.dirname, '..');
 const id = process.argv[2] ?? new Date().toISOString().slice(0, 10);
 const date = id.slice(0, 10);
@@ -265,6 +266,28 @@ if (ACTU_SEULE) {
 6. info Afrique : afrique=true, etiquette « Afrique », badge.
 7. ${FIN(edition === 'soir' ? 'À demain !' : edition === 'midi' ? 'À ce soir !' : jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !')}`;
 }
+// Les 30 styles (scripts/styles.mjs) : chaque Short a son style de bout en bout (accroche, ordre des scènes, titre, fin),
+// choisi parmi ceux que les données permettent, sans reprendre un style des 7 derniers jours ni la même accroche,
+// la même famille de titre ou la même fin que la vidéo d'avant. La vidéo à la demande et la soirée longue gardent leurs plans.
+let STYLE = null;
+if (!SUJET && !SOIR_RICHE) {
+  const recents = [];
+  for (const f of fs.readdirSync(path.join(racine, 'data'))) {
+    if (!/^\d{4}-\d{2}-\d{2}(-midi|-soir)?\.json$/.test(f)) continue;
+    const autre = f.replace('.json', '');
+    if (ordreEd(autre) >= ordreEd(id) || new Date(`${date}T12:00:00Z`) - new Date(`${autre.slice(0, 10)}T12:00:00Z`) > 7 * 86400000) continue;
+    try { const v = JSON.parse(fs.readFileSync(path.join(racine, 'data', f), 'utf8')); recents.push({ordre: ordreEd(autre), format: v.format, debut: v.style?.debut, titre: v.style?.titre, fin: v.style?.fin}); } catch {}
+  }
+  recents.sort((a, b) => (a.ordre < b.ordre ? 1 : -1));
+  STYLE = choisirStyle({ctx: contexte({edition, matchs, candidats, date, actuSeule: ACTU_SEULE}), id, recents});
+  if (STYLE) {
+    const finTitre = edition === 'soir' ? 'À demain !' : edition === 'midi' ? 'À ce soir !' : jourSemaine === 5 ? 'Bon week-end !' : 'Bonne journée !';
+    const texte = structureDuStyle(STYLE, {AFF_FINI, AFF_VENIR, TITRE_INTRO, FIN: FIN(finTitre)});
+    // l'actualité seule garde ses interdits (pas de match, pas de score, pas de classement)
+    STRUCTURE = ACTU_SEULE ? `${STRUCTURE.split('Structure (dans cet ordre)')[0].replace(/^Durée visée[^.]*\.\s*/, '')}${String.fromCharCode(10)}${texte}` : texte;
+    format = STYLE.id;
+  }
+}
 const THEME = ['stade', 'nuit', 'braise', 'tribune', 'aube'][(numJour * 2 + numEd * 3) % 5];
 const OUVERTURES = ["pose une question qui accroche", "part du chiffre le plus fort", "commence par « Alors… » comme si tu parlais à un ami", "part directement du fait qui fait le plus de bruit", "commence par le nom du club au cœur de l'ANGLE"];
 const OUVERTURE = OUVERTURES[(numJour * 5 + numEd * 2) % OUVERTURES.length];
@@ -287,7 +310,7 @@ D'ABORD, choisis l'ANGLE (champ « angle », non lu à voix haute) : UNE idée f
 ${STRUCTURE}
 
 ÉCRITURE HUMAINE (c'est ce qui fait la valeur de la chaîne) :
-- Intro : la voix ${OUVERTURE}.
+- Intro : la voix ${STYLE ? 'suit la MANIÈRE DE COMMENCER du style' : OUVERTURE}.
 - DU CONCRET, PAS DES ADJECTIFS : un chiffre ou un fait du match plutôt qu'un qualificatif. Pas « l'Athletic a été impressionnant » mais « vingt-six tirs, quinze cadrés : le gardien de Grenade a passé la soirée à plonger ».
 - LA NUANCE : dans l'analyse, un point fort ET une limite (« Le Real passe, mais vingt-six tirs pour trois buts, c'est léger »). Jamais de louange vide.
 - L'ANALYSE se dit comme un consultant à la télé qui affirme ce qu'il voit, sans formule d'opinion (jamais « pour moi », « selon moi », « à mon avis », « je pense », « je trouve », « je retiens »).
@@ -802,5 +825,5 @@ let theme = THEME;
 const sources = [...new Set(script.scenes.map((s) => s.source).filter(Boolean))];
 // Pas de tiret cadratin : remplacé par une virgule dans tous les textes
 const sansTiret = (v) => typeof v === 'string' ? v.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ') : Array.isArray(v) ? v.map(sansTiret) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansTiret(x)])) : v;
-fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, theme, relu, ...(ESPN_BLOQUE ? {alerte: 'ESPN indisponible : vidéo faite sur les articles seulement, sans données de matchs'} : etatEspn?.partiel ? {alerte: `ESPN a refusé ${etatEspn.refusesFinal} demande(s) : données de matchs incomplètes`} : {}), statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
+fs.writeFileSync(sortie, JSON.stringify(sansTiret({date, edition, format, ...(STYLE ? {style: {debut: STYLE.debut, titre: STYLE.titre, fin: STYLE.fin}} : {}), theme, relu, ...(ESPN_BLOQUE ? {alerte: 'ESPN indisponible : vidéo faite sur les articles seulement, sans données de matchs'} : etatEspn?.partiel ? {alerte: `ESPN a refusé ${etatEspn.refusesFinal} demande(s) : données de matchs incomplètes`} : {}), statut: 'a_valider', ...script, sourcesUtilisees: sources}), null, 2));
 console.log(`→ ${sortie}`);
