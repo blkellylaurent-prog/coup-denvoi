@@ -6,7 +6,7 @@
   "relu": true,
   "statut": "a_valider",
   "angle": "Manchester City piégé par Everton : les Cityzens manquent l'occasion de revenir sur le leader Arsenal",
-  "titreYoutube": "Man City : le gros couac à Everton | Les résultats",
+  "titreYoutube": "Man City accroché 0-0 à Everton | Les résultats",
   "scenes": [
     {
       "type": "intro",
@@ -99,15 +99,15 @@
     },
     {
       "type": "info",
-      "voix": "Deux points perdus pour Manchester City. À Everton, les hommes d'Enzo Maresca n'ont trouvé aucune faille en quatre-vingt-dix minutes.",
+      "voix": "Selon Foot Mercato, Enzo Maresca a préféré Gerónimo Rulli à Gianluigi Donnarumma dans les buts face à Everton.",
       "source": "Foot Mercato",
       "etiquette": "L'analyse",
       "surligne": 1,
-      "detail": "Deux points précieux perdus",
+      "detail": "Selon Foot Mercato",
       "titre": [
-        "City",
-        "muet",
-        "à Everton"
+        "Rulli",
+        "préféré à",
+        "Donnarumma"
       ]
     },
     {
