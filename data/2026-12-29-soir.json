@@ -25,7 +25,7 @@
     },
     {
       "type": "affiche",
-      "voix": "Zéro zéro au Hill Dickinson Stadium. Manchester City, deuxième de Premier League, s'est fait accrocher par Everton, treizième du classement.",
+      "voix": "Zéro zéro au Hill Dickinson Stadium. Manchester City, deuxième de Premier League, a calé sur la pelouse d'Everton.",
       "source": "ESPN",
       "etiquette": "La surprise",
       "domicile": "Everton",
@@ -130,7 +130,7 @@
     },
     {
       "type": "classement",
-      "voix": "Au classement de Premier League, Manchester City reste deuxième avec trente-cinq points, à trois longueurs du leader Arsenal, qui compte un match de moins.",
+      "voix": "Au classement de Premier League, Manchester City reste deuxième, derrière le leader Arsenal, qui compte un match de moins.",
       "source": "ESPN",
       "etiquette": "Ce que ça change",
       "equipe": "Manchester City",
