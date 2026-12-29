@@ -584,7 +584,7 @@ const PlanPhrase: React.FC<{seg: {texte: string; debut: number; fin: number}; k:
   const lf0 = f - (MARGE_VOIX + Math.round(seg.debut * 30));
   const sub = Math.max(0, Math.floor(lf0 / SOUS_PLAN)), lf = Math.max(0, lf0 - sub * SOUS_PLAN);
   const {g, ph: phNom, nombre, source} = genrePhrase(seg.texte, photos);
-  const ph = phNom && sub === 0 ? phNom : photos.length ? photos[(k * 2 + sub + graine) % photos.length] : null;
+  const ph = phNom && sub === 0 ? phNom : photos.length ? photos[(k + sub * 2 + graine) % photos.length] : null;
   const accent = STYLES[st].accent, e = rs(lf, 0, 140), sens = (k + sub) % 2 ? -1 : 1;
   const v = (k + graine + sub) % 3;
   const longueur = seg.texte.length, taille = longueur > 150 ? 58 : longueur > 100 ? 68 : 80;
@@ -656,14 +656,17 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
   const kp = Math.floor(f / PLAN), lfp = f - kp * PLAN, dernier = Math.floor((duree - 1) / PLAN);
   const tV = (f - MARGE_VOIX) / 30;
   const segs = piste?.segments ?? [];
-  const kSeg = segs.findIndex((sg) => tV >= sg.debut - 0.05 && tV <= sg.fin + 0.25);
+  // la phrase en cours, ou la dernière commencée : pendant les silences entre deux phrases, son écran reste
+  // (avant, l'écran du titre revenait à chaque pause, toujours le même)
+  let kSeg = -1;
+  for (let k = 0; k < segs.length; k++) if (tV >= segs[k].debut - 0.05) kSeg = k;
   // chapitres de texte (dossier, histoire, en bref) : chaque phrase a son écran, sauf la première (titre du chapitre) ;
   // chapitres de données : une phrase sur deux, l'écran de données (qui suit déjà la voix) pour les autres
-  const TEXTE = ['histoire', 'bref'].includes(ch.type);
-  const phrasePlan = segs.length > 0 && kSeg >= 0 && ch.type !== 'intro' && ch.type !== 'fin' && (TEXTE ? kSeg > 0 : kSeg % 2 === 1);
+  const TEXTE = ['histoire', 'bref', 'fin'].includes(ch.type); // la fin aussi : ses phrases (la question) ont leur écran
+  const phrasePlan = segs.length > 0 && kSeg >= 0 && ch.type !== 'intro' && (TEXTE ? kSeg > 0 : kSeg % 2 === 1);
   const photoPlan = !segs.length && kp % 2 === 1 && !(ch.type === 'intro' && kp === 0) && duree - kp * PLAN > 45;
   const debutSeg = kSeg >= 0 ? MARGE_VOIX + Math.round(segs[kSeg].debut * 30) : 0;
-  const coupure = kp > 0 && lfp < 10 && !aSortie;
+  const coupure = kp > 0 && lfp < 10 && !aSortie && !phrasePlan;
   return (
     <AbsoluteFill>
       <Fond f={f} teinte={teinte} photos={(ch as any).photos ?? ((ch as any).fond ? [{src: (ch as any).fond, credit: ''}] : undefined)} />

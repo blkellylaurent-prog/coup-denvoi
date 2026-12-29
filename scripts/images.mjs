@@ -157,7 +157,8 @@ export const trouverPhoto = async (sujet) => {
     console.warn(`⚠ photo « ${sujet.texte} » sur Wikimedia : ${e.message}`);
   }
   // Wikimedia n'a rien donné : Openverse, d'abord pour les personnes (les photos qui comptent le plus)
-  if (!['joueur', 'supporters', 'club', 'stade'].includes(sujet.genre)) return null;
+  // jamais pour une personne : sur Openverse, le nom dans le titre ne garantit pas la bonne personne (une photo d'Alex Ferguson titrée « Mourinho »)
+  if (!['supporters', 'club', 'stade'].includes(sujet.genre)) return null;
   try {
     return await imageOpenverse(RECHERCHES[sujet.genre](texte)[0], sujet.genre);
   } catch (e) {
@@ -314,13 +315,30 @@ const clubsChapitre = (ch, equipes = {}) => {
   const d = ch.donnees ?? {};
   // clubs nommés dans la voix ou le titre (chapitres « dossier », « histoire », sans liste de matchs)
   const texte = `${ch.titre ?? ''} ${ch.voix ?? ''}`;
-  const nommes = [...Object.keys(GRANDS_NOMMES).filter((k) => new RegExp(`(^|[^\\p{L}])${k}([^\\p{L}]|$)`, 'u').test(texte)).map((k) => GRANDS_NOMMES[k]),
+  // du plus cité au moins cité (le titre compte triple) : le premier est le club du sujet
+  const compte = (k) => (texte.match(new RegExp(`(^|[^\\p{L}])${k}([^\\p{L}]|$)`, 'gu')) ?? []).length + 2 * (String(ch.titre ?? '').includes(k) ? 1 : 0);
+  const nommes = [...Object.keys(GRANDS_NOMMES).filter((k) => compte(k) > 0).sort((a, b) => compte(b) - compte(a)).map((k) => GRANDS_NOMMES[k]),
     ...Object.keys(equipes).filter((k) => k.length > 4 && texte.includes(k))];
   const matchs = [...(d.aLaUne ?? []), ...(d.resultats ?? []), ...(d.affiches ?? [])];
   return [...new Set([...nommes, ...matchs.flatMap((m) => [m.domicile, m.exterieur]), ...(d.prochaines ?? []).map((x) => x.club), ...(d.haut ?? []).slice(0, 3).map((t) => t.equipe)].filter(Boolean))];
 };
 
+// Le club du sujet de toute la vidéo : le plus cité dans les voix et les titres (titres comptés triple)
+const clubDuSujet = (chapitres) => {
+  const n = new Map();
+  for (const ch of chapitres) for (const [k, c] of Object.entries(GRANDS_NOMMES)) {
+    const fois = (`${ch.voix ?? ''}`.match(new RegExp(`(^|[^\\p{L}])${k}([^\\p{L}]|$)`, 'gu')) ?? []).length + 3 * (String(ch.titre ?? '').includes(k) ? 1 : 0);
+    if (fois) n.set(c, (n.get(c) ?? 0) + fois);
+  }
+  const [premier, second] = [...n.entries()].sort((a, b) => b[1] - a[1]);
+  return premier && (!second || premier[1] >= second[1] * 1.5) ? premier[0] : null; // un vrai sujet, pas deux clubs à égalité
+};
+// Chapitres racontés (dossier, histoire, en bref, intro, fin) : seulement les visages du club du sujet.
+// Les autres clubs ne s'affichent que dans les chapitres de matchs, où les deux équipes jouent.
+const RACONTES = new Set(['histoire', 'bref', 'intro', 'fin']);
 export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equipes = {}) => {
+  const sujetClub = clubDuSujet(chapitres);
+  if (sujetClub) console.log(`🖼  club du sujet : ${sujetClub}`);
   let echecs = 0;
   const trouvees = new Map(); // un même sujet n'est cherché qu'une fois
   const vues = new Set();
@@ -329,7 +347,9 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equi
   const fonds = [];
   for (const [i, ch] of chapitres.entries()) {
     const liste = [];
-    const sujets = [...(ch.type === 'histoire' ? [] : personnes(ch.voix)), ...sujetsChapitre(ch)];
+    const raconte = RACONTES.has(ch.type) && sujetClub;
+    // chapitre raconté : pas de photos de supporters ou de joueurs d'un autre club que celui du sujet
+    const sujets = [...(ch.type === 'histoire' ? [] : personnes(ch.voix)), ...sujetsChapitre(ch)].filter((x) => !raconte || x.genre !== 'supporters' || (GRANDS_NOMMES[x.texte] ?? x.texte) === sujetClub);
     for (const su of sujets.filter((x) => x.genre !== 'supporters' || GRANDS_PHOTO.test(x.texte))) {
       if (n >= max || liste.length >= 6 || echecs >= 6) break; // 6 échecs de suite : Wikimedia nous freine, on s'arrête là
       const k = `${su.genre}|${su.texte}`;
@@ -348,7 +368,7 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equi
       n++;
     }
     // Pas assez de photos : les visages des clubs du chapitre (joueurs vedettes, entraîneur), en alternant les clubs
-    const clubs = clubsChapitre(ch, equipes);
+    const clubs = raconte ? [sujetClub] : clubsChapitre(ch, equipes);
     const parClub = [];
     const voixPlate = sansAcc(`${ch.titre ?? ''} ${ch.voix ?? ''}`);
     // les joueurs nommés dans le chapitre (« Endrick ») passent devant les autres visages de leur club
