@@ -132,7 +132,8 @@ export const imageOpenverse = async (requete, genre) => {
     if (x.width && x.height && x.width < x.height * 0.6) continue;
     const titre = sansAccent(`${x.title ?? ''} ${(x.tags ?? []).map((t) => t.name).join(' ')}`);
     // le sujet doit être nommé : pour une personne, au moins son nom de famille
-    if (genre === 'joueur' ? !mots.every((m) => titre.includes(m)) : mots.length && !mots.every((m) => titre.includes(m))) continue;
+    // une personne : son nom complet dans le TITRE de la photo (les mots-clés Flickr sont souvent faux)
+    if (genre === 'joueur' ? !mots.every((m) => sansAccent(x.title).includes(m)) : mots.length && !mots.every((m) => titre.includes(m))) continue;
     if (!parleDeFoot(titre)) continue;
     const version = x.license_version && licence.startsWith('CC BY') ? ` ${x.license_version}` : '';
     const auteur = SANS_HTML(x.creator).slice(0, 60) || 'auteur inconnu';
