@@ -68,7 +68,7 @@ const focus = (piste: Piste | null, f: number, scores: (phrase: string) => numbe
 
 // ---------- Décor animé ----------
 // Photos libres qui défilent (une toutes les ~7 s, fondu enchaîné, zoom lent dans un sens puis l'autre)
-type PhotoH = {src: string; credit: string};
+type PhotoH = {src: string; credit: string; nom?: string};
 const PAR_PHOTO = 150, FONDU = 20; // une photo de fond ne reste pas plus de 5 s
 const Fond: React.FC<{f: number; teinte?: string; photos?: PhotoH[]}> = ({f, teinte = K.gazon, photos}) => {
   const image = photos?.length ? photos : null;
@@ -318,7 +318,7 @@ const Classement: React.FC<{f: number; ch: Chapitre; piste: Piste | null}> = ({f
 };
 
 const Histoire: React.FC<{f: number; ch: Chapitre}> = ({f, ch}) => {
-  const lead: {competition: string; top: {equipe: string; code: string; couleur: string | null; points: number}[]}[] = ch.donnees.classementsLeaders ?? [];
+  const lead: {competition: string; top: {equipe: string; code: string; couleur: string | null; points: number}[]}[] = []; // plus d’encadré des leaders sous une histoire : il n’avait aucun rapport avec ce qui est raconté
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 50, top: 120, fontFamily: T, fontSize: 520, color: 'rgba(198,255,0,.07)', lineHeight: 1, transform: `translateY(${sin(f, 120) * 14}px)`}}>“</div>
@@ -548,6 +548,96 @@ const PlanPhoto: React.FC<{lf: number; k: number; ch: Chapitre; st: 'A' | 'B' | 
     </AbsoluteFill>);
 };
 
+// ---------- Plans qui suivent la voix, phrase par phrase ----------
+// Chaque phrase dite a son écran : la phrase s'écrit en grand au rythme de la voix, et le dessin dépend de ce qu'elle dit
+// (un chiffre, une source citée, une personne dont on a la photo, une question, sinon trois mises en page qui tournent).
+// Une phrase longue change d'image toutes les 5 s, pour que rien ne reste figé.
+const SOUS_PLAN = 150;
+const VIDES = new Set(['le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'et', 'a', 'à', 'au', 'aux', 'en', 'pour', 'par', 'sur', 'dans', 'avec', 'que', 'qui', 'son', 'sa', 'ses', 'il', 'elle', 'est', 'ce', 'cette']);
+type Genre = 'chiffre' | 'source' | 'personne' | 'question' | 'texte';
+const genrePhrase = (t: string, photos: PhotoH[]): {g: Genre; ph?: PhotoH; nombre?: string; source?: string} => {
+  const n = norm(t);
+  const ph = photos.find((p) => p.nom && p.nom.split(' ').filter((w) => w.length > 3).some((w) => n.includes(` ${norm(w).trim()} `)));
+  const source = t.match(/\b[Ss]elon (?:le |la |l'|les )?([A-ZÉ][\p{L}'’ .-]{2,40}?)(?:,|\s(?:qui|le|la|les|il|elle))/u)?.[1];
+  const nombre = t.match(/(?<![\p{L}\d])(\d{1,3}(?:[ .]\d{3})*(?:,\d+)?)(?![\d])/u)?.[1];
+  if (ph) return {g: 'personne', ph};
+  if (source) return {g: 'source', source};
+  if (/\?\s*$/.test(t)) return {g: 'question'};
+  if (nombre && Number(nombre.replace(/[ .]/g, '').replace(',', '.')) > 1) return {g: 'chiffre', nombre};
+  return {g: 'texte'};
+};
+// la phrase en grand, mot par mot au rythme de la voix ; chiffres et noms propres dans la couleur de l'émission
+const PhraseVive: React.FC<{texte: string; avance: number; accent: string; taille: number; police?: string; italique?: boolean; couleur?: string}> = ({texte, avance, accent, taille, police = T, italique, couleur = K.blanc}) => {
+  const mots = texte.split(/\s+/).filter(Boolean);
+  return (<div style={{fontFamily: police, fontStyle: italique ? 'italic' : 'normal', fontWeight: police === P_SERIF ? 800 : 400, fontSize: taille, lineHeight: 1.08, color: couleur}}>
+    {mots.map((m, i) => { const vu = i / mots.length <= avance + 0.02; const fort = /\d/.test(m) || (i > 0 && /^\p{Lu}/u.test(m) && !VIDES.has(m.toLowerCase()));
+      return <span key={i} style={{display: 'inline-block', marginRight: taille * 0.24, color: fort ? accent : couleur, opacity: vu ? 1 : 0.16, transform: `translateY(${vu ? 0 : 10}px)`}}>{m}</span>; })}
+  </div>);
+};
+const ImgPlan: React.FC<{ph: PhotoH | null; lf: number; sens: number; gris?: boolean; pos?: string}> = ({ph, lf, sens, gris, pos = '50% 25%'}) => ph
+  ? <Img src={staticFile(ph.src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${1.08 + 0.08 * (lf / SOUS_PLAN)}) translateX(${sens * 30 * (lf / SOUS_PLAN)}px)`, filter: gris ? 'grayscale(1) contrast(1.1)' : 'none'}} />
+  : null;
+const PlanPhrase: React.FC<{seg: {texte: string; debut: number; fin: number}; k: number; f: number; ch: Chapitre; st: 'A' | 'B' | 'C'; graine: number}> = ({seg, k, f, ch, st, graine}) => {
+  const photos: PhotoH[] = (ch as any).photos ?? [];
+  const t = (f - MARGE_VOIX) / 30;
+  const avance = Math.min(1, Math.max(0, (t - seg.debut) / Math.max(0.5, seg.fin - seg.debut)));
+  const lf0 = f - (MARGE_VOIX + Math.round(seg.debut * 30));
+  const sub = Math.max(0, Math.floor(lf0 / SOUS_PLAN)), lf = Math.max(0, lf0 - sub * SOUS_PLAN);
+  const {g, ph: phNom, nombre, source} = genrePhrase(seg.texte, photos);
+  const ph = phNom && sub === 0 ? phNom : photos.length ? photos[(k * 2 + sub + graine) % photos.length] : null;
+  const accent = STYLES[st].accent, e = rs(lf, 0, 140), sens = (k + sub) % 2 ? -1 : 1;
+  const v = (k + graine + sub) % 3;
+  const longueur = seg.texte.length, taille = longueur > 150 ? 58 : longueur > 100 ? 68 : 80;
+  const credit = ph ? <div style={{position: 'absolute', right: 24, top: 14, fontFamily: B, fontSize: 18, color: 'rgba(255,255,255,.75)', zIndex: 5}}>{ph.credit.length > 100 ? ph.credit.slice(0, 99) + '…' : ph.credit}</div> : null;
+  const badge = (<div style={{display: 'inline-block', background: accent, color: K.noir, fontFamily: S, fontWeight: 800, fontSize: 34, letterSpacing: 4, padding: '4px 18px', opacity: e}}>{(ch.badge ?? "COUP D'ENVOI").toUpperCase()}</div>);
+  if (g === 'personne' && phNom) return (
+    <AbsoluteFill style={{background: K.noir}}>
+      <div style={{position: 'absolute', left: sens > 0 ? 0 : undefined, right: sens > 0 ? undefined : 0, top: 0, width: 860, height: 1080, overflow: 'hidden', clipPath: `inset(0 ${(1 - e) * 100}% 0 0)`}}><ImgPlan ph={ph} lf={lf} sens={sens} gris={st === 'C'} /></div>
+      <div style={{position: 'absolute', left: sens > 0 ? 940 : 90, width: 890, top: 170}}>
+        {badge}
+        <div style={{fontFamily: T, fontSize: Math.min(150, 1700 / Math.max(6, (phNom.nom ?? '').length)), lineHeight: 0.95, color: accent, marginTop: 24, transform: `translateX(${(1 - e) * 200 * sens}px)`}}>{(phNom.nom ?? '').toUpperCase()}</div>
+        <div style={{marginTop: 34}}><PhraseVive texte={seg.texte} avance={avance} accent={K.blanc} taille={taille * 0.62} police={B} /></div>
+      </div>{credit}
+    </AbsoluteFill>);
+  if (g === 'chiffre' && nombre) return (
+    <AbsoluteFill style={{background: K.noir}}>
+      <AbsoluteFill style={{opacity: 0.35}}><ImgPlan ph={ph} lf={lf} sens={sens} gris /></AbsoluteFill>
+      <AbsoluteFill style={{background: `linear-gradient(90deg, ${K.noir} 10%, transparent 90%)`}} />
+      <div style={{position: 'absolute', left: 100, top: 150}}>{badge}</div>
+      <div style={{position: 'absolute', left: 90, top: 240, fontFamily: T, fontSize: nombre.length > 4 ? 300 : 420, lineHeight: 1, color: accent, transform: `scale(${0.7 + 0.3 * e})`, transformOrigin: 'left center'}}>{nombre}</div>
+      <div style={{position: 'absolute', left: 100, right: 120, top: 720}}><PhraseVive texte={seg.texte} avance={avance} accent={accent} taille={taille * 0.6} police={B} /></div>{credit}
+    </AbsoluteFill>);
+  if (g === 'source') return (
+    <AbsoluteFill style={{background: st === 'C' ? '#F3EFE6' : K.noir}}>
+      {ph && st !== 'C' ? <AbsoluteFill style={{opacity: 0.22}}><ImgPlan ph={ph} lf={lf} sens={sens} gris /></AbsoluteFill> : null}
+      <div style={{position: 'absolute', left: 90, top: 40, fontFamily: P_SERIF, fontSize: 520, lineHeight: 1, color: accent, opacity: 0.5 * e}}>“</div>
+      <div style={{position: 'absolute', left: 260, right: 200, top: 300}}><PhraseVive texte={seg.texte} avance={avance} accent={accent} taille={taille * 0.85} police={P_SERIF} italique couleur={st === 'C' ? '#141414' : K.blanc} /></div>
+      <div style={{position: 'absolute', left: 260, top: 200, fontFamily: S, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: accent, opacity: e}}>SELON {String(source).toUpperCase()}</div>{credit}
+    </AbsoluteFill>);
+  if (g === 'question') return (
+    <AbsoluteFill style={{background: accent}}>
+      <div style={{position: 'absolute', right: 40, top: -120, fontFamily: T, fontSize: 1300, lineHeight: 1, color: 'rgba(0,0,0,.12)', transform: `rotate(${8 * sin(f, 200)}deg)`}}>?</div>
+      <div style={{position: 'absolute', left: 120, right: 420, top: 300}}><PhraseVive texte={seg.texte} avance={avance} accent={K.blanc} taille={taille * 1.05} couleur={K.noir} /></div>
+    </AbsoluteFill>);
+  if (v === 0) return (
+    <AbsoluteFill style={{background: K.noir}}>
+      <ImgPlan ph={ph} lf={lf} sens={sens} gris={st === 'C'} />
+      <AbsoluteFill style={{background: `linear-gradient(${sens > 0 ? 90 : 270}deg, ${K.noir} 0%, ${K.noir}e6 40%, transparent 80%)`}} />
+      <div style={{position: 'absolute', [sens > 0 ? 'left' : 'right']: 110, top: 200, width: 980, textAlign: sens > 0 ? 'left' : 'right'}}>{badge}<div style={{marginTop: 30}}><PhraseVive texte={seg.texte} avance={avance} accent={accent} taille={taille} /></div></div>{credit}
+    </AbsoluteFill>);
+  if (v === 1) return (
+    <AbsoluteFill style={{background: STYLES[st].fond}}>
+      <AbsoluteFill style={{background: `repeating-linear-gradient(-30deg, rgba(255,255,255,.04) 0 90px, transparent 90px 180px)`, transform: `translateX(${(f * 2) % 208}px)`}} />
+      <div style={{position: 'absolute', right: 110, top: 150, width: 700, height: 780, borderRadius: 26, overflow: 'hidden', border: `4px solid ${accent}`, transform: `rotate(${(1 - e) * 6 + 2 * sens}deg) translateY(${(1 - e) * 200}px)`}}><ImgPlan ph={ph} lf={lf} sens={sens} gris={st === 'C'} /></div>
+      <div style={{position: 'absolute', left: 110, top: 220, width: 960}}>{badge}<div style={{marginTop: 30}}><PhraseVive texte={seg.texte} avance={avance} accent={accent} taille={taille * 0.92} /></div></div>{credit}
+    </AbsoluteFill>);
+  return (
+    <AbsoluteFill style={{background: K.noir}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 560, overflow: 'hidden', clipPath: `inset(0 0 ${(1 - e) * 100}% 0)`}}><ImgPlan ph={ph} lf={lf} sens={sens} gris={st === 'C'} pos="50% 20%" /><AbsoluteFill style={{background: `linear-gradient(0deg, ${K.noir}, transparent 60%)`}} /></div>
+      <div style={{position: 'absolute', left: 120, right: 120, top: 520, textAlign: 'center'}}><PhraseVive texte={seg.texte} avance={avance} accent={accent} taille={taille * 0.9} /></div>{credit}
+    </AbsoluteFill>);
+};
+
 // ---------- Vidéo ----------
 const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = ({p, ch, i, duree}) => {
   const f = useCurrentFrame();
@@ -564,7 +654,15 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
   const x = aSortie ? -5 + sortie * 130 : -130 + entree * 125;
   // Plans de 5 s : un plan sur deux montre une photo en grand (la personne, le club), l'autre l'écran de données qui suit la voix
   const kp = Math.floor(f / PLAN), lfp = f - kp * PLAN, dernier = Math.floor((duree - 1) / PLAN);
-  const photoPlan = kp % 2 === 1 && !(ch.type === 'intro' && kp === 0) && duree - kp * PLAN > 45;
+  const tV = (f - MARGE_VOIX) / 30;
+  const segs = piste?.segments ?? [];
+  const kSeg = segs.findIndex((sg) => tV >= sg.debut - 0.05 && tV <= sg.fin + 0.25);
+  // chapitres de texte (dossier, histoire, en bref) : chaque phrase a son écran, sauf la première (titre du chapitre) ;
+  // chapitres de données : une phrase sur deux, l'écran de données (qui suit déjà la voix) pour les autres
+  const TEXTE = ['histoire', 'bref'].includes(ch.type);
+  const phrasePlan = segs.length > 0 && kSeg >= 0 && ch.type !== 'intro' && ch.type !== 'fin' && (TEXTE ? kSeg > 0 : kSeg % 2 === 1);
+  const photoPlan = !segs.length && kp % 2 === 1 && !(ch.type === 'intro' && kp === 0) && duree - kp * PLAN > 45;
+  const debutSeg = kSeg >= 0 ? MARGE_VOIX + Math.round(segs[kSeg].debut * 30) : 0;
   const coupure = kp > 0 && lfp < 10 && !aSortie;
   return (
     <AbsoluteFill>
@@ -586,8 +684,9 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Entete f={f} ch={ch} /> : null}
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Pied source={ch.source} compte={p.compte} /> : null}
       {photoPlan ? <AbsoluteFill style={{opacity: Math.min(1, lfp / 8, (PLAN - lfp) / 8 + (kp === dernier ? 1 : 0))}}><PlanPhoto lf={lfp} k={(kp - 1) / 2} ch={ch} st={styleDu(p)} /></AbsoluteFill> : null}
+      {phrasePlan ? <AbsoluteFill style={{opacity: Math.min(1, (f - debutSeg) / 6)}}><PlanPhrase seg={segs[kSeg]} k={kSeg} f={f} ch={ch} st={styleDu(p)} graine={i} /></AbsoluteFill> : null}
       {coupure ? <div style={{position: 'absolute', top: -60, bottom: -60, left: `${-40 + (lfp / 10) * 160}%`, width: '30%', background: K.lime, transform: 'skewX(-14deg)', opacity: 0.9}} /> : null}
-      <SousTitres piste={piste} f={f} />
+      {phrasePlan ? null : <SousTitres piste={piste} f={f} />}
       {aSortie || aEntree ? (<>
         <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x - 12}%`, width: '125%', background: K.blanc, transform: 'skewX(-14deg)'}} />
         <div style={{position: 'absolute', top: -100, bottom: -100, left: `${x}%`, width: '125%', background: K.lime, transform: 'skewX(-14deg)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
