@@ -25,7 +25,7 @@
     },
     {
       "type": "affiche",
-      "voix": "Zéro zéro au Hill Dickinson Stadium. Manchester City, deuxième de Premier League, s'est fait accrocher par le quatorzième du classement.",
+      "voix": "Zéro zéro au Hill Dickinson Stadium. Manchester City, deuxième de Premier League, s'est fait accrocher par Everton, treizième du classement.",
       "source": "ESPN",
       "etiquette": "La surprise",
       "domicile": "Everton",
@@ -44,7 +44,7 @@
     },
     {
       "type": "affiche",
-      "voix": "Autre surprise ce mardi : Tottenham et Brighton se quittent sur un score de un partout au Tottenham Hotspur Stadium.",
+      "voix": "Autre nul ce mardi : Tottenham et Brighton se quittent sur un score de un partout au Tottenham Hotspur Stadium.",
       "source": "ESPN",
       "etiquette": "Le résultat",
       "domicile": "Tottenham Hotspur",
@@ -62,7 +62,7 @@
     },
     {
       "type": "duel",
-      "voix": "Omar Marmoush a ouvert la marque à la quatrième minute pour les Spurs, avant l'égalisation de Charalambos Kostoulas pour Brighton à la trente-troisième minute.",
+      "voix": "Brighton a tiré quinze fois, contre onze pour Tottenham. Omar Marmoush a ouvert le score dès la quatrième minute, Charalambos Kostoulas a égalisé à la trente-troisième.",
       "source": "ESPN",
       "etiquette": "Les stats",
       "domicile": "Tottenham Hotspur",
@@ -99,15 +99,15 @@
     },
     {
       "type": "info",
-      "voix": "Tu as vu la contre-performance de Manchester City ? Les hommes d'Enzo Maresca obtiennent un pénible zéro zéro sur le terrain d'Everton.",
+      "voix": "Deux points perdus pour Manchester City. À Everton, les hommes d'Enzo Maresca n'ont trouvé aucune faille en quatre-vingt-dix minutes.",
       "source": "Foot Mercato",
       "etiquette": "L'analyse",
       "surligne": 1,
       "detail": "Deux points précieux perdus",
       "titre": [
-        "Tu as vu la",
-        "contre-performance",
-        "de"
+        "City",
+        "muet",
+        "à Everton"
       ]
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "type": "classement",
-      "voix": "Au classement de Premier League, Manchester City reste deuxième avec trente-quatre points et manque l'occasion de se rapprocher du leader Arsenal.",
+      "voix": "Au classement de Premier League, Manchester City reste deuxième avec trente-cinq points, à trois longueurs du leader Arsenal, qui compte un match de moins.",
       "source": "ESPN",
       "etiquette": "Ce que ça change",
       "equipe": "Manchester City",
@@ -146,38 +146,38 @@
         {
           "rang": 2,
           "equipe": "Manchester City",
-          "points": 34,
-          "joues": 17
+          "points": 35,
+          "joues": 18
         },
         {
           "rang": 3,
           "equipe": "Brighton & Hove Albion",
-          "points": 33,
-          "joues": 17
+          "points": 34,
+          "joues": 18
         },
         {
           "rang": 4,
+          "equipe": "Leeds United",
+          "points": 30,
+          "joues": 18
+        },
+        {
+          "rang": 5,
           "equipe": "Liverpool",
           "points": 30,
           "joues": 17
         },
         {
-          "rang": 5,
-          "equipe": "Aston Villa",
-          "points": 28,
-          "joues": 17
-        },
-        {
-          "rang": 14,
+          "rang": 13,
           "equipe": "Everton",
-          "points": 18,
-          "joues": 17
+          "points": 19,
+          "joues": 18
         }
       ]
     },
     {
       "type": "joueur",
-      "voix": "Tu as vu la fin de match d'Anton Stach ? Le joueur de Leeds United marque les esprits avec deux buts inscrits coup sur coup.",
+      "voix": "Tu as vu la fin de match d'Anton Stach ? Le joueur de Leeds United a marqué deux fois, à la quatre-vingtième et à la quatre-vingt-septième minute.",
       "source": "ESPN",
       "etiquette": "Le détail qui tue",
       "nom": "Anton Stach",

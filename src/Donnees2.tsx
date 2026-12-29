@@ -18,6 +18,9 @@ type Sc<T extends SceneSport['type']> = Extract<SceneSport, {type: T}> & {photo?
 const rs = (f: number, d = 0, stiff = 140) => spring({frame: f - d, fps: 30, config: {damping: 14, stiffness: stiff, mass: 0.7}});
 const pr = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
 const nomCourt = (n: string) => { const p = n.split(' '); return p.length > 1 ? p.slice(1).join(' ') : n; };
+// Nom court d'un club (pas comme un joueur : « Hull City » → « Hull », jamais « City »)
+const CLUBS_COURTS: Record<string, string> = {'Manchester City': 'Man City', 'Manchester United': 'Man United', 'Paris Saint-Germain': 'PSG', 'Internazionale': 'Inter', 'Brighton & Hove Albion': 'Brighton', 'Bayern Munich': 'Bayern', 'Bayer Leverkusen': 'Leverkusen', 'Borussia Dortmund': 'Dortmund', "Borussia M'gladbach": 'Gladbach', 'Atlético Madrid': 'Atlético', 'Real Madrid': 'Real Madrid', 'Real Sociedad': 'Real Sociedad', 'Real Betis': 'Betis', 'AC Milan': 'Milan', 'AS Roma': 'Roma', 'Wolverhampton Wanderers': 'Wolves', 'Nottingham Forest': 'Forest', 'West Ham United': 'West Ham', 'Aston Villa': 'Aston Villa', 'Crystal Palace': 'Palace', 'Paris FC': 'Paris FC', 'RB Leipzig': 'Leipzig', 'Athletic Club': 'Bilbao'};
+const clubCourt = (n: string) => CLUBS_COURTS[n] ?? n.replace(/^(AFC|FC|AC|AS|SC|SS|SSC|RC|OGC|1\. FC|VfB|VfL|TSG|SV)\s+/, '').replace(/\s+(FC|AFC|City|United|Hotspur|Albion|Wanderers|Town|Rovers|County|CF|SC)$/, '');
 const plafond = (t: string, n: number) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
 const MONO = '"Courier New","DejaVu Sans Mono",monospace';
 const SERIF = 'Georgia,"DejaVu Serif",serif';
@@ -64,8 +67,8 @@ const ScoreDiagonale: React.FC<P & {s: Sc<'affiche'>}> = ({f, s, nom, compte, pi
     <div style={{position: 'absolute', inset: 0, background: cE, clipPath: `polygon(${140 - 40 * a}% 0, 100% 0, 100% 100%, ${100 - 40 * a}% 100%)`}} />
     <AbsoluteFill style={{background: 'repeating-linear-gradient(-70deg, rgba(255,255,255,.06) 0 30px, transparent 30px 60px)', transform: `translateX(${(f * 1.5) % 64}px)`}} />
     <o.Bandeau f={f} nom={nom} label={s.etiquette.toUpperCase()} />
-    <div style={{position: 'absolute', top: 300, left: 70, fontFamily: o.T, fontSize: 120, color: '#fff', lineHeight: 0.9, transform: `translateX(${(1 - a) * -500}px)`}}>{plafond(nomCourt(s.domicile).toUpperCase(), 11)}</div>
-    <div style={{position: 'absolute', top: 1220, right: 70, fontFamily: o.T, fontSize: 120, color: '#fff', lineHeight: 0.9, textAlign: 'right', transform: `translateX(${(1 - a) * 500}px)`}}>{plafond(nomCourt(s.exterieur).toUpperCase(), 11)}</div>
+    <div style={{position: 'absolute', top: 300, left: 70, fontFamily: o.T, fontSize: 120, color: '#fff', lineHeight: 0.9, transform: `translateX(${(1 - a) * -500}px)`}}>{plafond(clubCourt(s.domicile).toUpperCase(), 11)}</div>
+    <div style={{position: 'absolute', top: 1220, right: 70, fontFamily: o.T, fontSize: 120, color: '#fff', lineHeight: 0.9, textAlign: 'right', transform: `translateX(${(1 - a) * 500}px)`}}>{plafond(clubCourt(s.exterieur).toUpperCase(), 11)}</div>
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
       <div style={{background: '#fff', color: o.K.noir, fontFamily: o.T, fontSize: fini(s) ? 300 : 220, padding: '0 60px', transform: `rotate(-8deg) scale(${b})`, boxShadow: '20px 20px 0 rgba(0,0,0,.45)'}}>{fini(s) ? `${s.scoreD}-${s.scoreE}` : 'VS'}</div>
       <div style={{marginTop: 50, background: o.K.lime, color: o.K.noir, fontFamily: o.S, fontWeight: 800, fontSize: 46, padding: '8px 30px', transform: 'rotate(-8deg)', opacity: pr(f, 22, 34)}}>{plafond(`${s.competition} · ${s.quand}`.toUpperCase(), 34)}</div>
@@ -162,7 +165,7 @@ const ScoreTele: React.FC<P & {s: Sc<'affiche'>}> = ({f, s, nom, compte, piste, 
     </div>
     <div style={{position: 'absolute', top: 920, left: 0, right: 0, padding: '0 60px', transform: `translateX(${(1 - pr(f, 14, 28)) * 1200}px)`}}>
       <div style={{display: 'inline-block', background: o.K.noir, color: o.K.lime, fontFamily: o.S, fontWeight: 800, fontSize: 40, padding: '6px 20px', letterSpacing: 4}}>{plafond(s.competition.toUpperCase(), 28)}</div>
-      <div style={{background: 'rgba(255,255,255,.94)', color: o.K.noir, fontFamily: o.T, fontSize: 92, padding: '10px 26px', lineHeight: 1.05}}>{plafond(`${nomCourt(s.domicile)} ${fini(s) ? `${s.scoreD}-${s.scoreE}` : 'contre'} ${nomCourt(s.exterieur)}`.toUpperCase(), 30)}</div>
+      <div style={{background: 'rgba(255,255,255,.94)', color: o.K.noir, fontFamily: o.T, fontSize: 92, padding: '10px 26px', lineHeight: 1.05}}>{plafond(`${clubCourt(s.domicile)} ${fini(s) ? `${s.scoreD}-${s.scoreE}` : 'contre'} ${clubCourt(s.exterieur)}`.toUpperCase(), 30)}</div>
       <div style={{display: 'inline-block', background: o.K.noir, color: '#fff', fontFamily: o.S, fontWeight: 600, fontSize: 40, padding: '6px 20px'}}>{plafond(`${s.quand}${s.stade ? ' · ' + s.stade : ''}`.toUpperCase(), 40)}</div>
     </div>
     <Bas o={o} piste={piste} f={f} source={s.source} compte={compte} />
