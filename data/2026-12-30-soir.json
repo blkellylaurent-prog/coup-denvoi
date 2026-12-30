@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-30",
+  "edition": "soir",
+  "format": "soiree",
+  "theme": "stade",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Newcastle gaspille deux buts d'avance à domicile et retombe dans ses travers défensifs face à Nottingham Forest.",
+  "titreYoutube": "Newcastle : la terrible défaillance qui plombe les Magpies | Les résultats",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Newcastle a totalement craqué. Personne n'avait vu venir cette défaillance ce soir.",
+      "surtitre": "La soirée foot",
+      "lignes": [
+        "Newcastle",
+        "craque à",
+        "domicile"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#000000",
+        "#c8102e"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Les Magpies concèdent le nul deux partout face à Nottingham Forest à St. James' Park. Avec deux buts d'avance, Newcastle s'est effondré sur sa pelouse.",
+      "domicile": "Newcastle United",
+      "exterieur": "Nottingham Forest",
+      "codeD": "NEW",
+      "codeE": "NFO",
+      "couleurD": "#000000",
+      "couleurE": "#c8102e",
+      "scoreD": 2,
+      "scoreE": 2,
+      "equipe": "Newcastle United",
+      "nom": "Harvey Barnes",
+      "club": "Newcastle United",
+      "competition": "Premier League",
+      "stade": "St. James' Park",
+      "ville": "Newcastle-upon-Tyne",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "frise",
+      "voix": "L'ailier Harvey Barnes inscrit un doublé aux dixième et vingtième minutes. Liam Delap puis Morgan Gibbs-White égalisent, avant l'exclusion de Dan Burn en toute fin de match.",
+      "domicile": "Newcastle United",
+      "exterieur": "Nottingham Forest",
+      "equipe": "Newcastle United",
+      "nom": "Harvey Barnes",
+      "club": "Newcastle United",
+      "codeD": "NEW",
+      "codeE": "NFO",
+      "couleurD": "#000000",
+      "couleurE": "#c8102e",
+      "scoreD": 2,
+      "scoreE": 2,
+      "competition": "Premier League",
+      "source": "ESPN",
+      "evenements": [
+        {
+          "minute": 10,
+          "type": "but",
+          "joueur": "Harvey Barnes",
+          "cote": "D"
+        },
+        {
+          "minute": 20,
+          "type": "but",
+          "joueur": "Harvey Barnes",
+          "passeur": "Malick Thiaw",
+          "cote": "D"
+        },
+        {
+          "minute": 49,
+          "type": "but",
+          "joueur": "Liam Delap",
+          "cote": "E"
+        },
+        {
+          "minute": 62,
+          "type": "but",
+          "joueur": "Morgan Gibbs-White",
+          "cote": "E"
+        },
+        {
+          "minute": 90.3,
+          "type": "rouge",
+          "joueur": "Dan Burn",
+          "cote": "D"
+        }
+      ],
+      "etiquette": "Le film du match"
+    },
+    {
+      "type": "affiche",
+      "voix": "De son côté, Liverpool s'impose cinq buts à deux sur le terrain d'Aston Villa, après l'exclusion du défenseur Tyrone Mings à la quarantième minute.",
+      "domicile": "Aston Villa",
+      "exterieur": "Liverpool",
+      "codeD": "AVL",
+      "codeE": "LIV",
+      "couleurD": "#660e36",
+      "couleurE": "#d11317",
+      "scoreD": 2,
+      "scoreE": 5,
+      "equipe": "Liverpool",
+      "nom": "Florian Wirtz",
+      "club": "Liverpool",
+      "competition": "Premier League",
+      "stade": "Villa Park",
+      "ville": "Birmingham",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "duel",
+      "voix": "Soixante pour cent de possession et vingt-deux tirs pour les Reds. Villa a sombré en seconde période malgré dix-huit frappes au but.",
+      "domicile": "Aston Villa",
+      "exterieur": "Liverpool",
+      "equipe": "Liverpool",
+      "nom": "Florian Wirtz",
+      "club": "Liverpool",
+      "codeD": "AVL",
+      "codeE": "LIV",
+      "couleurD": "#660e36",
+      "couleurE": "#d11317",
+      "scoreD": 2,
+      "scoreE": 5,
+      "competition": "Premier League",
+      "source": "ESPN",
+      "lignes": [
+        {
+          "texte": "possession (%)",
+          "d": 40,
+          "e": 60
+        },
+        {
+          "texte": "tirs",
+          "d": 18,
+          "e": 22
+        },
+        {
+          "texte": "tirs cadrés",
+          "d": 7,
+          "e": 10
+        },
+        {
+          "texte": "corners",
+          "d": 9,
+          "e": 5
+        }
+      ],
+      "etiquette": "Les stats"
+    },
+    {
+      "type": "info",
+      "voix": "Liverpool montre une grande force de frappe avec cinq buteurs différents, mais concède deux buts rapides.",
+      "badge": "Premier League",
+      "titre": [
+        "L'analyse du",
+        "soir"
+      ],
+      "surligne": 0,
+      "detail": "Liverpool décolle, Newcastle patine",
+      "equipe": "Newcastle United",
+      "nom": "Harvey Barnes",
+      "club": "Newcastle United",
+      "etiquette": "À la une",
+      "source": "RMC Sport"
+    },
+    {
+      "type": "affiche",
+      "voix": "Dans l'autre affiche, Chelsea l'emporte quatre buts à zéro à Ipswich Town. Moisés Caicedo, le milieu équatorien des Blues, marque un doublé décisif.",
+      "domicile": "Ipswich Town",
+      "exterieur": "Chelsea",
+      "codeD": "IPS",
+      "codeE": "CHE",
+      "couleurD": "#0000fa",
+      "couleurE": "#144992",
+      "scoreD": 0,
+      "scoreE": 4,
+      "equipe": "Chelsea",
+      "nom": "Moisés Caicedo",
+      "club": "Chelsea",
+      "competition": "Premier League",
+      "stade": "Portman Road",
+      "ville": "Ipswich",
+      "quand": "Terminé",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "classement",
+      "voix": "Au classement de Premier League, Arsenal reste leader avec quarante et un points après sa victoire deux buts à un à Fulham. Liverpool grimpe à la quatrième place.",
+      "equipe": "Arsenal",
+      "nom": "Kai Havertz",
+      "club": "Arsenal",
+      "competition": "Premier League",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 41,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 35,
+          "joues": 18
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 34,
+          "joues": 18
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 33,
+          "joues": 18
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 30,
+          "joues": 18
+        },
+        {
+          "rang": 9,
+          "equipe": "Newcastle United",
+          "points": 26,
+          "joues": 18
+        },
+        {
+          "rang": 14,
+          "equipe": "Nottingham Forest",
+          "points": 19,
+          "joues": 18
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "joueur",
+      "voix": "Florian Wirtz, le milieu offensif allemand de Liverpool, réussit une entrée fracassante avec un but et deux passes décisives sur la pelouse de Villa.",
+      "nom": "Florian Wirtz",
+      "club": "Liverpool",
+      "couleur": "#d11317",
+      "source": "ESPN",
+      "elements": [
+        {
+          "valeur": 1,
+          "texte": "but"
+        },
+        {
+          "valeur": 2,
+          "texte": "passes décisives"
+        }
+      ],
+      "etiquette": "Le joueur"
+    },
+    {
+      "type": "fin",
+      "voix": "Penses-tu que Newcastle a les armes pour accrocher l'Europe cette saison ? Réponds en commentaire. Abonne-toi pour suivre la suite du dossier Penses-tu.",
+      "question": "Penses-tu que Newcastle a les armes pour accrocher l'Europe cette saison ?",
+      "titre": "À bientôt !"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}
