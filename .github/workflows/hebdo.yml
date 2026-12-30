@@ -9,7 +9,11 @@ on:
       partie:
         description: 'resultats = le grand tour ; avant = la semaine qui arrive ; jour = la vidéo paysage du jour (format selon le jour) ; ou un format du jour précis'
         type: choice
-        options: [resultats, avant, jour, journal, match, dossier, top5, programme]
+        options: [resultats, avant, jour, actu, match, loupe, polemique, top5, mercato, duel, classements, programme, chiffre, histoire-club, afrique, dossier, journal]
+      garder:
+        description: 'Garder le script du dépôt (corrigé à la main) et refaire seulement la vidéo'
+        type: boolean
+        default: false
         default: resultats
 
 run-name: ${{ inputs.partie == 'avant' && 'La semaine qui arrive' || inputs.partie == 'resultats' && 'Le grand tour' || format('Vidéo paysage du jour ({0})', inputs.partie) }} ${{ inputs.date }}
@@ -65,7 +69,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Script (Gemini) avec contrôles
-        run: node scripts/hebdo-redaction.mjs "$DATE" "$PARTIE"
+        run: |
+          if [ "${{ inputs.garder }}" = "true" ] && [ -f "data/$SRC.json" ]; then echo "Script du dépôt gardé : data/$SRC.json"; else node scripts/hebdo-redaction.mjs "$DATE" "$PARTIE"; fi
       - name: Voix + animation (plusieurs minutes)
         run: node scripts/hebdo-rendu.mjs "data/$SRC.json"
         env:

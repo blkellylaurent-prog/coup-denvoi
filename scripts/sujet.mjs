@@ -1,6 +1,7 @@
 // Vidéo à la demande : réunit tout ce qu'ESPN sait sur un club (son match du moment, ses stats, ses buteurs,
 // son classement, ses derniers résultats et son prochain match). Données factuelles uniquement, sans cotes.
 // Usage : node scripts/sujet.mjs "le Barça de ce soir" AAAA-MM-JJ-flash-HHMM  → data/sujet-<id>.json
+import {rafraichirClassement} from './classement-frais.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {detailMatch} from './detail-match.mjs';
@@ -121,6 +122,9 @@ if (!principal.code.startsWith('uefa') && !/coupe|cup|copa|coppa|pokal|fa$/i.tes
   const st = await lire(`https://site.api.espn.com/apis/v2/sports/soccer/${principal.code}/standings`);
   const v = (e, n) => e.stats.find((x) => x.name === n)?.value ?? 0;
   classement = (st?.children?.[0]?.standings?.entries ?? []).map((e) => ({equipe: e.team.displayName, rang: v(e, 'rank'), points: v(e, 'points'), joues: v(e, 'gamesPlayed'), diff: v(e, 'pointDifferential')})).sort((x, y) => x.rang - y.rang);
+  // le classement ESPN est en retard après les matchs du soir : corrigé avec le bilan du tableau des scores
+  const sb = await lire(`https://site.api.espn.com/apis/site/v2/sports/soccer/${principal.code}/scoreboard?dates=${principal.e.date.slice(0, 10).replaceAll('-', '')}`);
+  rafraichirClassement(classement, sb?.events ?? []);
 }
 const lignesClassement = classement.filter((l, i) => i < 5 || [a.team.displayName, b.team.displayName].includes(l.equipe)).map((l) => `${l.rang}. ${l.equipe} ${l.points} pts (${l.joues} matchs, différence ${l.diff > 0 ? '+' : ''}${l.diff})`);
 
