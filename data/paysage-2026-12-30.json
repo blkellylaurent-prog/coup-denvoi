@@ -1,0 +1,567 @@
+{
+  "date": "2026-12-30",
+  "edition": "paysage",
+  "partie": "journal",
+  "emission": [
+    "LE JOURNAL",
+    "DU SOIR"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-24",
+  "fin": "2026-12-30",
+  "titreYoutube": "Liverpool gagne 5-2 chez Aston Villa, Arsenal gagne 2-1 chez Fulham | Le journal du soir (30 décembr",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Liverpool et Chelsea s'imposent",
+      "puces": [
+        "Aston Villa 2-5 Liverpool : rouge pour Mings",
+        "Ipswich 0-4 Chelsea : doublé de Caicedo",
+        "Fulham 1-2 Arsenal : buts de Hincapié et Tzolis"
+      ],
+      "voix": "Liverpool renverse Aston Villa 5 à 2. Tu vas comprendre comment le carton rouge de Mings à la 40e minute a tout changé. Liverpool a fait la différence en supériorité numérique avec 5 buts inscrits après cette expulsion. Chelsea a plié le match à Ipswich grâce au doublé de Caicedo.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 30 décembre",
+        "aLaUne": [
+          {
+            "jour": "mercredi",
+            "competition": "Premier League",
+            "domicile": "Aston Villa",
+            "exterieur": "Liverpool",
+            "scoreD": 2,
+            "scoreE": 5,
+            "buts": [
+              {
+                "minute": "21'",
+                "joueur": "Pau Torres",
+                "equipe": "Aston Villa",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "26'",
+                "joueur": "John McGinn",
+                "equipe": "Aston Villa",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "45'+8'",
+                "joueur": "Trey Nyoni",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "62'",
+                "joueur": "Alexis Mac Allister",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "71'",
+                "joueur": "Federico Chiesa",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "87'",
+                "joueur": "Lewis Koumas",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "89'",
+                "joueur": "Florian Wirtz",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [
+              {
+                "minute": "40'",
+                "joueur": "Tyrone Mings",
+                "equipe": "Aston Villa"
+              }
+            ],
+            "codeD": "AVL",
+            "codeE": "LIV",
+            "couleurD": "#660e36",
+            "couleurE": "#d11317"
+          },
+          {
+            "jour": "mercredi",
+            "competition": "Premier League",
+            "domicile": "Fulham",
+            "exterieur": "Arsenal",
+            "scoreD": 1,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "12'",
+                "joueur": "Calvin Bassey",
+                "equipe": "Fulham",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "20'",
+                "joueur": "Piero Hincapié",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "41'",
+                "joueur": "Christos Tzolis",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "FUL",
+            "codeE": "ARS",
+            "couleurD": "#ffffff",
+            "couleurE": "#e20520"
+          },
+          {
+            "jour": "mercredi",
+            "competition": "Premier League",
+            "domicile": "Ipswich Town",
+            "exterieur": "Chelsea",
+            "scoreD": 0,
+            "scoreE": 4,
+            "buts": [
+              {
+                "minute": "37'",
+                "joueur": "Moisés Caicedo",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "50'",
+                "joueur": "Moisés Caicedo",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "78'",
+                "joueur": "Morgan Rogers",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "83'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "IPS",
+            "codeE": "CHE",
+            "couleurD": "#0000fa",
+            "couleurE": "#144992"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matchs-du-jour",
+      "type": "resultats",
+      "badge": "LES MATCHS DU JOUR",
+      "titre": "Résultats de Premier League",
+      "puces": [
+        "Arsenal leader avec 41 points",
+        "Doublé de Caicedo pour Chelsea",
+        "Fulham et Ipswich en difficulté"
+      ],
+      "voix": "Arsenal reste en tête de la Premier League après son succès 2-1 contre Fulham ce mercredi. Piero Hincapié a égalisé à la 20e minute avant que Christos Tzolis ne donne l'avantage aux siens à la 41e minute. Avec 41 points, Arsenal conserve sa place de leader. Fulham stagne à la 18e place avec 13 points. Arsenal a gagné ce match grâce à son efficacité offensive en première période. Chelsea s'impose largement 4-0 face à Ipswich Town. Moisés Caicedo a marqué deux fois, à la 37e et à la 50e minute. Morgan Rogers et João Pedro ont alourdi le score. Chelsea grimpe à la 7e place avec 29 points. Ipswich reste dernier avec 13 points. Chelsea a dominé cette rencontre par sa maîtrise technique au milieu de terrain. Le contrôle du ballon a étouffé toute tentative adverse. Abonne-toi pour suivre le classement.",
+      "source": "ESPN",
+      "donnees": {
+        "resultats": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "mercredi",
+            "date": "2026-12-30",
+            "domicile": "Aston Villa",
+            "exterieur": "Liverpool",
+            "codeD": "AVL",
+            "codeE": "LIV",
+            "couleurD": "#660e36",
+            "couleurE": "#d11317",
+            "scoreD": 2,
+            "scoreE": 5,
+            "buts": [
+              {
+                "minute": "21'",
+                "joueur": "Pau Torres",
+                "equipe": "Aston Villa",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "26'",
+                "joueur": "John McGinn",
+                "equipe": "Aston Villa",
+                "penalty": true,
+                "csc": false
+              },
+              {
+                "minute": "45'+8'",
+                "joueur": "Trey Nyoni",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "62'",
+                "joueur": "Alexis Mac Allister",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "71'",
+                "joueur": "Federico Chiesa",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "87'",
+                "joueur": "Lewis Koumas",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "89'",
+                "joueur": "Florian Wirtz",
+                "equipe": "Liverpool",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [
+              {
+                "minute": "40'",
+                "joueur": "Tyrone Mings",
+                "equipe": "Aston Villa"
+              }
+            ],
+            "contexte": {
+              "domicile": {
+                "rang": 8,
+                "points": 28,
+                "ecartLeader": 13
+              },
+              "exterieur": {
+                "rang": 4,
+                "points": 33,
+                "ecartLeader": 8
+              }
+            }
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 16,
+            "jour": "mercredi",
+            "date": "2026-12-30",
+            "domicile": "Fulham",
+            "exterieur": "Arsenal",
+            "codeD": "FUL",
+            "codeE": "ARS",
+            "couleurD": "#ffffff",
+            "couleurE": "#e20520",
+            "scoreD": 1,
+            "scoreE": 2,
+            "buts": [
+              {
+                "minute": "12'",
+                "joueur": "Calvin Bassey",
+                "equipe": "Fulham",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "20'",
+                "joueur": "Piero Hincapié",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "41'",
+                "joueur": "Christos Tzolis",
+                "equipe": "Arsenal",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 18,
+                "points": 13,
+                "ecartLeader": 28
+              },
+              "exterieur": {
+                "rang": 1,
+                "points": 41,
+                "ecartLeader": 0
+              }
+            }
+          },
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 13,
+            "jour": "mercredi",
+            "date": "2026-12-30",
+            "domicile": "Ipswich Town",
+            "exterieur": "Chelsea",
+            "codeD": "IPS",
+            "codeE": "CHE",
+            "couleurD": "#0000fa",
+            "couleurE": "#144992",
+            "scoreD": 0,
+            "scoreE": 4,
+            "buts": [
+              {
+                "minute": "37'",
+                "joueur": "Moisés Caicedo",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "50'",
+                "joueur": "Moisés Caicedo",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "78'",
+                "joueur": "Morgan Rogers",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "83'",
+                "joueur": "João Pedro",
+                "equipe": "Chelsea",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 20,
+                "points": 13,
+                "ecartLeader": 28
+              },
+              "exterieur": {
+                "rang": 7,
+                "points": 29,
+                "ecartLeader": 12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "histoire",
+      "type": "histoire",
+      "badge": "L'INFO DU JOUR",
+      "titre": "Arsenal vise Rieder et le Real travaille",
+      "puces": [
+        "Arsenal leader avec 41 points en Premier League",
+        "Real Madrid à 8 points du Barça en Liga",
+        "Real Madrid contre Getafe le 3 janvier à 16h15 GMT"
+      ],
+      "voix": "Arsenal consolide sa place de leader en Premier League avec 41 points. Selon Foot Mercato, Fabian Rieder pourrait rejoindre les Gunners pour un montant record. Ce transfert potentiel s'expliquerait par ses prestations solides à Augsbourg. Arsenal gagne ses matchs par une précision chirurgicale dans ses transmissions. La relance à la main de David Raya contre Fulham illustre cette maîtrise technique. Le Real Madrid, deuxième de Liga avec 43 points, prépare son match du 3 janvier à 16 heure 15 GMT contre Getafe. Les Merengue accusent un retard de 8 points sur le Barça. La gestion des espaces reste leur priorité pour réduire cet écart au classement.",
+      "source": "Foot Mercato",
+      "donnees": {
+        "classementsLeaders": [
+          {
+            "competition": "Liga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Barcelona",
+                "code": "BAR",
+                "couleur": null,
+                "points": 51
+              },
+              {
+                "rang": 2,
+                "equipe": "Real Madrid",
+                "code": "RMA",
+                "couleur": null,
+                "points": 43
+              },
+              {
+                "rang": 3,
+                "equipe": "Atlético Madrid",
+                "code": "ATM",
+                "couleur": null,
+                "points": 38
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Premier League",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Arsenal",
+                "code": "ARS",
+                "couleur": null,
+                "points": 41
+              },
+              {
+                "rang": 2,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 3,
+                "equipe": "Brighton & Hove Albion",
+                "code": "BHA",
+                "couleur": null,
+                "points": 34
+              }
+            ],
+            "ecart": 6
+          },
+          {
+            "competition": "Ligue 1",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Paris Saint-Germain",
+                "code": "PSG",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 2,
+                "equipe": "Marseille",
+                "code": "OLM",
+                "couleur": null,
+                "points": 27
+              },
+              {
+                "rang": 3,
+                "equipe": "Paris FC",
+                "code": "PAR",
+                "couleur": null,
+                "points": 24
+              }
+            ],
+            "ecart": 8
+          },
+          {
+            "competition": "Serie A",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Lazio",
+                "code": "LAZ",
+                "couleur": null,
+                "points": 42
+              },
+              {
+                "rang": 2,
+                "equipe": "Internazionale",
+                "code": "INT",
+                "couleur": null,
+                "points": 37
+              },
+              {
+                "rang": 3,
+                "equipe": "AC Milan",
+                "code": "MIL",
+                "couleur": null,
+                "points": 35
+              }
+            ],
+            "ecart": 5
+          },
+          {
+            "competition": "Bundesliga",
+            "top": [
+              {
+                "rang": 1,
+                "equipe": "Bayer Leverkusen",
+                "code": "B04",
+                "couleur": null,
+                "points": 31
+              },
+              {
+                "rang": 2,
+                "equipe": "SC Freiburg",
+                "code": "SCF",
+                "couleur": null,
+                "points": 30
+              },
+              {
+                "rang": 3,
+                "equipe": "Borussia Dortmund",
+                "code": "DOR",
+                "couleur": null,
+                "points": 30
+              }
+            ],
+            "ecart": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Le bilan de la journée",
+      "puces": [
+        "Fulham 1-2 Arsenal",
+        "Aston Villa 2-5 Liverpool",
+        "Ipswich Town 0-4 Chelsea"
+      ],
+      "voix": "Arsenal conserve son avance grâce à sa victoire 2-1 à Fulham, pendant que Liverpool répond avec 5 buts marqués à Aston Villa. Pour suivre chaque journée et décrypter les résultats, abonne-toi à Coup d'Envoi. Après ce succès 2-1 à Fulham, Arsenal possède-t-il la solidité nécessaire pour résister à Liverpool jusqu'au bout de la saison ?",
+      "source": "ESPN",
+      "donnees": {
+        "matchs": [
+          "Aston Villa 2-5 Liverpool",
+          "Fulham 1-2 Arsenal",
+          "Ipswich Town 0-4 Chelsea"
+        ]
+      }
+    }
+  ]
+}
