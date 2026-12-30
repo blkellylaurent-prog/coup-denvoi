@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-30",
+  "titre": "Le Barça est-il intouchable en Liga ? | Le débat",
+  "question": "Le Barça va-t-il s'envoler vers le titre ?",
+  "statut": "a_valider",
+  "type": "classement",
+  "sujet": {
+    "haut": "Liga · samedi 2",
+    "dom": "Espanyol",
+    "ext": "Barcelona",
+    "codeD": "ESP",
+    "codeE": "BAR",
+    "couleurD": "#3366CC",
+    "couleurE": "#990000",
+    "bas": "20h00"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Le Barça a déjà 51 points en 18 matchs avec 17 victoires ! La course au titre en Liga est totalement pliée !",
+      "emotion": "joie",
+      "reaction": "surprise"
+    },
+    {
+      "qui": "B",
+      "texte": "Doucement Kodjo ! Espanyol reçoit Barcelona samedi à 20h00 GMT. Et le Real Madrid possède 43 points au classement.",
+      "emotion": "sceptique",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "A",
+      "texte": "Mais le Real Madrid a concédé 3 défaites ! De son côté, le Barça n'a perdu qu'un seul match !",
+      "emotion": "rire",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "B",
+      "texte": "Il reste encore beaucoup de journées ! 8 points d'avance, ça peut très vite fondre sur un faux pas.",
+      "emotion": "pensif",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "A",
+      "texte": "Avec 17 victoires sur 18 journées, cette équipe déroule un parcours parfait. Qui peut les arrêter ?",
+      "emotion": "joie",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "Réponse samedi soir ! Selon vous, le Barça va-t-il maintenir son cap jusqu'au titre ?",
+      "emotion": "rire",
+      "reaction": "joie"
+    }
+  ]
+}
