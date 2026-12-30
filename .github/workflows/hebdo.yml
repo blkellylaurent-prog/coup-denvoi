@@ -10,11 +10,11 @@ on:
         description: 'resultats = le grand tour ; avant = la semaine qui arrive ; jour = la vidéo paysage du jour (format selon le jour) ; ou un format du jour précis'
         type: choice
         options: [resultats, avant, jour, actu, match, loupe, polemique, top5, mercato, duel, classements, programme, chiffre, histoire-club, afrique, dossier, journal]
+        default: resultats
       garder:
         description: 'Garder le script du dépôt (corrigé à la main) et refaire seulement la vidéo'
         type: boolean
         default: false
-        default: resultats
 
 run-name: ${{ inputs.partie == 'avant' && 'La semaine qui arrive' || inputs.partie == 'resultats' && 'Le grand tour' || format('Vidéo paysage du jour ({0})', inputs.partie) }} ${{ inputs.date }}
 
