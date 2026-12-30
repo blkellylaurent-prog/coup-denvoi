@@ -324,6 +324,8 @@ const clubsChapitre = (ch, equipes = {}) => {
 };
 
 // Le club du sujet de toute la vidéo : le plus cité dans les voix et les titres (titres comptés triple)
+// Les façons de nommer un club dans une phrase (« Barça », « Barcelone », « FC Barcelone »…), pour l'écran
+const motsDuClub = (c) => [...new Set([c, ...Object.keys(GRANDS_NOMMES).filter((k) => GRANDS_NOMMES[k] === c), c.replace(/^(FC|AFC|AC|AS|RC|SC)\s+|\s+(FC|AFC|CF)$/g, '')])].filter((x) => x.length > 2);
 const clubDuSujet = (chapitres) => {
   const n = new Map();
   for (const ch of chapitres) for (const [k, c] of Object.entries(GRANDS_NOMMES)) {
@@ -348,10 +350,13 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equi
   for (const [i, ch] of chapitres.entries()) {
     const liste = [];
     const raconte = RACONTES.has(ch.type) && sujetClub;
-    // chapitre raconté : pas de photos de supporters ou de joueurs d'un autre club que celui du sujet
-    const sujets = [...(ch.type === 'histoire' ? [] : personnes(ch.voix)), ...sujetsChapitre(ch)].filter((x) => !raconte || x.genre !== 'supporters' || (GRANDS_NOMMES[x.texte] ?? x.texte) === sujetClub);
+    // un dossier passe d'un sujet à l'autre (City, puis Endrick au Real, puis le Paris FC) : plus de photos, chacune
+    // marquée de son club, pour que chaque phrase montre le club ou le joueur dont elle parle (voir Hebdo.tsx)
+    const PAR_CH = ch.type === 'histoire' ? 12 : 6;
+    // chapitre raconté : pas de photos de supporters d'un autre club que celui du sujet
+    const sujets = [...personnes(ch.voix), ...sujetsChapitre(ch)].filter((x) => !raconte || x.genre !== 'supporters' || (GRANDS_NOMMES[x.texte] ?? x.texte) === sujetClub);
     for (const su of sujets.filter((x) => x.genre !== 'supporters' || GRANDS_PHOTO.test(x.texte))) {
-      if (n >= max || liste.length >= 6 || echecs >= 6) break; // 6 échecs de suite : Wikimedia nous freine, on s'arrête là
+      if (n >= max || liste.length >= PAR_CH || echecs >= 6) break; // 6 échecs de suite : Wikimedia nous freine, on s'arrête là
       const k = `${su.genre}|${su.texte}`;
       if (!trouvees.has(k)) { const t = await trouverPhoto(su); trouvees.set(k, t); echecs = t ? 0 : echecs + 1; }
       const p = trouvees.get(k);
@@ -363,21 +368,24 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equi
       fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
       fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await r.arrayBuffer()));
       const credit = `Photo : ${p.auteur} · ${p.licence} · ${p.source ?? 'Wikimedia Commons'}`;
-      liste.push({src: rel, credit});
+      // une personne trouvée par son nom ne s'affiche que sur les phrases qui la nomment
+      liste.push({src: rel, credit, ...(su.genre === 'personne' ? {nom: su.texte, seul: true} : {})});
       credits.push(`${credit} (${p.page})`);
       n++;
     }
     // Pas assez de photos : les visages des clubs du chapitre (joueurs vedettes, entraîneur), en alternant les clubs
-    const clubs = raconte ? [sujetClub] : clubsChapitre(ch, equipes);
+    // chapitre raconté : le club du sujet d'abord, puis les autres clubs nommés dans la voix (jamais ceux d'un simple classement)
+    const nommesVoix = clubsChapitre({titre: ch.titre, voix: ch.voix}, equipes);
+    const clubs = raconte ? [sujetClub, ...nommesVoix.filter((c) => c !== sujetClub)] : clubsChapitre(ch, equipes);
     const parClub = [];
     const voixPlate = sansAcc(`${ch.titre ?? ''} ${ch.voix ?? ''}`);
     // les joueurs nommés dans le chapitre (« Endrick ») passent devant les autres visages de leur club
     const nommeIci = (x) => { const nf = sansAcc(x.nom).split(' ').at(-1); return nf.length > 3 && voixPlate.includes(nf); };
-    for (const c of clubs.slice(0, 4)) if (n + liste.length < max && liste.length < 6) { const v = await visagesClub(c, 8, equipes[c]); parClub.push([...v.filter(nommeIci), ...v.filter((x) => !nommeIci(x))]); }
-    for (let r = 0; liste.length < 6 && n < max && parClub.some((v) => v.length > r); r++) {
-      for (const v of parClub) {
+    for (const c of clubs.slice(0, 4)) if (n + liste.length < max && liste.length < PAR_CH) { const v = await visagesClub(c, 8, equipes[c]); parClub.push([...v.filter(nommeIci), ...v.filter((x) => !nommeIci(x))]); }
+    for (let r = 0; liste.length < PAR_CH && n < max && parClub.some((v) => v.length > r); r++) {
+      for (const [ci, v] of parClub.entries()) {
         const p = v[r];
-        if (!p || vues.has(p.url) || liste.length >= 6 || n >= max) continue;
+        if (!p || vues.has(p.url) || liste.length >= PAR_CH || n >= max) continue;
         vues.add(p.url);
         const rep = await fetch(p.url, {headers: UA}).catch(() => null);
         if (!rep?.ok) continue;
@@ -385,7 +393,7 @@ export const imagesDeFond = async (chapitres, dossierPublic, cle, max = 48, equi
         fs.mkdirSync(path.join(dossierPublic, 'photos', cle), {recursive: true});
         fs.writeFileSync(path.join(dossierPublic, rel), Buffer.from(await rep.arrayBuffer()));
         const credit = `Photo : ${p.auteur} · ${p.licence} · Wikimedia Commons`;
-        liste.push({src: rel, credit, nom: p.nom});
+        liste.push({src: rel, credit, nom: p.nom, club: clubs[ci], mots: motsDuClub(clubs[ci])});
         credits.push(`${credit} (${p.page})`);
         n++;
       }

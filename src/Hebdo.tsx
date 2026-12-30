@@ -68,7 +68,7 @@ const focus = (piste: Piste | null, f: number, scores: (phrase: string) => numbe
 
 // ---------- Décor animé ----------
 // Photos libres qui défilent (une toutes les ~7 s, fondu enchaîné, zoom lent dans un sens puis l'autre)
-type PhotoH = {src: string; credit: string; nom?: string};
+type PhotoH = {src: string; credit: string; nom?: string; club?: string; mots?: string[]; seul?: boolean};
 const PAR_PHOTO = 150, FONDU = 20; // une photo de fond ne reste pas plus de 5 s
 const Fond: React.FC<{f: number; teinte?: string; photos?: PhotoH[]}> = ({f, teinte = K.gazon, photos}) => {
   const image = photos?.length ? photos : null;
@@ -557,7 +557,8 @@ const VIDES = new Set(['le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'et', 
 type Genre = 'chiffre' | 'source' | 'personne' | 'question' | 'texte';
 const genrePhrase = (t: string, photos: PhotoH[]): {g: Genre; ph?: PhotoH; nombre?: string; source?: string} => {
   const n = norm(t);
-  const ph = photos.find((p) => p.nom && p.nom.split(' ').filter((w) => w.length > 3).some((w) => n.includes(` ${norm(w).trim()} `)));
+  // le nom de famille (« Fernández »), pas le prénom : « Enzo Maresca » ne doit pas montrer Enzo Fernández
+  const ph = photos.find((p) => { const w = p.nom?.split(' ').at(-1) ?? ''; return w.length > 2 && n.includes(` ${norm(w).trim()} `); });
   const source = t.match(/\b[Ss]elon (?:le |la |l'|les )?([A-ZÉ][\p{L}'’ .-]{2,40}?)(?:,|\s(?:qui|le|la|les|il|elle))/u)?.[1];
   const nombre = t.match(/(?<![\p{L}\d])(\d{1,3}(?:[ .]\d{3})*(?:,\d+)?)(?![\d])/u)?.[1];
   if (ph) return {g: 'personne', ph};
@@ -577,13 +578,24 @@ const PhraseVive: React.FC<{texte: string; avance: number; accent: string; taill
 const ImgPlan: React.FC<{ph: PhotoH | null; lf: number; sens: number; gris?: boolean; pos?: string}> = ({ph, lf, sens, gris, pos = '50% 25%'}) => ph
   ? <Img src={staticFile(ph.src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${1.08 + 0.08 * (lf / SOUS_PLAN)}) translateX(${sens * 30 * (lf / SOUS_PLAN)}px)`, filter: gris ? 'grayscale(1) contrast(1.1)' : 'none'}} />
   : null;
-const PlanPhrase: React.FC<{seg: {texte: string; debut: number; fin: number}; k: number; f: number; ch: Chapitre; st: 'A' | 'B' | 'C'; graine: number}> = ({seg, k, f, ch, st, graine}) => {
-  const photos: PhotoH[] = (ch as any).photos ?? [];
+// Les photos d'une phrase : celles du club qu'elle nomme ; sinon du dernier club nommé avant elle ; sinon du club du sujet.
+// Une personne trouvée par son nom (« seul ») ne sort que sur les phrases qui la nomment.
+const clubsNommes = (t: string, photos: PhotoH[]) => { const n = norm(t); return [...new Set(photos.filter((p) => p.club && (p.mots ?? [p.club]).some((m) => n.includes(` ${norm(m).trim()} `))).map((p) => p.club as string))]; };
+const photosDePhrase = (segs: {texte: string}[], k: number, photos: PhotoH[]) => {
+  const generales = photos.filter((p) => !p.seul);
+  for (let j = k; j >= 0; j--) { const c = clubsNommes(segs[j]?.texte ?? '', generales); const pool = generales.filter((p) => p.club && c.includes(p.club)); if (pool.length) return pool; }
+  const sujet = generales.find((p) => p.club)?.club;
+  const pool = sujet ? generales.filter((p) => p.club === sujet || !p.club) : generales;
+  return pool.length ? pool : photos;
+};
+const PlanPhrase: React.FC<{seg: {texte: string; debut: number; fin: number}; segs: {texte: string; debut: number; fin: number}[]; k: number; f: number; ch: Chapitre; st: 'A' | 'B' | 'C'; graine: number}> = ({seg, segs, k, f, ch, st, graine}) => {
+  const toutes: PhotoH[] = (ch as any).photos ?? [];
+  const photos = photosDePhrase(segs, k, toutes);
   const t = (f - MARGE_VOIX) / 30;
   const avance = Math.min(1, Math.max(0, (t - seg.debut) / Math.max(0.5, seg.fin - seg.debut)));
   const lf0 = f - (MARGE_VOIX + Math.round(seg.debut * 30));
   const sub = Math.max(0, Math.floor(lf0 / SOUS_PLAN)), lf = Math.max(0, lf0 - sub * SOUS_PLAN);
-  const {g, ph: phNom, nombre, source} = genrePhrase(seg.texte, photos);
+  const {g, ph: phNom, nombre, source} = genrePhrase(seg.texte, toutes);
   const ph = phNom && sub === 0 ? phNom : photos.length ? photos[(k + sub * 2 + graine) % photos.length] : null;
   const accent = STYLES[st].accent, e = rs(lf, 0, 140), sens = (k + sub) % 2 ? -1 : 1;
   const v = (k + graine + sub) % 3;
@@ -687,7 +699,7 @@ const Chap: React.FC<{p: HebdoProps; ch: Chapitre; i: number; duree: number}> = 
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Entete f={f} ch={ch} /> : null}
       {ch.type !== 'intro' && ch.type !== 'fin' ? <Pied source={ch.source} compte={p.compte} /> : null}
       {photoPlan ? <AbsoluteFill style={{opacity: Math.min(1, lfp / 8, (PLAN - lfp) / 8 + (kp === dernier ? 1 : 0))}}><PlanPhoto lf={lfp} k={(kp - 1) / 2} ch={ch} st={styleDu(p)} /></AbsoluteFill> : null}
-      {phrasePlan ? <AbsoluteFill style={{opacity: Math.min(1, (f - debutSeg) / 6)}}><PlanPhrase seg={segs[kSeg]} k={kSeg} f={f} ch={ch} st={styleDu(p)} graine={i} /></AbsoluteFill> : null}
+      {phrasePlan ? <AbsoluteFill style={{opacity: Math.min(1, (f - debutSeg) / 6)}}><PlanPhrase seg={segs[kSeg]} segs={segs} k={kSeg} f={f} ch={ch} st={styleDu(p)} graine={i} /></AbsoluteFill> : null}
       {coupure ? <div style={{position: 'absolute', top: -60, bottom: -60, left: `${-40 + (lfp / 10) * 160}%`, width: '30%', background: K.lime, transform: 'skewX(-14deg)', opacity: 0.9}} /> : null}
       {phrasePlan ? null : <SousTitres piste={piste} f={f} />}
       {aSortie || aEntree ? (<>

@@ -1,6 +1,7 @@
 // Résultats récents et affiches à venir dans les grands championnats ET les coupes (données ESPN, sans clé).
 // Les matchs les plus PROCHES dans le temps passent devant, puis les gros clubs ; les surprises sont repérées.
 // Usage : node scripts/matchs.mjs [AAAA-MM-JJ[-edition]]  → data/matchs-ID.json
+import {rafraichirClassement} from './classement-frais.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {detailMatch} from './detail-match.mjs';
@@ -35,7 +36,10 @@ const classement = async (code) => {
     const r = await lireAvecCache(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`, `st-${code}-${date.replaceAll('-', '')}`, (j) => EDITION !== 'soir' && (j.children?.[0]?.standings?.entries?.length ?? 0) > 0);
     if (!r.ok) return [];
     const st = (e, n) => Number(e.stats.find((x) => x.name === n)?.value ?? 0);
-    return (r.json.children?.[0]?.standings?.entries ?? []).map((e) => ({equipe: e.team.displayName, rang: st(e, 'rank'), points: st(e, 'points'), joues: st(e, 'gamesPlayed')})).sort((a, b) => a.rang - b.rang);
+    const table = (r.json.children?.[0]?.standings?.entries ?? []).map((e) => ({equipe: e.team.displayName, rang: st(e, 'rank'), points: st(e, 'points'), joues: st(e, 'gamesPlayed')})).sort((a, b) => a.rang - b.rang);
+    // le classement ESPN est en retard après les matchs du soir : corrigé avec le bilan du tableau des scores
+    const hier = new Date(Date.parse(`${date}T12:00:00Z`) - 86400000).toISOString().slice(0, 10).replaceAll('-', '');
+    return rafraichirClassement(table, [...await lire(code, hier), ...await lire(code, date.replaceAll('-', ''))]);
   }
 };
 // Contexte d'une équipe : place, points, écart avec le leader (ou avance sur le 2e), forme sur 5 matchs, bilan V-N-D

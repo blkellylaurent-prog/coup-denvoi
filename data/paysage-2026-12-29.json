@@ -36,12 +36,12 @@
       "badge": "LE DOSSIER DU JOUR",
       "titre": "Manchester City et les dossiers chauds",
       "puces": [
-        "Manchester City est 3e avec 34 points",
+        "Manchester City est 2e avec 35 points",
         "Donnarumma écarté après des erreurs",
         "Le Real Madrid bloque le départ d'Endrick",
         "Manchester United reçoit Sunderland"
       ],
-      "voix": "Manchester City traverse une période complexe. Le club occupe la 3e place de Premier League avec 34 points, soit 4 points de retard sur Arsenal. Lors du dernier match contre Everton, le score est resté nul et vierge. Enzo Maresca a pris une décision forte en écartant Donnarumma au profit de Rulli. Cette sanction fait suite à une série d'erreurs du gardien italien, selon la BBC. En parallèle, Rayan Cherki peine à s'imposer. L'entraîneur lui préfère Enzo Fernandez au poste de meneur de jeu. Maxime Chanot, consultant sur RMC, estime toutefois qu'il ne faut pas s'inquiéter pour le joueur. Par ailleurs, le Paris FC suivrait Kevin De Bruyne, selon Foot Mercato. Ce transfert potentiel interroge les observateurs sur la condition physique du Belge, comme l'a souligné Kevin Diaz. Le Real Madrid, 2e de Liga avec 43 points et 8 points derrière le Barça, gère aussi ses dossiers. Endrick souhaite partir en janvier, mais José Mourinho refuse son départ, une position soutenue par la direction madrilène. Le football anglais reste en mouvement avec Manchester United qui reçoit Sunderland ce mercredi pour tenter d'enchaîner. Le club mancunien cherche à s'éloigner de la zone rouge. Le maintien reste l'objectif principal des supporters, malgré les incertitudes sportives. Le mercato hivernal sera déterminant pour ces effectifs en quête de stabilité. Abonne-toi pour suivre ces évolutions.",
+      "voix": "Manchester City traverse une période complexe. Le club occupe la 2e place de Premier League avec 35 points, soit 3 points de retard sur Arsenal. Lors du dernier match contre Everton, le score est resté nul et vierge. Enzo Maresca a pris une décision forte en écartant Donnarumma au profit de Rulli. Cette sanction fait suite à une série d'erreurs du gardien italien, selon la BBC. En parallèle, Rayan Cherki peine à s'imposer. L'entraîneur lui préfère Enzo Fernandez au poste de meneur de jeu. Maxime Chanot, consultant sur RMC, estime toutefois qu'il ne faut pas s'inquiéter pour le joueur. Par ailleurs, le Paris FC suivrait Kevin De Bruyne, selon Foot Mercato. Ce transfert potentiel interroge les observateurs sur la condition physique du Belge, comme l'a souligné Kevin Diaz. Le Real Madrid, 2e de Liga avec 43 points et 8 points derrière le Barça, gère aussi ses dossiers. Endrick souhaite partir en janvier, mais José Mourinho refuse son départ, une position soutenue par la direction madrilène. Le football anglais reste en mouvement avec Manchester United qui reçoit Sunderland ce mercredi pour tenter d'enchaîner. Le club mancunien cherche à s'éloigner de la zone rouge. Le maintien reste l'objectif principal des supporters, malgré les incertitudes sportives. Le mercato hivernal sera déterminant pour ces effectifs en quête de stabilité. Abonne-toi pour suivre ces évolutions.",
       "source": "Foot Mercato",
       "donnees": {
         "classementsLeaders": [
@@ -84,20 +84,20 @@
               },
               {
                 "rang": 2,
+                "equipe": "Manchester City",
+                "code": "MNC",
+                "couleur": null,
+                "points": 35
+              },
+              {
+                "rang": 3,
                 "equipe": "Brighton & Hove Albion",
                 "code": "BHA",
                 "couleur": null,
                 "points": 34
-              },
-              {
-                "rang": 3,
-                "equipe": "Manchester City",
-                "code": "MNC",
-                "couleur": null,
-                "points": 34
               }
             ],
-            "ecart": 4
+            "ecart": 3
           },
           {
             "competition": "Ligue 1",

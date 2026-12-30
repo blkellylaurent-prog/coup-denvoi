@@ -1,6 +1,7 @@
 // Données de la semaine pour « Le grand tour » (Liga + Premier League), via ESPN (sans clé).
 // Usage : node scripts/hebdo-donnees.mjs [AAAA-MM-JJ]  (jour de fin de la semaine, défaut = aujourd'hui)
 //   → data/hebdo-AAAA-MM-JJ.json : résultats détaillés (buteurs, cartons), classements, affiches de la semaine suivante.
+import {rafraichirClassement} from './classement-frais.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -62,6 +63,8 @@ for (const [code, nom, poids] of COMPETITIONS) {
     joues: stat(e, 'gamesPlayed'), victoires: stat(e, 'wins'), nuls: stat(e, 'ties'), defaites: stat(e, 'losses'),
     pour: stat(e, 'pointsFor'), contre: stat(e, 'pointsAgainst'), diff: stat(e, 'pointDifferential'), points: stat(e, 'points'),
   })).sort((a, b) => a.rang - b.rang);
+  // le classement ESPN est en retard après les matchs du soir : corrigé avec le bilan du tableau des scores
+  rafraichirClassement(table, passe?.events ?? []);
   const affiches = (futur?.events ?? []).filter((e) => e.status?.type?.completed !== true).map((e) => {
     const c = e.competitions[0];
     const dom = c.competitors.find((x) => x.homeAway === 'home'), ext = c.competitors.find((x) => x.homeAway === 'away');
