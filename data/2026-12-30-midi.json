@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-30",
+  "edition": "midi",
+  "format": "vrai-faux-programme",
+  "style": {
+    "debut": "D2",
+    "titre": "T1",
+    "fin": "F10"
+  },
+  "theme": "braise",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Aston Villa et Liverpool s'affrontent avec l'obligation de ne plus perdre de terrain sur un leader d'Arsenal déjà loin.",
+  "titreYoutube": "Aston Villa : le choc face à Liverpool pour relancer la course en Premier League | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Comment Aston Villa peut-il piéger Liverpool ce soir ? Les Villans doivent s'imposer pour se rapprocher du top cinq.",
+      "surtitre": "Le vrai ou faux",
+      "lignes": [
+        "Aston",
+        "Villa",
+        "Liverpool"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#660e36",
+        "#d11317"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce mercredi à vingt heures quinze GMT, place à la Premier League avec le choc entre Aston Villa et Liverpool sur la pelouse du stade Villa Park, en direct sur ESPN.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "competition": "Premier League",
+      "domicile": "Aston Villa",
+      "exterieur": "Liverpool",
+      "codeD": "AVL",
+      "codeE": "LIV",
+      "couleurD": "#660e36",
+      "couleurE": "#d11317",
+      "quand": "Mercredi · 20h15 GMT",
+      "stade": "Villa Park",
+      "ville": "Birmingham"
+    },
+    {
+      "type": "info",
+      "voix": "Vrai ou faux : le PSG tente le tout pour le tout pour recruter Kenan Yildiz dès cet hiver ? Vrai, la presse italienne annonce une offre imminente, mais la Juventus réclame cent vingt millions d'euros.",
+      "source": "RMC Sport",
+      "etiquette": "Vrai ou faux",
+      "titre": [
+        "PSG",
+        "Yildiz",
+        "Juventus"
+      ],
+      "surligne": 1,
+      "detail": "Offre attendue du PSG pour le numéro dix turc de la Juventus."
+    },
+    {
+      "type": "info",
+      "voix": "Vrai ou faux : Chelsea interdit à ses joueurs de jouer à Fantasy Premier League ? Vrai, le club a pris cette mesure radicale après des fuites de compositions d'équipe signées Morgan Rogers.",
+      "source": "RMC Sport",
+      "etiquette": "Vrai ou faux",
+      "titre": [
+        "Chelsea",
+        "Fantasy",
+        "Fuite"
+      ],
+      "surligne": 1,
+      "detail": "Chelsea interdit le jeu virtuel suite aux révélations de Morgan Rogers."
+    },
+    {
+      "type": "trio",
+      "voix": "Regarde la forme des deux équipes : Aston Villa compte sept victoires et Liverpool totalise huit victoires et trente points sur leurs dix-sept premiers matchs.",
+      "source": "ESPN",
+      "etiquette": "La forme",
+      "elements": [
+        {
+          "valeur": 7,
+          "texte": "victoires d'aston villa"
+        },
+        {
+          "valeur": 8,
+          "texte": "victoires de liverpool"
+        },
+        {
+          "valeur": 30,
+          "texte": "points pour les reds"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Vrai ou faux : Kevin De Bruyne souhaite quitter Naples dès cet hiver ? Vrai, selon la presse italienne, le milieu belge veut rejoindre le PSV Eindhoven, provoquant la colère des supporters napolitains.",
+      "source": "RMC Sport",
+      "etiquette": "Vrai ou faux",
+      "titre": [
+        "Naples",
+        "De Bruyne",
+        "Départ"
+      ],
+      "surligne": 1,
+      "detail": "Kevin De Bruyne ciblé pour un transfert vers le PSV Eindhoven."
+    },
+    {
+      "type": "fin",
+      "voix": "Aston Villa a-t-il les armes pour faire tomber Liverpool ce soir à Villa Park ? Le débat est ouvert en commentaire. Prends ta place en tribune : abonne-toi.",
+      "titre": "À ce soir !",
+      "question": "Aston Villa a-t-il les armes pour faire tomber Liverpool ce soir à Villa Park ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport"
+  ]
+}
