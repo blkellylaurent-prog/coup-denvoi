@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-31",
+  "edition": "midi",
+  "format": "vrai-faux",
+  "style": {
+    "debut": "D2",
+    "titre": "T1",
+    "fin": "F10"
+  },
+  "theme": "aube",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le Real Madrid termine l'année par une mauvaise nouvelle avec la blessure de Thibaut Courtois à l'entraînement, un coup dur pour la Maison Blanche.",
+  "titreYoutube": "Real Madrid : le gros coup dur pour Thibaut Courtois avant la reprise | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Thibaut Courtois blessé dès le premier quart d'heure ? Le gardien du Real Madrid a quitté l'entraînement en grimaçant ce jeudi.",
+      "surtitre": "Le vrai ou faux",
+      "lignes": [
+        "Real",
+        "Madrid",
+        "Courtois"
+      ],
+      "variante": 3
+    },
+    {
+      "type": "info",
+      "voix": "Vrai : Thibaut Courtois s'est blessé à la cheville droite lors de la séance ouverte au public à Valdebebas et devrait rater le match contre Getafe.",
+      "source": "AS (Liga)",
+      "etiquette": "Vrai ou faux",
+      "titre": [
+        "Vrai"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "Quatre mille supporters étaient présents dans les tribunes du stade Alfredo Di Stefano pour assister à cet entraînement de fin d'année.",
+      "source": "Mundo Deportivo (Real Madrid)",
+      "valeur": 4000,
+      "texte": "Afficionados présents à Valdebebas",
+      "etiquette": "Le chiffre"
+    },
+    {
+      "type": "info",
+      "voix": "Vrai : le FC Barcelona termine l'année civile en tête des équipes les plus pénalisées par l'arbitrage vidéo en Liga, selon le portail spécialisé Archivo VAR.",
+      "source": "Mundo Deportivo (Barça)",
+      "etiquette": "Vrai ou faux",
+      "titre": [
+        "Vrai"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Carlo Ancelotti doit-il faire confiance à sa doublure ou réclamer un transfert dès janvier ? Dis-le en commentaire. Abonne-toi pour suivre la suite du dossier Carlo Ancelotti.",
+      "titre": "À ce soir !",
+      "question": "Carlo Ancelotti doit-il faire confiance à sa doublure ou réclamer un transfert dès janvier ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "AS (Liga)",
+    "Mundo Deportivo (Real Madrid)",
+    "Mundo Deportivo (Barça)"
+  ]
+}
