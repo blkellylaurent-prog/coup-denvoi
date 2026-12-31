@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-31",
+  "edition": "soir",
+  "format": "polemique",
+  "style": {
+    "debut": "D9",
+    "titre": "T10",
+    "fin": "F1"
+  },
+  "theme": "braise",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Lucas Chevalier doit-il quitter le Paris Saint-Germain dès cet hiver pour fuir le banc et relancer sa carrière à Rennes ?",
+  "titreYoutube": "PSG, Lucas Chevalier : un départ à Rennes cet hiver ? | L'actu foot",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Titulaire hier, simple remplaçant aujourd'hui. Le gardien français Lucas Chevalier vit une impasse totale au PSG.",
+      "surtitre": "La polémique",
+      "lignes": [
+        "Chevalier",
+        "vers un",
+        "départ ?"
+      ],
+      "variante": 0
+    },
+    {
+      "type": "info",
+      "voix": "Relégué derrière Matvey Safonov au PSG, Lucas Chevalier intéresserait Rennes cet hiver selon Foot Mercato.",
+      "source": "Foot Mercato",
+      "etiquette": "La polémique",
+      "surligne": 1,
+      "detail": "Mercato d'hiver",
+      "titre": [
+        "Relégué",
+        "derrière",
+        "Matvey Safonov"
+      ]
+    },
+    {
+      "type": "chiffre",
+      "voix": "En six mois seulement dans la capitale, le jeune gardien tricolore a vu sa situation sportive se figer totalement derrière la hiérarchie en place.",
+      "source": "Foot Mercato",
+      "etiquette": "Le chiffre",
+      "valeur": 6,
+      "texte": "mois sur le banc parisien"
+    },
+    {
+      "type": "info",
+      "voix": "Pour ses partisans, un départ immédiat à Rennes lui permettrait d'éviter une saison blanche et de retrouver un statut de numéro un indiscutable.",
+      "source": "Foot Mercato",
+      "etiquette": "Pour",
+      "titre": [
+        "Relancer",
+        "sa carrière"
+      ],
+      "surligne": 0,
+      "detail": "Temps de jeu"
+    },
+    {
+      "type": "question",
+      "voix": "À sa place, tu choisirais de tenter l'aventure rennaise ou de t'accrocher à Paris ?",
+      "etiquette": "Ton avis",
+      "question": "Que doit faire Chevalier ?",
+      "options": [
+        "Partir à Rennes",
+        "Rester à Paris"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Mais céder après six mois face à Safonov ressemblerait à un aveu d'échec pour un joueur venu s'imposer chez le champion de France.",
+      "source": "Foot Mercato",
+      "etiquette": "Contre",
+      "titre": [
+        "Ne pas",
+        "baisser",
+        "les bras"
+      ],
+      "surligne": 2,
+      "detail": "Bataille à Paris"
+    },
+    {
+      "type": "fin",
+      "voix": "Selon toi, Lucas Chevalier doit-il quitter le Paris Saint-Germain pour retrouver du temps de jeu à Rennes ? Écris ta réponse en commentaire. Abonne-toi, le prochain épisode arrive vite.",
+      "titre": "À demain !",
+      "question": "Selon toi, Lucas Chevalier doit-il quitter le Paris Saint-Germain pour retrouver du temps de jeu à Rennes ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato"
+  ]
+}
