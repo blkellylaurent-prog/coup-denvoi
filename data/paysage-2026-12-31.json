@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-31",
+  "edition": "paysage",
+  "partie": "actu",
+  "emission": [
+    "L'ACTU",
+    "DU JOUR"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-25",
+  "fin": "2026-12-31",
+  "titreYoutube": "Le PSG piste Kenan Yildiz | L'actu du jour (31 décembre)",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Mercato et bilans de fin d'année",
+      "puces": [
+        "JJ Gabriel signe au Real Madrid pour 3 ans",
+        "Endrick absent 5 mois après son opération",
+        "Le Barça place 3 joueurs dans le top 10 mondial"
+      ],
+      "voix": "Le Real Madrid frappe fort pour clore 2026. Le club madrilène officialise l'arrivée du jeune JJ Gabriel en provenance de Manchester United. Pendant ce temps, le Barça place trois joueurs dans le top 10 mondial, Endrick est gravement blessé au pied et le Bayern Munich vise Rio Ngumoha.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 31 décembre"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "histoire",
+      "badge": "L'INFO DU JOUR",
+      "titre": "Le PSG piste Kenan Yildiz",
+      "puces": [
+        "Le PSG vise Kenan Yildiz",
+        "La Juve demande 120 millions",
+        "Aucune offre transmise à ce jour"
+      ],
+      "voix": "Le PSG cherche activement un renfort offensif cet hiver. Selon RMC Sport, Luis Enrique apprécie le profil de Kenan Yildiz. La Juventus reste ferme sur ses positions, réclamant 120 millions d'euros pour laisser partir son joueur. Le club parisien n'a pas encore formulé d'offre officielle. Ce dossier montre la volonté du PSG de muscler son attaque pour la seconde partie de saison. Le club de la capitale doit désormais décider s'il s'aligne sur les exigences financières italiennes. Abonne-toi pour suivre l'évolution de ce transfert potentiel dans les prochaines semaines.",
+      "source": "RMC Sport",
+      "donnees": {}
+    },
+    {
+      "id": "info-2",
+      "type": "histoire",
+      "badge": "AUSSI",
+      "titre": "Endrick blessé, départ annulé à Milan",
+      "puces": [
+        "Endrick absent 3 à 5 mois pour une opération du pied",
+        "Départ avorté à l'AC Milan cet hiver selon RMC Sport"
+      ],
+      "voix": "Real Madrid annonce la blessure d'Endrick. Le jeune attaquant brésilien souffre d'une fracture au pied gauche. Cette blessure nécessite une opération. Selon RMC Sport, son absence estimée entre 3 et 5 mois annule son départ vers l'AC Milan cet hiver. Ce coup dur prive Milan d'un renfort offensif. L'attaque milanaise manque soudain d'un profil capable de prendre la profondeur. Cette indisponibilité bloque totalement la stratégie du club italien sur ce mercato.",
+      "source": "RMC Sport",
+      "donnees": {}
+    },
+    {
+      "id": "info-3",
+      "type": "histoire",
+      "badge": "AUSSI",
+      "titre": "Le Real Madrid recrute JJ Gabriel",
+      "puces": [
+        "JJ Gabriel signe 3 ans au Real Madrid",
+        "Milieu offensif de 16 ans venu de United",
+        "Passeport irlandais pour le joueur"
+      ],
+      "voix": "Le Real Madrid officialise la signature de JJ Gabriel, selon RMC Sport. Ce milieu offensif de 16 ans quitte Manchester United après un accord économique entre les deux clubs. Le Real sécurise l'avenir en attirant un profil technique très convoité. Son passeport irlandais accélère son intégration sans occuper de quota extracommunautaire. Le joueur s'engage pour une durée de 3 saisons. Dis-moi en commentaire ce que tu penses de ce transfert.",
+      "source": "RMC Sport",
+      "donnees": {}
+    },
+    {
+      "id": "info-4",
+      "type": "histoire",
+      "badge": "ET ENCORE",
+      "titre": "Everton vise Roberto Fernandez",
+      "puces": [
+        "Everton cible Roberto Fernandez, selon BBC Sport",
+        "Espanyol donne son feu vert pour janvier"
+      ],
+      "voix": "En Angleterre, Everton s'active sur le marché des transferts. Selon BBC Sport, le club anglais aurait obtenu l'autorisation d'échanger avec Roberto Fernandez, l'attaquant de l'Espanyol, pour un transfert en janvier. Cette démarche montre une volonté claire de renforcer l'attaque pour franchir un cap cet hiver. Ce profil apporterait une présence physique précieuse dans la surface adverse. Suis les négociations et abonne-toi.",
+      "source": "Presse",
+      "donnees": {}
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Bilan du mercato et piste Yildiz au PSG",
+      "puces": [
+        "Le PSG cible Kenan Yildiz cet hiver",
+        "Endrick reste au Real Madrid",
+        "Le Real Madrid signe JJ Gabriel"
+      ],
+      "voix": "Le Paris Saint-Germain cherche à dynamiser son attaque en ciblant le jeune Kenan Yildiz dès cet hiver. Abonne-toi à Coup d'Envoi pour suivre toutes les analyses. Kenan Yildiz est-il le renfort offensif dont le PSG a besoin pour passer un cap cette saison ?",
+      "source": "ESPN",
+      "donnees": {}
+    }
+  ]
+}
