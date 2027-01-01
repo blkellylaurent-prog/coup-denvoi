@@ -1,0 +1,68 @@
+{
+  "date": "2027-01-01",
+  "titre": "Lens - PSG : le choc de la Ligue 1 | Le débat",
+  "question": "Le PSG va-t-il s'imposer à Lens ?",
+  "statut": "a_valider",
+  "type": "affiche",
+  "sujet": {
+    "haut": "Ligue 1 · dimanche 3",
+    "dom": "Lens",
+    "ext": "Paris Saint-Germain",
+    "codeD": "RCL",
+    "codeE": "PSG",
+    "couleurD": "#E91514",
+    "couleurE": "#011F68",
+    "bas": "19h45"
+  },
+  "personnages": {
+    "A": {
+      "nom": "Kodjo",
+      "role": "le passionné"
+    },
+    "B": {
+      "nom": "Léa",
+      "role": "l'analyste"
+    }
+  },
+  "sources": [
+    "ESPN"
+  ],
+  "repliques": [
+    {
+      "qui": "A",
+      "texte": "Le Paris Saint-Germain est premier avec 35 points en 14 matchs, ils vont écraser Lens ce dimanche !",
+      "emotion": "joie",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "Attention quand même, jouer à l'extérieur ce n'est jamais simple, le PSG doit se méfier.",
+      "emotion": "sceptique",
+      "reaction": "pensif"
+    },
+    {
+      "qui": "A",
+      "texte": "Avec 11 victoires déjà cette saison, Paris est intouchable, la messe est dite !",
+      "emotion": "rire",
+      "reaction": "sceptique"
+    },
+    {
+      "qui": "B",
+      "texte": "N'oublie pas que le football se joue sur le terrain, tout reste possible pour ce grand match.",
+      "emotion": "pensif",
+      "reaction": "joie"
+    },
+    {
+      "qui": "A",
+      "texte": "La logique sera respectée, la machine parisienne va dérouler.",
+      "emotion": "joie",
+      "reaction": "rire"
+    },
+    {
+      "qui": "B",
+      "texte": "Et vous, vous voyez une victoire parisienne ou une surprise des Sang et Or ?",
+      "emotion": "neutre",
+      "reaction": "neutre"
+    }
+  ]
+}
