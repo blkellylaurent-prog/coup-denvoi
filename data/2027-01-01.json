@@ -1,0 +1,162 @@
+{
+  "date": "2027-01-01",
+  "edition": "matin",
+  "format": "avant-choc",
+  "style": {
+    "debut": "D2",
+    "titre": "T8",
+    "fin": "F2"
+  },
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Arsenal gère son avance en tête mais Ipswich arrive sans complexe.",
+  "titreYoutube": "Arsenal : le piège d'Ipswich pour lancer l'année | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Comment Arsenal va-t-il négocier ce premier match de l'année face à Ipswich ?",
+      "titre": [
+        "Arsenal",
+        "en tête",
+        "solide"
+      ],
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Arsenal",
+        "en tête",
+        "solide"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#e20520",
+        "#0000fa"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Samedi à quinze heures GMT, regarde Arsenal contre Ipswich Town en Premier League sur ESPN.",
+      "domicile": "Arsenal",
+      "exterieur": "Ipswich Town",
+      "codeD": "ARS",
+      "codeE": "IPS",
+      "couleurD": "#e20520",
+      "couleurE": "#0000fa",
+      "quand": "Samedi · 15h00 GMT",
+      "contexte": "Premier League",
+      "texte": "Samedi · 15h00 GMT",
+      "equipe": "Arsenal",
+      "nom": "Arsenal",
+      "club": "Arsenal",
+      "competition": "Premier League",
+      "stade": "Emirates Stadium",
+      "ville": "London",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "classement",
+      "voix": "Arsenal est leader avec quarante-et-un points en dix-huit matchs, avec six points d'avance sur Manchester City.",
+      "competition": "Premier League",
+      "equipe": "Arsenal",
+      "club": "Arsenal",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 41,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 35,
+          "joues": 18
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 34,
+          "joues": 18
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 33,
+          "joues": 18
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 30,
+          "joues": 18
+        },
+        {
+          "rang": 20,
+          "equipe": "Ipswich Town",
+          "points": 13,
+          "joues": 18
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "info",
+      "voix": "La clé, c'est l'efficacité offensive face à un bloc bas qui va tout donner pour tenir le point.",
+      "etiquette": "La clé du match",
+      "titre": [
+        "Bloc bas",
+        "et",
+        "patience"
+      ],
+      "detail": "Arsenal doit trouver l'ouverture rapidement.",
+      "source": "ESPN"
+    },
+    {
+      "type": "affiche",
+      "voix": "Dimanche à dix-neuf heures quarante-cinq GMT, place à Lens contre le Paris Saint-Germain en Ligue 1 sur ESPN.",
+      "domicile": "Lens",
+      "exterieur": "Paris Saint-Germain",
+      "codeD": "RCL",
+      "codeE": "PSG",
+      "couleurD": "#E91514",
+      "couleurE": "#011F68",
+      "quand": "Dimanche · 19h45 GMT",
+      "contexte": "Ligue 1",
+      "texte": "Dimanche · 19h45 GMT",
+      "equipe": "Lens",
+      "nom": "Lens",
+      "club": "Lens",
+      "competition": "Ligue 1",
+      "stade": "Stade Bollaert-Delelis",
+      "ville": "Lens",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "Noussair Mazraoui enchaîne les titularisations à Manchester United et brille par ses interventions défensives cruciales.",
+      "etiquette": "À la une",
+      "badge": "Manchester United",
+      "titre": [
+        "Mazraoui",
+        "décisif",
+        "en defense"
+      ],
+      "detail": "Le latéral marocain s'impose durablement.",
+      "afrique": false,
+      "source": "Afrik-Foot"
+    },
+    {
+      "type": "fin",
+      "voix": "Arsenal va-t-il creuser l'écart en ce début d'année ? Réponds en commentaire. Rejoins la tribune Coup d'Envoi : abonne-toi.",
+      "titre": "Bon week-end !",
+      "question": "Arsenal va-t-il creuser l'écart en ce début d'année ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Afrik-Foot"
+  ]
+}
