@@ -1,0 +1,147 @@
+{
+  "date": "2027-01-01",
+  "edition": "midi",
+  "format": "classique",
+  "theme": "nuit",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Leeds reçoit Everton avec l'obligation de s'imposer pour rester au contact du podium, mais sa défense friable fragilise ses ambitions.",
+  "titreYoutube": "Leeds : le gros piège d'Everton à Elland Road | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Tu as vu l'enjeu pour Leeds ce soir ? Avec trente points au compteur, ils jouent gros et leur défense prend l'eau.",
+      "surtitre": "Le gros match",
+      "lignes": [
+        "Leeds",
+        "Everton",
+        "Attention"
+      ],
+      "variante": 2,
+      "couleurs": [
+        "#ffffff",
+        "#0606fa"
+      ]
+    },
+    {
+      "type": "affiche",
+      "voix": "Vendredi à vingt heures GMT, direction la Premier League sur ESPN pour ce Leeds contre Everton.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Leeds United",
+      "exterieur": "Everton",
+      "codeD": "LEE",
+      "codeE": "EVE",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "quand": "Vendredi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "Elland Road",
+      "ville": "Leeds"
+    },
+    {
+      "type": "classement",
+      "voix": "En Premier League, tu as Leeds à la cinquième place, à onze points du leader Arsenal. Everton pointe au quatorzième rang.",
+      "competition": "Premier League",
+      "equipe": "Leeds United",
+      "club": "Leeds United",
+      "rangs": [
+        {
+          "rang": 1,
+          "equipe": "Arsenal",
+          "points": 41,
+          "joues": 18
+        },
+        {
+          "rang": 2,
+          "equipe": "Manchester City",
+          "points": 35,
+          "joues": 18
+        },
+        {
+          "rang": 3,
+          "equipe": "Brighton & Hove Albion",
+          "points": 34,
+          "joues": 18
+        },
+        {
+          "rang": 4,
+          "equipe": "Liverpool",
+          "points": 33,
+          "joues": 18
+        },
+        {
+          "rang": 5,
+          "equipe": "Leeds United",
+          "points": 30,
+          "joues": 18
+        },
+        {
+          "rang": 14,
+          "equipe": "Everton",
+          "points": 19,
+          "joues": 18
+        }
+      ],
+      "source": "ESPN",
+      "etiquette": "Le classement"
+    },
+    {
+      "type": "info",
+      "voix": "Tu as Leeds avec trois victoires sur ses cinq derniers matchs et huit en tout, quand Everton a concédé trois défaites sur la série.",
+      "source": "ESPN",
+      "etiquette": "L'enjeu",
+      "titre": [
+        "Forme",
+        "et",
+        "bilan"
+      ],
+      "detail": "Leeds compte huit victoires pour six nuls et quatre défaites, contre quatre victoires, sept nuls et sept revers pour Everton."
+    },
+    {
+      "type": "affiche",
+      "voix": "À suivre aussi ce week-end, un autre choc de Premier League pour bien lancer l'année.",
+      "source": "ESPN",
+      "etiquette": "À suivre",
+      "domicile": "Leeds United",
+      "exterieur": "Everton",
+      "codeD": "LEE",
+      "codeE": "EVE",
+      "couleurD": "#ffffff",
+      "couleurE": "#0606fa",
+      "quand": "Vendredi · 20h00 GMT",
+      "competition": "Premier League",
+      "stade": "Elland Road",
+      "ville": "Leeds"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau en France : Olivier Pantaloni, l'entraîneur de l'OGC Nice, dénonce l'agitation des agents au moment de l'ouverture du mercato.",
+      "source": "Foot Mercato",
+      "etiquette": "Du nouveau",
+      "afrique": false,
+      "surtitre": "Mercato",
+      "lignes": [
+        "Nice",
+        "Pantaloni",
+        "Mercato"
+      ],
+      "competition": "Ligue 1",
+      "club": "OGC Nice",
+      "titre": [
+        "Du nouveau en",
+        "France"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Leeds a-t-il les épaules pour tenir sa place dans le top cinq face à Everton ? Réponds en commentaire. Abonne-toi pour ne rien rater.",
+      "titre": "À ce soir !",
+      "question": "Leeds a-t-il les épaules pour tenir sa place dans le top cinq face à Everton ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "Foot Mercato"
+  ]
+}
