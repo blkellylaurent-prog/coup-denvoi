@@ -1,0 +1,354 @@
+{
+  "date": "2027-01-01",
+  "edition": "paysage",
+  "partie": "match",
+  "emission": [
+    "LE MATCH",
+    "RACONTÉ"
+  ],
+  "finLignes": [
+    "À DEMAIN",
+    "SUR COUP D'ENVOI"
+  ],
+  "statut": "a_valider",
+  "debut": "2026-12-26",
+  "fin": "2027-01-01",
+  "titreYoutube": "Leeds United gagne 3-1 contre Everton | Le match raconté (1er janvier)",
+  "chapitres": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "titre": "Leeds United domine Everton 3 à 1",
+      "puces": [
+        "Leeds United 3-1 Everton vendredi",
+        "Okafor 9', Longstaff 24', Calvert-Lewin 45'",
+        "Alcaraz réduit le score à la 80e minute"
+      ],
+      "voix": "Leeds United frappe un grand coup. Dans cette vidéo, tu vas comprendre le succès 3 buts à 1 de Leeds United contre Everton en Premier League. Leeds United a plié la rencontre en première période grâce à 3 buts marqués avant la pause. Everton a réagi trop tard malgré la réduction du score à la 80e minute.",
+      "source": "ESPN",
+      "donnees": {
+        "periode": "du 1er janvier",
+        "aLaUne": [
+          {
+            "jour": "vendredi",
+            "competition": "Premier League",
+            "domicile": "Leeds United",
+            "exterieur": "Everton",
+            "scoreD": 3,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "9'",
+                "joueur": "Noah Okafor",
+                "equipe": "Leeds United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "24'",
+                "joueur": "Sean Longstaff",
+                "equipe": "Leeds United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "45'",
+                "joueur": "Dominic Calvert-Lewin",
+                "equipe": "Leeds United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "80'",
+                "joueur": "Charly Alcaraz",
+                "equipe": "Everton",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "codeD": "LEE",
+            "codeE": "EVE",
+            "couleurD": "#ffffff",
+            "couleurE": "#0606fa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "le-match",
+      "type": "resultats",
+      "badge": "LE MATCH RACONTÉ",
+      "titre": "Leeds United domine Everton 3 à 1",
+      "puces": [
+        "Leeds United 3-1 Everton",
+        "Okafor 9e, Longstaff 24e, Calvert-Lewin 45e",
+        "Leeds conforte sa 4e place avec 33 points"
+      ],
+      "voix": "Au coup d'envoi de ce match de Premier League, l'enjeu comptable est net. Leeds United occupe la 4e place avec 33 points, à 8 longueurs du leader. De son côté, Everton arrive au 14e rang avec 19 points et compte 22 unités de retard sur la première place. Leeds United prend immédiatement les devants sur sa pelouse. Dès la 9e minute, Noah Okafor concrétise la première offensive et ouvre la marque. Everton subit l'impact physique et cède encore à la 24e minute sur un tir de Sean Longstaff. Leeds United a construit son avantage en exploitant les espaces axiaux dès la première demi-heure. Juste avant le repos, à la 45e minute, Dominic Calvert-Lewin inscrit le 3e but. Le match a basculé sur ce réalisme avant la pause face à une défense trop passive. Au retour des vestiaires, Everton tente de relever la tête. Charly Alcaraz marque pour Everton à la 80e minute pour réduire l'écart. Mais ce réveil arrive bien trop tard. Leeds United a parfaitement verrouillé les trajectoires dans son camp pour sceller ce résultat de 3 buts à 1. Grâce à ces 3 points, Leeds United consolide son 4e rang avec 33 unités, restant à 8 points du leader. Everton stagne à la 14e place avec 19 points au compteur.",
+      "source": "ESPN",
+      "donnees": {
+        "resultats": [
+          {
+            "competition": "Premier League",
+            "code": "eng.1",
+            "importance": 9,
+            "jour": "vendredi",
+            "date": "2027-01-01",
+            "domicile": "Leeds United",
+            "exterieur": "Everton",
+            "codeD": "LEE",
+            "codeE": "EVE",
+            "couleurD": "#ffffff",
+            "couleurE": "#0606fa",
+            "scoreD": 3,
+            "scoreE": 1,
+            "buts": [
+              {
+                "minute": "9'",
+                "joueur": "Noah Okafor",
+                "equipe": "Leeds United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "24'",
+                "joueur": "Sean Longstaff",
+                "equipe": "Leeds United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "45'",
+                "joueur": "Dominic Calvert-Lewin",
+                "equipe": "Leeds United",
+                "penalty": false,
+                "csc": false
+              },
+              {
+                "minute": "80'",
+                "joueur": "Charly Alcaraz",
+                "equipe": "Everton",
+                "penalty": false,
+                "csc": false
+              }
+            ],
+            "rouges": [],
+            "contexte": {
+              "domicile": {
+                "rang": 4,
+                "points": 33,
+                "ecartLeader": 8
+              },
+              "exterieur": {
+                "rang": 14,
+                "points": 19,
+                "ecartLeader": 22
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eng.1-classement",
+      "type": "classement",
+      "comp": "eng.1",
+      "badge": "PREMIER LEAGUE",
+      "titre": "Le classement de Premier League",
+      "puces": [
+        "Arsenal leader avec 41 points",
+        "6 points séparent Arsenal et City",
+        "Brighton meilleure défense avec 12 buts"
+      ],
+      "voix": "Arsenal reste en tête du classement avec 41 points. Manchester City occupe la 2e place avec 35 points. L'écart est de 6 points entre ces deux clubs. Brighton & Hove Albion complète le podium avec 34 points. Arsenal domine ce championnat grâce à sa régularité, avec seulement 1 défaite en 18 matchs. Brighton & Hove Albion fait la différence par sa solidité défensive, avec 12 buts encaissés seulement. Le prochain match opposera Arsenal à Manchester City le 25 janvier à 15 heure GMT en Premier League. Abonne-toi pour suivre la suite.",
+      "source": "ESPN",
+      "donnees": {
+        "haut": [
+          {
+            "rang": 1,
+            "equipe": "Arsenal",
+            "code": "ARS",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 12,
+            "nuls": 5,
+            "defaites": 1,
+            "pour": 31,
+            "contre": 16,
+            "diff": 15,
+            "points": 41
+          },
+          {
+            "rang": 2,
+            "equipe": "Manchester City",
+            "code": "MNC",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 10,
+            "nuls": 5,
+            "defaites": 3,
+            "pour": 34,
+            "contre": 22,
+            "diff": 12,
+            "points": 35
+          },
+          {
+            "rang": 3,
+            "equipe": "Brighton & Hove Albion",
+            "code": "BHA",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 10,
+            "nuls": 4,
+            "defaites": 4,
+            "pour": 37,
+            "contre": 12,
+            "diff": 25,
+            "points": 34
+          },
+          {
+            "rang": 4,
+            "equipe": "Leeds United",
+            "code": "LEE",
+            "couleur": null,
+            "joues": 19,
+            "victoires": 9,
+            "nuls": 6,
+            "defaites": 4,
+            "pour": 30,
+            "contre": 15,
+            "diff": 15,
+            "points": 33
+          },
+          {
+            "rang": 5,
+            "equipe": "Liverpool",
+            "code": "LIV",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 9,
+            "nuls": 6,
+            "defaites": 3,
+            "pour": 29,
+            "contre": 19,
+            "diff": 10,
+            "points": 33
+          },
+          {
+            "rang": 6,
+            "equipe": "Brentford",
+            "code": "BRE",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 7,
+            "nuls": 8,
+            "defaites": 3,
+            "pour": 32,
+            "contre": 18,
+            "diff": 14,
+            "points": 29
+          },
+          {
+            "rang": 7,
+            "equipe": "Chelsea",
+            "code": "CHE",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 9,
+            "nuls": 2,
+            "defaites": 7,
+            "pour": 37,
+            "contre": 30,
+            "diff": 7,
+            "points": 29
+          },
+          {
+            "rang": 8,
+            "equipe": "Aston Villa",
+            "code": "AVL",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 7,
+            "nuls": 7,
+            "defaites": 4,
+            "pour": 33,
+            "contre": 28,
+            "diff": 5,
+            "points": 28
+          }
+        ],
+        "bas": [
+          {
+            "rang": 18,
+            "equipe": "Fulham",
+            "code": "FUL",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 2,
+            "nuls": 7,
+            "defaites": 9,
+            "pour": 16,
+            "contre": 29,
+            "diff": -13,
+            "points": 13
+          },
+          {
+            "rang": 19,
+            "equipe": "Crystal Palace",
+            "code": "CRY",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 3,
+            "nuls": 4,
+            "defaites": 11,
+            "pour": 23,
+            "contre": 41,
+            "diff": -18,
+            "points": 13
+          },
+          {
+            "rang": 20,
+            "equipe": "Ipswich Town",
+            "code": "IPS",
+            "couleur": null,
+            "joues": 18,
+            "victoires": 3,
+            "nuls": 4,
+            "defaites": 11,
+            "pour": 18,
+            "contre": 39,
+            "diff": -21,
+            "points": 13
+          }
+        ],
+        "ecartLeaderSecond": 6,
+        "records": {
+          "meilleureAttaque": {
+            "equipe": "Brighton & Hove Albion",
+            "buts": 37
+          },
+          "meilleureDefense": {
+            "equipe": "Brighton & Hove Albion",
+            "buts": 12
+          }
+        }
+      }
+    },
+    {
+      "id": "fin",
+      "type": "fin",
+      "titre": "Leeds United bat Everton 3-1",
+      "puces": [
+        "Score final : Leeds United 3-1 Everton",
+        "3 buts inscrits par Leeds United",
+        "1 but marqué par Everton"
+      ],
+      "voix": "Leeds United a fait la différence offensivement avec ses 3 buts inscrits face à Everton. Abonne-toi à Coup d'Envoi pour suivre chaque débrief et chaque analyse. Leeds United peut-il maintenir ce niveau d'efficacité ou Everton va-t-il corriger ses erreurs défensives dès la prochaine journée ?",
+      "source": "ESPN",
+      "donnees": {
+        "match": "Leeds United 3-1 Everton"
+      }
+    }
+  ]
+}
