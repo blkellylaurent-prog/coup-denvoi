@@ -1,0 +1,117 @@
+{
+  "date": "2027-01-02",
+  "edition": "midi",
+  "format": "mercato-programme",
+  "style": {
+    "debut": "D10",
+    "titre": "T11",
+    "fin": "F7"
+  },
+  "theme": "tribune",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "L'Inter Milan prépare un coup énorme sur le mercato avec un accord de principe pour Gianluigi Donnarumma.",
+  "titreYoutube": "Inter Milan : selon Foot Mercato, un accord aurait été trouvé pour Donnarumma | Le gros match",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Fans de l'Inter, écoutez bien. Un coup XXL se prépare dans les cages lombardes.",
+      "surtitre": "Le mercato expliqué",
+      "lignes": [
+        "Inter",
+        "accord",
+        "Donnarumma"
+      ],
+      "variante": 1,
+      "couleurs": [
+        "#0606fa",
+        "#da020e"
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Selon Foot Mercato, l'Inter Milan a trouvé un accord de principe avec Gianluigi Donnarumma, le gardien italien de Manchester City, pour un transfert.",
+      "source": "Foot Mercato",
+      "etiquette": "Mercato",
+      "titre": [
+        "Accord pour",
+        "Donnarumma ?"
+      ],
+      "surligne": 1,
+      "detail": "Accord de principe trouvé"
+    },
+    {
+      "type": "affiche",
+      "voix": "Ce samedi à douze heures trente GMT, place à la Premier League entre Brighton et Manchester United sur ESPN.",
+      "source": "ESPN",
+      "etiquette": "Le gros match",
+      "domicile": "Brighton & Hove Albion",
+      "exterieur": "Manchester United",
+      "codeD": "BHA",
+      "codeE": "MAN",
+      "couleurD": "#0606fa",
+      "couleurE": "#da020e",
+      "quand": "Samedi · 12h30 GMT",
+      "competition": "Premier League",
+      "stade": "American Express Stadium",
+      "ville": "Falmer"
+    },
+    {
+      "type": "info",
+      "voix": "Donnarumma apporterait toute son expérience internationale pour renforcer l'Inter, qui vise le titre de Serie A cette saison.",
+      "source": "Foot Mercato",
+      "etiquette": "Pourquoi lui",
+      "titre": [
+        "Un dernier",
+        "rempart VIP"
+      ],
+      "surligne": 1,
+      "detail": "L'expérience des grands rendez-vous"
+    },
+    {
+      "type": "trio",
+      "voix": "Regarde la forme : Brighton compte dix victoires cette saison, alors que Manchester United a déjà concédé neuf défaites en dix-huit matchs.",
+      "source": "ESPN",
+      "etiquette": "La forme",
+      "elements": [
+        {
+          "valeur": 10,
+          "texte": "victoires pour brighton"
+        },
+        {
+          "valeur": 9,
+          "texte": "défaites pour united"
+        },
+        {
+          "valeur": 6,
+          "texte": "succès pour monaco"
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "voix": "Regarde les talents africains : Walid Regragui s'apprête à lancer la pépite algérienne de dix-sept ans, Mouhammad Valmy, avec Rennes en Ligue Un.",
+      "source": "Afrik-Foot",
+      "etiquette": "Afrique",
+      "badge": "Ligue 1",
+      "afrique": true,
+      "texte": "Rennes fait confiance aux jeunes",
+      "titre": [
+        "Regarde les",
+        "talents",
+        "africains"
+      ]
+    },
+    {
+      "type": "fin",
+      "voix": "Donnarumma à l'Inter ou prolongation à Manchester City, quel choix serait le meilleur pour sa carrière ? Donne ton avis en commentaire. Abonne-toi pour suivre la suite du dossier Donnarumma.",
+      "titre": "À ce soir !",
+      "question": "Donnarumma à l'Inter ou prolongation à Manchester City, quel choix serait le meilleur pour sa carrière ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "Foot Mercato",
+    "ESPN",
+    "Afrik-Foot"
+  ]
+}
