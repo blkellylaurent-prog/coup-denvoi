@@ -816,7 +816,13 @@ let theme = THEME;
     const g = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); // change à chaque vidéo
     const COMMENTER = ['Dis-le en commentaire.', 'Réponds en commentaire.', 'Le débat est ouvert en commentaire.', 'Donne ton avis en commentaire.', 'Écris ta réponse en commentaire.'];
     const ABONNER = ['Abonne-toi pour ne rien rater.', 'Abonne-toi, on se retrouve au prochain coup d\'envoi.', 'Prends ta place en tribune : abonne-toi.', 'Abonne-toi, le prochain épisode arrive vite.', 'Rejoins la tribune Coup d\'Envoi : abonne-toi.'];
-    const LIES = sujet ? [`Abonne-toi pour suivre la suite du dossier ${sujet}.`, `Abonne-toi pour ne rien rater de la suite pour ${sujet}.`] : [];
+    // la phrase liée au sujet dépend de ce dont parle la vidéo : « le dossier » seulement pour une affaire qui dure
+    // (transfert, départ, polémique, blessure, sanction), jamais pour un match ou un joueur à suivre ce soir
+    const toute = `${q} ${script.scenes.find((x) => x.type === 'intro')?.voix ?? ''} ${format}`; // le sujet : la question et l'accroche
+    const affaire = /mercato|transfert|départ|rester|quitter|prolong|contrat|offre|rumeur|polémique|sanction|suspen|blessure|blessé|écart(?:é|er|ement)|mise à l'écart|clash|crise/i.test(toute);
+    const LIES = !sujet ? [] : affaire ? [`Abonne-toi pour suivre la suite du dossier ${sujet}.`, `Abonne-toi, on te dit la suite pour ${sujet}.`]
+      : !['soir'].includes(edition) && !edition.startsWith('flash') ? [`On en reparle après le match : abonne-toi.`, `Abonne-toi, on fait le bilan après le match.`]
+      : [`Abonne-toi pour suivre ${sujet} tout au long de la saison.`, `Abonne-toi, on ne lâche pas ${sujet}.`];
     const abo = LIES.length && g % 3 !== 0 ? LIES[(g >>> 4) % LIES.length] : ABONNER[(g >>> 6) % ABONNER.length];
     fin.voix = `${q} ${COMMENTER[(g >>> 2) % COMMENTER.length]} ${abo}`;
     fin.question = q; // affichée en grand sur l'écran de fin
