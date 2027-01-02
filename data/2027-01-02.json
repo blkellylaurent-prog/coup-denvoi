@@ -1,0 +1,136 @@
+{
+  "date": "2027-01-02",
+  "edition": "matin",
+  "format": "homme-a-suivre",
+  "style": {
+    "debut": "D7",
+    "titre": "T9",
+    "fin": "F6"
+  },
+  "theme": "stade",
+  "relu": true,
+  "statut": "a_valider",
+  "angle": "Le retour de Lamine Yamal est l'atout majeur du Barça pour confirmer son statut de leader face à l'Espanyol.",
+  "titreYoutube": "Barça : Lamine Yamal, le retour tant attendu pour le derby | Le programme",
+  "scenes": [
+    {
+      "type": "intro",
+      "voix": "Lamine Yamal, enfin de retour. Le jeune prodige du FC Barcelone retrouve le groupe pour le derby face à l'Espanyol.",
+      "titre": [
+        "Barça",
+        "Lamine",
+        "Yamal"
+      ],
+      "surligne": 1,
+      "surtitre": "Coup d'Envoi",
+      "lignes": [
+        "Barça",
+        "Lamine",
+        "Yamal"
+      ],
+      "variante": 0,
+      "couleurs": [
+        "#3366CC",
+        "#990000"
+      ]
+    },
+    {
+      "type": "joueur",
+      "voix": "Lamine Yamal réintègre le groupe de Hansi Flick après un mois d'absence pour une blessure.",
+      "nom": "Lamine Yamal",
+      "club": "Barcelona",
+      "couleur": "#990000",
+      "source": "ESPN",
+      "etiquette": "Le joueur"
+    },
+    {
+      "type": "affiche",
+      "voix": "Le gros match, c'est ce samedi à vingt heures GMT sur ESPN, le derby Espanyol contre Barcelona en Liga.",
+      "domicile": "Espanyol",
+      "exterieur": "Barcelona",
+      "codeD": "ESP",
+      "codeE": "BAR",
+      "couleurD": "#3366CC",
+      "couleurE": "#990000",
+      "quand": "Samedi · 20h00 GMT",
+      "contexte": "Liga",
+      "texte": "ESPN",
+      "competition": "Liga",
+      "stade": "RCDE Stadium",
+      "ville": "Barcelona",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "info",
+      "voix": "La clé, c'est la gestion de l'espace par Flick. Face à un bloc compact, la créativité de Yamal sera déterminante pour déstabiliser l'Espanyol.",
+      "titre": [
+        "La clé",
+        "du match"
+      ],
+      "detail": "La capacité du Barça à briser le bloc bas de l'Espanyol sera décisive.",
+      "etiquette": "À la une",
+      "source": "RMC Sport"
+    },
+    {
+      "type": "affiche",
+      "voix": "À suivre aussi ce samedi à seize heures GMT sur ESPN, Brest contre Marseille en Ligue 1.",
+      "domicile": "Brest",
+      "exterieur": "Marseille",
+      "codeD": "BRE",
+      "codeE": "OLM",
+      "couleurD": "#ef2f24",
+      "couleurE": "#ffffff",
+      "quand": "Samedi · 16h00 GMT",
+      "contexte": "Ligue 1",
+      "texte": "ESPN",
+      "competition": "Ligue 1",
+      "stade": "Stade Francis-Le Blé",
+      "ville": "Brest",
+      "source": "ESPN",
+      "etiquette": "Le gros match"
+    },
+    {
+      "type": "trio",
+      "voix": "Regarde la forme : le Barça survole la Liga avec dix-sept victoires, tandis que Brest et Marseille affichent respectivement six et neuf succès.",
+      "elements": [
+        {
+          "valeur": 17,
+          "texte": "victoires barça"
+        },
+        {
+          "valeur": 6,
+          "texte": "victoires brest"
+        },
+        {
+          "valeur": 9,
+          "texte": "victoires om"
+        }
+      ],
+      "etiquette": "3 chiffres",
+      "source": "RMC Sport"
+    },
+    {
+      "type": "info",
+      "voix": "Du nouveau : l'Espanyol devra faire sans Edu Expósito, victime d'une luxation à l'épaule, ce qui force Sarabia à revoir ses plans tactiques.",
+      "titre": [
+        "Espanyol",
+        "coup dur"
+      ],
+      "detail": "Edu Expósito est forfait pour le derby après sa blessure à l'épaule.",
+      "etiquette": "À la une",
+      "source": "AS (Liga)"
+    },
+    {
+      "type": "fin",
+      "voix": "Lamine Yamal, es-tu prêt à porter le Barça vers la victoire dès ce soir ? Réponds en commentaire. Abonne-toi pour suivre la suite du dossier Lamine Yamal.",
+      "titre": "Bonne journée !",
+      "question": "Lamine Yamal, es-tu prêt à porter le Barça vers la victoire dès ce soir ?"
+    }
+  ],
+  "sourcesUtilisees": [
+    "ESPN",
+    "RMC Sport",
+    "AS (Liga)"
+  ]
+}
